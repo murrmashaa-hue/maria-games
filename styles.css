@@ -244,3 +244,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .lbn.prev{left:18px}.lbn.next{right:18px}
 @media (max-width:600px){.lbn{width:44px;height:44px;font-size:30px}.lbn.prev{left:6px}.lbn.next{right:6px}}
 @media (min-width:601px){.lbf img{max-width:calc(100vw - 180px);max-height:84vh}}
+
+/* ===== legal pages & footer requisites ===== */
+.doc{padding:10px 0 70px}
+.doc .wrap{max-width:820px}
+.doc h1{font-size:clamp(30px,4vw,44px);margin:10px 0 6px}
+.doc .sub{color:var(--soft);margin:0 0 30px}
+.doc h2{font-size:21px;margin:34px 0 10px}
+.doc p,.doc li{font-size:16px;line-height:1.65}
+.doc ol,.doc ul{padding-left:22px}
+.doc a{color:var(--honeyInk)}
+.reqbox{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 24px}
+footer .req{display:flex;flex-direction:column;gap:4px}
+footer .legal{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+footer a{color:inherit}
+footer a:hover{color:var(--ink)}
+.agree{font-size:13px;color:var(--soft);margin:10px 0 0;line-height:1.5}
+.agree a{color:var(--honeyInk)}
