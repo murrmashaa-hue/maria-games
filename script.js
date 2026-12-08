@@ -77,3 +77,19 @@ if (lb) {
     if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
   });
 }
+
+/* увеличение страниц методички по клику */
+(() => {
+  const imgs = document.querySelectorAll(".fan img, .peek figure");
+  if (!imgs.length) return;
+  const lb = document.createElement("div"); lb.className = "lb";
+  const big = document.createElement("img"); big.alt = ""; lb.appendChild(big);
+  document.body.appendChild(lb);
+  const close = () => lb.classList.remove("on");
+  lb.addEventListener("click", close);
+  addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  imgs.forEach(n => n.addEventListener("click", () => {
+    const im = n.tagName === "IMG" ? n : n.querySelector("img");
+    big.src = im.dataset.full || im.src; lb.classList.add("on");
+  }));
+})();
