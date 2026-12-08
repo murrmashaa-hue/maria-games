@@ -1,0 +1,6 @@
+.DS_Store
+.env*
+*.py
+*.log
+.claude/
+.playwright-mcp/
