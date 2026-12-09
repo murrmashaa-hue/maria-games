@@ -118,20 +118,66 @@ document.querySelectorAll(".shotThumbs button").forEach(b => b.addEventListener(
   });
 })();
 
-/* Плашка о cookie: показывается один раз, после «Понятно» скрывается
-   (отметка хранится только в этом браузере, никуда не отправляется) */
+/* ===== Аналитика и согласие на cookie =====
+   Счётчики загружаются ТОЛЬКО после нажатия «Принять». Выбор хранится в этом браузере
+   (localStorage "consent": "all" | "necessary"); изменить его можно ссылкой «Настройки cookie» в подвале. */
+const ANALYTICS = { ym: 114982431, ga: "" };   // ga: идентификатор вида G-XXXXXXXXXX
+function loadAnalytics() {
+  if (window.__analyticsOn) return; window.__analyticsOn = true;
+  if (ANALYTICS.ym) {
+    (function (m, e, t, r, i, k, a) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < document.scripts.length; j++) { if (document.scripts[j].src === r) return; }
+      k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + ANALYTICS.ym, "ym");
+    ym(ANALYTICS.ym, "init", { ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+  }
+  if (ANALYTICS.ga) {
+    const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + ANALYTICS.ga; document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", ANALYTICS.ga);
+  }
+}
+function goal(name) {
+  try { if (window.ym && ANALYTICS.ym) ym(ANALYTICS.ym, "reachGoal", name); if (window.gtag && ANALYTICS.ga) gtag("event", name); } catch (e) {}
+}
+// цели: покупка в боте, запуск бесплатной игры, скачивание методички
+document.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  if (a.dataset.bot) goal("buy_" + a.dataset.bot);
+  else if (/grandma\/?$/.test(a.getAttribute("href") || "")) goal("play_free");
+  else if (/\.pdf$/.test(a.getAttribute("href") || "")) goal("guide_download");
+});
 (() => {
-  try { if (localStorage.getItem("cookieOk")) return; } catch (e) {}
-  const bar = document.createElement("div");
-  bar.className = "cookie";
-  bar.setAttribute("role", "region");
-  bar.setAttribute("aria-label", "О файлах cookie");
-  bar.innerHTML = '<p>Сайт не использует cookie для отслеживания и веб-аналитику. Шрифты загружаются с Google Fonts. ' +
-    'Подробнее — в <a href="privacy.html">Политике конфиденциальности</a>.</p>' +
-    '<button type="button" class="btn">Понятно</button>';
-  bar.querySelector("button").addEventListener("click", () => {
-    try { localStorage.setItem("cookieOk", "1"); } catch (e) {}
-    bar.remove();
+  let choice = null;
+  try { choice = localStorage.getItem("consent"); } catch (e) {}
+  if (choice === "all") loadAnalytics();
+  const services = ["Яндекс Метрика", ANALYTICS.ga && "Google Analytics"].filter(Boolean).join(" и ");
+  const showBar = () => {
+    if (document.querySelector(".cookie")) return;
+    const bar = document.createElement("div");
+    bar.className = "cookie";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Согласие на cookie");
+    bar.innerHTML = '<p>Сайт использует cookie и сервис ' + services + ', чтобы понимать, какие страницы полезны посетителям. ' +
+      'Счётчики включатся, только если вы нажмёте «Принять». Подробнее — в <a href="privacy.html#cookie">Политике конфиденциальности</a>.</p>' +
+      '<div class="cbtns"><button type="button" class="btn" data-c="all">Принять</button><button type="button" class="btn light" data-c="necessary">Только необходимые</button></div>';
+    bar.addEventListener("click", e => {
+      const b = e.target.closest("button[data-c]"); if (!b) return;
+      try { localStorage.setItem("consent", b.dataset.c); } catch (e) {}
+      if (b.dataset.c === "all") loadAnalytics();
+      else if (window.__analyticsOn) location.reload();   // отзыв согласия: перезагрузка без счётчиков
+      bar.remove();
+    });
+    document.body.appendChild(bar);
+  };
+  if (choice !== "all" && choice !== "necessary") showBar();
+  // «Настройки cookie» в подвале на всех страницах
+  document.querySelectorAll("footer .legal").forEach(nav => {
+    const l = document.createElement("a"); l.href = "#"; l.textContent = "Настройки cookie";
+    l.addEventListener("click", e => { e.preventDefault(); showBar(); });
+    nav.appendChild(l);
   });
-  document.body.appendChild(bar);
+  window.showCookieSettings = showBar;
 })();
