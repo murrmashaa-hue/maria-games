@@ -332,3 +332,30 @@ footer a:hover{color:var(--ink)}
 .artCard small{color:var(--honeyInk);font-weight:700}
 .artCard h3{font-size:19px;margin:6px 0 6px}
 .artCard p{color:var(--soft);font-size:15px}
+.toc{background:var(--sage2);border-radius:var(--rs);padding:16px 20px;margin:4px 0 8px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+.toc b{width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.toc a{color:var(--ink)!important;font-weight:600}
+.article h3{font-size:19px;margin:22px 0 6px}
+.game{background:#fff;border:1px solid var(--line);border-radius:var(--rs);padding:16px 20px 8px;margin:12px 0}
+.game h3{margin:0 0 4px}
+.game .meta{font-size:13px;font-weight:700;color:var(--honeyInk);margin-bottom:8px}
+.game .tip{font-size:15px;color:var(--soft)}
+.check{list-style:none;padding-left:0!important}
+.check li{padding-left:30px;position:relative}
+.check li::before{content:"☐";position:absolute;left:4px;color:var(--honeyInk)}
+.tbl{overflow-x:auto;margin:6px 0 12px}
+.tbl table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:var(--rs);overflow:hidden;border:1px solid var(--line)}
+.tbl th,.tbl td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--sky2);font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.promo.duo{grid-template-columns:1fr 1fr;align-items:stretch}
+.promo.duo .promoHead{grid-column:1/-1}
+.mini{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)!important;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s}
+.mini:hover{transform:translateY(-2px)}
+.mini img{width:100%;aspect-ratio:1200/630;object-fit:cover}
+.mini span{padding:0 14px 14px;font-size:14px;color:var(--soft);line-height:1.45}
+.mini b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+@media (max-width:640px){.promo.duo{grid-template-columns:1fr}}
+.more{margin-top:34px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:8px}
+.more b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft)}
+.more a{font-weight:600}
+.article [id]{scroll-margin-top:84px}
