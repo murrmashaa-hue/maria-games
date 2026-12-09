@@ -121,7 +121,7 @@ document.querySelectorAll(".shotThumbs button").forEach(b => b.addEventListener(
 /* ===== Аналитика и согласие на cookie =====
    Счётчики загружаются ТОЛЬКО после нажатия «Принять». Выбор хранится в этом браузере
    (localStorage "consent": "all" | "necessary"); изменить его можно ссылкой «Настройки cookie» в подвале. */
-const ANALYTICS = { ym: 114982431, ga: "" };   // ga: идентификатор вида G-XXXXXXXXXX
+const ANALYTICS = { ym: 114982431, ga: "G-HJXF47BBNN" };   // ga: идентификатор вида G-XXXXXXXXXX
 function loadAnalytics() {
   if (window.__analyticsOn) return; window.__analyticsOn = true;
   if (ANALYTICS.ym) {
@@ -160,7 +160,7 @@ document.addEventListener("click", e => {
     bar.className = "cookie";
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Согласие на cookie");
-    bar.innerHTML = '<p>Сайт использует cookie и сервис ' + services + ', чтобы понимать, какие страницы полезны посетителям. ' +
+    bar.innerHTML = '<p>Сайт использует cookie и ' + (ANALYTICS.ga && ANALYTICS.ym ? 'сервисы ' : 'сервис ') + services + ', чтобы понимать, какие страницы полезны посетителям. ' +
       'Счётчики включатся, только если вы нажмёте «Принять». Подробнее — в <a href="privacy.html#cookie">Политике конфиденциальности</a>.</p>' +
       '<div class="cbtns"><button type="button" class="btn" data-c="all">Принять</button><button type="button" class="btn light" data-c="necessary">Только необходимые</button></div>';
     bar.addEventListener("click", e => {
