@@ -117,3 +117,21 @@ document.querySelectorAll(".shotThumbs button").forEach(b => b.addEventListener(
     if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
   });
 })();
+
+/* Плашка о cookie: показывается один раз, после «Понятно» скрывается
+   (отметка хранится только в этом браузере, никуда не отправляется) */
+(() => {
+  try { if (localStorage.getItem("cookieOk")) return; } catch (e) {}
+  const bar = document.createElement("div");
+  bar.className = "cookie";
+  bar.setAttribute("role", "region");
+  bar.setAttribute("aria-label", "О файлах cookie");
+  bar.innerHTML = '<p>Сайт не использует cookie для отслеживания и веб-аналитику. Шрифты загружаются с Google Fonts. ' +
+    'Подробнее — в <a href="privacy.html">Политике конфиденциальности</a>.</p>' +
+    '<button type="button" class="btn">Понятно</button>';
+  bar.querySelector("button").addEventListener("click", () => {
+    try { localStorage.setItem("cookieOk", "1"); } catch (e) {}
+    bar.remove();
+  });
+  document.body.appendChild(bar);
+})();

@@ -294,3 +294,9 @@ footer a:hover{color:var(--ink)}
 .peek figcaption b{display:block;font-size:15.5px;margin-bottom:2px}
 .peek figcaption span{color:var(--soft)}
 @media (max-width:900px){.guide .grid{grid-template-columns:1fr}.fan{height:420px;max-width:520px}.fan img{width:250px}.peek .row{grid-template-columns:repeat(2,1fr)}}
+
+/* cookie notice */
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--rs);box-shadow:0 12px 32px rgba(45,49,66,.14);padding:14px 16px 14px 20px;font-size:14px;line-height:1.45;color:var(--soft)}
+.cookie a{color:var(--ink);font-weight:600}
+.cookie .btn{flex:none;padding:10px 18px;font-size:14px}
+@media (max-width:520px){.cookie{flex-direction:column;align-items:stretch;text-align:left}.cookie .btn{justify-content:center}}
