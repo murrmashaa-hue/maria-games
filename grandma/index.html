@@ -1249,12 +1249,12 @@ async function scene5() {
   await sceneCard(5);
   setBg('living', { bright: .92 });
   const lights = addLights(); const banner = addBanner(); banner.show(false); balloonsSet(false);
-  const cake = addCake(480, 428, 350); $('#fg').appendChild(cake.el);
+  const cake = addCake(400, 440, 330); $('#fg').appendChild(cake.el);
   const dadGift = addPresent(330, 615, .72, [], '#fg');
-  const gift = addPresent(1000, 600, .8, ['#F7D0D9', '#E9B949', '#FFFFFF'], '#fg');
+  const gift = addPresent(1080, 600, .8, ['#F7D0D9', '#E9B949', '#FFFFFF'], '#fg');
   const mum = C('mum'), dad = C('dad'), gpa = C('grandpa'), sis = C('sister'), alex = C('alex'), bro = C('brother'), gma = C('grandma');
-  mum.place(150, 40, .72, 1); dad.place(370, 40, .72, 1); gpa.place(1140, 40, .72, 1);
-  sis.place(250, -30, .7, 3); alex.place(880, -30, .7, 3); bro.place(1060, -30, .7, 3);
+  mum.place(150, 40, .72, 1); dad.place(370, 40, .72, 1); gpa.place(1200, 40, .72, 1);
+  sis.place(250, -30, .7, 3); alex.place(1010, -30, .7, 3); bro.place(1150, -30, .7, 3);
   [mum, dad, gpa, sis, alex, bro].forEach(c => { c.el.style.opacity = 1; $('#chars').appendChild(c.el); });
   await uncover();
   [mum, dad, gpa, sis, alex, bro].forEach((c, i) => setTimeout(() => c.hop(), i * 120));
@@ -1285,7 +1285,7 @@ async function scene5() {
   Audio.stopMusic();
   $('#dim').classList.add('on'); await wait(900);
   Audio.sfx('steps'); await wait(1700);
-  gma.place(655, 40, .72, 1); gma.el.style.opacity = 0; $('#chars').appendChild(gma.el); gma.el.getBoundingClientRect();
+  gma.place(880, 40, .72, 1); // right of the cake, so she is not hidden behind it gma.el.style.opacity = 0; $('#chars').appendChild(gma.el); gma.el.getBoundingClientRect();
   gma.el.style.opacity = 1; await wait(600);
   $('#dim').classList.remove('on'); lights.on();
   Audio.sfx('fanfare'); Confetti.burst(220);
@@ -1294,7 +1294,7 @@ async function scene5() {
   setTimeout(() => Audio.sfx('cheer'), 300);
   const songMs = Audio.birthdaySong();
   await wait(3200); big.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }); await wait(500); big.remove();
-  gma.hop(); hearts(655, 420);
+  gma.hop(); hearts(880, 420);
   await say(gma, 'Oh! <b>I am</b> so happy!');
   await say(gpa, 'A present for you!');
   ask('Tap the present!', true);
@@ -1311,8 +1311,8 @@ async function scene5() {
   await say(gma, '<b>We are</b> a family!');
   ph.style.transition = 'transform .7s ease, opacity .5s'; ph.style.transform = 'scale(.3) translateY(500px)'; ph.style.opacity = 0;
   // family hug: everybody comes closer
-  mum.moveTo(330); dad.moveTo(480); gpa.moveTo(960); sis.moveTo(420); bro.moveTo(950); alex.moveTo(800);
-  hearts(640, 380, 10); Audio.sfx('sparkle');
+  mum.moveTo(330); dad.moveTo(480); gpa.moveTo(1060); sis.moveTo(420); bro.moveTo(1110); alex.moveTo(990);
+  hearts(760, 380, 10); Audio.sfx('sparkle');
   await wait(1200);
   Confetti.burst(160);
   await say(alex, '<b>They are</b> happy. Thank you!');
