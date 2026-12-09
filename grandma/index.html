@@ -1249,7 +1249,7 @@ async function scene5() {
   await sceneCard(5);
   setBg('living', { bright: .92 });
   const lights = addLights(); const banner = addBanner(); banner.show(false); balloonsSet(false);
-  const cake = addCake(730, 448, 280); // on the round coffee table $('#fg').appendChild(cake.el);
+  const cake = addCake(730, 448, 280); $('#fg').appendChild(cake.el);
   const dadGift = addPresent(40, 640, .72, [], '#fg');
   const gift = addPresent(1120, 620, .8, ['#F7D0D9', '#E9B949', '#FFFFFF'], '#fg');
   const mum = C('mum'), dad = C('dad'), gpa = C('grandpa'), sis = C('sister'), alex = C('alex'), bro = C('brother'), gma = C('grandma');
@@ -1285,7 +1285,7 @@ async function scene5() {
   Audio.stopMusic();
   $('#dim').classList.add('on'); await wait(900);
   Audio.sfx('steps'); await wait(1700);
-  gma.place(640, 6, .62, 1); // full length (legs), next to the table with the cake gma.el.style.opacity = 0; $('#chars').appendChild(gma.el); gma.el.getBoundingClientRect();
+  gma.place(640, 6, .62, 1); gma.el.style.opacity = 0; $('#chars').appendChild(gma.el); gma.el.getBoundingClientRect();
   gma.el.style.opacity = 1; await wait(600);
   $('#dim').classList.remove('on'); lights.on();
   Audio.sfx('fanfare'); Confetti.burst(220);
