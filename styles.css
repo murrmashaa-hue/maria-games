@@ -68,6 +68,7 @@ a.card:hover{transform:translateY(-4px);box-shadow:var(--sh)}
 .card .img[data-shots]:hover .zoom{background:rgba(45,49,66,.95)}
 .card .img .hero3{position:absolute;right:4%;bottom:-6%;height:66%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
 .card .img .badge{position:absolute;left:14px;top:14px;background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
+.card .img .topic{position:absolute;right:14px;top:14px;background:var(--honey2);color:var(--honeyInk);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800}
 .card .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
 .card h3{font-size:22px;font-weight:800;margin-bottom:6px}
 .card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
