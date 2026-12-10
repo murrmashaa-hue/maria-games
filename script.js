@@ -145,7 +145,8 @@ function goal(name) {
 // цели: покупка в боте, запуск бесплатной игры, скачивание методички
 document.addEventListener("click", e => {
   const a = e.target.closest("a"); if (!a) return;
-  if (a.dataset.bot) goal("buy_" + a.dataset.bot);
+  if (a.dataset.bot === "free") goal("play_free");
+  else if (a.dataset.bot) goal("buy_" + a.dataset.bot);
   else if (/grandma\/?$/.test(a.getAttribute("href") || "")) goal("play_free");
   else if (/\.pdf$/.test(a.getAttribute("href") || "")) goal("guide_download");
 });
