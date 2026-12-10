@@ -367,5 +367,5 @@ footer a:hover{color:var(--ink)}
 .cookie .cbtns{display:flex;gap:8px;flex:none}
 @media (max-width:520px){.cookie .cbtns{flex-direction:column}}
 
-/* Страницы бесплатных материалов: листы А4 в превью */
-.shots.peeks{grid-template-columns:repeat(4,minmax(0,1fr))}.shots.peeks .shot{cursor:default;user-select:none}.shots.peeks img{height:auto;aspect-ratio:420/399;object-position:top;pointer-events:none}@media (max-width:900px){.shots.peeks{grid-template-columns:repeat(2,minmax(0,1fr))}}.top .btn{white-space:nowrap}
+/* Бесплатные материалы: страницы веером */
+.pageFan{display:block;width:100%;max-width:980px;height:auto;margin:20px auto 0;pointer-events:none;user-select:none}.top .btn{white-space:nowrap}
