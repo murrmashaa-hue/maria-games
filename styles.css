@@ -368,4 +368,4 @@ footer a:hover{color:var(--ink)}
 @media (max-width:520px){.cookie .cbtns{flex-direction:column}}
 
 /* Страницы бесплатных материалов: листы А4 в превью */
-.shots.a4 .shot img{aspect-ratio:3/4;object-position:top}.top .btn{white-space:nowrap}
+.shots.peeks{grid-template-columns:repeat(4,minmax(0,1fr))}.shots.peeks .shot{cursor:default;user-select:none}.shots.peeks img{height:auto;aspect-ratio:420/399;object-position:top;pointer-events:none}@media (max-width:900px){.shots.peeks{grid-template-columns:repeat(2,minmax(0,1fr))}}.top .btn{white-space:nowrap}
