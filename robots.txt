@@ -1,3 +1,7 @@
+# Разрешаем индексирование сайта поисковыми системами и ИИ-поиском.
+User-agent: OAI-SearchBot
+Allow: /
+
 User-agent: *
 Allow: /
 
