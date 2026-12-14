@@ -386,3 +386,9 @@ footer a:hover{color:var(--ink)}
 .cards.track>.card{scroll-snap-align:start}
 @media (max-width:1000px){.cards.track{grid-auto-columns:calc((100% - 26px)/2)}}
 @media (max-width:640px){.cards.track{grid-auto-columns:86%;gap:16px}.slnav{display:none}}
+.arts .slnav{margin-top:18px}
+.arts .grid.track{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:0;padding:6px 2px 28px;margin-bottom:-28px}
+.arts .grid.track::-webkit-scrollbar{display:none}
+.arts .grid.track>.artCard{scroll-snap-align:start}
+@media (max-width:1000px){.arts .grid.track{grid-auto-columns:calc((100% - 20px)/2)}}
+@media (max-width:640px){.arts .grid.track{grid-auto-columns:86%;gap:16px}}
