@@ -374,3 +374,15 @@ footer a:hover{color:var(--ink)}
 .card .foot .more{border:0;margin:0;padding:0}
 
 .freeCat .tgch{margin-top:18px}.freeCat .freeH{font-size:24px;font-weight:800;margin:6px 0 18px}
+
+/* games carousel (home) */
+.cat .head{margin-bottom:22px}
+.slnav{display:flex;justify-content:flex-end;gap:10px;margin-bottom:14px}
+.sl{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:28px;line-height:1;cursor:pointer;box-shadow:var(--sh);transition:opacity .2s,transform .15s;display:grid;place-items:center;padding-bottom:4px}
+.sl:hover:not(:disabled){transform:scale(1.06)}
+.sl:disabled{opacity:.35;cursor:default}
+.cards.track{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 52px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding:8px 2px 28px;margin:-8px -2px -28px}
+.cards.track::-webkit-scrollbar{display:none}
+.cards.track>.card{scroll-snap-align:start}
+@media (max-width:1000px){.cards.track{grid-auto-columns:calc((100% - 26px)/2)}}
+@media (max-width:640px){.cards.track{grid-auto-columns:86%;gap:16px}.slnav{display:none}}

@@ -182,3 +182,15 @@ document.addEventListener("click", e => {
   });
   window.showCookieSettings = showBar;
 })();
+
+/* Лента игр на главной: стрелки листают по одной карточке */
+document.querySelectorAll(".track").forEach(t => {
+  const nav = t.previousElementSibling && t.previousElementSibling.classList.contains("slnav") ? t.previousElementSibling : null;
+  if (!nav) return;
+  const prev = nav.querySelector(".prev"), next = nav.querySelector(".next");
+  const step = () => { const c = t.querySelector(".card"); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(t).columnGap || 0) : t.clientWidth; };
+  const sync = () => { prev.disabled = t.scrollLeft < 4; next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4; nav.style.visibility = t.scrollWidth > t.clientWidth + 4 ? "" : "hidden"; };
+  prev.addEventListener("click", () => t.scrollBy({ left: -step(), behavior: "smooth" }));
+  next.addEventListener("click", () => t.scrollBy({ left: step(), behavior: "smooth" }));
+  t.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+});
