@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dress up the monster! — бесплатная игра на тему «Одежда»</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: одень монстрика Мило, выбери цвета и повтори слова hat, jeans, T-shirt, jacket, dress.">
+<link rel="canonical" href="https://mariagames.ru/igry/dress-up-the-monster.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Dress up the monster! — бесплатная игра на тему «Одежда»"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: одень монстрика Мило, выбери цвета и повтори слова hat, jeans, T-shirt, jacket, dress."><meta property="og:url" content="https://mariagames.ru/igry/dress-up-the-monster.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-milo.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=1">
+<style>
+.look{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(400px,1fr);gap:22px}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;background:url(img/milo/room.webp) center 60%/cover;box-shadow:var(--sh);height:min(calc(100svh - 110px),720px);min-height:430px;container-type:size}
+.milo{position:absolute;left:50%;bottom:2.5%;height:min(84cqh,120cqw);aspect-ratio:3/4;translate:-50% 0;transform-origin:50% 100%}
+.milo::before{content:"";position:absolute;left:12%;right:12%;bottom:-1%;height:7%;border-radius:50%;background:rgba(45,49,66,.28);filter:blur(9px)}
+.milo .in{position:absolute;inset:0;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}
+.milo img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none}
+.milo img.face{inset:auto;left:18.667%;top:4%;width:62.667%;height:39.200%;opacity:0}
+.milo img.face.on{opacity:1}
+.milo img.g.in1{animation:wear .42s cubic-bezier(.3,1.5,.5,1)}
+.milo.hop{animation:hop .85s ease}.milo.spin{animation:wiggle .9s ease}.milo.nope{animation:shakeM .5s}
+@keyframes breathe{50%{transform:scaleY(1.012)}}
+@keyframes wear{0%{transform:translateY(-9%) scale(1.06);opacity:0}100%{transform:none;opacity:1}}
+@keyframes hop{0%{transform:scale(1)}12%{transform:scale(1.06,.93)}32%{transform:translateY(-9%) scale(.97,1.04)}50%{transform:scale(1.04,.95)}68%{transform:translateY(-5%)}84%{transform:scale(1.02,.98)}100%{transform:none}}
+@keyframes wiggle{0%,100%{transform:none}20%{transform:rotate(-5deg) translateY(-3%)}40%{transform:rotate(5deg)}60%{transform:rotate(-4deg) translateY(-3%)}80%{transform:rotate(3deg)}}
+@keyframes shakeM{25%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}75%{transform:rotate(-2deg)}}
+.say{position:absolute;left:18px;top:18px;z-index:3;background:#fff;border-radius:20px 20px 20px 5px;padding:11px 18px;font-weight:800;font-size:clamp(19px,2.3vw,25px);box-shadow:0 8px 20px rgba(45,49,66,.16);display:flex;align-items:center;gap:10px;max-width:70%}
+.say.pop{animation:pop .3s}.say i{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cfd3d8;flex:none}
+.conf{position:absolute;z-index:4;width:22px;height:22px;pointer-events:none;fill:var(--honey)}
+.side{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px;display:flex;flex-direction:column;gap:14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;background:#F0F1EC;border-radius:99px;padding:5px}
+.modes button{min-height:46px;border-radius:99px;font-weight:700;font-size:16px;color:var(--soft)}.modes button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(45,49,66,.12)}
+.side .prog{margin:0}
+.side .how{min-height:21px}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1}
+.item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;min-height:112px;padding:10px 6px 8px;border-radius:18px;background:var(--sky2);border:2.5px solid transparent;font-weight:800;font-size:17px;transition:transform .12s,background .15s}
+.item img{height:68px;width:88%;object-fit:contain;flex:1 1 60px;min-height:0;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(45,49,66,.14))}
+.item:active{transform:scale(.96)}@media(hover:hover){.item:hover{background:var(--sky)}}
+.item.worn{background:var(--sage2);border-color:#A9C19C}.item.act{border-color:var(--honey);background:#FDF5E0}
+.item.worn::after{content:"✓";position:absolute;right:7px;top:7px;width:24px;height:24px;border-radius:50%;background:#6E9F72;color:#fff;font-size:14px;display:grid;place-items:center}
+.item.no{animation:shake .35s}
+.cols{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;max-width:420px}
+.col{aspect-ratio:1;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px #d9dcd6;transition:transform .12s}.col:active{transform:scale(.9)}
+.col[aria-pressed=true]{box-shadow:0 0 0 3.5px var(--ink)}.col:disabled{opacity:.35;cursor:default}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.act2{min-height:50px;border-radius:99px;background:#fff;border:1.5px solid #d5d7d2;font-weight:700;font-size:15px;padding:6px 8px;line-height:1.15}.act2:disabled{opacity:.45;cursor:default}
+.act2.go{background:var(--honey);border-color:var(--honey);color:#3b2a06;font-weight:800}
+.final .milo{position:relative;left:auto;bottom:auto;translate:none;height:100%;margin:auto}
+@media(max-width:860px){
+ .look{grid-template-columns:minmax(0,1fr);gap:10px}.stage{height:min(35svh,400px);min-height:215px;border-radius:20px}
+ .side{padding:12px;gap:9px;border-radius:20px}.modes button{min-height:42px;font-size:15px}.items{gap:7px}.item{min-height:72px;padding:5px 4px 4px;font-size:15px;border-radius:15px}.item img{height:40px;flex-basis:40px}.side .modes{order:-3}.side .prog{order:-2}.side .how{order:-1}.side .cols{order:-1}.item.worn::after{width:20px;height:20px;font-size:12px;right:5px;top:5px}
+ .cols{gap:6px;max-width:none}.col{max-width:44px;width:100%;margin:auto}.side .how{font-size:13.5px;min-height:19px}.say{left:10px;top:10px;padding:8px 14px}.act2{font-size:14px;min-height:46px}}
+@media(min-width:861px) and (max-width:980px){.look{grid-template-columns:minmax(0,1fr) 400px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-igry.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Dress up the monster!</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game" class="look">
+  <div class="stage" id="stage"><div class="say" id="say" lang="en" role="status"></div><div class="milo" id="milo"></div></div>
+  <div class="side">
+    <div class="modes"><button type="button" id="mFree">Свой образ</button><button type="button" id="mTask">6 заданий</button></div>
+    <div class="prog" id="prog" hidden><span id="num"></span><div class="dots" id="dots"></div></div>
+    <p class="how" id="how"></p>
+    <div class="items" id="items" lang="en"></div>
+    <div class="cols" id="cols" role="group" aria-label="Цвет вещи"></div>
+    <div class="acts" id="acts"></div>
+  </div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=1"></script>
+<script>
+/* ---------- данные ---------- */
+const ITEMS = { hat: "hat", tshirt: "T-shirt", shirt: "shirt", jacket: "jacket", dress: "dress", trousers: "trousers", jeans: "jeans", trainers: "trainers", shoes: "shoes" };
+const SLOT = { hat: "hat", tshirt: "top", shirt: "top", jacket: "top", dress: "dress", trousers: "legs", jeans: "legs", trainers: "feet", shoes: "feet" };
+const LAYERS = ["legs", "feet", "top", "dress", "hat"];
+const COLORS = { red: ["#E23A3E", "Красный"], orange: ["#F58C32", "Оранжевый"], yellow: ["#FACD34", "Жёлтый"], green: ["#54B05A", "Зелёный"], blue: ["#3476DE", "Синий"], purple: ["#8A62D0", "Фиолетовый"], pink: ["#FA86B8", "Розовый"], black: ["#363844", "Чёрный"] };
+const START = { hat: "yellow", tshirt: "red", shirt: "blue", jacket: "green", dress: "pink", trousers: "purple", jeans: "blue", trainers: "red", shoes: "black" };
+const JOY = ["I like it!", "Wow!", "Cool!", "Great!", "Thank you!"];
+
+const st = { mode: "free", color: { ...START }, on: {}, act: null, busy: false };
+const milo = $("#milo"), say = $("#say");
+const layer = (id, c) => `img/milo/${id}_${c}.webp`;
+
+/* ---------- Мило ---------- */
+milo.innerHTML = '<div class="in"><img src="img/milo/body.webp" alt="Мило, дружелюбный бирюзовый монстрик">' +
+  ["blink", "happy", "laugh", "confused"].map(f => `<img class="face" data-f="${f}" src="img/milo/face_${f}.webp" alt="">`).join("") +
+  LAYERS.map(s => `<img class="g" data-s="${s}" alt="" hidden>`).join("") + "</div>";
+let faceT;
+function face(name, ms) { clearTimeout(faceT); milo.querySelectorAll(".face").forEach(f => f.classList.toggle("on", f.dataset.f === name)); if (ms) faceT = setTimeout(() => face(null), ms); }
+(function blink() { setTimeout(() => { if (!milo.querySelector(".face.on")) face("blink", 140); blink(); }, 2600 + Math.random() * 2600); })();
+function move(cls) { milo.classList.remove("hop", "spin", "nope"); void milo.offsetWidth; milo.classList.add(cls); }
+function bubble(html) { say.innerHTML = html; say.classList.remove("pop"); void say.offsetWidth; say.classList.add("pop"); }
+function confetti() {
+  for (let i = 0; i < 9; i++) {
+    const s = el("div"); s.innerHTML = STAR; const v = s.firstChild; v.setAttribute("class", "conf"); $("#stage").append(v);
+    v.style.left = 42 + Math.random() * 16 + "%"; v.style.top = "45%"; v.style.fill = pick(["#E8B04A", "#8DB58A", "#9CC3DE", "#F6A5C0"]);
+    const a = Math.PI * 2 * i / 9, d = 130 + Math.random() * 70;
+    v.animate([{ transform: "scale(.2)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d * .9}px) rotate(160deg) scale(1.1)`, opacity: 0 }], { duration: 950, easing: "cubic-bezier(.1,.7,.4,1)" }).onfinish = () => v.remove();
+  }
+}
+function joy(text) { face(pick(["happy", "laugh"]), 1700); move(pick(["hop", "spin"])); confetti(); if (text) bubble(text); }
+
+/* ---------- одежда ---------- */
+function put(id) { const s = SLOT[id]; if (s === "dress") { delete st.on.top; delete st.on.legs; } if (s === "top" || s === "legs") delete st.on.dress; st.on[s] = id; }
+function off(id) { if (st.on[SLOT[id]] === id) delete st.on[SLOT[id]]; }
+const worn = id => st.on[SLOT[id]] === id;
+function draw(fresh) {
+  milo.querySelectorAll(".g").forEach(g => {
+    const id = st.on[g.dataset.s];
+    if (!id) { g.hidden = true; g.removeAttribute("src"); return; }
+    const src = layer(id, st.color[id]); if (g.getAttribute("src") !== src) g.src = src; g.hidden = false;
+    if (id === fresh) { g.classList.remove("in1"); void g.offsetWidth; g.classList.add("in1"); }
+  });
+  document.querySelectorAll(".item").forEach(b => {
+    const id = b.dataset.id; b.classList.toggle("worn", worn(id)); b.classList.toggle("act", st.act === id); b.setAttribute("aria-pressed", worn(id));
+    const i = $("img", b), s = `img/items/${id}_${st.color[id]}.webp`; if (i.getAttribute("src") !== s) i.src = s;
+  });
+  document.querySelectorAll(".col").forEach(c => { c.disabled = !st.act; c.setAttribute("aria-pressed", !!st.act && st.color[st.act] === c.dataset.c); });
+  const none = !Object.keys(st.on).length;
+  if (st.mode === "free") { $("#bOff").disabled = none; $("#bDone").disabled = none; }
+}
+Object.entries(ITEMS).forEach(([id, w]) => {
+  const b = el("button", "item", `<img alt=""><span>${w}</span>`); b.type = "button"; b.dataset.id = id; b.onclick = () => st.mode === "free" ? freeItem(id) : taskItem(id, b); $("#items").append(b);
+});
+Object.entries(COLORS).forEach(([c, [hex, name]]) => {
+  const b = el("button", "col"); b.type = "button"; b.dataset.c = c; b.style.setProperty("--c", hex); b.setAttribute("aria-label", name);
+  b.onclick = () => st.mode === "free" ? freeColor(c) : taskColor(c); $("#cols").append(b);
+});
+/* заранее подгружаем цвета выбранной вещи, чтобы Мило переодевался без задержки */
+const warm = id => Object.keys(COLORS).forEach(c => { new Image().src = layer(id, c); });
+
+/* ---------- свободный образ ---------- */
+const HINT = "Нажми на вещь, потом выбери цвет.";
+function freeItem(id) {
+  if (worn(id)) { off(id); st.act = null; Sound.play("tap"); draw(); $("#how").textContent = HINT; return; }
+  put(id); st.act = id; warm(id); Sound.play("wear"); draw(id); joy(pick(JOY)); $("#how").textContent = "Выбери цвет. Снять вещь — нажми на неё.";
+}
+function freeColor(c) { if (!st.act) return; st.color[st.act] = c; if (!worn(st.act)) put(st.act); Sound.play("wear"); draw(st.act); joy(pick(JOY)); }
+function random() {
+  st.on = {}; const ids = [];
+  if (Math.random() < .35) ids.push("dress"); else ids.push(pick(["tshirt", "shirt", "jacket"]), pick(["trousers", "jeans"]));
+  ids.push(pick(["trainers", "shoes"])); if (Math.random() < .7) ids.push("hat");
+  const cs = shuffle(Object.keys(COLORS)); ids.forEach((id, i) => { st.color[id] = cs[i]; put(id); });
+  st.act = null; Sound.play("wear"); draw(); milo.querySelectorAll(".g").forEach(g => { g.classList.remove("in1"); void g.offsetWidth; g.classList.add("in1"); }); joy("Wow!"); $("#how").textContent = HINT;
+}
+function reset() { st.on = {}; st.act = null; st.color = { ...START }; }
+function free() {
+  st.mode = "free"; reset(); $("#prog").hidden = true; modes();
+  $("#acts").innerHTML = '<button class="act2" type="button" id="bRnd">Случайный образ</button><button class="act2" type="button" id="bOff">Снять всё</button><button class="act2 go" type="button" id="bDone">Готово!</button>';
+  $("#bRnd").onclick = random;
+  $("#bOff").onclick = () => { st.on = {}; st.act = null; Sound.play("tap"); draw(); bubble("Hello! I’m Milo!"); $("#how").textContent = HINT; };
+  $("#bDone").onclick = () => finish("Cool!", "", Object.values(st.on));
+  $("#how").textContent = HINT; bubble("Hello! I’m Milo!"); draw();
+}
+
+/* ---------- 6 заданий: сначала вещь, в последних трёх — ещё и цвет ---------- */
+let T;
+function tasks() {
+  st.mode = "task"; reset(); modes(); $("#prog").hidden = false; $("#acts").innerHTML = '<button class="act2" type="button" id="bNew" style="grid-column:1/-1">Начать заново</button>'; $("#bNew").onclick = tasks;
+  T = { i: -1, list: shuffle(Object.keys(ITEMS)).slice(0, 6).map((id, i) => ({ id, c: i > 2 ? pick(Object.keys(COLORS).filter(c => c !== START[id])) : null })), marks: [] };
+  T.list.forEach(t => { if (t.c) new Image().src = layer(t.id, t.c); }); clearTimeout(T.t); nextTask();
+}
+function ask() { const t = T.list[T.i]; bubble(`<span>${ITEMS[t.id]}</span>${t.c ? `<i style="background:${COLORS[t.c][0]}" role="img" aria-label="${COLORS[t.c][1]} цвет"></i>` : ""}`); }
+function bars() { $("#num").textContent = `Задание ${Math.min(T.i + 1, 6)} из 6`; $("#dots").innerHTML = T.list.map((_, k) => `<i class="${T.marks[k] || (k === T.i ? "now" : "")}"></i>`).join(""); }
+function nextTask() {
+  T.i++; if (T.i >= 6) { const g = T.marks.filter(m => m === "ok").length; return finish("Well done!", `${stars(g, 6)}<p class="res">С первого раза: ${g} из 6</p>`, T.list.map(t => t.id)); }
+  T.miss = 0; st.busy = false; st.act = null; bars(); face(null); draw(); ask(); $("#how").textContent = "Прочитай слово и надень эту вещь на Мило.";
+}
+function bad(b) { T.miss++; Sound.play("no"); face("confused", 900); move("nope"); if (b) { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); } $("#how").textContent = `Посмотри на ${st.act === T.list[T.i].id ? "цвет" : "слово"} и попробуй ещё раз.`; }
+function good() { st.busy = true; T.marks[T.i] = T.miss ? "mid" : "ok"; bars(); Sound.play("ok"); joy(pick(JOY)); const run = T; setTimeout(() => { if (run === T && st.mode === "task") nextTask(); }, 1700); }
+function taskItem(id, b) {
+  if (st.busy) return; const t = T.list[T.i]; if (id !== t.id) return bad(b); if (st.act === id) return;
+  put(id); st.act = id; draw(id);
+  if (t.c) { Sound.play("wear"); face("happy", 900); $("#how").textContent = "Теперь выбери такой же цвет."; } else good();
+}
+function taskColor(c) { if (st.busy || !st.act) return; const t = T.list[T.i]; if (!t.c) return; if (c !== t.c) return bad(document.querySelector(`.col[data-c=${c}]`)); st.color[t.id] = c; draw(t.id); good(); }
+
+/* ---------- итог ---------- */
+function finish(title, extra, ids) {
+  Sound.play("end"); face(null); const f = $("#final"), was = st.mode; $("#game").hidden = true; f.hidden = false;
+  f.innerHTML = `<div class="pic"><div class="milo">${milo.innerHTML}</div></div><h2 lang="en">${title}</h2>${extra}<div class="words" lang="en">${ids.map(id => `<span>${ITEMS[id]}</span>`).join("")}</div>
+    <div class="row"><button class="btn honey" type="button" id="again">Играть ещё раз</button><button class="btn light" type="button" id="other">${was === "free" ? "6 заданий" : "Свой образ"}</button><a class="btn light" href="../besplatnye-igry.html">Все игры</a></div>`;
+  f.querySelectorAll(".in1").forEach(x => x.classList.remove("in1")); f.querySelector('[data-f="happy"]').classList.add("on"); f.querySelector(".milo").classList.add("hop");
+  const go = fn => () => { f.hidden = true; $("#game").hidden = false; fn(); scrollTo(0, 0); };
+  $("#again").onclick = go(was === "free" ? free : tasks); $("#other").onclick = go(was === "free" ? tasks : free); scrollTo(0, 0);
+}
+function modes() { $("#mFree").setAttribute("aria-pressed", st.mode === "free"); $("#mTask").setAttribute("aria-pressed", st.mode === "task"); }
+$("#mFree").onclick = () => { if (st.mode !== "free") { Sound.play("tap"); free(); } }; $("#mTask").onclick = () => { if (st.mode !== "task") { Sound.play("tap"); tasks(); } };
+free();
+</script>
+</body>
+</html>

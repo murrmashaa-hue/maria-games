@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My family — бесплатная игра по английскому про семью</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: mum, dad, sister, brother, grandma, grandpa и фразы This is my mum, She is my sister.">
+<link rel="canonical" href="https://mariagames.ru/igry/my-family.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="My family — бесплатная игра по английскому про семью"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: mum, dad, sister, brother, grandma, grandpa и фразы This is my mum, She is my sister."><meta property="og:url" content="https://mariagames.ru/igry/my-family.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-family.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=1">
+<style>
+.scene{aspect-ratio:1200/760;background:url(img/family/living.webp) center/cover;container-type:size}
+.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff59,#eaf2f88c)}
+.p{position:absolute;translate:-50% 0;padding:0;transition:filter .3s,opacity .3s,transform .3s;transform-origin:50% 100%}
+.p img{display:block;width:100%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.p:disabled{cursor:default}
+.dim .p:not(.hot){filter:saturate(.35) contrast(.6) brightness(1.22)}
+.p.hot{z-index:5!important;transform:scale(1.04);filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 10px #E8B04A)}
+.p.hot::before{content:"";position:absolute;left:50%;top:-11cqh;width:8cqh;height:9cqh;translate:-50% 0;background:var(--honey);clip-path:polygon(30% 0,70% 0,70% 48%,100% 48%,50% 100%,0 48%,30% 48%);animation:nod 1s ease-in-out infinite}
+.tap .p{cursor:pointer}@media(hover:hover){.tap .p:hover{transform:scale(1.04)}}
+.p.yes{animation:joy .65s ease 2}.p.bad{animation:shake .35s}
+@keyframes nod{50%{transform:translateY(1.8cqh)}}@keyframes joy{35%{transform:translateY(-5%) scale(1.04)}65%{transform:scale(1.05,.97)}}
+.final .pic img{border-radius:20px}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-igry.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">My family</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Большая семья в гостиной"></div>
+    <div class="task"><p class="how" id="how"></p><p class="q" id="q" lang="en"></p><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=1"></script>
+<script>
+/* id: [середина по X, ширина, низ, слой] в процентах от картинки; he — местоимение; near — похожие варианты ответа */
+const FAM = {
+  grandpa: { at: [11.5, 23.5, -5, 2], he: "He", near: ["dad", "brother", "grandma"] },
+  grandma: { at: [29, 21.5, -20, 1], he: "She", near: ["mum", "sister", "grandpa"] },
+  sister: { at: [44.5, 19, -4, 4], he: "She", near: ["brother", "mum", "grandma"] },
+  dad: { at: [58.5, 23, -5, 2], he: "He", near: ["grandpa", "brother", "mum"] },
+  brother: { at: [73.5, 18.5, -4, 4], he: "He", near: ["sister", "dad", "grandpa"] },
+  mum: { at: [89, 20, -5, 2], he: "She", near: ["sister", "grandma", "dad"] }
+};
+const IDS = Object.keys(FAM), scene = $("#scene"), P = {};
+IDS.forEach((id, i) => {
+  const b = P[id] = el("button", "p", `<img src="img/family/${id}.webp" alt="">`), [x, w, y, z] = FAM[id].at; b.type = "button"; b.setAttribute("aria-label", `Человек ${i + 1} на картинке`);
+  Object.assign(b.style, { left: x + "%", width: w + "%", bottom: y + "%", zIndex: z }); scene.append(b);
+});
+const look = (...hot) => () => {
+  scene.classList.remove("tap"); scene.classList.toggle("dim", !!hot.length);
+  IDS.forEach(id => { P[id].className = "p" + (hot.includes(id) ? " hot" : ""); P[id].disabled = true; P[id].onclick = null; });
+};
+const joy = (...ids) => () => ids.forEach(id => P[id].classList.add("yes"));
+const two = id => shuffle(FAM[id].near).slice(0, 2);
+const GP = ["grandma", "grandpa"];
+
+const who = id => ({ how: "Кто это? Выбери слово.", q: "Who is this?", opts: [id, ...two(id)], ans: id, full: `This is my ${id}.`, show: look(id), done: joy(id) });
+const find = id => ({
+  how: "Прочитай и найди этого человека на картинке.", q: `This is my ${id}.`, full: `${FAM[id].he} is my ${id}.`, show: look(), done: () => { look(id)(); joy(id)(); },
+  custom(quiz) { scene.classList.add("tap"); IDS.forEach(k => { P[k].disabled = false; P[k].onclick = () => { if (quiz.over) return; if (k === id) quiz.right(); else { P[k].classList.remove("bad"); void P[k].offsetWidth; P[k].classList.add("bad"); quiz.wrong(); } }; }); }
+});
+const caption = id => ({ how: "Выбери подпись к картинке.", q: "Who is this?", opts: [id, ...two(id)].map(k => `This is my ${k}.`), ans: `This is my ${id}.`, full: `${FAM[id].he} is my ${id}.`, show: look(id), done: joy(id) });
+const captionThey = (a, b) => ({ how: "Выбери подпись к картинке.", q: "Who are they?", opts: ["They are my grandparents.", `${FAM[a].he} is my ${a}.`, `${FAM[b].he} is my ${b}.`], ans: "They are my grandparents.", full: "", show: look(...GP), done: joy(...GP) });
+const build = id => { const f = `${FAM[id].he} is my ${id}`; return { how: "Собери фразу: нажимай на слова по порядку.", q: "Who is this?", build: f.split(" "), full: f + ".", show: look(id), done: joy(id) }; };
+const gap = (s, ans, ...ids) => ({ how: "Вставь слово.", q: s, opts: ["is", "are"], keep: true, cols: "two", ans, full: s.replace("___", ans), show: look(...ids), done: joy(...ids) });
+
+new Quiz({
+  words: ["mum", "dad", "sister", "brother", "grandma", "grandpa"], pic: '<img src="img/card-family.webp" alt="Большая семья">',
+  make() {
+    const [a, b, c, d, e, f] = shuffle(IDS), k = shuffle(["dad", "mum", "sister", "brother"]);
+    return [who(a), who(b), find(c), caption(d), build(e), gap(`${FAM[f].he} ___ my ${f}.`, "is", f), captionThey(k[0], k[1]), gap("They ___ my grandparents.", "are", ...GP)];
+  }
+});
+</script>
+</body>
+</html>
