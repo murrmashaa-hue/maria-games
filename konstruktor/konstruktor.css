@@ -1,0 +1,91 @@
+/* Конструктор уроков: использует цвета и кнопки из styles.css */
+.ku{padding:34px 0 70px}
+.ku h1{font-size:clamp(31px,4.8vw,50px);font-weight:800;margin:10px 0 14px}
+.ku .lead{margin-bottom:18px;max-width:720px}
+.kuMode{display:inline-flex;gap:10px;align-items:baseline;background:var(--honey2);border-radius:var(--rs);padding:11px 16px;font-size:15px;max-width:760px;line-height:1.45}
+.kuMode b{color:var(--honeyInk);white-space:nowrap}
+.kuGrid{display:grid;grid-template-columns:minmax(300px,370px) minmax(0,1fr);gap:28px;align-items:start;margin-top:28px}
+.kuForm,.kuPlan,.kuEmpty,.kuState{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.kuForm h2,.kuPlan h2{font-size:25px;margin:0 0 16px}
+.kuForm .f{margin-bottom:17px}
+.ku label.t,.ku legend{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+.ku fieldset{border:0}
+.ku small{display:block;color:var(--soft);font-size:13.5px;margin-top:6px;line-height:1.4}
+.ku input[type=text],.ku input[type=number],.ku select,.ku textarea{width:100%;font:500 16px/1.45 Manrope,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid #cfd2cd;border-radius:12px;padding:11px 13px;min-height:46px}
+.ku textarea{resize:vertical;display:block}
+.ku :is(input,select,textarea,button,a,summary):focus-visible{outline:3px solid #6f9cc0;outline-offset:2px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 8px;border:1.5px solid #cfd2cd;border-radius:12px;font-weight:700;font-size:15px;line-height:1.2;background:var(--paper)}
+.seg input:checked+span{background:var(--sky);border-color:#7fa6c4}
+.seg input:focus-visible+span{outline:3px solid #6f9cc0;outline-offset:2px}
+.chk{display:flex;gap:11px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+.kuForm .btn{width:100%;justify-content:center}
+.kuLink{background:none;border:0;font:700 15px Manrope,sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:11px 4px;min-height:44px}
+.kuForm .kuLink{display:block;margin:6px auto 0}
+.kuErr{color:#a33227;font-weight:700;font-size:14.5px;margin-top:8px}
+.kuSrc{background:var(--sky2);border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.45;margin-top:10px}
+.kuEmpty,.kuState{min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.kuEmpty img,.kuState img{width:min(190px,48vw)}
+.kuEmpty b,.kuState b{font-size:21px}
+.kuEmpty p,.kuState p{color:var(--soft);max-width:430px}
+.kuState img{animation:kubob 1.1s ease-in-out infinite}
+@keyframes kubob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.kuState img{animation:none}}
+.kuHead{display:flex;gap:10px 16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.kuHead h2{margin:0}
+.kuMeta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.kuBar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.kuBar .btn{padding:12px 20px;font-size:15px}
+.kuNote{border-radius:var(--rs);padding:13px 16px;font-size:15px;line-height:1.5;margin:12px 0}
+.kuNote.draft{background:var(--sky2)}.kuNote.warn{background:var(--honey2)}
+.kuGoal{margin:18px 0 8px}
+.kuStages{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:18px 0 12px}
+.kuStage{border:1px solid var(--line);border-left:6px solid var(--sage);border-radius:var(--rs);padding:16px;background:var(--paper)}
+.kuStage[data-kind=practice]{border-left-color:var(--honey)}.kuStage[data-kind=warmup],.kuStage[data-kind=wrapup]{border-left-color:#a9c6db}
+.kuTop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:10px}
+.ku .kuTop input[type=text]{font-weight:800;font-size:18px;background:#fff}
+.kuMin{display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px}
+.ku .kuMin input{width:72px;background:#fff;text-align:center;padding:11px 4px}
+.ku .kuStage textarea,.ku .kuGoal textarea{background:#fff;overflow:hidden;resize:none}
+.kuEx{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.kuEx h4{font-size:17px;margin-bottom:7px;line-height:1.25}
+.kuEx .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.kuEx p{font-size:14.5px;line-height:1.5;color:var(--soft);margin-bottom:5px;overflow-wrap:anywhere}
+.kuEx p b{color:var(--ink)}
+.kuEx .row{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center;margin-top:9px}
+.kuEx .btn{padding:11px 18px;font-size:15px}
+.kuIdea{font-size:14.5px;line-height:1.5;color:var(--soft);margin-top:10px;padding-left:14px;border-left:3px solid var(--line)}
+.kuIdea b{color:var(--ink)}
+.kuTools{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.kuTools button{min-width:44px;min-height:44px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font:700 15px Manrope,sans-serif;color:var(--ink);cursor:pointer;padding:0 13px}
+.kuTools button:disabled{opacity:.35;cursor:default}
+.kuTools button.del{margin-left:auto}
+.ku .kuTools select{width:auto;flex:1 1 190px;min-width:0;max-width:330px;font-size:15px;background:#fff}
+.kuExtra{margin-top:22px}.kuExtra h3{font-size:20px;margin-bottom:4px}
+.kuHow{margin-top:56px}.kuHow h2{font-size:30px}
+.kuHow .steps{grid-template-columns:repeat(3,1fr);margin-top:20px}
+.kuProg{margin-top:44px}.kuProg details{padding:20px 24px}.kuProg summary{font-size:19px}
+.kuProg details>div{margin-top:14px}.kuProg ul{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:14px 0}
+.kuProg li{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--paper);font-size:15.5px}
+.kuProg li small{margin-top:2px}.kuProg li span:last-child{display:flex;flex:none}
+.kuEdit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:1.5px solid var(--sky);border-radius:var(--rs);padding:18px;margin:14px 0}
+.kuEdit .wide{grid-column:1/-1}
+.kuToast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#fff;border-radius:999px;padding:8px 10px 8px 20px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;box-shadow:0 12px 30px rgba(45,49,66,.3);max-width:calc(100vw - 24px)}
+.kuToast button{background:#fff;color:var(--ink);border:0;border-radius:999px;min-height:40px;padding:0 16px;font:700 14.5px Manrope,sans-serif;cursor:pointer}
+.kuToast span{padding:6px 10px 6px 0}
+#kuPrint{display:none}
+@media (max-width:900px){.kuGrid{grid-template-columns:minmax(0,1fr)}.kuHow .steps{grid-template-columns:1fr}.kuEmpty{min-height:0}}
+@media (max-width:560px){.ku .wrap{padding:0 14px}.kuForm,.kuPlan,.kuEmpty,.kuState{padding:20px 16px}.kuStage{padding:13px 12px}.kuTop{grid-template-columns:1fr}.kuEdit{grid-template-columns:minmax(0,1fr);padding:14px}.kuProg details{padding:18px 14px}.kuProg li{flex-wrap:wrap}.kuBar .btn{flex:1 1 130px;justify-content:center}.kuMode{display:block}}
+@media print{
+  @page{margin:16mm 15mm}
+  body{background:#fff}
+  body>*:not(#kuPrint){display:none!important}
+  #kuPrint{display:block;font:11pt/1.45 Manrope,Arial,sans-serif;color:#000}
+  #kuPrint h1{font-size:19pt;margin-bottom:4pt}#kuPrint h2{font-size:13pt;margin:13pt 0 3pt}#kuPrint p{margin-bottom:4pt;overflow-wrap:anywhere}
+  #kuPrint .m{color:#444;font-size:10pt}#kuPrint section{padding:0;break-inside:avoid}#kuPrint .e{border-left:2pt solid #999;padding-left:8pt;margin:6pt 0;break-inside:avoid}
+}
+#kuOut{scroll-margin-top:100px}
+.kuToast{width:max-content}

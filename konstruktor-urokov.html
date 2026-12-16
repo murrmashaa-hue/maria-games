@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Конструктор уроков английского для 2–3 класса</title>
+<meta name="description" content="Выберите класс и тему — получите черновик плана урока и подходящие игры и упражнения из каталога. Демо-режим, без регистрации.">
+<link rel="canonical" href="https://mariagames.ru/konstruktor-urokov.html">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Сюжетные игры по английскому">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Конструктор уроков английского для 2–3 класса">
+<meta property="og:description" content="Выберите класс и тему — получите черновик плана урока и подходящие игры и упражнения из каталога. Демо-режим, без регистрации.">
+<meta property="og:url" content="https://mariagames.ru/konstruktor-urokov.html">
+<meta property="og:image" content="https://mariagames.ru/igry/img/og-milo.jpg">
+<meta name="author" content="Кушкай Мария Андреевна">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=988">
+<link rel="stylesheet" href="konstruktor/konstruktor.css?v=1">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Игры по английскому языку</a>
+  <nav class="nav"><a href="index.html#games">Сюжетные игры</a><a class="free" href="besplatnye-materialy.html">Интерактивные задания</a><a class="free ku-tab" href="konstruktor-urokov.html" aria-current="page">Конструктор уроков</a><a href="index.html#articles">Статьи</a><a href="index.html#custom">На заказ</a><a href="index.html#about">Обо мне</a></nav>
+  <a class="btn" href="https://t.me/englishchildrengame?start=materials" data-bot="materials" target="_blank" rel="noopener">Открыть бота</a>
+</div></header>
+<main class="ku"><div class="wrap">
+  <span class="hand" style="font-size:27px">для учителя</span>
+  <h1>Конструктор уроков</h1>
+  <p class="lead">Выберите класс и тему — получите черновик плана урока и подходящие игры и упражнения из каталога.</p>
+  <p class="kuMode" id="kuModeBox"><b>Демо-режим.</b> <span>План собирается по готовым правилам, ИИ пока не подключён. Темы программы — демонстрационный пример, задания и ссылки — настоящие.</span></p>
+
+  <div class="kuGrid">
+    <form class="kuForm ym-disable-keys" id="kuForm" novalidate autocomplete="off">
+      <h2>Ваш урок</h2>
+      <fieldset class="f"><legend>Класс</legend><div class="seg">
+        <label><input type="radio" name="grade" value="2"><span>2 класс</span></label>
+        <label><input type="radio" name="grade" value="3"><span>3 класс</span></label></div></fieldset>
+      <div class="f"><label class="t" for="kuTopic">Тема</label><select id="kuTopic" name="topic"></select><div class="kuSrc" id="kuTopicInfo" hidden></div></div>
+      <div id="kuOwn" hidden>
+        <div class="kuSrc f">Этой темы нет в программе конструктора. План будет составлен по словам и грамматике, которые вы впишете.</div>
+        <div class="f"><label class="t" for="kuOT">Название темы</label><input type="text" id="kuOT" name="ownTitle" maxlength="120"></div>
+        <div class="f"><label class="t" for="kuOW">Слова через запятую</label><input type="text" id="kuOW" name="ownWords" maxlength="600" placeholder="cat, dog, bird"></div>
+        <div class="f"><label class="t" for="kuOG">Грамматика</label><input type="text" id="kuOG" name="ownGrammar" maxlength="200" list="kuGram" placeholder="can / can’t"></div>
+      </div>
+      <div class="f"><label class="t" for="kuDur">Длительность</label><select id="kuDur" name="duration"><option value="30">30 минут</option><option value="40" selected>40 минут</option><option value="45">45 минут</option><option value="60">60 минут</option></select></div>
+      <div class="f"><label class="t" for="kuFoc">Цель или грамматический акцент</label><input type="text" id="kuFoc" name="focus" maxlength="200" list="kuGram" placeholder="Необязательно"><datalist id="kuGram"></datalist><small>Не вписывайте имена и другие данные детей.</small></div>
+      <fieldset class="f"><legend>Группа</legend><div class="seg">
+        <label><input type="radio" name="level" value="support"><span>Нужна опора</span></label>
+        <label><input type="radio" name="level" value="mixed" checked><span>Разный уровень</span></label>
+        <label><input type="radio" name="level" value="confident"><span>Уверенная</span></label></div></fieldset>
+      <label class="chk f"><input type="checkbox" name="revision" checked> Добавить этап закрепления</label>
+      <button class="btn">Составить план</button>
+      <p class="kuErr" id="kuErr" role="alert" hidden></p>
+    </form>
+    <div id="kuOut" class="ym-disable-keys"></div>
+  </div>
+
+  <section class="kuHow" style="padding:0">
+    <h2>Как это работает</h2>
+    <div class="steps">
+      <div class="step"><p>Вы выбираете класс и тему.</p></div>
+      <div class="step"><p>Конструктор сверяется с программой и каталогом.</p></div>
+      <div class="step"><p>Вы получаете план, который можно проверить и изменить.</p></div>
+    </div>
+  </section>
+
+  <div class="kuProg" id="programma"><details><summary>Программа: посмотреть и изменить темы</summary><div id="kuProg" class="ym-disable-keys"></div></details></div>
+  <noscript><p class="kuNote warn">Для конструктора нужен включённый JavaScript. Все задания есть в <a href="besplatnye-materialy.html">каталоге</a>.</p></noscript>
+</div></main>
+<footer><div class="wrap">
+  <div class="req">
+    <span>© <span class="year">2026</span> Кушкай Мария Андреевна. Игры, персонажи и иллюстрации — авторские.</span>
+    <span>Самозанятая (плательщик налога на профессиональный доход) · ИНН 246418545185</span>
+    <span><a href="mailto:murr.mashaa@gmail.com">murr.mashaa@gmail.com</a></span>
+  </div>
+  <nav class="legal"><a href="oferta.html">Публичная оферта</a><a href="privacy.html">Политика конфиденциальности</a></nav>
+</div></footer>
+<div id="kuPrint"></div>
+<script src="script.js?v=977"></script>
+<script src="konstruktor/catalog.js?v=1"></script>
+<script src="konstruktor/curriculum-demo.js?v=1"></script>
+<script src="konstruktor/planner.js?v=1"></script>
+<script src="konstruktor/provider.js?v=1"></script>
+<script src="konstruktor/app.js?v=1"></script>
+</body>
+</html>
