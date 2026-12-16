@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragon Café — бесплатная игра по английскому: He likes, She doesn’t like</title>
+<meta name="description" content="Бесплатная игра по английскому для 3 класса: читай He likes cake, She doesn’t like jelly и накорми дракончиков в кафе.">
+<link rel="canonical" href="https://mariagames.ru/igry/dragon-cafe.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Dragon Café — бесплатная игра по английскому: He likes, She doesn’t like"><meta property="og:description" content="Бесплатная игра по английскому для 3 класса: читай He likes cake, She doesn’t like jelly и накорми дракончиков в кафе."><meta property="og:url" content="https://mariagames.ru/igry/dragon-cafe.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-cafe.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.fly{position:fixed!important;z-index:99;pointer-events:none;translate:-50% -50%;margin:0!important;rotate:-3deg;box-shadow:0 16px 30px #2d314240!important;animation:none!important}
+.scene{aspect-ratio:1200/760;container-type:size;background:url(img/guests/cafe.webp) center/cover}
+.bar2{position:absolute;inset:0;background:url(img/guests/cafe.webp) center/cover;clip-path:inset(67.6% 0 0 0);z-index:2;pointer-events:none}
+.gst{position:absolute;left:50%;bottom:-3cqh;height:94cqh;aspect-ratio:.8;translate:-50% 0;transform-origin:50% 100%;z-index:1;animation:come .55s cubic-bezier(.2,1.2,.4,1)}.gst img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;pointer-events:none}
+.shot{position:absolute;inset:0;overflow:hidden}.shot i{position:absolute;inset:0;background:radial-gradient(circle,#FFF8E8,#F3DDB5)}.shot img{position:absolute;left:50%;top:50%;translate:-50% -50%;height:94%;border-radius:3cqh;border:1.2cqh solid #fff;box-shadow:0 1.4cqh 3cqh #2d314240;animation:pop .3s}.shot.joy img{animation:nod .5s}@keyframes nod{40%{transform:scale(1.04)}}
+.gst.yum{animation:hop .7s ease 2}.gst.yuk{animation:nope .5s}
+@keyframes come{from{transform:translateX(-70cqw)}}@keyframes hop{30%{transform:translateY(-6%) scale(.98,1.03)}60%{transform:scale(1.03,.96)}}@keyframes nope{25%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}75%{transform:rotate(-3deg)}}
+.on2{position:absolute;left:0;right:0;bottom:19cqh;height:21cqh;z-index:3;display:flex;justify-content:center;gap:2cqw;pointer-events:none}.on2 img{height:100%;max-width:24cqw;object-fit:contain;filter:drop-shadow(0 1cqh .8cqh #5a2a1455);animation:pop .3s}.on2.one{height:25cqh}
+.bub{position:absolute;left:63%;top:7%;background:#fff;border-radius:3cqh 3cqh 3cqh .6cqh;padding:1.6cqh 3cqh;font-weight:800;font-size:clamp(17px,6cqh,30px);box-shadow:0 1cqh 2.4cqh #2d314233;z-index:4;animation:pop .25s}
+.scene.over{outline:5px solid var(--honey);outline-offset:-5px}
+.lines{display:grid;gap:4px}.lines span{border-radius:12px;padding:2px 10px;margin:0 -10px}.lines .look{background:#FCE3A6;animation:shake .35s}.lines .got::after{content:" ✓";color:#3F7D4E}
+.dish{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fd{border-radius:18px;background:var(--sky2);border:2px solid #C9DDEA;padding:8px;display:grid;place-items:center;height:118px;touch-action:none;transition:transform .12s}.fd img{height:100px;width:100%;object-fit:contain;pointer-events:none}
+@media(hover:hover){.fd:not(:disabled):hover{transform:translateY(-3px)}}.fd.gone{visibility:hidden}.fd.no{animation:shake .35s}.fd:disabled{cursor:default;opacity:.5}
+.team{display:flex;justify-content:center;align-items:end;height:100%;width:min(100vw - 64px,900px);margin:auto}.final .pic .team img{width:24%;height:100%;object-fit:contain;object-position:50% 100%;margin:0 -1.5%}
+@media(min-width:861px) and (max-height:860px){.dish{grid-template-columns:repeat(4,1fr);gap:7px}.fd{height:84px;padding:5px;border-radius:14px}.fd img{height:72px}.q{font-size:23px}}
+@media(max-width:860px){.dish{grid-template-columns:repeat(4,1fr);gap:7px}.fd{height:84px;padding:5px;border-radius:14px}.fd img{height:72px}.q{font-size:21px}.final .pic{height:24svh!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Dragon Café</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Кафе"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script>
+const scene = $("#scene"), G = [["He", "dad"], ["She", "lily"], ["He", "max"], ["She", "mum"]];
+const FOOD = { cake: "cake", cheese: "cheese", jelly: "jelly", carrots: "carrots", potatoes: "potatoes", rice: "rice", icecream: "ice cream", chicken: "chicken", biscuits: "biscuits" };
+const src = k => `img/cafe/${k}.webp`, say = (g, k, yes) => `${G[g][0]} ${yes ? "likes" : "doesn’t like"} ${FOOD[k]}.`;
+/* дети пробуют еду: по лицу сразу видно, нравится ли она. [кто, еда, нравится ли, картинка] */
+const KIDS = [["He", "cheese", 0], ["He", "eggs", 0], ["He", "carrots", 0], ["He", "milk", 1], ["He", "ice cream", 1], ["He", "burgers", 1], ["He", "pasta", 1], ["She", "eggs", 0], ["She", "popcorn", 0], ["She", "cheese", 1], ["She", "chocolate", 1]].map(k => [...k, `img/cafe/${k[0].toLowerCase()}-${k[1].replace(" ", "")}-${k[2]}.webp`]);
+[...G.map(g => src(g[1])), ...KIDS.map(k => k[3])].forEach(u => { new Image().src = u; });
+function hall(g) { scene.innerHTML = `<div class="gst"><img src="${src(G[g][1])}" alt=""></div><div class="bar2"></div><div class="on2"></div>`; }
+function pose(c) { const b = $(".gst", scene); b.classList.remove("yum", "yuk"); void b.offsetWidth; b.classList.add(c); }
+const talk = (t, ms) => { scene.querySelectorAll(".bub").forEach(x => x.remove()); const b = el("div", "bub", t); b.lang = "en"; scene.append(b); if (ms) setTimeout(() => b.remove(), ms); };
+
+/* прочитать, что гость любит, и принести только это */
+const serve = (g, foods, nYes) => {
+  const list = shuffle(foods.map((k, i) => [k, i < nYes])), cards = shuffle(foods);
+  return {
+    how: "Прочитай и дай гостю только то, что нравится.", full: "", hint: "Прочитай это предложение ещё раз.",
+    q: `<div class="lines">${list.map(([k, y]) => `<span data-k="${k}">${say(g, k, y)}</span>`).join("")}</div>`, show: () => hall(g),
+    custom(quiz) {
+      const box = el("div", "dish"); $("#answers").append(box); let left = nYes;
+      cards.forEach((k, n) => {
+        const b = el("button", "fd", `<img src="${src(k)}" alt="">`); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", `Блюдо ${n + 1}`);
+        const give = () => {
+          if (quiz.over || b.classList.contains("gone")) return; const s = $(`.lines [data-k="${k}"]`); document.querySelectorAll(".lines .look").forEach(x => x.classList.remove("look"));
+          if (!list.find(x => x[0] === k)[1]) { pose("yuk"); talk("No, thank you!", 1800); s.classList.add("look"); b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); return quiz.wrong(); }
+          b.classList.add("gone"); s.classList.add("got"); $(".on2", scene).insertAdjacentHTML("beforeend", `<img src="${src(k)}" alt="">`); $("#fb").innerHTML = "";
+          if (--left) { pose("yum"); talk("Yummy!", 1100); return Sound.play("wear"); } pose("yum"); talk("Thank you!"); box.querySelectorAll(".fd").forEach(x => { x.disabled = true; }); quiz.right();
+        };
+        dragify(b, { targets: () => [scene], drop: give, tap: give }); box.append(b);
+      });
+    }
+  };
+};
+/* посмотреть на ребёнка и рассказать о нём */
+const tell = ([who, food, y]) => `${who} ${y ? "likes" : "doesn’t like"} ${food}.`;
+const shot = k => ({ show() { scene.innerHTML = `<div class="shot"><i></i><img src="${k[3]}" alt=""></div>`; }, done() { $(".shot", scene).classList.add("joy"); }, full: tell(k) });
+const gap = k => ({ ...shot(k), how: "Посмотри на картинку. Вставь слово.", hint: "Посмотри на лицо: нравится эта еда или нет?", q: `${k[0]} ___ ${k[1]}.`, opts: ["likes", "doesn’t like"], keep: true, cols: "two", ans: k[2] ? "likes" : "doesn’t like" });
+const choose = k => ({ ...shot(k), how: "Посмотри на картинку. Какое предложение верное?", hint: "Посмотри на лицо и на еду.", q: "Read and choose.", opts: [k, [k[0], k[1], !k[2]], [k[0], pick(["jelly", "rice", "biscuits"]), k[2]]].map(tell), ans: tell(k), full: "" });
+const build = k => ({ ...shot(k), how: "Расскажи о картинке: нажимай на слова по порядку.", hint: "Фраза начинается с большой буквы.", q: k[0] === "He" ? "What about him?" : "What about her?", build: [k[0], ...(k[2] ? ["likes"] : ["doesn’t", "like"]), ...k[1].split(" ")] });
+
+new Quiz({
+  words: [...Object.values(FOOD), "eggs", "milk", "pasta", "burgers"], pic: () => `<div class="team">${[0, 1, 2, 3].map(g => `<img src="${src(G[g][1])}" alt="">`).join("")}</div>`,
+  make() {
+    let bag = []; const f = n => { const a = []; while (a.length < n) { if (!bag.length) bag = shuffle(Object.keys(FOOD)); const k = bag.pop(); if (!a.includes(k)) a.push(k); } return a; }, g = shuffle([0, 1, 2, 3]);
+    const yes = shuffle(KIDS.filter(k => k[2])), no = shuffle(KIDS.filter(k => !k[2])), [a, b] = shuffle([yes[0], no[0]]);
+    return [serve(g[0], f(3), 2), serve(g[1], f(4), 2), serve(g[2], f(4), 1), serve(g[3], f(4), 3), gap(a), gap(b), choose(pick([yes[1], no[1]])), build(yes[2]), build(no[2])];
+  }
+});
+</script>
+</body>
+</html>

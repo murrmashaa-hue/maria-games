@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guess the Animal — бесплатная игра по английскому: It has got</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: прочитай подсказки It has got big ears и угадай, какое животное спряталось в кусте.">
+<link rel="canonical" href="https://mariagames.ru/igry/guess-the-animal.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Guess the Animal — бесплатная игра по английскому: It has got"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: прочитай подсказки It has got big ears и угадай, какое животное спряталось в кусте."><meta property="og:url" content="https://mariagames.ru/igry/guess-the-animal.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-animal.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.scene{aspect-ratio:1200/760;container-type:size;background:url(img/animals/meadow.webp) 50% 60%/cover}
+.an{position:absolute;left:50%;bottom:13cqh;height:62cqh;width:70cqh;margin-left:-35cqh;object-fit:contain;object-position:50% 100%;z-index:1;pointer-events:none}
+.bush{position:absolute;left:50%;bottom:4cqh;height:62cqh;margin-left:-40cqh;z-index:2;transform-origin:50% 100%;animation:rustle 2.6s ease-in-out infinite;pointer-events:none}
+.hid .an{visibility:hidden}.hid b.qm{position:absolute;left:50%;bottom:17cqh;translate:-50% 0;z-index:3;font-size:27cqh;line-height:1.2;color:#fff;text-shadow:0 1cqh 2cqh #2b512b}
+.out .bush{left:20%;animation:none;transition:left .5s ease;scale:.85}.out .an{animation:jump .7s cubic-bezier(.3,1.4,.5,1)}.out b.qm{display:none}
+.solo .an{animation:sway 3s ease-in-out infinite;transform-origin:50% 100%;height:74cqh;width:84cqh;margin-left:-42cqh;bottom:9cqh}.solo .bush{display:none}.solo.joy .an{animation:hop .7s ease}
+.bub{position:absolute;right:5%;top:8%;background:#fff;border-radius:3.4cqh 3.4cqh 3.4cqh .6cqh;padding:1.6cqh 3.4cqh;font-weight:800;font-size:clamp(18px,7cqh,34px);box-shadow:0 1cqh 2.4cqh #2d314233;z-index:4;animation:pop .25s}
+@keyframes rustle{0%,60%,100%{transform:none}66%{transform:rotate(-3deg)}74%{transform:rotate(3deg)}82%{transform:rotate(-2deg)}90%{transform:rotate(1deg)}}@keyframes jump{0%{transform:translateY(35%) scale(.7)}55%{transform:translateY(-22%)}}@keyframes sway{50%{transform:rotate(2deg)}}@keyframes hop{35%{transform:translateY(-12%)}65%{transform:scale(1.05,.94)}}
+.clues{display:grid;gap:4px}.clues span{border-radius:12px;padding:2px 10px;margin:0 -10px}.clues .look{background:#FCE3A6;animation:shake .35s}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pa{height:clamp(92px,14svh,140px);border-radius:20px;background:#fff;border:3px solid #C9DDEA;padding:8px;display:grid;place-items:center;transition:transform .12s;min-width:0}.pa img{width:100%;height:100%;object-fit:contain;min-height:0;pointer-events:none}
+@media(hover:hover){.pa:not(:disabled):hover{transform:translateY(-3px);border-color:#9CC3DE}}.pa:disabled{cursor:default}.pa.no{animation:shake .35s;opacity:.4}.pa.yes{border-color:#8DB58A;background:var(--okbg)}.pk.done .pa:not(.yes){opacity:.4}
+.zoo{display:flex;justify-content:center;align-items:end;gap:1.5%;height:100%;width:min(100vw - 64px,760px);margin:auto}.final .pic .zoo img{flex:1 1 0;min-width:0;height:72%;object-fit:contain;object-position:50% 100%;margin:0}
+@media(max-width:860px){.pk{grid-template-columns:repeat(4,1fr);gap:8px}.pk.three{grid-template-columns:repeat(3,1fr)}.pa{height:clamp(92px,23vw,170px);padding:5px;border-radius:16px}.final .pic{height:20svh!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Guess the Animal</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Поляна"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+
+<script>
+const scene = $("#scene"), src = a => `img/animals/${a}.webp`;
+const NAME = { elephant: "an elephant", rabbit: "a rabbit", mouse: "a mouse", frog: "a frog", horse: "a horse", snake: "a snake", cat: "a cat" };
+/* приметы, которые видно на рисунке сразу */
+const HAS = { elephant: ["big ears", "a long nose"], rabbit: ["long ears", "a short tail"], mouse: ["big ears", "a long tail"], frog: ["big eyes", "a big mouth"], horse: ["long legs", "a long tail"], snake: ["a long body", "a big head"], cat: ["big eyes", "a small mouth"] };
+/* у кого этой приметы точно нет: спорные случаи (например, хвост кота) сюда не входят и вместе не встречаются */
+const NOT = {
+  "big ears": ["frog", "fish", "snake", "duck", "chick", "horse", "bird"], "a long nose": ["rabbit", "mouse", "frog", "horse", "snake", "cat", "duck", "chick", "fish", "bird", "dog"],
+  "long ears": ["frog", "fish", "snake", "horse", "duck", "chick", "bird", "cat"], "a short tail": ["mouse", "horse", "fish", "snake", "cat"], "a long tail": ["rabbit", "duck", "chick", "frog", "elephant"],
+  "big eyes": ["horse", "chick", "bird", "duck"], "a big mouth": ["mouse", "cat", "rabbit", "chick", "horse", "elephant"], "a small mouth": ["frog", "duck"],
+  "long legs": ["rabbit", "mouse", "duck", "snake", "fish", "cat", "elephant", "chick"], "a long body": ["frog", "chick", "duck", "cat", "rabbit", "mouse", "elephant", "horse", "bird"]
+};
+/* «почти подходит»: первая примета есть, второй нет — поэтому надо прочитать обе */
+const NEAR = { elephant: ["mouse"], mouse: ["elephant", "horse"], frog: ["cat"], cat: ["frog", "rabbit"], horse: ["mouse"], rabbit: ["chick"] };
+const say = f => `It has got ${f}.`, SOLO = { elephant: 1, rabbit: 0, snake: 0, horse: 0, frog: 1, mouse: 1, cat: 1 };
+[...Object.keys(NAME), "duck", "chick", "fish", "bird", "dog", "bush"].forEach(a => { new Image().src = src(a); });
+const bubble = t => { scene.querySelectorAll(".bub").forEach(x => x.remove()); const b = el("div", "bub", t); b.lang = "en"; scene.append(b); };
+const hide = a => { scene.innerHTML = `<div class="hid"><img class="an" src="${src(a)}" alt=""><img class="bush" src="img/animals/bush.webp" alt="Куст"><b class="qm">?</b></div>`; };
+
+/* прочитать и угадать, кто спрятался */
+const guess = (a, clues, n) => {
+  const no = x => clues.find(c => (NOT[c] || []).includes(x)), can = [...new Set(Object.values(NOT).flat())].filter(x => x !== a && no(x)), near = clues.length > 1 ? shuffle((NEAR[a] || []).filter(x => can.includes(x))) : [];
+  const rest = [...near, ...shuffle(can.filter(x => !near.includes(x)))].slice(0, n - 1), team = shuffle([a, ...rest]);
+  return {
+    how: "Кто спрятался в кусте? Прочитай и выбери картинку.", full: "", hint: clues.length > 1 ? "Посмотри на выделенное предложение: оно не про это животное." : "Прочитай ещё раз и посмотри на другие картинки.",
+    q: `<div class="clues">${clues.map(c => `<span data-c="${c}">${say(c)}</span>`).join("")}</div>`, show: () => hide(a),
+    custom(quiz) {
+      const box = el("div", "pk" + (n === 3 ? " three" : "")); $("#answers").append(box);
+      team.forEach((x, i) => {
+        const b = el("button", "pa", `<img src="${src(x)}" alt="">`); b.type = "button"; b.dataset.a = x; b.setAttribute("aria-label", `Картинка ${i + 1}`);
+        b.onclick = () => {
+          if (quiz.over) return; document.querySelectorAll(".clues .look").forEach(y => y.classList.remove("look"));
+          if (x !== a) { b.classList.add("no"); b.disabled = true; if (clues.length > 1) $(`.clues [data-c="${no(x)}"]`).classList.add("look"); return quiz.wrong(); }
+          b.classList.add("yes"); box.classList.add("done"); box.querySelectorAll(".pa").forEach(y => { y.disabled = true; }); $(".hid", scene).className = "out"; bubble(`It’s ${NAME[a]}!`); quiz.right();
+        }; box.append(b);
+      });
+    }
+  };
+};
+/* животное вышло из куста — теперь ребёнок сам рассказывает о нём */
+const solo = a => ({ show() { scene.innerHTML = `<div class="solo"><img class="an" src="${src(a)}" alt=""></div>`; bubble(`It’s ${NAME[a]}.`); }, done() { $(".solo", scene).classList.add("joy"); } });
+const gap = (a, f) => { const [, art, adj, noun] = f.match(/^(a )?(\w+) (\w+)$/), pair = ["long", "short"].includes(adj) ? ["long", "short"] : ["big", "small"]; return { ...solo(a), how: "Посмотри на картинку. Вставь слово.", hint: "Посмотри на картинку ещё раз.", q: `It has got ${art || ""}___ ${noun}.`, opts: pair, keep: true, cols: "two", ans: adj, full: say(f) }; };
+const choose = a => { const f = HAS[a][0], wrong = shuffle(Object.keys(NOT).filter(k => NOT[k].includes(a))).slice(0, 2); return { ...solo(a), how: "Посмотри на картинку. Какое предложение верное?", hint: "Проверь по картинке каждое предложение.", q: "Read and choose.", opts: [f, ...wrong].map(say), ans: say(f), full: "" }; };
+const build = (a, f) => ({ ...solo(a), how: "Расскажи о животном: нажимай на слова по порядку.", hint: "Фраза начинается с большой буквы.", q: "What has it got?", build: ["It", "has", "got", ...f.split(" ")], full: say(f) });
+
+new Quiz({
+  words: ["big ears", "long ears", "a long nose", "a big mouth", "big eyes", "long legs", "a long tail", "a short tail"], pic: () => `<div class="zoo">${["cat", "elephant", "rabbit", "horse", "frog", "mouse"].map(a => `<img src="${src(a)}" alt="">`).join("")}</div>`,
+  make() {
+    const one = shuffle([["elephant", "a long nose"], ["rabbit", "long ears"], ["snake", "a long body"], ["horse", "long legs"], ["frog", "a big mouth"]]).slice(0, 3), used = one.map(x => x[0]);
+    const two = shuffle(["elephant", "rabbit", "mouse", "frog", "horse", "cat"].filter(a => !used.includes(a))).slice(0, 3), g = shuffle([["elephant", "a long nose"], ["rabbit", "a short tail"], ["mouse", "big ears"], ["horse", "a long tail"], ["cat", "a small mouth"], ["rabbit", "long ears"]]);
+    const g2 = g.find(x => x[0] !== g[0][0]), left = shuffle(["elephant", "mouse", "frog", "horse", "rabbit"].filter(a => a !== g[0][0] && a !== g2[0]));
+    return [...one.map(([a, c]) => guess(a, [c], 3)), ...two.map(a => guess(a, HAS[a], 4)), gap(...g[0]), gap(...g2), choose(left[0]), build(left[1], HAS[left[1]][1])];
+  }
+});
+</script>
+</body>
+</html>
