@@ -80,18 +80,19 @@
 </section>
 <section id="final" class="final" hidden></section>
 </main>
-<script src="common.js?v=4"></script>
+<script src="common.js?v=5"></script>
 <script src="rescue-art.js?v=2"></script>
 <script>
 /* yes / no — кто точно умеет и кто точно нет. Спорных «no» нет: например, обезьяны плавать умеют, поэтому у реки обезьянки не бывает.
+   sure — кого брать в вопросы Can…?, если про остальных можно поспорить;
    lead — герой, который есть всегда; odd — лишний глагол среди карточек */
 const FACTS = {
   swim: { yes: ["fish", "frog", "dog"], no: ["bird"], odd: "sing", lead: "fish" },
   jump: { yes: ["frog", "dog", "monkey"], no: ["fish"], odd: "fly" },
   fly: { yes: ["bird"], no: ["dog", "monkey", "fish", "frog"], odd: "swim" },
   run: { yes: ["dog", "monkey"], no: ["fish", "frog"], odd: "fly" },
-  sing: { yes: ["bird", "dog"], no: ["frog", "fish"], odd: "run" },
-  dance: { yes: ["monkey", "dog"], no: ["fish"], odd: "swim" }
+  sing: { yes: ["bird"], no: ["frog", "fish"], odd: "run" },
+  dance: { yes: ["monkey", "dog"], no: ["fish"], odd: "swim", sure: ["monkey"] }
 };
 /* новые глаголы вводим постепенно: по четыре препятствия за раунд */
 const ROUNDS = [["swim", "jump", "sing", "fly"], ["run", "fly", "dance", "jump"], ["sing", "swim", "run", "dance"]];
@@ -228,7 +229,7 @@ function play() {
 
   /* ---------- бонус: Can the frog jump? ---------- */
   function bonus() {
-    const pool = shuffle(verbs), ask = shuffle([true, false, Math.random() < .5]).map((able, n) => { const v = pool[n]; return { v, able, id: pick(able ? FACTS[v].yes : FACTS[v].no) }; }); let k = 0;
+    const pool = shuffle(verbs), ask = shuffle([true, false, Math.random() < .5]).map((able, n) => { const v = pool[n]; return { v, able, id: pick(able ? FACTS[v].sure || FACTS[v].yes : FACTS[v].no) }; }); let k = 0;
     const show = () => {
       const { v, able, id } = ask[k], ans = able ? "Yes, it can." : "No, it can’t.", q = `Can the ${id} ${v}?`; map(stops, verbs.length); setScene(v); place(id, ...SCENES[v].start); how(`Бонус: вопрос ${k + 1} из ${ask.length}`); $("#q").textContent = q; box.innerHTML = fb.innerHTML = ""; top0();
       const w = el("div", "opts"); let over = false;

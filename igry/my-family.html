@@ -38,7 +38,7 @@
 </section>
 <section id="final" class="final" hidden></section>
 </main>
-<script src="common.js?v=4"></script>
+<script src="common.js?v=5"></script>
 <script>
 /* id: [середина по X, ширина, низ, слой] в процентах от картинки; near — похожие варианты ответа */
 const FAM = {
@@ -65,13 +65,14 @@ const two = id => shuffle(FAM[id].near).slice(0, 2);
 const say = id => `This is my ${id}.`;
 const gap = id => ({ how: "Кто это? Вставь слово.", q: "This is my ___.", opts: [id, ...two(id)], ans: id, full: say(id), show: look(id), done: joy(id) });
 const caption = id => ({ how: "Выбери подпись к картинке.", q: "Who is this?", opts: [id, ...two(id)].map(say), ans: say(id), full: "", show: look(id), done: joy(id) });
-const build = id => ({ how: "Собери фразу: нажимай на слова по порядку.", q: "Who is this?", build: ["This", "is", "my", id], full: say(id), show: look(id), done: joy(id) });
+const build = id => ({ how: "Собери фразу: нажимай на слова по порядку.", q: "Who is this?", build: ["This", "is", "my", id], hint: "Фраза начинается с большой буквы.", full: say(id), show: look(id), done: joy(id) });
 const find = id => ({
   how: "Прочитай и найди этого человека на картинке.", q: say(id), full: "", show: look(), done: () => { look(id)(); joy(id)(); },
   custom(quiz) { scene.classList.add("tap"); IDS.forEach(k => { P[k].disabled = false; P[k].onclick = () => { if (quiz.over) return; if (k === id) quiz.right(); else { P[k].classList.remove("bad"); void P[k].offsetWidth; P[k].classList.add("bad"); quiz.wrong(); } }; }); }
 });
 
 new Quiz({
+  retry: true,
   words: ["mummy", "daddy", "sister", "brother", "grandma", "grandpa"], pic: '<img src="img/card-family.webp" alt="Большая семья">',
   make() {
     /* шесть разных людей, потом двое повторяются в другом виде задания */

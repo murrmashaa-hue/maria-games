@@ -43,12 +43,13 @@ function stars(good, total) { const n = good >= total * .85 ? 3 : good >= total 
 /* ---------- раунд ----------
    task: { how, q, full, opts:[..], ans, cols, show(), done() } — варианты ответа
          { ..., build:[слова] }  — собрать фразу
+         hint — подсказка после ошибки; retry: true у раунда — задания с ошибкой (до двух) повторяются в конце
          { ..., custom(api) }    — ответ прямо на картинке: api.right() / api.wrong()        */
 class Quiz {
-  constructor({ make, words, pic, other }) { Object.assign(this, { make, words, pic, other }); this.start(); }
-  start() { this.tasks = this.make(); this.i = 0; this.marks = []; $("#final").hidden = true; $("#game").hidden = false; this.show(); }
+  constructor({ make, words, pic, other, retry }) { Object.assign(this, { make, words, pic, other, retry }); this.start(); }
+  start() { this.tasks = this.make(); this.base = this.tasks.length; this.i = 0; this.marks = []; $("#final").hidden = true; $("#game").hidden = false; this.show(); }
   progress() {
-    $("#num").textContent = `Задание ${this.i + 1} из ${this.tasks.length}`;
+    $("#num").textContent = this.i < this.base ? `Задание ${this.i + 1} из ${this.base}` : "Повторим!";
     $("#dots").innerHTML = this.tasks.map((_, k) => `<i class="${this.marks[k] || (k === this.i ? "now" : "")}"></i>`).join("");
   }
   show() {
@@ -79,7 +80,8 @@ class Quiz {
     const check = () => {
       if (slots.children.length < t.build.length) return;
       if ([...slots.children].map(x => x.textContent).join(" ") === t.build.join(" ")) { slots.classList.add("ok"); slots.querySelectorAll("button").forEach(x => x.disabled = true); this.right(); }
-      else { slots.classList.add("no"); this.wrong(); setTimeout(() => { slots.classList.remove("no"); [...slots.children].forEach(x => tiles.append(x)); }, 900); }
+      else { /* слова, которые уже стоят верно с начала фразы, остаются на месте */
+        slots.classList.add("no"); this.wrong(); setTimeout(() => { slots.classList.remove("no"); const w = [...slots.children], k = w.findIndex((x, i) => x.textContent !== t.build[i]); w.slice(k).forEach(x => tiles.append(x)); }, 900); }
     };
     mix.forEach(w => {
       const b = el("button", "tile"); b.type = "button"; b.textContent = w;
@@ -88,10 +90,10 @@ class Quiz {
     });
     box.append(slots, tiles);
   }
-  wrong() { if (this.over) return; this.miss++; Sound.play("no"); $("#fb").innerHTML = '<div class="msg no" role="status"><b>Try again!</b></div>'; }
+  wrong() { if (this.over) return; this.miss++; Sound.play("no"); $("#fb").innerHTML = '<div class="msg no" role="status"><b>Try again!</b>' + (this.t.hint ? ` <span lang="ru">${this.t.hint}</span>` : "") + "</div>"; }
   right() {
     if (this.over) return; this.over = true; const t = this.t;
-    this.marks[this.i] = this.miss ? "mid" : "ok"; this.progress(); Sound.play("ok");
+    this.marks[this.i] = this.miss ? "mid" : "ok"; if (this.retry && this.miss && this.i < this.base && this.tasks.length < this.base + 2) this.tasks.push(t); this.progress(); Sound.play("ok");
     const g = $("#q .gap"); if (g) { g.textContent = t.ans; g.classList.add("ok"); g.removeAttribute("aria-label"); }
     t.done && t.done(this);
     const fb = $("#fb"); fb.innerHTML = `<div class="msg ok" role="status"><b>${pick(PRAISE)}</b> ${t.full || ""}</div>`;
@@ -101,7 +103,7 @@ class Quiz {
     if (n.getBoundingClientRect().bottom > innerHeight) n.scrollIntoView({ block: "end", behavior: "smooth" });
   }
   end() {
-    const good = this.marks.filter(m => m === "ok").length, n = this.tasks.length, f = $("#final");
+    const n = this.base, good = this.marks.slice(0, n).filter(m => m === "ok").length, f = $("#final");
     $("#game").hidden = true; f.hidden = false; Sound.play("end");
     if (typeof this.pic === "function") { $("#scene").innerHTML = ""; $("#answers").innerHTML = ""; } // иначе цвета итоговой картинки берутся из скрытой сцены
     f.innerHTML = `<div class="pic">${typeof this.pic === "function" ? this.pic() : this.pic}</div><h2>Well done!</h2>${stars(good, n)}<p class="res">С первого раза: ${good} из ${n}</p><div class="words">${this.words.map(w => `<span>${w}</span>`).join("")}</div>

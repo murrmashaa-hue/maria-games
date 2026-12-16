@@ -73,7 +73,7 @@ function cardGame(name) {
   function missing() {
     const id = ++run, order = shuffle(W), marks = []; let i = 0; onresize = null; fin.hidden = true; g.hidden = false; frame(3, "");
     const b = $("#board"), grid = el("div", "mm"), ask = el("div", "mmask"); ask.lang = "en"; b.style.setProperty("--c", n > 6 ? 4 : 3); b.append(grid, ask);
-    const bars = () => { $("#num").textContent = `Задание ${i + 1} из ${n}`; $("#dots").innerHTML = W.map((_, k) => `<i class="${marks[k] || (k === i ? "now" : "")}"></i>`).join(""); };
+    const bars = () => { $("#num").textContent = i < n ? `Задание ${i + 1} из ${n}` : "Повторим!"; $("#dots").innerHTML = order.map((_, k) => `<i class="${marks[k] || (k === i ? "now" : "")}"></i>`).join(""); };
     const deal = (gone, shut) => { grid.innerHTML = shuffle(W).map(w => `<div class="mmc${shut ? " shut" : ""}${w === gone ? " gone" : ""}" data-w="${w}">${w === gone ? '<span class="art qm">?</span>' : set.art(w)}<span class="cover">${STAR}</span></div>`).join(""); };
     const later = (fn, ms) => setTimeout(() => { if (id === run) fn(); }, ms);
     const round = () => {
@@ -89,10 +89,10 @@ function cardGame(name) {
           x.onclick = () => {
             if (over) return;
             if (w !== t) { miss++; x.classList.add("no"); x.disabled = true; Sound.play("no"); $("#tip").innerHTML = '<b lang="en">Try again!</b>'; return; }
-            over = true; marks[i] = miss ? "mid" : "ok"; bars(); x.classList.add("ok"); o.classList.add("done"); o.querySelectorAll("button").forEach(q => { q.disabled = true; }); Sound.play("ok"); $("#tip").innerHTML = `<b lang="en">${pick(PRAISE)}</b>`;
+            over = true; marks[i] = miss ? "mid" : "ok"; if (miss && i < n && order.length < n + 2) order.push(t); bars(); /* слово с ошибкой вернётся в конце */ x.classList.add("ok"); o.classList.add("done"); o.querySelectorAll("button").forEach(q => { q.disabled = true; }); Sound.play("ok"); $("#tip").innerHTML = `<b lang="en">${pick(PRAISE)}</b>`;
             const c = grid.querySelector(".gone"); c.classList.add("back"); c.innerHTML = set.art(t) + `<span class="mmw" lang="en">${t}</span>`;
-            $("#nb").innerHTML = `<button class="btn honey" type="button" id="next">${i === n - 1 ? "Итог →" : "Дальше →"}</button>`;
-            $("#next").onclick = () => { Sound.play("tap"); if (++i === n) end(marks.filter(m => m === "ok").length); else round(); }; $("#next").scrollIntoView({ block: "nearest", behavior: "smooth" });
+            $("#nb").innerHTML = `<button class="btn honey" type="button" id="next">${i === order.length - 1 ? "Итог →" : "Дальше →"}</button>`;
+            $("#next").onclick = () => { Sound.play("tap"); if (++i === order.length) end(marks.slice(0, n).filter(m => m === "ok").length); else round(); }; $("#next").scrollIntoView({ block: "nearest", behavior: "smooth" });
           };
         });
       }, i ? 2700 : 3700);

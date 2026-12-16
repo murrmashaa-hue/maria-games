@@ -4,7 +4,7 @@ function anagrams(name) {
   if (name === "furniture") document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${ROOM_DEFS}</svg>`);
   const mix = w => { let m; do m = shuffle([...w]); while (m.join("") === w || m[0] === w[0] && w.length > 3 && Math.random() < .7 || ["palm"].includes(m.join(""))); return m; };
   const task = w => ({
-    how: "Собери слово из букв.", q: name === "family" ? "Who’s this?" : "What’s this?", full: w,
+    how: "Собери слово из букв.", q: name === "family" ? "Who’s this?" : "What’s this?", full: name === "family" ? `This is my ${w}.` : `It’s ${/^[aeiou]/.test(w) ? "an" : "a"} ${w}.`,
     show() { scene.classList.remove("yes"); scene.innerHTML = set.art(w); }, done() { scene.classList.add("yes"); },
     custom(quiz) {
       const box = el("div", "wbox"), cells = el("div", "cells"), lets = el("div", "lets"); box.style.setProperty("--n", w.length); let lock = false;
@@ -33,5 +33,5 @@ function anagrams(name) {
     }
   });
   /* короткие слова идут первыми */
-  new Quiz({ words: set.words, pic: () => `<div class="pairs" lang="en">${set.words.map(w => `<div>${set.art(w)}</div>`).join("")}</div>`, make: () => shuffle(set.words).sort((a, b) => a.length - b.length).map(task) });
+  new Quiz({ retry: true, words: set.words, pic: () => `<div class="pairs" lang="en">${set.words.map(w => `<div>${set.art(w)}</div>`).join("")}</div>`, make: () => shuffle(set.words).sort((a, b) => a.length - b.length).map(task) });
 }

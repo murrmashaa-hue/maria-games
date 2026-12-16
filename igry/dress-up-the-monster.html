@@ -74,7 +74,7 @@
 </section>
 <section id="final" class="final" hidden></section>
 </main>
-<script src="common.js?v=4"></script>
+<script src="common.js?v=5"></script>
 <script>
 /* ---------- данные ---------- */
 const ITEMS = { hat: "hat", tshirt: "T-shirt", shirt: "shirt", jacket: "jacket", dress: "dress", trousers: "trousers", jeans: "jeans", trainers: "trainers", shoes: "shoes" };
@@ -82,6 +82,9 @@ const SLOT = { hat: "hat", tshirt: "top", shirt: "top", jacket: "top", dress: "d
 const LAYERS = ["legs", "feet", "top", "dress", "hat"];
 const COLORS = { red: ["#E23A3E", "Красный"], orange: ["#F58C32", "Оранжевый"], yellow: ["#FACD34", "Жёлтый"], green: ["#54B05A", "Зелёный"], blue: ["#3476DE", "Синий"], purple: ["#8A62D0", "Фиолетовый"], pink: ["#FA86B8", "Розовый"], black: ["#363844", "Чёрный"] };
 const START = { hat: "yellow", tshirt: "red", shirt: "blue", jacket: "green", dress: "pink", trousers: "purple", jeans: "blue", trainers: "red", shoes: "black" };
+/* a red hat, an orange dress, но blue jeans — без артикля */
+const look = (id, c) => (["trousers", "jeans", "trainers", "shoes"].includes(id) ? "" : c === "orange" ? "an " : "a ") + `${c} ${ITEMS[id]}`;
+const wow = id => { const p = look(id, st.color[id]); return `${pick(["Wow!", "Cool!", "Great!"])} ${p[0].toUpperCase() + p.slice(1)}!`; };
 const JOY = ["I like it!", "Wow!", "Cool!", "Great!", "Thank you!"];
 
 const st = { mode: "free", color: { ...START }, on: {}, act: null, busy: false };
@@ -140,9 +143,9 @@ const warm = id => Object.keys(COLORS).forEach(c => { new Image().src = layer(id
 const HINT = "Нажми на вещь, потом выбери цвет.";
 function freeItem(id) {
   if (worn(id)) { off(id); st.act = null; Sound.play("tap"); draw(); $("#how").textContent = HINT; return; }
-  put(id); st.act = id; warm(id); Sound.play("wear"); draw(id); joy(pick(JOY)); $("#how").textContent = "Выбери цвет. Снять вещь — нажми на неё.";
+  put(id); st.act = id; warm(id); Sound.play("wear"); draw(id); joy(wow(id)); $("#how").textContent = "Выбери цвет. Снять вещь — нажми на неё.";
 }
-function freeColor(c) { if (!st.act) return; st.color[st.act] = c; if (!worn(st.act)) put(st.act); Sound.play("wear"); draw(st.act); joy(pick(JOY)); }
+function freeColor(c) { if (!st.act) return; st.color[st.act] = c; if (!worn(st.act)) put(st.act); Sound.play("wear"); draw(st.act); joy(wow(st.act)); }
 function random() {
   st.on = {}; const ids = [];
   if (Math.random() < .35) ids.push("dress"); else ids.push(pick(["tshirt", "shirt", "jacket"]), pick(["trousers", "jeans"]));
@@ -156,36 +159,36 @@ function free() {
   $("#acts").innerHTML = '<button class="act2" type="button" id="bRnd">Случайный образ</button><button class="act2" type="button" id="bOff">Снять всё</button><button class="act2 go" type="button" id="bDone">Готово!</button>';
   $("#bRnd").onclick = random;
   $("#bOff").onclick = () => { st.on = {}; st.act = null; Sound.play("tap"); draw(); bubble("Hello! I’m Milo!"); $("#how").textContent = HINT; };
-  $("#bDone").onclick = () => finish("Cool!", "", Object.values(st.on));
+  $("#bDone").onclick = () => finish("Cool!", "", Object.values(st.on).map(id => look(id, st.color[id])));
   $("#how").textContent = HINT; bubble("Hello! I’m Milo!"); draw();
 }
 
-/* ---------- 6 заданий: сначала вещь, в последних трёх — ещё и цвет ---------- */
+/* ---------- 6 заданий: сначала вещь, в последних трёх — вещь и цвет словами; кружок-подсказка появляется после двух ошибок в цвете ---------- */
 let T;
 function tasks() {
   st.mode = "task"; reset(); modes(); $("#prog").hidden = false; $("#acts").innerHTML = '<button class="act2" type="button" id="bNew" style="grid-column:1/-1">Начать заново</button>'; $("#bNew").onclick = tasks;
   T = { i: -1, list: shuffle(Object.keys(ITEMS)).slice(0, 6).map((id, i) => ({ id, c: i > 2 ? pick(Object.keys(COLORS).filter(c => c !== START[id])) : null })), marks: [] };
   T.list.forEach(t => { if (t.c) new Image().src = layer(t.id, t.c); }); clearTimeout(T.t); nextTask();
 }
-function ask() { const t = T.list[T.i]; bubble(`<span>${ITEMS[t.id]}</span>${t.c ? `<i style="background:${COLORS[t.c][0]}" role="img" aria-label="${COLORS[t.c][1]} цвет"></i>` : ""}`); }
+function ask() { const t = T.list[T.i]; bubble(`<span>${t.c ? look(t.id, t.c) : ITEMS[t.id]}</span>${t.c && T.hue > 1 ? `<i style="background:${COLORS[t.c][0]}" role="img" aria-label="${COLORS[t.c][1]} цвет"></i>` : ""}`); }
 function bars() { $("#num").textContent = `Задание ${Math.min(T.i + 1, 6)} из 6`; $("#dots").innerHTML = T.list.map((_, k) => `<i class="${T.marks[k] || (k === T.i ? "now" : "")}"></i>`).join(""); }
 function nextTask() {
-  T.i++; if (T.i >= 6) { const g = T.marks.filter(m => m === "ok").length; return finish("Well done!", `${stars(g, 6)}<p class="res">С первого раза: ${g} из 6</p>`, T.list.map(t => t.id)); }
-  T.miss = 0; st.busy = false; st.act = null; bars(); face(null); draw(); ask(); $("#how").textContent = "Прочитай слово и надень эту вещь на Мило.";
+  T.i++; if (T.i >= 6) { const g = T.marks.filter(m => m === "ok").length; return finish("Well done!", `${stars(g, 6)}<p class="res">С первого раза: ${g} из 6</p>`, T.list.map(t => t.c ? look(t.id, t.c) : ITEMS[t.id])); }
+  T.miss = T.hue = 0; st.busy = false; st.act = null; bars(); face(null); draw(); ask(); $("#how").textContent = T.list[T.i].c ? "Прочитай: надень вещь и выбери её цвет." : "Прочитай слово и надень эту вещь на Мило.";
 }
-function bad(b) { T.miss++; Sound.play("no"); face("confused", 900); move("nope"); if (b) { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); } $("#how").textContent = `Посмотри на ${st.act === T.list[T.i].id ? "цвет" : "слово"} и попробуй ещё раз.`; }
-function good() { st.busy = true; T.marks[T.i] = T.miss ? "mid" : "ok"; bars(); Sound.play("ok"); joy(pick(JOY)); const run = T; setTimeout(() => { if (run === T && st.mode === "task") nextTask(); }, 1700); }
+function bad(b, hue) { T.miss++; Sound.play("no"); face("confused", 900); move("nope"); if (b) { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); } if (hue && ++T.hue === 2) ask(); $("#how").textContent = hue ? "Какой это цвет? Прочитай ещё раз." : "Прочитай слово и попробуй ещё раз."; }
+function good() { st.busy = true; T.marks[T.i] = T.miss ? "mid" : "ok"; bars(); Sound.play("ok"); joy(T.list[T.i].c ? wow(T.list[T.i].id) : pick(JOY)); const run = T; setTimeout(() => { if (run === T && st.mode === "task") nextTask(); }, 1700); }
 function taskItem(id, b) {
   if (st.busy) return; const t = T.list[T.i]; if (id !== t.id) return bad(b); if (st.act === id) return;
   put(id); st.act = id; draw(id);
-  if (t.c) { Sound.play("wear"); face("happy", 900); $("#how").textContent = "Теперь выбери такой же цвет."; } else good();
+  if (t.c) { Sound.play("wear"); face("happy", 900); $("#how").textContent = "Теперь выбери цвет."; } else good();
 }
-function taskColor(c) { if (st.busy || !st.act) return; const t = T.list[T.i]; if (!t.c) return; if (c !== t.c) return bad(document.querySelector(`.col[data-c=${c}]`)); st.color[t.id] = c; draw(t.id); good(); }
+function taskColor(c) { if (st.busy || !st.act) return; const t = T.list[T.i]; if (!t.c) return; if (c !== t.c) return bad(document.querySelector(`.col[data-c=${c}]`), true); st.color[t.id] = c; draw(t.id); good(); }
 
 /* ---------- итог ---------- */
-function finish(title, extra, ids) {
+function finish(title, extra, says) {
   Sound.play("end"); face(null); const f = $("#final"), was = st.mode; $("#game").hidden = true; f.hidden = false;
-  f.innerHTML = `<div class="pic"><div class="milo">${milo.innerHTML}</div></div><h2 lang="en">${title}</h2>${extra}<div class="words" lang="en">${ids.map(id => `<span>${ITEMS[id]}</span>`).join("")}</div>
+  f.innerHTML = `<div class="pic"><div class="milo">${milo.innerHTML}</div></div><h2 lang="en">${title}</h2>${extra}<div class="words" lang="en">${says.map(w => `<span>${w}</span>`).join("")}</div>
     <div class="row"><button class="btn honey" type="button" id="again">Играть ещё раз</button><button class="btn light" type="button" id="other">${was === "free" ? "6 заданий" : "Свой образ"}</button><a class="btn light" href="../besplatnye-materialy.html">Все игры</a></div>`;
   f.querySelectorAll(".in1").forEach(x => x.classList.remove("in1")); f.querySelector('[data-f="happy"]').classList.add("on"); f.querySelector(".milo").classList.add("hop");
   const go = fn => () => { f.hidden = true; $("#game").hidden = false; fn(); scrollTo(0, 0); };

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What’s the weather like? — бесплатная игра по английскому про погоду и одежду</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: погода It’s sunny, It’s raining и одежда I’m wearing a red hat.">
+<link rel="canonical" href="https://mariagames.ru/igry/whats-the-weather-like.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="What’s the weather like? — бесплатная игра по английскому про погоду и одежду"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: погода It’s sunny, It’s raining и одежда I’m wearing a red hat."><meta property="og:url" content="https://mariagames.ru/igry/whats-the-weather-like.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-weather.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.scene{aspect-ratio:1200/760;container-type:size;background:#DCE9F2}
+.sky{position:absolute;inset:0;background:center/cover;overflow:hidden}
+.sky i{position:absolute;pointer-events:none}
+.sky .rain{width:.35cqh;height:9cqh;background:linear-gradient(#fff0,#E4F0FAcc);rotate:8deg;animation:fall .75s linear infinite}
+.sky .snow{width:1.9cqh;height:1.9cqh;border-radius:50%;background:#fff;opacity:.95;box-shadow:0 0 .6cqh #9db7cf66;animation:fall 5s linear infinite,sway 2.4s ease-in-out infinite alternate}
+.sky .leaf{width:4cqh;height:2.3cqh;border-radius:0 100% 0 100%;background:linear-gradient(120deg,#E2A22E,#B9791B);animation:blow 2.2s linear infinite}
+.sky .sun{left:-22cqh;top:-22cqh;width:70cqh;height:70cqh;border-radius:50%;background:radial-gradient(closest-side,#fffbe6 18%,#ffeaa0b0 30%,#ffe9a000);animation:glow 3s ease-in-out infinite}
+@keyframes fall{from{transform:translateY(-12cqh)}to{transform:translateY(112cqh)}}@keyframes sway{to{translate:5cqh 0}}@keyframes blow{from{transform:translate(-12cqw,0) rotate(0)}to{transform:translate(112cqw,18cqh) rotate(720deg)}}@keyframes glow{50%{transform:scale(1.08)}}
+.deg{position:absolute;right:3%;top:5%;background:#fff;border-radius:99px;font-weight:800;font-size:7cqh;padding:.6cqh 3cqh;box-shadow:0 1cqh 2.4cqh #2d314233;z-index:3}.deg.c{color:#2F6E9C}.deg.h{color:#B8431E}
+.win3{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;padding:3cqw;align-items:center;background:linear-gradient(160deg,#EAF2F8,#F6E7C4)}
+.win{position:relative;height:78cqh;border:1.4cqw solid #fff;border-radius:2.4cqw;overflow:hidden;padding:0;box-shadow:0 1.4cqh 3cqh #2d314233;transition:transform .2s;container-type:size}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(#fff,#fff) 50% 0/1.1cqw 100% no-repeat,linear-gradient(#fff,#fff) 0 42%/100% 1.1cqw no-repeat;z-index:4}
+.win .sky{font-size:1px}.win .deg{font-size:10cqw;top:auto;bottom:3%;right:auto;left:50%;translate:-50% 0;z-index:5}
+@media(hover:hover){.win:not(:disabled):hover{transform:scale(1.03)}}.win:disabled{cursor:default}.win.ok{border-color:#8DB58A;transform:scale(1.04)}.win.no{animation:shake .35s;opacity:.45}.win3.done .win:not(.ok){opacity:.4}
+.milo{position:absolute;left:50%;bottom:1%;height:88cqh;aspect-ratio:3/4;translate:-50% 0;transform-origin:50% 100%;z-index:2}
+.milo::before{content:"";position:absolute;left:14%;right:14%;bottom:1.5%;height:6%;border-radius:50%;background:#1f2a1a66;filter:blur(8px)}
+.milo img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.milo img.face{inset:auto;left:18.667%;top:4%;width:62.667%;height:39.2%;opacity:0}.milo img.face.on{opacity:1}.milo img.in1{animation:wear .42s cubic-bezier(.3,1.5,.5,1)}
+.milo.hop{animation:hop .85s ease}.milo.nope{animation:shake .4s}@keyframes wear{0%{transform:translateY(-9%) scale(1.06);opacity:0}}@keyframes hop{12%{transform:scale(1.06,.93)}32%{transform:translateY(-8%) scale(.97,1.04)}50%{transform:scale(1.04,.95)}68%{transform:translateY(-4%)}}
+.rack{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.cl{aspect-ratio:1.25;border-radius:18px;background:var(--sky2);border:2px solid #C9DDEA;padding:8px;display:grid;place-items:center;transition:transform .12s;min-height:0}.cl img{width:100%;height:100%;object-fit:contain;min-height:0;pointer-events:none}
+@media(hover:hover){.cl:not(:disabled):hover{transform:translateY(-3px)}}.cl.no{animation:shake .35s}.cl.on{background:var(--okbg);border-color:#8DB58A}.cl:disabled{cursor:default}.cl.off{opacity:.45}
+.q i{font-style:normal;border-radius:8px}.q i.on{color:#3F7D4E}.q i.on::after{content:" ✓"}
+.alb{width:min(100vw - 64px,46svh);aspect-ratio:1200/760;position:relative;container-type:size;margin:auto;border:8px solid #fff;border-radius:18px;overflow:hidden;box-shadow:var(--sh)}.final .pic .alb img{position:absolute;inset:0;width:100%;height:100%}.final .pic .alb img.face{inset:auto;left:18.667%;top:4%;width:62.667%;height:39.2%}
+@media(max-width:860px){.rack{grid-template-columns:repeat(6,1fr);gap:6px}.cl{aspect-ratio:.95;padding:4px;border-radius:13px}.win{height:64cqh}.final .pic{height:30svh!important}}
+@media(max-width:560px){.rack{grid-template-columns:repeat(3,1fr)}.cl{aspect-ratio:1.55;padding:6px}.win{height:74cqh}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">What’s the weather like?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Погода"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+
+<script>
+const scene = $("#scene"), W = { sunny: "It’s sunny.", raining: "It’s raining.", windy: "It’s windy.", cold: "It’s cold.", hot: "It’s hot." }, KEYS = Object.keys(W);
+/* солнце видно и на пляже, и в ветреный день, поэтому эти картинки вместе не показываем */
+const FAIR = ["sunny", "windy", "hot"], others = w => FAIR.includes(w) ? ["raining", "cold"] : [w === "cold" ? "raining" : "cold", pick(FAIR)];
+const ITEMS = { hat: "hat", tshirt: "T-shirt", shirt: "shirt", jacket: "jacket", trousers: "trousers", jeans: "jeans", trainers: "trainers", shoes: "shoes" }, MANY = ["trousers", "jeans", "trainers", "shoes"];
+const SLOT = { hat: "hat", tshirt: "top", shirt: "top", jacket: "top", trousers: "legs", jeans: "legs", trainers: "feet", shoes: "feet" }, LAYERS = ["legs", "feet", "top", "hat"], COL = ["red", "orange", "yellow", "green", "blue", "purple", "pink", "black"];
+/* одежда подходит к погоде */
+const FIT = { sunny: [["tshirt", "shirt"], ["jeans", "trousers"]], windy: [["jacket"], ["jeans", "trousers"]], raining: [["jacket"], ["trousers", "jeans"], ["shoes"]], cold: [["hat"], ["jacket"], ["trousers", "jeans"]], hot: [["hat"], ["tshirt"], ["trainers"]] };
+const look = ([id, c]) => (MANY.includes(id) ? "" : c === "orange" ? "an " : "a ") + `${c} ${ITEMS[id]}`;
+
+function sky(w) {
+  const n = { raining: 46, cold: 34, windy: 9 }[w] || 0, k = { raining: "rain", cold: "snow", windy: "leaf" }[w]; let h = "";
+  for (let i = 0; i < n; i++) h += `<i class="${k}" style="left:${k === "leaf" ? 0 : Math.random() * 104 - 2}%;top:${k === "leaf" ? 10 + Math.random() * 65 + "%" : 0};animation-delay:-${(Math.random() * 6).toFixed(2)}s"></i>`;
+  return `<div class="sky" style="background-image:url(img/weather/${w}.webp)">${w === "hot" || w === "sunny" ? '<i class="sun"></i>' : ""}${h}</div>${w === "cold" ? '<span class="deg c">−10°</span>' : w === "hot" ? '<span class="deg h">+35°</span>' : ""}`;
+}
+const milo = (on, f = "") => `<div class="milo"><img src="img/milo/body.webp" alt="Мило, бирюзовый монстрик">${["happy", "confused"].map(x => `<img class="face${x === f ? " on" : ""}" data-f="${x}" src="img/milo/face_${x}.webp" alt="">`).join("")}${LAYERS.map(s => { const i = on.find(o => SLOT[o[0]] === s); return `<img class="g" data-s="${s}" alt=""${i ? ` src="img/milo/${i[0]}_${i[1]}.webp"` : " hidden"}>`; }).join("")}</div>`;
+let last = null;
+
+/* прочитать фразу и найти погоду за окном */
+const read = w => ({
+  how: "Прочитай. Какая погода за окном?", q: W[w], full: "", hint: "Прочитай ещё раз и посмотри в окна.",
+  show() { scene.innerHTML = `<div class="win3">${shuffle([w, ...others(w)]).map((x, i) => `<button class="win" type="button" data-w="${x}" aria-label="Окно ${i + 1}">${sky(x)}</button>`).join("")}</div>`; },
+  custom(quiz) { scene.querySelectorAll(".win").forEach(b => { b.onclick = () => { if (quiz.over) return; if (b.dataset.w === w) { b.classList.add("ok"); b.parentNode.classList.add("done"); quiz.right(); } else { b.classList.add("no"); b.disabled = true; quiz.wrong(); } }; }); }
+});
+/* посмотреть на погоду и ответить */
+const tell = w => ({ how: "Посмотри на погоду. Выбери ответ.", q: "What’s the weather like?", opts: [w, ...others(w)].map(x => W[x]), ans: W[w], full: "", hint: "Посмотри на картинку ещё раз.", show() { scene.innerHTML = sky(w); } });
+/* прочитать и одеть Мило на прогулку */
+const dress = w => {
+  const ids = FIT[w].map(pick), cs = shuffle(COL), want = ids.map((id, i) => [id, cs[i]]), parts = want.map(look);
+  /* среди лишних — те же вещи другого цвета: надо прочитать и вещь, и цвет */
+  const same = want.slice(0, 2).map(([id], i) => [id, cs[ids.length + i]]), free = shuffle(Object.keys(ITEMS).filter(x => !ids.includes(x))).map((id, i) => [id, want[i % want.length][1]]), rack = shuffle([...want, ...same, ...free].slice(0, 6));
+  [...want, ...same].forEach(([id, c]) => { new Image().src = `img/milo/${id}_${c}.webp`; });
+  const txt = parts.map((p, i) => `<i data-i="${i}">${p}</i>`);
+  return {
+    how: "Мило идёт гулять. Прочитай и одень его.", q: "I’m wearing " + txt.slice(0, -1).join(", ") + " and " + txt.at(-1) + ".", full: "", hint: "Прочитай, какая это вещь и какого цвета.",
+    show() { scene.innerHTML = sky(w) + milo([]); },
+    custom(quiz) {
+      const on = [], r = el("div", "rack"), m = $(".milo", scene); $("#answers").append(r); let fT; const face = f => { clearTimeout(fT); m.querySelectorAll(".face").forEach(x => x.classList.toggle("on", x.dataset.f === f)); if (f === "confused") fT = setTimeout(() => face(""), 1000); };
+      const anim = (x, c) => { x.classList.remove(c); void x.offsetWidth; x.classList.add(c); };
+      rack.forEach(([id, c], n) => {
+        const b = el("button", "cl", `<img src="img/items/${id}_${c}.webp" alt="">`); b.type = "button"; b.dataset.k = id + c; b.setAttribute("aria-label", `Вещь ${n + 1}`);
+        b.onclick = () => {
+          if (quiz.over || b.classList.contains("on")) return; const i = want.findIndex(x => x[0] === id && x[1] === c);
+          if (i < 0) { anim(b, "no"); anim(m, "nope"); face("confused"); return quiz.wrong(); }
+          b.classList.add("on"); on.push(i); $(`#q [data-i="${i}"]`).classList.add("on"); $("#fb").innerHTML = ""; const g = $(`.g[data-s="${SLOT[id]}"]`, m); g.src = `img/milo/${id}_${c}.webp`; g.hidden = false; anim(g, "in1"); face("happy");
+          if (on.length < want.length) return Sound.play("wear"); r.querySelectorAll(".cl").forEach(x => { x.disabled = true; x.classList.toggle("off", !x.classList.contains("on")); }); last = [w, want]; anim(m, "hop"); quiz.right();
+        }; r.append(b);
+      });
+    }
+  };
+};
+new Quiz({
+  words: KEYS.map(k => W[k]), pic: () => last ? `<div class="alb">${sky(last[0])}${milo(last[1], "happy")}</div>` : "",
+  make() { KEYS.forEach(k => { new Image().src = `img/weather/${k}.webp`; }); const [a, b] = shuffle(["sunny", "windy"]), [c, d, e] = shuffle(["raining", "cold", "hot"]); return [read(a), dress(a), read(c), dress(c), tell(b), dress(b), tell(d), dress(d), tell(e), dress(e)]; }
+});
+</script>
+</body>
+</html>

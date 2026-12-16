@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Busy Week — бесплатная игра по английскому: дни недели и Present Simple</title>
+<meta name="description" content="Бесплатная игра по английскому для 3 класса: дни недели и фразы On Monday he plays football. Составь неделю монстрика Мило.">
+<link rel="canonical" href="https://mariagames.ru/igry/my-busy-week.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="My Busy Week — бесплатная игра по английскому: дни недели и Present Simple"><meta property="og:description" content="Бесплатная игра по английскому для 3 класса: дни недели и фразы On Monday he plays football. Составь неделю монстрика Мило."><meta property="og:url" content="https://mariagames.ru/igry/my-busy-week.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-week.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.fly{position:fixed!important;z-index:99;pointer-events:none;translate:-50% -50%;margin:0!important;rotate:-3deg;box-shadow:0 16px 30px #2d314240!important;animation:none!important}
+.scene{aspect-ratio:1200/760;container-type:size;background:url(img/pets/office.webp) center/cover}
+.wk{position:absolute;inset:4% 2.6%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:2.2cqh 1.4cqw}
+.day{position:relative;background:#fff;border-radius:2.2cqh;box-shadow:0 1cqh 2cqh #5a3a1455;display:grid;grid-template-rows:auto 1fr;overflow:hidden;padding:0;min-width:0;min-height:0;cursor:default;transition:transform .15s,box-shadow .15s}
+.day b{display:block;background:var(--dc,#9CC3DE);color:#22303c;font-size:clamp(11.5px,2.15cqw,23px);font-weight:800;padding:.9cqh 0;text-align:center;min-height:calc(1.4em + 1.8cqh)}
+.day span{display:grid;place-items:center;min-height:0;padding:1cqh}.day img{width:100%;height:100%;object-fit:contain;min-height:0;pointer-events:none;animation:pop .3s}
+.day.free{cursor:pointer}.day.free span::before{content:"";width:46%;aspect-ratio:1;border:.6cqh dashed #C9DDEA;border-radius:50%}.sel2 .day.free{box-shadow:0 0 0 .7cqh #E8B04A}.day.over{transform:scale(1.05);box-shadow:0 0 0 .9cqh #8DB58A}.day.bad{animation:shake .35s}.day.hot{box-shadow:0 0 0 .9cqh #E8B04A}
+.me{position:relative;display:grid;place-items:end center;min-height:0}.me img{position:absolute;bottom:0;height:100%;max-width:none;left:50%;translate:-50% 0;pointer-events:none}.me.joy{animation:hop .7s}.me img.f{height:auto;width:auto;opacity:0}.me .m{position:absolute;bottom:0;height:100%;aspect-ratio:3/4;left:50%;translate:-50% 0}.me .m img{inset:0;width:100%;height:100%;translate:none;left:0}.me .m img.f{inset:auto;left:18.667%;top:4%;width:62.667%;height:39.2%}.me.joy .f{opacity:1}
+@keyframes hop{30%{transform:translateY(-7%)}60%{transform:scale(1.04,.95)}}
+.acts2{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ac{aspect-ratio:1;border-radius:16px;background:var(--sky2);border:2px solid #C9DDEA;padding:7px;touch-action:none;display:grid;place-items:center;transition:transform .12s;min-width:0}.ac img{width:100%;height:100%;object-fit:contain;pointer-events:none;min-height:0}.ac.sel{border-color:var(--honey);background:#FDF5E0;box-shadow:0 0 0 3px #E8B04A66}.ac.gone{visibility:hidden}.ac:disabled{cursor:default}
+.dtiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.dt{min-height:50px;border-radius:15px;background:var(--honey2);border:2px solid #EBD39B;font-weight:800;font-size:19px;touch-action:none}.dt.gone{visibility:hidden}.dt.no{animation:shake .35s}
+.final .pic .wkf{position:relative;width:min(100vw - 64px,52svh);aspect-ratio:1200/760;container-type:size;margin:auto;background:url(img/pets/office.webp) center/cover;border-radius:18px;overflow:hidden}.final .pic .wkf img{margin:0}
+@media(max-width:860px){.scene{aspect-ratio:1/.86}.wk{inset:2.5% 2%;gap:1.6cqh 1.4cqw}.day b{font-size:clamp(11.5px,3cqw,20px);letter-spacing:-.03em}.acts2{grid-template-columns:repeat(7,1fr);gap:5px}.ac{padding:3px;border-radius:11px}.dtiles{grid-template-columns:repeat(4,1fr);gap:6px}.dt{font-size:clamp(12.5px,3.5vw,19px);letter-spacing:-.02em}.final .pic{height:34svh!important}}
+@media(max-width:560px){.acts2{grid-template-columns:repeat(4,1fr);gap:7px}.ac{aspect-ratio:1.25}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">My Busy Week</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Неделя Мило"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script>
+const scene = $("#scene"), DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], TINT = ["#A9CDE4", "#BFD6B4", "#F4D893", "#F3C3A8", "#CFC3E6", "#F1B9C6", "#B5DCD6"];
+/* картинка: [глагол с he, глагол без -s, остальное] */
+const DO = { football: ["plays", "play", "football"], bike: ["rides", "ride", "a bike"], paint: ["paints", "paint", "a picture"], headphones: ["listens", "listen", "to music"], tv: ["watches", "watch", "TV"], kite: ["flies", "fly", "a kite"], house: ["visits", "visit", "his friends"] };
+const K = Object.keys(DO), act = k => `${DO[k][0]} ${DO[k][2]}`, pic = k => `<img src="img/week/${k}.webp" alt="">`; K.forEach(k => { new Image().src = `img/week/${k}.webp`; });
+let plan, named, put;                        // plan[день] — занятие; put — что уже стоит в календаре
+const line = d => `On ${DAYS[d]} he ${act(plan[d])}.`;
+const MILO = '<div class="me"><div class="m"><img src="img/milo/body.webp" alt="Мило"><img src="img/milo/jeans_blue.webp" alt=""><img src="img/milo/tshirt_yellow.webp" alt=""><img class="f" src="img/milo/face_happy.webp" alt=""></div></div>';
+const week = (hot = -1) => `<div class="wk">${DAYS.map((n, d) => `<div class="day${d === hot ? " hot" : ""}" data-d="${d}" style="--dc:${TINT[d]}"><b lang="en">${d < named ? n : ""}</b><span>${put[d] ? pic(put[d]) : ""}</span></div>`).join("")}${MILO}</div>`;
+const draw = hot => () => { scene.innerHTML = week(hot); };
+const joy = () => { const m = $(".me", scene); m.classList.remove("joy"); void m.offsetWidth; m.classList.add("joy"); };
+const shake = x => { x.classList.remove("bad", "no"); void x.offsetWidth; x.classList.add("bad", "no"); };
+
+/* 1. дни недели по порядку */
+const order = () => ({
+  how: "Поставь дни недели по порядку. Начни с Monday.", q: "Days of the week", full: "", show: draw(), done: joy,
+  custom(quiz) {
+    const box = el("div", "dtiles"); $("#answers").append(box);
+    shuffle(DAYS).forEach(n => {
+      const b = el("button", "dt", n); b.type = "button";
+      const go = () => { if (quiz.over || b.classList.contains("gone")) return; if (n !== DAYS[named]) { quiz.t.hint = named ? `Какой день идёт после <b lang="en">${DAYS[named - 1]}</b>?` : "Неделя начинается с Monday."; shake(b); return quiz.wrong(); }
+        b.classList.add("gone"); $(`.day[data-d="${named}"] b`, scene).textContent = n; named++; $("#fb").innerHTML = ""; if (named < 7) Sound.play("wear"); else { box.remove(); quiz.right(); } };
+      dragify(b, { targets: () => [scene], drop: go, tap: go }); box.append(b);
+    });
+  }
+});
+/* 2. прочитать и поставить занятие на нужный день */
+const place = d => ({
+  how: "Прочитай. Выбери картинку и поставь её на нужный день.", get q() { return line(d); }, get full() { return line(d); }, show: draw(), done: joy,
+  custom(quiz) {
+    const box = el("div", "acts2"), left = tray.filter(k => !Object.values(put).includes(k)), days = [...scene.querySelectorAll(".day")].filter(x => !put[x.dataset.d]); let sel = null; $("#answers").append(box);
+    const choose = k => { sel = k; box.querySelectorAll(".ac").forEach(b => { b.classList.toggle("sel", b.dataset.k === k); b.setAttribute("aria-pressed", b.dataset.k === k); }); $(".wk", scene).classList.toggle("sel2", !!k); };
+    const drop = (k, x) => {
+      if (quiz.over) return; if (!k) { $("#fb").innerHTML = '<div class="msg no" role="status" lang="ru">Сначала выбери картинку.</div>'; return; }
+      const i = +x.dataset.d; if (k !== plan[d] || i !== d) { quiz.t.hint = k !== plan[d] ? "Прочитай ещё раз: что он делает?" : "Картинка верная. Проверь день недели."; shake(x); if (k !== plan[d]) choose(null); return quiz.wrong(); }
+      put[d] = k; $("span", x).innerHTML = pic(k); choose(null); days.forEach(y => y.classList.remove("free")); box.querySelectorAll(".ac").forEach(b => { b.disabled = true; b.classList.toggle("gone", b.classList.contains("gone") || b.dataset.k === k); }); quiz.right();
+    };
+    days.forEach(x => { x.classList.add("free"); x.tabIndex = 0; x.setAttribute("role", "button"); x.setAttribute("aria-label", DAYS[x.dataset.d]); x.onclick = () => drop(sel, x); x.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drop(sel, x); } }; });
+    left.forEach((k, n) => { const b = el("button", "ac", pic(k)); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", `Картинка ${n + 1}`); dragify(b, { targets: () => days, drop: x => drop(k, x), tap: () => { if (quiz.over) return; Sound.play("tap"); $("#fb").innerHTML = ""; choose(k); } }); box.append(b); });
+    if (left.length === 1) choose(left[0]);
+  }
+});
+let tray = [];
+/* 3. неделя готова: отвечаем по календарю */
+const day = d => ({ how: "Посмотри в календарь. Какой это день?", hint: "Найди картинку в календаре.", q: `On ___ he ${act(plan[d])}.`, opts: [d, ...shuffle([0, 1, 2, 3, 4, 5, 6].filter(x => x !== d)).slice(0, 2)].map(x => DAYS[x]), ans: DAYS[d], full: line(d), show: draw(), done() { $(`.day[data-d="${d}"]`, scene).classList.add("hot"); joy(); } });
+const verb = d => { const [s, v, r] = DO[plan[d]]; return { how: "Посмотри в календарь. Вставь слово.", hint: "He делает — у слова на конце -s.", q: `On ${DAYS[d]} he ___ ${r}.`, opts: shuffle([s, v]), keep: true, cols: "two", ans: s, full: line(d), show: draw(d), done: joy }; };
+const build = d => ({ how: "Расскажи об этом дне: нажимай на слова по порядку.", hint: "Начни со слова On и дня недели.", q: "What about this day?", build: ["On", DAYS[d], "he", DO[plan[d]][0], ...DO[plan[d]][2].split(" ")], full: line(d), show: draw(d), done: joy });
+
+new Quiz({
+  words: K.map(act), pic: () => `<div class="wkf">${week()}</div>`,
+  make() { plan = shuffle(K); tray = shuffle(K); named = 0; put = {}; const s = shuffle([0, 1, 2, 3, 4, 5, 6]), t = shuffle([0, 1, 2, 3, 4, 5, 6]); return [order(), ...s.map(place), day(t[0]), day(t[1]), verb(t[2]), verb(t[3]), build(t[4])]; }
+});
+</script>
+</body>
+</html>

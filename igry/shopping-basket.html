@@ -43,6 +43,7 @@
 .cs{display:flex;flex-wrap:wrap;gap:6px}.cs i{width:25px;height:25px;border-radius:50%;border:3px solid #C9DDEA;background:#fff;transition:.2s}.cs i.on{background:#8DB58A;border-color:#6E9C6B;animation:pop .25s}.cs i.more{background:#F3B34B;border-color:#C98718}
 .row1.wd .cs i.on{animation:none}.row1.wd .cs i:last-child{animation:pop .25s}.row1.wd .cs{flex-basis:100%;min-height:25px}.store img[src*=carrot]{scale:1.16}.act:has(.msg) #tip{display:none}
 .row1.look{animation:pulse .7s 3;background:var(--nobg)}@keyframes pulse{50%{box-shadow:0 0 0 7px #E8B04A66}}
+.dig{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:#FCEFD2;color:#7A4B00;font-weight:800;font-size:20px;animation:pop .3s}.act .btn[hidden]{display:none}
 .row1 em{font-style:normal;font-weight:700;font-size:15px;color:var(--no)}
 .ex{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--no);padding-top:8px}.ex img{width:38px;height:38px}
 .act{grid-area:a;display:flex;flex-direction:column;gap:12px}.act .btn{width:100%}.act .tip{font-size:16px;font-weight:600;color:var(--soft);min-height:24px}
@@ -75,34 +76,35 @@
 </section>
 <section id="final" class="final" hidden></section>
 </main>
-<script src="common.js?v=4"></script>
+<script src="common.js?v=5"></script>
 <script>
 const GOODS = { apple: "apples", banana: "bananas", orange: "oranges", carrot: "carrots", tomato: "tomatoes", cookie: "cookies", sandwich: "sandwiches" };
 const NUM = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], KEYS = Object.keys(GOODS);
 const name = (k, n) => n === 1 ? k : GOODS[k], img = (k, c = "it") => `<img class="${c}" src="img/food/${k}.webp" alt="" draggable="false">`, rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 KEYS.forEach(k => { new Image().src = `img/food/${k}.webp`; });
 
-/* Шесть заказов: 1–2 — один продукт и цифра, 3–4 — два и три продукта, 5–6 — число словом */
-let orders, at, got, stock, cap, kinds, busy, run = 0, words;
+/* Три покупки. В каждой сначала собираем всю корзину по списку и только потом идём на кассу:
+   1 — три продукта, 2 — четыре продукта, 3 — три продукта, а числа написаны словами */
+let orders, at, checked, fails, got, stock, cap, kinds, busy, run = 0, words;
 function makeOrders() {
   let bag = []; const next = () => { if (!bag.length) bag = shuffle(KEYS); return bag.pop(); }, some = n => { const a = []; while (a.length < n) { const k = next(); if (!a.includes(k)) a.push(k); } return a; };
-  const digits = (n, sum) => { let a; do a = Array.from({ length: n }, () => rnd(1, 5)); while (a.reduce((x, y) => x + y) > sum || new Set(a).size < n); return a; };
-  const big = shuffle([6, 7, 8, 9]), [a, b] = shuffle([1, 2, 3, 4, 5]), o = (ks, ns, w) => ({ w, rows: ks.map((k, i) => ({ k, n: ns[i] })) });
-  return [o(some(1), [Math.max(a, 2)]), o(some(1), [b]), o(some(2), digits(2, 9)), o(some(3), digits(3, 10)), o(some(1), [big[0]], true), o(some(2), [rnd(3, 5), big[1]].sort(() => Math.random() - .5), true)];
+  const o = (ns, w) => ({ w, rows: some(ns.length).map((k, i) => ({ k, n: ns[i] })) });
+  /* в каждом списке есть ровно один продукт в единственном числе: 1 apple — 3 apples */
+  return [o(shuffle([1, ...shuffle([2, 3, 4]).slice(0, 2)])), o(shuffle([1, ...shuffle([2, 3, 4, 5]).slice(0, 3)])), o(shuffle([1, rnd(3, 5), rnd(6, 8)]), true)];
 }
 const need = k => (orders[at].rows.find(r => r.k === k) || { n: 0 }).n, count = k => got.filter(g => g === k).length;
 function start() { orders = makeOrders(); at = 0; words = new Set(); $("#final").hidden = true; $("#game").hidden = false; order(); }
 function order() {
-  run++; busy = false; got = []; const O = orders[at], mine = O.rows.map(r => r.k);
+  run++; busy = checked = false; fails = 0; got = []; const O = orders[at], mine = O.rows.map(r => r.k);
   kinds = shuffle([...mine, ...shuffle(KEYS.filter(k => !mine.includes(k))).slice(0, 4 - mine.length)]);
   stock = Object.fromEntries(kinds.map(k => [k, Math.min(10, Math.max(O.w ? 7 : 5, need(k) + rnd(1, 2)))]));
   cap = { ...stock };
-  $("#num").textContent = `Заказ ${at + 1} из ${orders.length}`; stars6();
+  $("#num").textContent = `Покупка ${at + 1} из ${orders.length}`; stars6();
   $("#store").innerHTML = `<div class="awn"></div><div class="shelf"></div><div class="shelf"></div><div class="bk" id="bk"><img src="img/food/basket.webp" alt=""><div id="in"></div><img class="front" src="img/food/basket-front.webp" alt=""></div>`;
   const sh = document.querySelectorAll(".shelf");
   kinds.forEach((k, i) => { const b = el("button", "bay"); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", `Полка ${i + 1}: взять один`); grab(b, k, true); sh[i >> 1].append(b); });
-  $("#act").innerHTML = `<p class="tip" id="tip">${O.w ? "Посчитай продукты и положи в корзину столько, сколько написано." : "Положи в корзину всё по списку. Лишнее можно вернуть на полку."}</p><div id="say" role="status"></div><button class="btn pale" type="button" id="pay">На кассу →</button>`;
-  $("#pay").onclick = pay; draw(); scrollTo(0, 0);
+  $("#act").innerHTML = `<p class="tip" id="tip">${O.w ? "Собери всю корзину по списку. Числа написаны словами, считай внимательно!" : "Собери всю корзину по списку. Когда она будет полной, откроется касса."}</p><div id="say" role="status"></div><button class="btn honey" type="button" id="pay" hidden></button>`;
+  $("#pay").onclick = () => checked ? pay() : check(); draw(); scrollTo(0, 0);
 }
 function stars6() { $("#stars").innerHTML = orders.map((_, i) => STAR.replace("<svg", `<svg class="${i < at ? "on" : ""}"`)).join(""); $("#stars").setAttribute("aria-label", `Звёзд: ${at}`); }
 
@@ -132,8 +134,14 @@ function drawList() {
   $("#extra").innerHTML = odd.length ? `<div class="ex">${odd.map(k => img(k, "")).join("")}<span>Этого нет в списке. Верни на полку.</span></div>` : "";
 }
 const done = () => kinds.every(k => count(k) === need(k));
-function draw() { kinds.forEach(drawShelf); drawBasket(); drawList(); if (!orders[at].w) { $("#pay").classList.toggle("honey", done()); $("#pay").classList.toggle("pale", !done()); } else { $("#pay").classList.add("honey"); $("#pay").classList.remove("pale"); } }
-addEventListener("resize", () => { if (!busy && got && $("#bk")) draw(); });
+function draw() { kinds.forEach(drawShelf); drawBasket(); drawList(); payBtn(); }
+/* Касса закрыта, пока корзина не собрана целиком. Если числа написаны словами, ребёнок сначала сам проверяет корзину */
+function payBtn() {
+  const b = $("#pay"), w = orders[at].w; if (!w) checked = done();
+  b.hidden = w ? !got.length : !checked; b.textContent = checked ? "На кассу →" : "Проверить корзину"; b.classList.toggle("honey", checked); b.classList.toggle("pale", !checked);
+}
+const fullMsg = () => { $("#say").innerHTML = `<div class="msg ok"><b lang="en">${pick(PRAISE)}</b> Корзина полная!</div>`; $("#pay").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+addEventListener("resize", () => { if (!busy && got && $("#bk")) { kinds.forEach(drawShelf); drawBasket(); } });
 
 /* ---------- взять и вернуть: нажать или перетащить ---------- */
 const rect = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; };
@@ -145,14 +153,14 @@ function fly(k, a, b, then) {
 }
 function put(k, from) {
   if (busy || !stock[k]) return; if (got.length >= 16) { Sound.play("no"); $("#say").innerHTML = '<div class="msg no">Корзина полная. Верни лишнее на полку.</div>'; return; }
-  const a = from || rect($(`.bay[data-k="${k}"] .top`)); stock[k]--; got.push(k); got.sort((x, y) => kinds.indexOf(x) - kinds.indexOf(y)); $("#say").innerHTML = ""; draw();
+  const a = from || rect($(`.bay[data-k="${k}"] .top`)); stock[k]--; checked = false; got.push(k); got.sort((x, y) => kinds.indexOf(x) - kinds.indexOf(y)); $("#say").innerHTML = ""; draw();
   const t = [...document.querySelectorAll("#in button")].filter((_, i) => got[i] === k).pop(); t.style.opacity = 0; const id = run;
   fly(k, a, rect(t), () => { if (id !== run) return; t.style.opacity = ""; const b = $("#bk"); if (!b) return; b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); });
-  Sound.play(need(k) ? "wear" : "tap"); if (!orders[at].w && done()) $("#say").innerHTML = `<div class="msg ok"><b lang="en">${pick(PRAISE)}</b></div>`;
+  Sound.play(need(k) ? "wear" : "tap"); if (!orders[at].w && done()) fullMsg();
 }
 function back(k, from) {
   if (busy) return; const i = got.lastIndexOf(k); if (i < 0) return; const a = from || rect(document.querySelectorAll("#in button")[i]);
-  got.splice(i, 1); stock[k]++; $("#say").innerHTML = ""; draw(); fly(k, a, rect($(`.bay[data-k="${k}"] .top`))); Sound.play("tap");
+  got.splice(i, 1); checked = false; stock[k]++; $("#say").innerHTML = ""; draw(); if (!orders[at].w && done()) fullMsg(); fly(k, a, rect($(`.bay[data-k="${k}"] .top`))); Sound.play("tap");
 }
 function grab(b, k, shelf) {
   const act = r => shelf ? put(k, r) : back(k, r);
@@ -171,17 +179,23 @@ function grab(b, k, shelf) {
 }
 
 /* ---------- касса ---------- */
-function pay() {
+function check() {
   if (busy) return; const O = orders[at];
-  if (!done()) {
-    Sound.play("no"); const odd = kinds.some(k => !need(k) && count(k)); let t = [];
-    O.rows.forEach(r => { const c = count(r.k); if (c === r.n) return; const li = $(`.row1[data-k="${r.k}"]`); li.classList.add("look"); if (O.w) { const e = el("em", "", c < r.n ? "Мало: добавь ещё" : "Много: верни лишнее"); e.lang = "ru"; $("em", li)?.remove(); li.append(e); } else if (c < r.n) t.push(`${r.n - c} ${name(r.k, r.n - c)}`); });
-    $("#say").innerHTML = `<div class="msg no">${O.w ? '<b lang="en">Count again!</b>' : t.length ? `Ещё нужно: <b lang="en">${t.join(", ")}</b>` : odd || 1 ? "Верни лишнее на полку." : ""}</div>`; return;
-  }
+  if (done()) { checked = true; Sound.play("ok"); draw(); return fullMsg(); }
+  Sound.play("no"); fails++;
+  O.rows.forEach(r => {
+    const c = count(r.k); if (c === r.n) return; const li = $(`.row1[data-k="${r.k}"]`); li.classList.add("look");
+    const e = el("em", "", c < r.n ? "Мало: добавь ещё" : "Много: верни лишнее"); e.lang = "ru"; $("em", li)?.remove(); li.append(e);
+    if (fails > 1) li.insertBefore(el("span", "dig", r.n), $(".cs", li)); /* после второй ошибки подсказываем цифрой */
+  });
+  $("#say").innerHTML = '<div class="msg no"><b lang="en">Count again!</b></div>';
+}
+function pay() {
+  if (busy || !done()) return; const O = orders[at];
   busy = true; run++; const id = run, K = window.matchMedia("(prefers-reduced-motion:reduce)").matches ? .6 : 1; $("#act").innerHTML = '<p class="tip">Считай вместе с кассой.</p><div class="bill" id="bill" lang="en"></div>';
   $("#store").innerHTML = '<div class="till"><div class="belt"></div><div class="desk"></div><div class="gate" id="gate"></div><div class="lcd" id="lcd" lang="en">0<small></small></div></div>';
   if (innerWidth <= 860) $(".st").scrollIntoView({ block: "nearest" });
-  const items = O.rows.flatMap(r => Array.from({ length: r.n }, (_, i) => ({ ...r, i: i + 1 }))), step = 850 * K, later = (f, ms) => setTimeout(() => { if (id === run) f(); }, ms); let t = 250;
+  const items = O.rows.flatMap(r => Array.from({ length: r.n }, (_, i) => ({ ...r, i: i + 1 }))), step = 720 * K, later = (f, ms) => setTimeout(() => { if (id === run) f(); }, ms); let t = 250;
   items.forEach(x => {
     later(() => { const m = el("img", "mv"); m.src = `img/food/${x.k}.webp`; m.alt = ""; $(".till").append(m); m.animate([{ left: "-16cqw" }, { left: "102cqw" }], { duration: step * 2.6, easing: "linear", fill: "forwards" }).onfinish = () => m.remove(); }, t);
     later(() => { $("#lcd").innerHTML = `${x.i}<small>${NUM[x.i]}</small>`; const g = $("#gate"); g.classList.add("beep"); setTimeout(() => g.classList.remove("beep"), 180); if (Sound.on) { Sound.play("tap"); } if (x.i === x.n) $("#bill").append(el("span", "", `${O.w ? NUM[x.n] : x.n} ${name(x.k, x.n)} ✓`)); }, t + step * 1.3);
@@ -189,7 +203,7 @@ function pay() {
   });
   later(() => {
     O.rows.forEach(r => words.add(r.k)); at++; stars6(); Sound.play("ok"); $("#lcd").innerHTML = `${STAR.replace("<svg", '<svg style="width:1.15em;height:1.15em;fill:#F2BE4A;vertical-align:middle"')}<small>Thank you!</small>`;
-    const last = at === orders.length, a = $("#act"); $(".tip", a).remove(); a.insertAdjacentHTML("beforeend", `<div class="msg ok" role="status"><b lang="en">${pick(PRAISE)}</b> Звезда твоя!</div><button class="btn honey" type="button" id="next">${last ? "Итог →" : "Новый заказ →"}</button>`);
+    const last = at === orders.length, a = $("#act"); $(".tip", a).remove(); a.insertAdjacentHTML("beforeend", `<div class="msg ok" role="status"><b lang="en">${pick(PRAISE)}</b> Звезда твоя!</div><button class="btn honey" type="button" id="next">${last ? "Итог →" : "Новая покупка →"}</button>`);
     $("#next").onclick = () => { Sound.play("tap"); last ? finish() : order(); }; $("#next").focus({ preventScroll: true }); $("#next").scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, t + step * .9);
 }

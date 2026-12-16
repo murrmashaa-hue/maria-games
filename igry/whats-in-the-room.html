@@ -44,7 +44,7 @@
 </section>
 <section id="final" class="final" hidden></section>
 </main>
-<script src="common.js?v=4"></script>
+<script src="common.js?v=5"></script>
 <script src="room.js?v=5"></script>
 <script>
 const scene = $("#scene"), NUM = ["", "one", "two", "three", "four"];
@@ -52,13 +52,13 @@ const cheer = t => () => scene.querySelectorAll(`.pc[data-t="${t}"]`).forEach(p 
 const draw = (r, no) => () => { scene.innerHTML = roomSvg(r.items.filter(i => i[0] !== no)); };
 const word = s => ["bed", "sofa", "lamp", "chair", "table", "desk"].find(w => s.split(" ").slice(2, 5).some(x => x.startsWith(w)));
 
-const isAre = (r, a) => { const s = pick(r[a]); return { how: "Посмотри на картинку. Вставь слово.", q: s, opts: ["is", "are"], keep: true, cols: "two", ans: a, full: s.replace("___", a), show: draw(r), done: cheer(word(s)) }; };
+const isAre = (r, a) => { const s = pick(r[a]); return { how: "Посмотри на картинку. Вставь слово.", hint: "Посчитай: предмет один или их несколько?", q: s, opts: ["is", "are"], keep: true, cols: "two", ans: a, full: s.replace("___", a), show: draw(r), done: cheer(word(s)) }; };
 const where = r => {
   const [q, ans, no, , t] = pick(r.where), n = r.items.filter(i => i[0] === t).length;
   const say = place => (n === 1 ? `There is a ${t} ` : `There are ${NUM[n]} ${t}s `) + place + ".";
-  return { how: "Найди предмет на картинке. Выбери ответ.", q, opts: [ans, ...no].map(say), ans: say(ans), full: "", show: draw(r), done: cheer(t), t };
+  return { how: "Найди предмет на картинке. Выбери ответ.", hint: "Посмотри, где он стоит.", q, opts: [ans, ...no].map(say), ans: say(ans), full: "", show: draw(r), done: cheer(t), t };
 };
-const count = r => { const [w, n] = Math.random() < .65 ? r.count[0] : pick(r.count); return { how: "Посчитай на картинке.", q: `How many ${w} are there?`, opts: ["1", "2", "3"], keep: true, cols: "three", ans: String(n), full: n === 1 ? `There is one ${w.slice(0, -1)}.` : `There are ${NUM[n]} ${w}.`, show: draw(r), done: cheer(w.slice(0, -1)) }; };
+const count = r => { const [w, n] = Math.random() < .65 ? r.count[0] : pick(r.count); return { how: "Посчитай на картинке.", hint: "Посчитай ещё раз по одному.", q: `How many ${w} are there?`, opts: ["1", "2", "3"], keep: true, cols: "three", ans: String(n), full: n === 1 ? `There is one ${w.slice(0, -1)}.` : `There are ${NUM[n]} ${w}.`, show: draw(r), done: cheer(w.slice(0, -1)) }; };
 const prep = (r, skip) => { const [q, ans, t] = pick(r.prep.filter(p => p[2] !== skip)); return { how: "Посмотри на картинку. Вставь слово.", q, opts: ["in", "on", "under", "next to"], keep: true, cols: "two", ans, full: q.replace("___", ans), show: draw(r), done: cheer(t) }; };
 
 /* поставить предмет: перетащить или нажать на кружок */
@@ -148,6 +148,7 @@ function mode(m) { $("#mAsk").setAttribute("aria-pressed", m === "ask"); $("#mBu
 const inRoom = [];   // слова на итоге: только то, что стоит в этой комнате
 const build = () => new Quiz({ words: inRoom, pic: () => built(), other: ["8 вопросов", () => mode("ask")], make: buildTasks });
 const ask = () => new Quiz({
+  retry: true,
   words: WORDS, other: ["Собери комнату", () => mode("build")], pic: '<img src="img/card-room.webp" alt="Комната с мебелью">',
   make() {
     const a = pick(ROOMS.slice(0, 2)), b = pick(ROOMS.filter(r => r !== a)), n = shuffle(["is", "are"]), w = where(b);

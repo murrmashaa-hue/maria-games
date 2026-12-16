@@ -59,6 +59,7 @@
 @keyframes stick{0%{transform:scale(2.2);opacity:0}}
 .all{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px}.all span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:7px 15px;font-weight:700;font-size:17px;max-width:100%;overflow-wrap:anywhere}.all b{color:var(--ok);font-weight:800}
 @media(max-width:860px){.start{padding:18px 16px 20px;gap:13px;border-radius:20px}.hero{height:min(27svh,210px)}.frame{border-radius:15px}.line{padding:11px 13px;margin:7px 0 12px;font-size:23px;border-radius:16px}.verb{min-height:60px;font-size:24px}.faces{gap:8px}.face{border-radius:15px}.stick{right:-6px;top:-18px}.all span{font-size:15px;padding:5px 12px}.final{overflow:hidden}}
+.pr{font-style:normal;border-radius:10px;padding:0 6px;margin-left:-6px;transition:background .2s}.hint .pr{background:#FCE3A6}
 </style>
 </head>
 <body>
@@ -72,7 +73,7 @@
 </section>
 <section id="final" class="final" hidden></section>
 </main>
-<script src="common.js?v=4"></script>
+<script src="common.js?v=5"></script>
 <script>
 /* at: [середина X %, ширина %, низ %, слой]; be — местоимение для одного человека */
 const FAM = {
@@ -142,15 +143,15 @@ function play() {
   const say = t => { clearTimeout(sayT); const o = photo.querySelector(".say"); if (o) o.remove(); const s = el("div", "say", `<img src="img/family/face_${hero}.webp" alt="">${t}`); s.lang = "en"; s.setAttribute("role", "status"); photo.append(s); sayT = setTimeout(() => s.remove(), 2200); };
 
   function verb() {
-    const t = tasks[i]; bars(i); box.innerHTML = fb.innerHTML = ""; line.classList.remove("bad"); $("#how").textContent = "Вставь слово в предложение.";
-    line.innerHTML = `${t.a} <span class="gap" aria-label="пропуск">&nbsp;</span> ${esc(t.b)}`;
+    const t = tasks[i]; bars(i); box.innerHTML = fb.innerHTML = ""; line.classList.remove("bad", "hint"); $("#how").textContent = "Вставь слово в предложение.";
+    line.innerHTML = `<i class="pr">${t.a}</i> <span class="gap" aria-label="пропуск">&nbsp;</span> ${esc(t.b)}`;
     const w = el("div", "verbs"); let over = false;
     VERBS.forEach(v => {
       const b = el("button", "verb drag", v); b.type = "button";
       dragify(b, line, () => {
         if (over || b.disabled) return;
-        if (v !== t.v) { shake(b); shake(line); b.classList.add("off"); b.disabled = true; return notYet(); }
-        over = true; Sound.play("ok"); const g = $(".gap", line); g.textContent = v; g.classList.add("ok"); g.removeAttribute("aria-label"); setTimeout(who, 650);
+        if (v !== t.v) { shake(b); shake(line); b.classList.add("off"); b.disabled = true; line.classList.add("hint"); $("#how").textContent = "Посмотри на первое слово. Какое слово с ним дружит?"; return notYet(); }
+        over = true; line.classList.remove("hint"); Sound.play("ok"); const g = $(".gap", line); g.textContent = v; g.classList.add("ok"); g.removeAttribute("aria-label"); setTimeout(who, 650);
       });
       w.append(b);
     });
