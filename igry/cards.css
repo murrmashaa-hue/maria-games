@@ -40,3 +40,5 @@
 .mmc.back{border:4px solid #7FAE7D;background:#fff;animation:pop .35s}.mmw{position:absolute;left:50%;bottom:12px;translate:-50% 0;background:#fff;border-radius:99px;padding:2px 14px;font-weight:800;font-size:19px;box-shadow:0 2px 8px rgba(45,49,66,.2)}
 .mmask{min-height:140px;margin-top:16px;text-align:center}.mmask .q{margin:0 0 12px}.mmo{grid-template-columns:repeat(4,1fr)}.mmo .opt{text-align:center}
 @media(max-width:860px){.mm{gap:8px}.mmc{padding:4px;border-radius:15px}.mmc .art{height:clamp(62px,12svh,120px)}.mmask{margin-top:12px;min-height:170px}.mmask .q{margin-bottom:9px}.mmo{grid-template-columns:1fr 1fr}.nextbar{margin-top:12px}.mmw{font-size:15px;bottom:6px;padding:1px 10px}}
+/* портреты: мягкие края вместо ровного среза */
+.art.face img{width:auto;max-width:100%;aspect-ratio:1;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent)}
