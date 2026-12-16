@@ -20,16 +20,16 @@
 .roof{position:absolute;left:1.5cqw;width:70cqw;top:1.5cqh;height:17cqh;background:repeating-linear-gradient(#C9705A 0 2.6cqh,#BC6450 2.6cqh 3cqh);clip-path:polygon(16% 0,84% 0,100% 100%,0 100%)}
 .walls{position:absolute;left:4cqw;width:65cqw;top:18cqh;height:79cqh;background:#F7EBD3;border-radius:0 0 1.4cqw 1.4cqw;box-shadow:0 1.4cqh 3cqh #2d314233}
 .rm{position:absolute;overflow:hidden;padding:0;background-size:cover;background-position:50% 60%;cursor:default;border-radius:1.2cqw;box-shadow:inset 0 0 0 .35cqw #fff9}
-.rm.bedroom{left:5.2cqw;top:20cqh;width:31cqw;height:36.5cqh;background-position:42% 70%}.rm.bathroom{left:37.2cqw;top:20cqh;width:30.6cqw;height:36.5cqh}
-.rm.living{left:5.2cqw;top:58.5cqh;width:31cqw;height:36.5cqh}.rm.kitchen{left:37.2cqw;top:58.5cqh;width:30.6cqw;height:36.5cqh}
-.rm.garden{left:71cqw;top:30cqh;width:27.5cqw;height:65cqh;background-position:12% 50%}
+.rm.bedroom{left:5.2cqw;top:20cqh;width:31cqw;height:36.5cqh;background-position:28% 60%}.rm.bathroom{background-position:22% 60%;left:37.2cqw;top:20cqh;width:30.6cqw;height:36.5cqh}
+.rm.living{background-position:12% 60%;left:5.2cqw;top:58.5cqh;width:31cqw;height:36.5cqh}.rm.kitchen{background-position:88% 60%;left:37.2cqw;top:58.5cqh;width:30.6cqw;height:36.5cqh}
+.rm.garden{left:71cqw;top:30cqh;width:27.5cqw;height:65cqh;background-position:20% 50%}
 .rm.free{cursor:pointer;animation:glow 1.5s ease-in-out infinite}.rm.free:hover,.rm.over{box-shadow:inset 0 0 0 .8cqw #E8B04A}.rm.bad{animation:shake .4s;box-shadow:inset 0 0 0 .8cqw #E3A765}.rm.yes{box-shadow:inset 0 0 0 .8cqw #8DB58A}
 @keyframes glow{50%{box-shadow:inset 0 0 0 .8cqw #F3CF80}}
 .man{position:absolute;bottom:-4%;left:50%;height:calc(var(--h)*90%);translate:-50% 0;pointer-events:none;filter:drop-shadow(0 .5cqh .8cqh #2d314266)}
-.rm.garden .man{height:calc(var(--h)*62%);bottom:2%}.rm.kitchen .man{left:76%}.rm.bedroom .man,.rm.bathroom .man{left:60%}
+.rm.garden .man{height:calc(var(--h)*62%);bottom:2%}.rm.kitchen .man{left:34%}.rm.bedroom .man{left:74%}.rm.bathroom .man{left:71%}.rm.living .man{left:78%}.rm.garden .man{left:60%}
 .in1 .man{animation:drop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes drop{0%{transform:translateY(-30%);opacity:0}}
 .zoom{position:absolute;inset:0;background-size:cover;background-position:50% 60%;animation:zin .45s ease-out}@keyframes zin{0%{transform:scale(.45);border-radius:10%;opacity:.3}}
-.zoom.garden{background-position:30% 60%}.zoom .man{height:calc(var(--h)*88cqh);bottom:-3cqh;animation:drop .6s .2s cubic-bezier(.3,1.5,.5,1) backwards}.zoom.kitchen .man{left:78%}.zoom.bathroom .man{left:57%}.zoom.bedroom .man{left:68%}.zoom.living .man{left:44%}.zoom.garden .man{left:40%}
+.zoom .man{height:calc(var(--h)*88cqh);bottom:-3cqh;animation:drop .6s .2s cubic-bezier(.3,1.5,.5,1) backwards}.zoom.kitchen .man{left:43%}.zoom.bathroom .man{left:57%}.zoom.bedroom .man{left:74%}.zoom.living .man{left:60%}.zoom.garden .man{left:62%}
 .zoom.joy .man{animation:hop .7s ease}@keyframes hop{35%{transform:translateY(-7%)}65%{transform:scale(1.04,.96)}}
 .who{display:flex;align-items:center;gap:14px;background:var(--sky2);border:2.5px solid #C9DDEA;border-radius:20px;padding:8px 20px 8px 10px;cursor:grab;touch-action:none;font-weight:800;font-size:21px;user-select:none;-webkit-user-select:none}.who img{width:96px;height:96px;object-fit:cover;object-position:50% 12%;border-radius:50%;background:linear-gradient(160deg,#DCE9F2,#F6E7C4);border:4px solid #fff;pointer-events:none}.who.gone{visibility:hidden}.who.nudge{animation:shake .35s}
 .sent{font-weight:800;font-size:clamp(21px,2.2vw,26px);margin:-6px 0 14px}.sent .gap{min-width:52px}.sent .gap.wide{min-width:120px}
@@ -56,13 +56,13 @@ PRAISE.splice(PRAISE.indexOf("Yes!"), 1); // в игре есть ответы Y
 const scene = $("#scene"), ROOMS = { kitchen: "kitchen", living: "living room", bedroom: "bedroom", bathroom: "bathroom", garden: "garden" }, KEYS = Object.keys(ROOMS);
 /* he — местоимение, h — рост на картинке */
 const PEOPLE = { mummy: { he: "She", h: .96 }, daddy: { he: "He", h: 1 }, sister: { he: "She", h: .8 }, brother: { he: "He", h: .8 }, grandma: { he: "She", h: .95 }, grandpa: { he: "He", h: .97 } };
-const my = p => /sister|brother/.test(p) ? `my ${p}` : p, bg = r => `background-image:url(img/rooms/${r}.webp)`, cap = s => s[0].toUpperCase() + s.slice(1);
+const my = p => /sister|brother/.test(p) ? `my ${p}` : p, bg = r => `background-image:url(img/rooms/${r}.webp?v=2)`, cap = s => s[0].toUpperCase() + s.slice(1);
 const say = (p, r) => `${PEOPLE[p].he} is in the ${ROOMS[r]}.`;
 const man = p => `<img class="man" style="--h:${PEOPLE[p].h}" src="img/family/${p}.webp" alt="">`;
 let at = {};                                   // кто в какой комнате
 const house = fresh => `<div class="house"><div class="roof"></div><div class="walls"></div>${KEYS.map((r, i) => { const p = Object.keys(at).find(k => at[k] === r); return `<button type="button" class="rm ${r}${p && p === fresh ? " in1 yes" : ""}" data-r="${r}" aria-label="Комната ${i + 1}" style="${bg(r)}" disabled>${p ? man(p) : ""}</button>`; }).join("")}</div>`;
 const rooms = () => [...scene.querySelectorAll(".rm")], free = () => rooms().filter(b => !Object.values(at).includes(b.dataset.r));
-[...KEYS.map(r => `rooms/${r}`), ...Object.keys(PEOPLE).map(p => `family/${p}`)].forEach(f => { new Image().src = `img/${f}.webp`; });
+[...KEYS.map(r => `rooms/${r}.webp?v=2`), ...Object.keys(PEOPLE).map(p => `family/${p}.webp`)].forEach(f => { new Image().src = `img/${f}`; });
 
 /* карточка героя: перетащить в комнату или просто нажать на комнату */
 function card(p, put) {

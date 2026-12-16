@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>This or That? — бесплатная игра по английскому: this, that, these, those</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: помоги дракончику собрать игрушки и выбери This is, That is, These are или Those are.">
+<link rel="canonical" href="https://mariagames.ru/igry/this-or-that.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="This or That? — бесплатная игра по английскому: this, that, these, those"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: помоги дракончику собрать игрушки и выбери This is, That is, These are или Those are."><meta property="og:url" content="https://mariagames.ru/igry/this-or-that.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-this.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.scene{aspect-ratio:3/2;container-type:size;background:url(img/toys/room.webp) 50% 100%/cover}
+.dr{position:absolute;left:1.5cqw;bottom:3cqh;height:50cqh;z-index:6;pointer-events:none;filter:drop-shadow(0 1.2cqh 1.4cqh #2d314244);transform-origin:50% 100%;animation:br 3s ease-in-out infinite}.dr.joy{animation:hop .7s ease}
+@keyframes br{50%{transform:scale(1.015,.985)}}@keyframes hop{35%{transform:translateY(-9%)}65%{transform:scale(1.05,.95)}}
+.box{position:absolute;right:1.5cqw;bottom:27cqh;height:19cqh;z-index:1;filter:drop-shadow(0 .8cqh .8cqh #5b3a1a55)}.box.in{animation:bump .4s .55s}@keyframes bump{50%{transform:scale(1.12,.9)}}
+.grp{position:absolute;translate:-50% 0;padding:0;display:flex;align-items:flex-end;justify-content:center;border-radius:3cqh;z-index:3;cursor:default;transition:transform .6s cubic-bezier(.5,0,.6,1),opacity .3s .5s}.grp img{display:block;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 .6cqh .7cqh #3b2a1655)}
+.near{bottom:5cqh}.near img{height:calc(var(--h)*31cqh);max-width:21cqw}.far{bottom:43.6cqh}.far img{height:calc(var(--h)*14.5cqh);max-width:9cqw}
+.many img+img{margin-left:-2.4cqw}.many.far img+img{margin-left:-.4cqw}.many img:nth-child(2){translate:0 1.6cqh;z-index:1;position:relative}.many.far img:nth-child(2){translate:none}
+button.grp:not(:disabled){cursor:pointer}@media(hover:hover){button.grp:not(:disabled):hover{transform:scale(1.07)}}
+.hot::before{content:"";position:absolute;inset:-2.2cqh -1.4cqw;border-radius:4cqh;border:.7cqh dashed #E8B04A;background:#FCE3A655;animation:hot 1.2s ease-in-out infinite;z-index:-1}@keyframes hot{50%{transform:scale(1.05);background:#FCE3A699}}
+button.grp::after{content:"";position:absolute;inset:-14px -5px}.grp.bad{animation:shake .4s}.grp.pack{transform:translate(var(--dx),var(--dy)) scale(.25);opacity:0}
+.opts .opt{min-height:52px}
+.all .grp{background:#fffdf6a8;padding:1.2cqh 1cqw;border-radius:3cqh}.all .near{bottom:3.5cqh}.all .near img{height:calc(var(--h)*22cqh)}.all .far{bottom:42.6cqh;padding:1cqh .8cqw}.all .far img{height:calc(var(--h)*12cqh)}
+.final .pic .zoo{display:flex;gap:10px;justify-content:center;align-items:flex-end;height:100%}.final .pic .zoo img{flex:0 1 auto;min-width:0;height:60%;object-fit:contain;object-position:50% 100%;margin:0}.final .pic .zoo img:nth-child(3){height:100%}
+@media(max-width:860px){.final .pic{height:20svh!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">This or That?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Детская: игрушки рядом с дракончиком и далеко на скамье"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+
+<script>
+/* собрать фразу; среди слов есть лишние */
+function sentence(quiz, words, extra, done) {
+  const slots = el("div", "slots"), tiles = el("div", "tiles");
+  shuffle([...words, ...extra]).forEach(w => { const b = el("button", "tile", w); b.type = "button"; b.onclick = () => {
+    if (quiz.over || slots.classList.contains("no")) return; Sound.play("tap"); (b.parentNode === tiles ? slots : tiles).append(b);
+    if (slots.children.length < words.length) return; const now = [...slots.children].map(x => x.textContent);
+    if (now.join() === words.join()) { slots.classList.add("ok"); slots.querySelectorAll("button").forEach(x => { x.disabled = true; }); tiles.innerHTML = ""; done && done(); quiz.right(); }
+    else { slots.classList.add("no"); quiz.wrong(); setTimeout(() => { slots.classList.remove("no"); const k = now.findIndex((x, i) => x !== words[i]); [...slots.children].slice(k).forEach(x => tiles.append(x)); }, 900); }
+  }; tiles.append(b); });
+  $("#answers").append(slots, tiles);
+}
+
+const scene = $("#scene"), src = t => `img/toys/${t}.webp`, dragon = p => `img/ask/d_${p}.webp`;
+/* h — рост игрушки относительно других, n — сколько помещается в ряд */
+const TOYS = { ball: { h: .82 }, train: { h: .8 }, doll: { h: 1 }, teddy: { h: 1, name: "teddy bear" }, soldier: { h: 1.08, name: "toy soldier" }, book: { h: .7 }, radio: { h: .9 } }, ALL = Object.keys(TOYS);
+const one = t => TOYS[t].name || t, art = w => /^[aeiou]/.test(w) ? "an" : "a";
+const WORD = { near1: "This", far1: "That", near3: "These", far3: "Those" };
+const say = (t, k) => k.endsWith("1") ? `${WORD[k]} is ${art(one(t))} ${one(t)}.` : `${WORD[k]} are ${one(t)}s.`;
+const X = { near1: 52, near3: 56, far1: 66, far3: 66 };
+/* g: [игрушка, где и сколько, x?] */
+const group = ([t, k, x]) => `<button type="button" disabled class="grp ${k.slice(0, -1)}${k.endsWith("3") ? " many" : ""}" data-k="${k}" data-t="${t}" style="left:${x || X[k]}%;--h:${TOYS[t].h}" aria-label="${k.startsWith("near") ? "Рядом" : "Далеко"}">${`<img src="${src(t)}" alt="">`.repeat(+k.slice(-1))}</button>`;
+const stage = gs => { scene.classList.toggle("all", gs.length > 2); scene.innerHTML = `<img class="dr" src="${dragon("point")}" alt="Дракончик"><img class="box" src="${src("box")}" alt="Коробка">` + gs.map(group).join(""); };
+const at = (t, k) => scene.querySelector(`.grp[data-k="${k}"][data-t="${t}"]`);
+const pack = g => { /* игрушка улетает в коробку */
+  const a = g.getBoundingClientRect(), b = $(".box", scene).getBoundingClientRect(), d = $(".dr", scene); g.classList.remove("hot");
+  g.style.setProperty("--dx", b.left + b.width / 2 - a.left - a.width / 2 + "px"); g.style.setProperty("--dy", b.top + b.height / 3 - a.top - a.height / 2 + "px");
+  g.classList.add("pack"); $(".box", scene).classList.add("in"); d.src = dragon("joy"); d.classList.add("joy"); scene.querySelectorAll(".grp").forEach(x => { x.disabled = true; });
+};
+const HINT = { near1: "This — один предмет рядом.", far1: "That — один предмет далеко.", near3: "These — несколько предметов рядом.", far3: "Those — несколько предметов далеко." };
+/* прочитать и найти игрушку */
+const find = (t, k, gs) => ({
+  how: "Прочитай и нажми на нужную игрушку.", hint: HINT[k], q: say(t, k), full: "", show: () => stage(gs),
+  custom(quiz) { scene.querySelectorAll(".grp").forEach(g => { g.disabled = false; g.onclick = () => {
+    if (quiz.over) return; if (g.dataset.k !== k || g.dataset.t !== t) { g.classList.remove("bad"); void g.offsetWidth; g.classList.add("bad"); return quiz.wrong(); } pack(g); quiz.right(); }; }); }
+});
+/* игрушка подсвечена: вставить слово */
+const gap = (t, k, opts, gs) => ({ how: "Посмотри на игрушку в рамке и вставь слово.", hint: "Она рядом с дракончиком или далеко? Одна или несколько?", q: say(t, k).replace(WORD[k], "___"), opts, keep: true, cols: "two", ans: WORD[k], full: "", show() { stage(gs); at(t, k).classList.add("hot"); }, done: () => pack(at(t, k)) });
+/* выбрать предложение целиком */
+const choose = (t, k, gs) => ({ how: "Посмотри на игрушку в рамке и выбери предложение.", hint: "Она рядом с дракончиком или далеко? Одна или несколько?", q: "Read and choose.", opts: Object.keys(WORD).map(x => say(t, x)), ans: say(t, k), full: "", show() { stage(gs); at(t, k).classList.add("hot"); }, done: () => pack(at(t, k)) });
+/* собрать самому */
+const tell = (t, k, gs) => { const w = say(t, k).slice(0, -1).split(" "), i = k.endsWith("1") ? 3 : 2, words = [...w.slice(0, i), w.slice(i).join(" ")]; return {
+  how: "Расскажи об игрушке в рамке: собери предложение. Одно слово лишнее.", hint: HINT[k], q: "What can you say?", full: say(t, k), show() { stage(gs); at(t, k).classList.add("hot"); },
+  custom(quiz) { sentence(quiz, words, [WORD[(k.startsWith("near") ? "far" : "near") + k.slice(-1)]], () => pack(at(t, k))); } }; };
+[...ALL, "box"].forEach(t => { new Image().src = src(t); }); ["point", "joy"].forEach(p => { new Image().src = dragon(p); });
+new Quiz({
+  words: ["This is a ball.", "That is a ball.", "These are balls.", "Those are balls."], pic: () => `<div class="zoo">${["ball", "teddy"].map(t => `<img src="${src(t)}" alt="">`).join("")}<img src="${dragon("joy")}" alt="">${["doll", "train"].map(t => `<img src="${src(t)}" alt="">`).join("")}</div>`,
+  make() {
+    let bag = []; const toy = (...no) => { if (!bag.length) bag = shuffle(ALL); const i = Math.max(0, bag.findIndex(t => !no.includes(t))); return bag.splice(i, 1)[0]; };
+    const pair = n => shuffle(["near" + n, "far" + n]), all = t => [[t, "near1", 35], [t, "near3", 70], [t, "far1", 53], [t, "far3", 71]];
+    const both = (n, f) => pair(n).map(k => f(toy(), k));
+    const two = (t, k) => { const u = pick(ALL.filter(x => x !== t)), o = (k.startsWith("near") ? "far" : "near") + k.slice(-1); return [[t, k], [u, o]]; };
+    const same = (t, n) => [[t, "near" + n], [t, "far" + n]], mixed = shuffle(Object.keys(WORD)), m2 = shuffle(Object.keys(WORD)), m3 = shuffle(["near1", "far3"].concat(pick(["far1", "near3"])));
+    return [
+      /* один предмет: близко или далеко */ ...both(1, (t, k) => find(t, k, same(t, 1))), ...both(1, (t, k) => gap(t, k, ["This", "That"], two(t, k))),
+      /* несколько предметов */ ...both(3, (t, k) => find(t, k, same(t, 3))), ...both(3, (t, k) => gap(t, k, ["These", "Those"], two(t, k))),
+      /* всё вместе */ ...m2.slice(0, 2).map(k => { const t = toy(); return find(t, k, all(t)); }), ...mixed.slice(0, 3).map(k => { const t = toy(); return choose(t, k, two(t, k)); }), ...m3.map(k => { const t = toy(); return tell(t, k, two(t, k)); })
+    ];
+  }
+});
+</script>
+</body>
+</html>
