@@ -25,3 +25,4 @@
 .an.family .art{width:min(58%,360px);border-radius:50%;border:8px solid #fff;background:linear-gradient(160deg,#DCE9F2,#F6E7C4);box-shadow:0 12px 30px #2d314226;overflow:hidden}
 .an.family .art img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:none;mask-image:none}
 @media(max-width:860px){.an.family .art{width:auto;height:90%;border-width:6px}}
+.an:not(.family) .art{background:none;border-radius:0;overflow:visible}
