@@ -442,3 +442,14 @@ footer a:hover{color:var(--ink)}
 @media (max-width:560px){.plHero .lead{font-size:18px}.plForm{padding:26px 20px 22px}.plGrid{gap:20px 14px}.plGrid b{font-size:16px}.plGrid span{font-size:13.5px}section{padding:60px 0}}
 @media (max-width:560px){.plForm .pet{width:104px;top:-66px;right:8px}.plForm h2{font-size:23px;padding-right:84px}}
 @media (min-width:821px) and (max-width:900px){.nav a[href$="#articles"]{display:none}}
+
+/* ===== задания по модулям учебника ===== */
+.spLinks{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:16px;color:var(--soft)}
+.spLinks a{color:var(--ink);font-weight:700;text-underline-offset:4px;padding:9px 0}
+.gm .spLinks{margin:0 0 22px}
+.sp{padding:26px 0 70px}.sp h1{font-size:clamp(31px,4.6vw,50px);font-weight:800;margin-bottom:16px;max-width:880px}
+.spNav{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 8px}
+.spNav a{background:var(--sky2);border-radius:999px;padding:11px 16px;font-size:15px;font-weight:700;text-decoration:none}.spNav a:hover{background:var(--sky)}
+.spMod{padding:44px 0 0}.spMod h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}.spMod p{max-width:820px;margin-bottom:10px;color:var(--soft)}.spMod p b{color:var(--ink)}.spMod p a{color:var(--ink);font-weight:700;text-underline-offset:4px}
+.spMod .plGrid{margin:20px 0 14px}.spMod .plGrid img{border:1px solid var(--line)}
+.spNone{background:var(--honey2);border-radius:var(--rs);padding:14px 18px}.spPlan{display:inline-block;padding:9px 0}.spMod .fine{font-size:14px}

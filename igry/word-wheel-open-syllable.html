@@ -32,7 +32,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 @media(max-width:860px){.app{padding:8px 14px 18px}.tabs{margin:4px 0 10px;gap:6px}.tab{border-radius:13px}.play{grid-template-columns:minmax(0,1fr);gap:12px}.wheel{width:min(91vw,calc(100svh - 425px))}.card{padding:15px;min-height:0;border-radius:24px}.how{font-size:15px;text-align:center}.word{min-height:112px;font-size:56px}.set{font-size:clamp(25px,7.6vw,40px);gap:6px 14px}.set u{min-width:70px;height:78px;font-size:46px;border-radius:20px;padding:0 8px}.set p{gap:0 16px}.btn{min-height:56px;font-size:17px}.msg{font-size:18px;min-height:25px;margin-bottom:5px}.cnt{margin-top:10px}}
 @media(min-width:601px) and (max-width:860px){.wheel{width:min(80vw,calc(100svh - 520px))}.word{min-height:165px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
-</style></head><body><main class="app">
+</style><!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Колесо слов: открытый слог","description":"Бесплатная игра для чтения по-английски: крути колесо и читай слова с открытым слогом и немой e — cake, kite, home, cube. 64 слова.","url":"https://mariagames.ru/igry/word-wheel-open-syllable.html","image":"https://mariagames.ru/igry/img/card-wheel-open.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","teaches":["Чтение","Открытый слог"],"timeRequired":"PT15M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Колесо слов: открытый слог"}]}]}</script><!--/TLD-->
+</head><body><main class="app">
 <header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1>Колесо слов: открытый слог</h1><button class="snd" id="snd" type="button" aria-label="Звук колеса" aria-pressed="true">🔊</button></header>
 <div class="tabs" id="tabs" lang="ru" role="group" aria-label="Гласные"></div>
 <div class="play"><div class="wheel" id="wheel"><svg viewBox="-260 -260 520 520" aria-hidden="true"><circle r="256" fill="#fff"/><g id="rot"></g><circle r="249" fill="none" stroke="#fff" stroke-width="5"/></svg><button class="hub" id="hub" type="button" lang="en" aria-label="Крутить колесо">Spin!</button><svg class="ptr" viewBox="0 0 60 50" aria-hidden="true"><path d="M4 25 56 3v44z" fill="#D2452F" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></div>
@@ -40,7 +42,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 <div class="row"><button class="btn go" id="go" type="button">Крутить колесо</button><button class="btn ok" id="ok" type="button">Прочитано ✓</button><button class="btn more" id="more" type="button">Повторю ещё раз</button></div>
 <div class="cnt"><span id="num"></span><div class="line"><i id="bar"></i></div></div></section></div>
 <section class="done" id="done" hidden><p>Уже прочитали</p><div class="chips" id="chips" lang="en"></div></section>
-</main><script>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает эта игра</h2>
+<p>Крути колесо и читай вслух все слова, которые выпали. Занимает 5–15 минут. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Примеры слов:</b> <span lang="en">cake, he, kite, home, cube</span>.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="word-wheel-closed-syllable.html">Колесо слов: закрытый слог</a> — чтение</li><li><a href="word-wheel-letter-teams.html">Колесо слов: буквосочетания</a> — чтение</li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script>
 const MODE = "open", WORDS = {"a": [["cake", "lake", "take", "snake", "sake"], ["cane", "plane", "lane", "mane", "sane", "bane"], ["tape", "cape", "plate", "late"], ["whale", "face", "page"]], "e": [["he", "me", "we", "she", "be"], ["Pete", "Steve", "Eve", "these", "theme"]], "i": [["bike", "like", "kite", "white", "write"], ["pine", "fine", "nine", "time", "five"], ["ice", "mice", "rice", "hi", "knife"]], "o": [["bone", "stone", "phone", "home", "rope"], ["hope", "nose", "rose", "note", "go", "no"]], "u": [["cube", "tube", "tune", "dune", "use"], ["cute", "mute", "mule", "fuse", "huge"]]};
 const $ = id => document.getElementById(id), shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const KEYS = Object.keys(WORDS), COL = ["#FFC9B8", "#BFE0F2", "#FBE09A", "#CBE6BE", "#E3CFF0", "#FFD3A6"], PRAISE = ["Great!", "Super!", "Well done!", "Cool!", "Good job!"], MAX = 12; // на колесе не больше 12 наборов, остальные приходят на место прочитанных
