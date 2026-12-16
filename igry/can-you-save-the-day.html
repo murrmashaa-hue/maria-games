@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can You Save the Day? — бесплатная игра на can и can’t</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: команда зверят преодолевает препятствия. Can, can’t и глаголы run, jump, swim, fly, sing, dance.">
+<link rel="canonical" href="https://mariagames.ru/igry/can-you-save-the-day.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Can You Save the Day? — бесплатная игра на can и can’t"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: команда зверят преодолевает препятствия. Can, can’t и глаголы run, jump, swim, fly, sing, dance."><meta property="og:url" content="https://mariagames.ru/igry/can-you-save-the-day.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-rescue.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+/* карта пути */
+.map{display:flex;align-items:center;margin:2px 0 14px;padding:0 4px}
+.map .st{position:relative;flex:none;width:46px;height:46px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;color:#A9ADB8;font-weight:800;font-size:19px;transition:background .4s,border-color .4s}
+.map .st svg{width:27px;height:27px}.map .ln{flex:1;height:8px;background:var(--line);position:relative;overflow:hidden}.map .ln::after{content:"";position:absolute;inset:0;background:#8DB58A;transform:scaleX(0);transform-origin:0 50%;transition:transform .7s}
+.map .past{background:var(--okbg);border-color:#8DB58A;color:var(--ok)}.map .now{border-color:var(--honey);background:var(--honey2);color:var(--honeyInk);box-shadow:0 0 0 5px #E8B04A33}.map .ln.past::after{transform:none}
+
+.scene{aspect-ratio:1200/760;container-type:size;background:#DDF1FA}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}.scene>.front{z-index:6;pointer-events:none}
+.act{position:absolute;width:20cqw;translate:-50% 0;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none}
+.act.ready{cursor:grab;z-index:8}.act.ready .in{animation:hop .8s ease-in-out infinite}.act.held .in{animation:none;scale:1.1;filter:drop-shadow(0 10px 10px #2d314244)}
+.beast{display:block;width:100%;height:auto;overflow:visible}.beast .wide{display:none}.open .beast .wide{display:block}.open .beast .shut{display:none}
+.in{transform-origin:50% 100%}.beast g{transform-box:fill-box}
+.eye{transform-origin:50% 50%;animation:blink 4.2s infinite}@keyframes blink{0%,95%,100%{transform:none}97%{transform:scaleY(.12)}}
+.swimmer{transform:scale(.8);transform-origin:50% 60%}.free .bowl{display:none}.free .swimmer{transform:none}
+.walk .in{animation:wob .34s ease-in-out infinite}.walk .ll{animation:st1 .34s infinite}.walk .rl{animation:st1 .34s .17s infinite}.walk .la{transform-origin:70% 5%;animation:sw .34s infinite alternate}.walk .ra{transform-origin:30% 5%;animation:sw .34s infinite alternate-reverse}
+.fast .in,.fast .ll,.fast .rl,.fast .la,.fast .ra{animation-duration:.2s}
+.flap .la{transform-origin:85% 10%;animation:fl .2s infinite alternate}.flap .ra{transform-origin:15% 10%;animation:fr .2s infinite alternate}
+.joy .in{animation:joy .5s ease 3}.sway .in{animation:sway .5s ease-in-out infinite alternate}.dance .in{animation:dan 1s ease-in-out infinite}.dance .la{transform-origin:80% 10%;animation:fl .25s infinite alternate}.dance .ra{transform-origin:20% 10%;animation:fr .25s .12s infinite alternate}
+.dizzy .in{animation:diz .5s linear infinite}.shiver .in{animation:shv .12s linear infinite}.noo .in{animation:shake .4s}
+.tail{transform-origin:10% 80%;animation:tl .5s ease-in-out infinite alternate}@keyframes tl{to{transform:rotate(10deg)}}
+@keyframes hop{50%{transform:translateY(-7%)}}@keyframes wob{25%{transform:translateY(-4%) rotate(-3deg)}75%{transform:translateY(-4%) rotate(3deg)}}@keyframes st1{50%{transform:translateY(-9px)}}@keyframes sw{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@keyframes fl{from{transform:rotate(20deg)}to{transform:rotate(95deg)}}@keyframes fr{from{transform:rotate(-20deg)}to{transform:rotate(-95deg)}}@keyframes joy{35%{transform:translateY(-16%) scale(1.03,1.05)}70%{transform:scale(1.07,.92)}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}@keyframes dan{0%,100%{transform:translateX(-14%) rotate(-9deg)}25%{transform:translateY(-13%) scaleX(1)}50%{transform:translateX(14%) rotate(9deg)}75%{transform:translateY(-13%) scaleX(-1)}}
+@keyframes diz{25%{transform:rotate(-13deg)}75%{transform:rotate(13deg)}}@keyframes shv{50%{transform:translateX(3%)}}
+.goal{position:absolute;z-index:7;width:17cqw;aspect-ratio:1;translate:-50% 0;border-radius:50%;border:4px dashed var(--honey);background:#FFF8E6A6;animation:gl 1s ease-in-out infinite;pointer-events:none}.goal.over{background:#FFE9B0;border-style:solid}@keyframes gl{50%{transform:scale(1.09)}}
+.sign{position:absolute;z-index:3;width:13cqw;aspect-ratio:1;padding:1.6cqw;border-radius:2.4cqw;background:linear-gradient(#F7DDB4,#E3B77D);border:.6cqw solid #A4764A;color:#5B3A1B;box-shadow:0 3px 8px #2d314233}.sign svg{width:100%;height:100%;display:block}.sign.look{animation:look .5s ease 3;z-index:9}@keyframes look{50%{transform:scale(1.28);background:#FFE9B0}}
+.pop{position:absolute;z-index:12;translate:-50% 0;background:#fff;border-radius:99px;padding:.6cqw 2.4cqw;font-weight:800;font-size:clamp(14px,3.1cqw,27px);white-space:nowrap;box-shadow:0 5px 14px #2d314233;animation:pop .25s}
+.fx{position:absolute;z-index:9;pointer-events:none;font-weight:800;font-size:6cqw;line-height:1;color:#E8574F}.drop{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#8FD0EF;border:2px solid #fff}.dust{width:3cqw;height:3cqw;border-radius:50%;background:#fff;opacity:.8}
+.late{opacity:0;transition:opacity .5s}.beam{opacity:.25;transition:opacity .4s}.lit .beam,.lit .late{opacity:1}.lit .tile{animation:tile .5s steps(2) infinite}.tile.t1{animation-delay:.16s!important}.tile.t2{animation-delay:.32s!important}@keyframes tile{50%{opacity:.4}}
+.flag .cloth{transform-box:fill-box;transform-origin:0 50%;animation:wv 1.2s ease-in-out infinite alternate}@keyframes wv{to{transform:skewY(5deg) scaleX(.94)}}
+
+.q{margin:4px 0 12px}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pal{border-radius:18px;border:2.5px solid #C9DDEA;background:linear-gradient(170deg,var(--sky2),#fff);padding:8px 6px 5px;font-weight:800;font-size:17px;display:grid;justify-items:center;gap:3px;transition:transform .12s,border-color .15s}
+.pal .beast{width:min(100%,92px);pointer-events:none}.pal[aria-pressed=true]{border-color:var(--honey);background:#FDF5E0}.pal:disabled{cursor:default;opacity:.42}.pal[aria-pressed=true]:disabled{opacity:1}
+@media(hover:hover){.pal:not(:disabled):hover{transform:translateY(-2px)}}
+.say{margin-top:14px}.say .slots{min-height:70px;flex-wrap:nowrap;margin-bottom:12px}.say .slots .tile{flex:0 1 auto}.say .tiles{min-height:54px}
+.say .tile{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;white-space:nowrap}.say .tile.can{background:var(--okbg);border-color:#B5D3AF}.say .tile.verb{background:var(--sky);border-color:#B4D0E4}.fly{position:fixed!important;z-index:60;pointer-events:none;translate:-50% -60%;box-shadow:0 12px 26px #2d314244}
+.slots.mid .tile:nth-child(2){margin-left:74px;position:relative}.slots.mid .tile:nth-child(2)::before{content:"";position:absolute;left:-74px;top:0;bottom:0;width:62px;border:2.5px dashed var(--honey);border-radius:14px}
+.slots.look{border-color:var(--honey);background:#FDF5E0}
+.fb{min-height:0}
+.badge{width:min(230px,52vw);animation:bdg .8s .2s cubic-bezier(.3,1.5,.5,1) backwards;filter:drop-shadow(0 8px 14px #2d314233)}@keyframes bdg{0%{transform:scale(0) rotate(-160deg)}}
+.party{display:flex;justify-content:center;gap:clamp(2px,1.4vw,16px);width:100%}.party>div{width:min(17%,118px)}.party>div:nth-child(2) .in{animation-delay:.12s}.party>div:nth-child(3) .in{animation-delay:.24s}.party>div:nth-child(4) .in{animation-delay:.36s}.party>div:nth-child(5) .in{animation-delay:.48s}.party .in{animation:hop .9s ease-in-out infinite}
+.all{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:800px}.all span{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 15px;font-weight:700;font-size:17px}.all b{font-weight:800;color:var(--ok)}.all b.n{color:#C2503F}
+@media(max-width:860px){.map{margin-bottom:9px}.map .st{width:36px;height:36px;font-size:16px;border-width:2.5px}.map .st svg{width:21px;height:21px}.map .ln{height:6px}.task{padding:12px 14px 14px}.q{margin:2px 0 8px;font-size:21px}.team{gap:8px}.pal{font-size:15px;padding:5px 4px 3px;border-radius:15px;gap:1px}.pal .beast{width:58px}.say{margin-top:9px}.say .slots{min-height:58px;padding:5px;gap:5px;margin-bottom:9px}.say .tile{font-size:18px;padding:6px 12px;min-height:46px}.say .tiles{gap:7px;min-height:46px}.all{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}.all span{font-size:13.5px;padding:5px 4px}.all .ask{grid-column:1/-1}.badge{width:170px}.bar h1{font-size:20px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Can You Save the Day?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="map" id="map" role="img"></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Препятствие на пути команды"></div>
+    <div class="task"><p class="how" id="how"></p><p class="q" id="q" lang="en"></p><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=4"></script>
+<script src="rescue-art.js?v=1"></script>
+<script>
+document.body.insertAdjacentHTML("afterbegin", ART_DEFS);
+/* yes / no — кто точно умеет и кто точно нет. Спорных «no» нет: например, обезьяны плавать умеют, поэтому у реки обезьянки не бывает.
+   lead — герой, который есть всегда; odd — лишний глагол среди карточек */
+const FACTS = {
+  swim: { yes: ["fish", "frog", "dog"], no: ["bird"], odd: "sing", lead: "fish" },
+  jump: { yes: ["frog", "dog", "monkey"], no: ["fish"], odd: "fly" },
+  fly: { yes: ["bird"], no: ["dog", "monkey", "fish", "frog"], odd: "swim" },
+  run: { yes: ["dog", "monkey"], no: ["fish", "frog"], odd: "fly" },
+  sing: { yes: ["bird", "dog"], no: ["frog", "fish"], odd: "run" },
+  dance: { yes: ["monkey", "dog"], no: ["fish"], odd: "swim" }
+};
+/* новые глаголы вводим постепенно: по четыре препятствия за раунд */
+const ROUNDS = [["swim", "jump", "sing", "fly"], ["run", "fly", "dance", "jump"], ["sing", "swim", "run", "dance"]];
+let round = 0;
+const scene = $("#scene"), box = $("#answers"), fb = $("#fb"), The = id => "The " + id;
+const phrase = (id, can, v) => `The ${id} ${can ? "can" : "can’t"} ${v}.`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let run = 0;                                   // номер запуска: старые анимации не трогают новую сцену
+
+/* ---------- звуки ---------- */
+const tune = (notes, type = "sine", v = .07) => { if (Sound.on && Sound.ctx) try { notes.forEach(([f, t, d]) => Sound.note(f, t, d, v, type)); } catch (e) { } };
+const SND = {
+  splash: () => tune([[300, 0, .12], [190, .05, .2], [420, .12, .1]], "triangle"), hop: () => tune([[330, 0, .1], [520, .06, .14]]), boing: () => tune([[180, 0, .1], [320, .07, .12], [210, .16, .2]], "triangle", .09),
+  song: () => tune([[523, 0, .22], [659, .22, .22], [784, .44, .22], [659, .66, .22], [880, .88, .3], [784, 1.2, .5]]), croak: () => tune([[110, 0, .2], [92, .25, .3], [104, .7, .35]], "sawtooth", .05), blub: () => tune([[260, 0, .08], [340, .16, .08], [240, .34, .1]]),
+  beat: () => tune([0, .25, .5, .75, 1, 1.25, 1.5, 1.75].map((t, i) => [[392, 523, 440, 587][i % 4], t, .16]), "triangle"), flap: () => tune([0, .18, .36, .54, .72, .9].map(t => [240, t, .08]), "triangle", .05)
+};
+
+/* ---------- герой на сцене ---------- */
+let A = null;                                  // { el, id, x, y }
+const at = (o, x, y) => { o.x = x; o.y = y; o.el.style.left = x + "%"; o.el.style.bottom = y + "%"; };
+const cls = (...c) => { A.el.className = ["act", ...c].join(" "); };
+function place(id, x, y) { if (A) A.el.remove(); A = { id, el: el("div", "act", `<div class="in">${beast(id)}</div>`) }; at(A, x, y); scene.append(A.el); }
+/* движение по дуге: h — высота прыжка, wave — покачивание */
+async function go(x, y, ms, h = 0, wave = 0) {
+  const o = A, x0 = o.x, y0 = o.y, n = 24, fr = [];
+  for (let i = 0; i <= n; i++) { const t = i / n; fr.push({ left: x0 + (x - x0) * t + "%", bottom: y0 + (y - y0) * t + 4 * h * t * (1 - t) + wave * Math.sin(t * Math.PI * 6) + "%" }); }
+  o.el.animate(fr, { duration: ms, easing: h ? "linear" : "ease-in-out" }); at(o, x, y); await sleep(ms);
+}
+const bubble = (t, ms = 1300) => { scene.querySelectorAll(".pop").forEach(p => p.remove()); const p = el("div", "pop", t); p.lang = "en"; p.style.left = Math.min(84, Math.max(16, A.x)) + "%"; p.style.bottom = Math.min(86, A.y + 33) + "%"; scene.append(p); setTimeout(() => p.remove(), ms); };
+function fx(kind, n, html = "") { for (let i = 0; i < n; i++) { const p = el("div", "fx " + kind, html); p.style.left = A.x + "%"; p.style.bottom = A.y + (html ? 28 : 9) + "%"; scene.append(p); const dx = (Math.random() - .5) * (html ? 190 : 130), up = html ? 130 + Math.random() * 90 : 40 + Math.random() * 60; p.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx}px,${-up}%)`, opacity: 1, offset: .5 }, { transform: `translate(${dx * 1.4}px,${html ? -up * 2 : 60}%)`, opacity: 0 }], { duration: html ? 1500 : 800, delay: i * (html ? 260 : 25), fill: "both", easing: "ease-out" }); setTimeout(() => p.remove(), 1700 + i * 260); } }
+const home = async v => { const [x, y] = SCENES[v].start; cls("walk"); await go(x, y, 700); cls(); };
+
+/* герой умеет: проходит препятствие */
+const WIN = {
+  async swim() { cls("walk"); await go(22, 21, 400); SND.hop(); cls("free"); await go(34, 4, 600, 14); SND.splash(); fx("drop", 12); cls("free", "sway"); await go(70, 5, 2000, 0, 1.6); SND.splash(); fx("drop", 10); if (A.id !== "fish") { cls(); await go(82, 21, 700, 16); return cls("joy"); } cls("free"); await go(73, 5, 700, 24); SND.splash(); fx("drop", 10); cls("free", "joy"); },
+  async jump() { cls("walk"); await go(44, 21, 900); cls(); await sleep(150); SND.hop(); cls("flap"); await go(74, 55.5, 900, 22); cls("joy"); },
+  async fly() { cls("flap"); SND.flap(); await go(24, 34, 600); await go(75, 62, 1900, 8, 2); await go(75, 55, 400); cls("joy"); },
+  async run() { cls("walk", "fast"); const d = setInterval(() => fx("dust", 1), 130); await go(86, 15, 1500); clearInterval(d); cls("joy"); },
+  async sing() { cls("walk"); await go(30, 8, 500); await go(50, 26, 600, 8); scene.classList.add("lit"); cls("open", "sway"); SND.song(); fx("note", 5, "♪"); bubble("La-la-la!", 1700); await sleep(2000); cls("joy"); },
+  async dance() { cls("walk"); await go(30, 8, 500); await go(50, 26, 600, 8); scene.classList.add("lit"); cls("dance"); SND.beat(); fx("note", 4, "♫"); await sleep(2200); cls("joy"); }
+};
+/* герой не умеет: смешно пробует и возвращается */
+const FAIL = {
+  async swim() { cls("walk"); await go(22, 21, 400); SND.hop(); cls(); await go(35, 2, 600, 14); SND.splash(); fx("drop", 14); cls("flap", "open"); bubble("Brr!"); await sleep(1000); SND.splash(); cls(); await go(13, 21, 700, 20); fx("drop", 8); cls("shiver"); await sleep(600); },
+  async jump() { cls("walk"); await go(46, 21, 900); cls(); SND.hop(); await go(49, 21, 380, 7); SND.hop(); await go(54, 21, 480, 15); SND.boing(); await go(48, 21, 320, 3); cls("dizzy"); bubble("Oops!"); fx("drop", 8); await sleep(900); },
+  async fly() { cls("walk"); await go(22, 21, 400); cls("flap", "open"); SND.flap(); await go(34, 30, 600, 8); bubble("Oh no!"); await sleep(250); await go(39, 7, 480); SND.boing(); cls("flap"); await go(13, 21, 900, 34); cls("dizzy"); await sleep(600); },
+  async run() { const f = A.id === "fish"; for (let i = 0; i < 4; i++) { SND.hop(); await go(A.x + 5.5, 15, f ? 420 : 520, f ? 2 : 9); if (f) fx("drop", 4); await sleep(130); } cls(f ? "dizzy" : "shiver", "open"); bubble(f ? "Oops!" : "Phew!"); await sleep(1100); },
+  async sing() { cls("walk"); await go(30, 8, 500); await go(50, 26, 600, 8); cls("open", "shiver"); const f = A.id === "fish"; f ? SND.blub() : SND.croak(); bubble(f ? "Blub-blub!" : "Croak!", 1500); await sleep(1600); },
+  async dance() { cls("walk"); await go(30, 8, 500); await go(50, 26, 600, 8); cls("dizzy"); SND.boing(); fx("drop", 8); await sleep(900); bubble("Oops!"); fx("drop", 6); await sleep(900); }
+};
+async function perform(v, can, id) { const me = run; if (!can) { await FAIL[v](); if (me === run) await home(v); } else { await WIN[v](); if (me === run) { Sound.play("ok"); await sleep(700); } } return me === run; }
+
+/* ---------- раунд ---------- */
+function map(stops, k) {
+  $("#map").innerHTML = stops.map((s, i) => `${i ? `<span class="ln"></span>` : ""}<span class="st ${i < k ? "past" : i === k ? "now" : ""}">${s === "?" ? "?" : s === "end" ? "🏁" : i <= k ? icon(s) : ""}</span>`).join("");
+  const l = document.querySelectorAll("#map .ln"); for (let i = 0; i < k - 1; i++) l[i].classList.add("past"); if (k) setTimeout(() => l[k - 1] && l[k - 1].classList.add("past"), 60);
+  $("#map").setAttribute("aria-label", `Шаг ${Math.min(k + 1, stops.length)} из ${stops.length}`);
+}
+function setScene(v) { const s = SCENES[v]; A = null; scene.className = "scene"; scene.innerHTML = sceneSvg(s.back) + `<div class="sign" style="left:${s.sign[0]}%;bottom:${s.sign[1]}%">${icon(v)}</div>` + sceneSvg(s.front).replace("<svg", '<svg class="front"'); }
+const msg = (kind, b, t = "") => { fb.innerHTML = `<div class="msg ${kind}" role="status"><b>${b}</b> ${t}</div>`; };
+const how = t => { $("#how").textContent = t; };
+function next(label, fn) { const n = el("button", "btn honey", label); n.type = "button"; n.id = "next"; n.onclick = () => { Sound.play("tap"); fn(); }; fb.append(n); n.focus({ preventScroll: true }); if (n.getBoundingClientRect().bottom > innerHeight) n.scrollIntoView({ block: "end", behavior: "smooth" }); }
+const top0 = () => { if (innerWidth <= 860) scrollTo(0, 0); };
+
+function play() {
+  const me = ++run, verbs = ROUNDS[round++ % ROUNDS.length], stops = [...verbs, "?", "end"], said = []; let i = 0;
+  $("#final").hidden = true; $("#final").innerHTML = ""; $("#game").hidden = false;
+  const add = t => { if (!said.includes(t)) said.push(t); };
+
+  function obstacle() {
+    const v = verbs[i], F = FACTS[v], yes = [...(F.lead ? [F.lead] : []), ...shuffle(F.yes.filter(x => x !== F.lead))].slice(0, F.no.length > 1 ? 1 : 2), team = shuffle([...yes, ...shuffle(F.no).slice(0, 3 - yes.length)]);
+    let hero = null, busy = false, won = false, neg = false; const failed = new Set();
+    map(stops, i); setScene(v); fb.innerHTML = box.innerHTML = ""; $("#q").textContent = "Who can help?"; how("Выбери зверька."); top0();
+    const row = el("div", "team"), say = el("div", "say"); box.append(row, say);
+    const pals = team.map(id => { const b = el("button", "pal", beast(id) + `<span>${id}</span>`); b.type = "button"; b.dataset.id = id; b.setAttribute("aria-pressed", "false"); b.onclick = () => { if (!busy && hero !== id) { Sound.play("tap"); choose(id); } }; row.append(b); return b; });
+    const lock = () => pals.forEach(b => { b.disabled = busy || (won ? b.dataset.id !== hero : failed.has(b.dataset.id)); b.setAttribute("aria-pressed", b.dataset.id === hero); });
+
+    function choose(id) { hero = id; lock(); place(id, ...SCENES[v].start); if (!won) fb.innerHTML = ""; how(won ? "А этот зверёк? Собери предложение." : "Собери предложение."); build(); }
+    function build() {
+      say.innerHTML = ""; const slots = el("div", "slots"), tiles = el("div", "tiles"); say.append(slots, tiles);
+      const words = [The(hero), "can", "can’t", v, ...(i || round > 1 ? [F.odd] : [])];
+      const back = () => [...slots.children].forEach(t => tiles.append(t));
+      const check = async () => {
+        if (slots.children.length < 3) return; const t = [...slots.children], w = t.map(x => x.textContent);
+        const no = (m, extra) => { Sound.play("no"); slots.classList.add("no"); msg("no", m); extra && extra(); };
+        const order = w[0] === The(hero) && (w[1] === "can" || w[1] === "can’t");
+        if (!order || w[2] === "can" || w[2] === "can’t") { busy = true; no("Try again!"); await sleep(800); slots.classList.remove("no"); back(); busy = false; return; }
+        if (w[2] !== v) { busy = true; const s = $(".sign"); no("Look at the picture!", () => s.classList.add("look")); await sleep(1600); s.classList.remove("look"); slots.classList.remove("no"); tiles.append(t[2]); busy = false; return; }
+        const can = w[1] === "can", able = F.yes.includes(hero);
+        if (can && able) { busy = true; lock(); slots.classList.add("ok"); Sound.play("ok"); fb.innerHTML = ""; tiles.remove(); how("Перетащи зверька на место в кружке."); return send(); }
+        busy = true; lock();
+        if (able) { no("Try again!"); cls("noo"); await sleep(900); cls(); slots.classList.remove("no"); slots.classList.add("mid"); tiles.append(t[1]); busy = false; return lock(); }
+        /* герой не умеет. can’t — фраза верная; can — он пробует, и видно, что фразу надо исправить */
+        if (!can) { slots.classList.add("ok"); Sound.play("ok"); tiles.remove(); msg("ok", "Right!", phrase(hero, false, v)); } else { Sound.play("tap"); fb.innerHTML = ""; }
+        if (!await perform(v, false, hero) || me !== run) return;
+        busy = false;
+        if (can) { slots.classList.remove("ok"); slots.classList.add("mid"); tiles.append(t[1]); no("Oops! Try again!"); setTimeout(() => slots.classList.remove("no"), 500); how(won ? "Исправь предложение." : "Исправь предложение или выбери другого зверька."); return lock(); }
+        add(phrase(hero, false, v)); neg = true; if (won) return done();
+        failed.add(hero); hero = null; lock(); say.innerHTML = ""; how("Выбери другого зверька.");
+      };
+      shuffle(words).forEach(w => {
+        const b = el("button", "tile" + (w.startsWith("can") ? " can" : w.startsWith("The") ? "" : " verb"), w); b.type = "button"; let moved = false;
+        const toSlots = () => { if (busy || slots.children.length > 2) return; Sound.play("tap"); if (fb.querySelector(".no")) fb.innerHTML = ""; if (slots.classList.contains("mid") && slots.children.length === 2) slots.insertBefore(b, slots.children[1]); else slots.append(b); slots.classList.remove("mid"); check(); };
+        b.onclick = () => { if (moved) { moved = false; return; } if (busy) return; if (b.parentNode === slots) { Sound.play("tap"); slots.classList.remove("mid"); tiles.append(b); } else toSlots(); };
+        b.onpointerdown = e => {
+          if (busy || e.button > 0 || b.parentNode !== tiles) return; moved = false; b.setPointerCapture(e.pointerId); const x0 = e.clientX, y0 = e.clientY; let f = null;
+          const over = ev => { const r = slots.getBoundingClientRect(); return ev.clientX > r.left - 20 && ev.clientX < r.right + 20 && ev.clientY > r.top - 26 && ev.clientY < r.bottom + 14; };
+          b.onpointermove = ev => { if (!f) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; moved = true; f = b.cloneNode(true); f.classList.add("fly"); document.body.append(f); b.style.opacity = .3; } f.style.left = ev.clientX + "px"; f.style.top = ev.clientY + "px"; slots.classList.toggle("look", over(ev)); };
+          b.onpointerup = b.onpointercancel = ev => { b.onpointermove = b.onpointerup = b.onpointercancel = null; if (!f) return; f.remove(); b.style.opacity = ""; slots.classList.remove("look"); setTimeout(() => { moved = false; }, 60); if (ev.type === "pointerup" && over(ev)) toSlots(); };
+        };
+        tiles.append(b);
+      });
+    }
+    /* фраза верная: герой готов, его тянут к кружку (или просто нажимают) */
+    function send() {
+      const g = el("div", "goal"), [gx, gy] = SCENES[v].goal, a = A.el; g.style.left = gx + "%"; g.style.bottom = gy + "%"; scene.append(g); cls("ready"); a.setAttribute("role", "button"); a.tabIndex = 0; a.setAttribute("aria-label", "Отправить зверька"); top0();
+      let gone = false;
+      const start = async () => {
+        if (gone) return; gone = true; g.remove(); a.onpointerdown = a.onkeydown = a.onclick = null; a.removeAttribute("role"); a.removeAttribute("tabindex"); at(A, ...SCENES[v].start); how("Смотри!");
+        if (!await perform(v, true, hero) || me !== run) return; won = true; add(phrase(hero, true, v)); msg("ok", pick(PRAISE), phrase(hero, true, v));
+        if (neg) return done(); await sleep(1500); if (me !== run) return;
+        const other = pick(team.filter(x => F.no.includes(x))); hero = null; busy = false; scene.classList.remove("lit"); $("#q").textContent = "What about the " + other + "?"; fb.innerHTML = ""; choose(other);
+      };
+      a.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start(); } };
+      a.onpointerdown = e => {
+        if (e.button > 0) return; e.preventDefault(); a.setPointerCapture(e.pointerId); const x0 = e.clientX, y0 = e.clientY, [sx, sy] = SCENES[v].start; let moved = false;
+        const near = ev => { const r = g.getBoundingClientRect(); return Math.hypot(ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2) < r.width * 1.15; };
+        a.onpointermove = ev => { if (!moved && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; moved = true; a.classList.add("held"); const R = scene.getBoundingClientRect(); at(A, sx + (ev.clientX - x0) / R.width * 100, sy - (ev.clientY - y0) / R.height * 100); g.classList.toggle("over", near(ev)); };
+        a.onpointerup = a.onpointercancel = ev => { a.onpointermove = a.onpointerup = a.onpointercancel = null; a.classList.remove("held"); if (ev.type === "pointerup" && (!moved || near(ev))) start(); else at(A, sx, sy); g.classList.remove("over"); };
+      };
+    }
+    function done() { busy = true; how("Путь открыт!"); box.innerHTML = ""; $("#q").textContent = "Well done!"; map(stops, i + 1); msg("ok", pick(PRAISE), said.slice(-2).join(" ")); next(i === verbs.length - 1 ? "Бонус: вопросы →" : "Дальше →", () => { if (++i < verbs.length) obstacle(); else bonus(); }); }
+  }
+
+  /* ---------- бонус: Can the frog jump? ---------- */
+  function bonus() {
+    const pool = shuffle(verbs), ask = shuffle([true, false, Math.random() < .5]).map((able, n) => { const v = pool[n]; return { v, able, id: pick(able ? FACTS[v].yes : FACTS[v].no) }; }); let k = 0;
+    const show = () => {
+      const { v, able, id } = ask[k], ans = able ? "Yes, it can." : "No, it can’t.", q = `Can the ${id} ${v}?`; map(stops, verbs.length); setScene(v); place(id, ...SCENES[v].start); how(`Бонус: вопрос ${k + 1} из ${ask.length}`); $("#q").textContent = q; box.innerHTML = fb.innerHTML = ""; top0();
+      const w = el("div", "opts"); let over = false;
+      ["Yes, it can.", "No, it can’t."].forEach(o => { const b = el("button", "opt", o); b.type = "button"; b.onclick = async () => {
+        if (over) return; if (o !== ans) { b.classList.add("no"); b.disabled = true; Sound.play("no"); cls("noo"); return msg("no", "Try again!"); }
+        over = true; b.classList.add("ok"); w.classList.add("done"); w.querySelectorAll("button").forEach(x => { x.disabled = true; }); Sound.play("ok"); msg("ok", pick(PRAISE), phrase(id, able, v)); add(`${q} ${ans}`);
+        if (!await perform(v, able, id) || me !== run) return; next(k === ask.length - 1 ? "На финиш 🏁" : "Дальше →", () => { if (++k < ask.length) show(); else finish(); });
+      }; w.append(b); });
+      box.append(w);
+    };
+    show();
+  }
+  function finish() {
+    run++; $("#game").hidden = true; scene.innerHTML = ""; const f = $("#final"); f.hidden = false; Sound.play("end");
+    const mark = t => t.replace(/can’t/g, '<b class="n">can’t</b>').replace(/\b(can|Can)\b(?!’)/g, "<b>$1</b>");
+    f.innerHTML = `${BADGE}<h2 lang="en">You saved the day!</h2><div class="party">${["frog", "bird", "dog", "monkey", "fish"].map(b => `<div><div class="in">${beast(b)}</div></div>`).join("")}</div><div class="all" lang="en">${said.map(t => `<span${t.includes("?") ? ' class="ask"' : ""}>${mark(t)}</span>`).join("")}</div>
+      <div class="row"><button class="btn honey" type="button" id="again" lang="en">Play again</button><a class="btn light" href="../besplatnye-materialy.html">Все игры</a></div>`;
+    $("#again").onclick = () => { Sound.play("tap"); play(); }; scrollTo(0, 0);
+  }
+  obstacle();
+}
+const BADGE = `<svg class="badge" viewBox="0 0 240 210" role="img" aria-label="Значок Super Helper"><path d="M66 128l-26 70 34-8 18 20 24-66zM174 128l26 70-34-8-18 20-24-66z" fill="#E8574F"/><circle cx="120" cy="92" r="88" fill="#fff"/><circle cx="120" cy="92" r="80" fill="#E8B04A"/><circle cx="120" cy="92" r="66" fill="#FBE7B8"/><path d="M120 30l13 27 30 4-22 21 6 30-27-15-27 15 6-30-22-21 30-4z" fill="#E8B04A"/><path d="M30 112h180l-14 20 14 20H30l14-20z" fill="#5C9E5E"/><text x="120" y="141" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="23" fill="#fff">Super Helper</text></svg>`;
+play();
+</script>
+</body>
+</html>
