@@ -40,13 +40,14 @@
 <script src="common.js?v=5"></script>
 
 <script>
+PRAISE.splice(PRAISE.indexOf("Yes!"), 1); // в игре есть ответы Yes / No, похвала «Yes!» сбивает
 const scene = $("#scene");
 /* кто за дверью: картинка, вопрос с ответом «да» и вопросы с ответом «нет» */
 const DOORS = {
-  he: [["s4_11", "sad", ["happy"]], ["s4_10", "happy", ["sad"]], ["s1_13", "in the kitchen", ["in the garden", "in the bathroom"]], ["s1_10", "in the garden", ["in the kitchen", "in the bedroom"]], ["s6_02", "in the park", ["in the kitchen", "in the bedroom"]]],
-  she: [["s4_01", "sad", ["happy"]], ["s4_02", "happy", ["sad"]], ["s1_11", "in the kitchen", ["in the garden", "in the bathroom"]], ["s1_20", "in the garden", ["in the kitchen", "in the bedroom"]], ["s4_22", "in the bedroom", ["in the kitchen", "in the park"]]],
-  it: [["s4_13", "a cat", ["a dog", "a mouse"]], ["s4_21", "white", ["black", "brown"]], ["animals/rabbit", "a rabbit", ["a cat", "a frog"]], ["animals/elephant", "an elephant", ["a horse", "a mouse"]], ["animals/frog", "green", ["red", "pink"]], ["train", "a train", ["a ball", "a doll"]], ["teddy", "a teddy bear", ["a doll", "a train"]], ["animals/bird", "a bird", ["a fish", "a rabbit"]], ["clothes/hat", "a hat", ["a skirt", "a coat"]]],
-  they: [["clothes/socks", "socks", ["shoes", "jeans"]], ["clothes/shoes", "shoes", ["socks", "shorts"]], ["s5_23", "books", ["pens", "balls"]], ["s5_11", "girls", ["boys"]], ["s6_03", "in the cinema", ["in the park", "in the garden"]], ["s3_01", "happy", ["sad"]], ["s6_00", "at the zoo", ["at school"]]],
+  he: [["s4_11", "sad", ["happy"]], ["s4_10", "happy", ["sad"]], ["s1_13", "in the kitchen", ["in the garden", "in the bathroom"]], ["s1_10", "in the garden", ["in the kitchen", "in the bedroom"]], ["s6_02", "in the park", ["in the kitchen", "in the bedroom"]], ["s6_12", "in the kitchen", ["in the park", "in the bathroom"]]],
+  she: [["s4_01", "sad", ["happy"]], ["s4_02", "happy", ["sad"]], ["s1_11", "in the kitchen", ["in the garden", "in the bathroom"]], ["s1_20", "in the garden", ["in the kitchen", "in the bedroom"]], ["s4_22", "in the bedroom", ["in the kitchen", "in the park"]], ["s6_10", "in the living room", ["in the kitchen", "in the garden"]]],
+  it: [["s4_13", "a cat", ["a dog", "a mouse"]], ["s4_21", "white", ["black", "brown"]], ["animals/rabbit", "a rabbit", ["a cat", "a frog"]], ["animals/elephant", "an elephant", ["a horse", "a mouse"]], ["animals/frog", "green", ["red", "pink"]], ["train", "a train", ["a ball", "a doll"]], ["teddy", "a teddy bear", ["a doll", "a train"]], ["animals/bird", "a bird", ["a fish", "a rabbit"]], ["clothes/hat", "a hat", ["a skirt", "a coat"]], ["clothes/coat", "red", ["blue", "green"]], ["clothes/skirt", "a skirt", ["a hat", "a coat"]], ["animals/dog", "a dog", ["a cat", "a horse"]], ["animals/fish", "a fish", ["a bird", "a frog"]], ["s6_01", "a house", ["a tree", "a train"]], ["s4_00", "a tree", ["a house", "a ball"]], ["s1_12", "a radio", ["a lamp", "a train"]]],
+  they: [["clothes/socks", "socks", ["shoes", "jeans"]], ["clothes/shoes", "shoes", ["socks", "shorts"]], ["s5_23", "books", ["pens", "balls"]], ["s5_11", "girls", ["boys"]], ["s6_03", "in the cinema", ["in the park", "in the garden"]], ["s3_01", "happy", ["sad"]], ["s6_00", "at the zoo", ["at school", "in the cinema"]], ["s5_10", "at school", ["at the zoo", "in the park"]], ["s5_21", "happy", ["sad"]], ["clothes/jeans", "jeans", ["socks", "shoes"]], ["clothes/shorts", "shorts", ["socks", "shoes"]]],
   you: [["", "happy", ["sad"]]]
 };
 const BE = { he: "Is", she: "Is", it: "Is", they: "Are", you: "Are" }, IS = { he: ["he is", "he isn’t"], she: ["she is", "she isn’t"], it: ["it is", "it isn’t"], they: ["they are", "they aren’t"], you: ["I am", "I’m not"] };
@@ -97,13 +98,25 @@ const door = (w, [pic, good, bad], yes, build) => {
     }
   };
 };
+/* обратная задача: дверь открыта, ответ известен — какой был вопрос? */
+const which = (w, [pic, good, bad]) => {
+  const ask = (p, x) => `${BE[p]} ${p} ${x}?`, yes = answer(w, true), [b1, b2] = shuffle(bad);
+  return {
+    how: "Прочитай ответ дракончика и выбери вопрос к нему.", hint: "Посмотри на картинку: на какой вопрос ответ — Yes?", q: yes, full: "", ans: ask(w, good),
+    opts: [ask(w, good), ask(w, b1), b2 ? ask(w, b2) : ask(w === "he" ? "she" : "he", good)],
+    show() { scene.innerHTML = `<img class="dr" src="${url("d_point")}" alt="Дракончик"><img class="door" src="${url("door1")}" alt="Открытая дверь">`; scene.append(el("div", "card" + (cut(pic) ? " cut" : ""), `<img src="${url(pic)}" alt="">`)); bubble(yes); },
+    done() { $(".card", scene).classList.add("yes"); const d = $(".dr", scene); d.src = url("d_joy"); d.classList.add("joy"); }
+  };
+};
 new Quiz({
   words: ["Is he…?", "Is she…?", "Is it…?", "Are they…?", "Are you…?", "Yes, it is.", "No, it isn’t."], pic: () => `<div class="zoo"><img src="${url("s4_10")}" alt=""><img src="${url("d_joy")}" alt=""><img src="${url("s4_13")}" alt=""></div>`,
   make() {
-    const D = Object.fromEntries(Object.entries(DOORS).map(([k, v]) => [k, shuffle(v)])), yes = shuffle([1, 1, 1, 1, 0, 0, 0, 0]);
-    /* сначала вставляем слово, потом собираем вопрос целиком */
-    const a = shuffle(["he", "it", "she", "they"]), b = shuffle(["it", "they", Math.random() < .5 ? "he" : "she"]), take = w => D[w].shift();
-    return [...a.map((w, i) => door(w, take(w), !!yes[i], false)), door("you", take("you"), !!yes[4], false), ...b.map((w, i) => door(w, take(w), !!yes[5 + i], true))];
+    /* картинки в одном раунде не повторяются; «да» и «нет» поровну */
+    const D = Object.fromEntries(Object.entries(DOORS).map(([k, v]) => [k, shuffle(v)])), take = w => D[w].shift(), yes = shuffle([1, 1, 1, 1, 1, 0, 0, 0, 0, 0]), me = Math.random() < .5, you = DOORS.you[0];
+    const a = [...shuffle(["he", "it", "she", "they"]), pick(["it", "they"])], b = shuffle(["he", "she", "it", "they"]), c = shuffle(["he", "she", "it", "they"]);
+    const gap = (w, i) => door(w, take(w), !!yes[i], false), make = (w, i) => door(w, take(w), !!yes[5 + i], true);
+    /* вставить слово → выбрать вопрос к ответу → собрать вопрос целиком */
+    return [...a.map(gap), door("you", you, me, false), ...c.map(w => which(w, take(w))), ...b.map(make), door("you", you, !me, true)];
   }
 });
 </script>

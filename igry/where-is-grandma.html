@@ -52,6 +52,7 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script>
+PRAISE.splice(PRAISE.indexOf("Yes!"), 1); // в игре есть ответы Yes / No, похвала «Yes!» сбивает
 const scene = $("#scene"), ROOMS = { kitchen: "kitchen", living: "living room", bedroom: "bedroom", bathroom: "bathroom", garden: "garden" }, KEYS = Object.keys(ROOMS);
 /* he — местоимение, h — рост на картинке */
 const PEOPLE = { mummy: { he: "She", h: .96 }, daddy: { he: "He", h: 1 }, sister: { he: "She", h: .8 }, brother: { he: "He", h: .8 }, grandma: { he: "She", h: .95 }, grandpa: { he: "He", h: .97 } };
@@ -106,13 +107,24 @@ const tell = (p, first) => ({
     });
   }
 });
+/* 3: дом уже заселён. Где кто — известно только во время игры, поэтому задание собирается при показе */
+const full = f => ({ how: "", q: "", show() { Object.assign(this, f()); $("#how").textContent = this.how; $("#q").innerHTML = this.q; scene.innerHTML = house(); }, done() { rooms().find(b => b.dataset.r === at[this.who]).classList.add("yes"); } });
+const whoIs = p => full(() => ({ who: p, how: "Посмотри на дом и выбери, кто в этой комнате.", hint: "Найди эту комнату в доме.", q: `Who is in the ${ROOMS[at[p]]}?`, ans: cap(my(p)) + ".", opts: [p, ...shuffle(Object.keys(at).filter(x => x !== p)).slice(0, 2)].map(x => cap(my(x)) + "."), full: say(p, at[p]) }));
+const isIn = (p, yes) => full(() => {
+  const r = yes ? at[p] : pick(KEYS.filter(x => x !== at[p])), he = PEOPLE[p].he.toLowerCase(), she = he === "he" ? "she" : "he", a = (w, y) => y ? `Yes, ${w} is.` : `No, ${w} isn’t.`;
+  return { who: p, how: "Посмотри на дом и ответь на вопрос.", hint: "Найди героя в доме и проверь, какая это комната.", q: `Is ${my(p)} in the ${ROOMS[r]}?`, ans: a(he, yes), opts: [a(he, yes), a(he, !yes), a(she, yes)], full: yes ? "" : say(p, at[p]) };
+});
+const tellAll = p => full(() => ({ who: p, how: "Ответь на вопрос: нажимай на слова по порядку.", hint: "Фраза начинается с большой буквы.", q: `Where is ${my(p)}?`, build: [PEOPLE[p].he, "is", "in", "the", ROOMS[at[p]]], full: say(p, at[p]) }));
 new Quiz({
-  words: [...Object.values(ROOMS), "He is in…", "She is in…"], pic: () => `<div class="mini">${house()}</div>`,
+  words: [...Object.values(ROOMS), "He is in…", "She is in…", "Who is in…?"], pic: () => `<div class="mini">${house()}</div>`,
   make() {
-    const [w, m] = [shuffle(["mummy", "sister", "grandma"]), shuffle(["daddy", "brother", "grandpa"])], rs = shuffle(KEYS), a = shuffle([w[0], m[0], Math.random() < .5 ? w[1] : m[1]]);
+    const [w, m] = [shuffle(["mummy", "sister", "grandma"]), shuffle(["daddy", "brother", "grandpa"])], rs = shuffle(KEYS), a = shuffle([w[0], w[1], m[0], m[1]]), one = shuffle(a);
     /* во второй части пять героев, начиная с тех, кого ещё не было */
-    const rest = [...w, ...m].filter(p => !a.includes(p)), five = [...shuffle(rest), ...a.slice(0, 2)];
-    return [...a.map((p, i) => read(p, rs[i], !i)), ...five.map((p, i) => tell(p, !i))];
+    const five = [...shuffle([w[2], m[2]]), ...shuffle(a).slice(0, 3)], two = shuffle(five), yes = Math.random() < .5;
+    return [
+      ...a.map((p, i) => read(p, rs[i], !i)), whoIs(one[0]), isIn(one[1], yes), whoIs(one[2]),
+      ...five.map((p, i) => tell(p, !i)), isIn(two[0], !yes), tellAll(two[1]), isIn(two[2], Math.random() < .5), tellAll(two[3])
+    ];
   }
 });
 </script>
