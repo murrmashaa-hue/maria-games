@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Колесо слов: закрытый слог — игра для чтения по-английски</title>
+<meta name="description" content="Бесплатная игра для чтения по-английски: крути колесо и читай слова с закрытым слогом — cat, pen, pig, dog, sun. 107 слов.">
+<link rel="canonical" href="https://mariagames.ru/igry/word-wheel-closed-syllable.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Колесо слов: закрытый слог — игра для чтения по-английски"><meta property="og:description" content="Бесплатная игра для чтения по-английски: крути колесо и читай слова с закрытым слогом — cat, pen, pig, dog, sun. 107 слов."><meta property="og:url" content="https://mariagames.ru/igry/word-wheel-closed-syllable.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-wheel-closed.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2D3142;--soft:#5E6373;--line:#E3E6E4;--honey:#E8B04A;--hot:#D2452F}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:linear-gradient(170deg,#DCE9F2,#F5F8F4 45%,#FDF3DC);min-height:100svh;line-height:1.35;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #3c7fae;outline-offset:3px}
+.app{max-width:1240px;margin:auto;padding:14px 24px 24px}.bar{display:flex;align-items:center;gap:14px;min-height:50px}h1{flex:1;font-size:clamp(20px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px;color:var(--soft);text-decoration:none;white-space:nowrap}
+@media(max-width:860px){.back span{display:none}.back{width:44px;justify-content:center;background:#fff;border:1.5px solid var(--line);border-radius:50%;font-size:22px;flex:none}}
+.snd{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;border:1.5px solid var(--line);font-size:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.tab{min-width:52px;min-height:48px;padding:6px 15px;border-radius:15px;background:#fff;border:2px solid var(--line);font-weight:800;font-size:21px}.tab[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.tab.all{font-size:16px}
+.play{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,1fr);gap:34px;align-items:center}
+.wheel{position:relative;width:min(100%,calc(100svh - 190px));min-width:280px;margin:auto;aspect-ratio:1;cursor:pointer;border-radius:50%}.wheel>svg:first-child{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 26px #2d314233);overflow:visible}.wheel.busy{cursor:default}
+.wheel text{font-weight:800;fill:#2D3142;dominant-baseline:central;text-anchor:middle}
+.hub{position:absolute;left:50%;top:50%;translate:-50% -50%;width:22%;height:22%;border-radius:50%;background:#fff;border:5px solid var(--honey);font-weight:800;font-size:clamp(14px,2vw,22px);box-shadow:0 5px 14px #2d314240;padding:0}
+.ptr{position:absolute;right:-3.2%;top:50%;translate:0 -50%;width:13%;filter:drop-shadow(0 3px 4px #2d314255);pointer-events:none}
+.card{background:#fff;border-radius:30px;box-shadow:0 12px 34px #2d31421f;padding:26px;display:flex;flex-direction:column;min-height:400px}
+.how{font-weight:700;color:var(--soft);font-size:17px}.word{flex:1;display:grid;place-items:center;min-height:212px;font-weight:800;font-size:clamp(70px,8.6vw,128px);letter-spacing:.01em;line-height:1.1;white-space:nowrap}.word>span{animation:pop .35s}.word b{color:var(--hot);font-weight:800}.word i{font-style:normal;color:#B4B9C4}.word.q{color:#D5DBE2}
+.set{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:center;font-size:clamp(34px,3.7vw,52px);line-height:1.25;width:100%;animation:pop .35s}.set u{text-decoration:none;display:grid;place-items:center;min-width:112px;height:112px;padding:0 12px;border-radius:28px;background:#FDE3DC;color:var(--hot);font-size:68px;line-height:1}.set p{display:grid;grid-template-columns:repeat(2,auto);gap:4px 22px;justify-content:start}
+.msg{text-align:center;font-weight:800;font-size:21px;color:#3F7D4E;min-height:30px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{min-height:62px;border-radius:99px;padding:8px 14px;font-weight:800;font-size:19px;line-height:1.15;transition:transform .12s}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45;cursor:default}.go{background:var(--honey);color:#3b2a06;grid-column:1/-1}.ok{background:#8DC08A;color:#14361d}.more{background:#EAF2F8;border:2px solid #C9DDEA}
+.cnt{margin-top:14px;font-weight:700;font-size:15px;color:var(--soft);display:flex;align-items:center;gap:12px;white-space:nowrap}.line{flex:1;height:10px;border-radius:9px;background:var(--line);overflow:hidden}.line i{display:block;height:100%;background:#8DC08A;border-radius:9px;transition:width .35s;width:0}
+.done{margin-top:20px}.done p{font-weight:700;color:var(--soft);font-size:15px;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips b{color:var(--hot)}.chips span{background:#fff;border-radius:99px;padding:5px 14px;font-weight:700;font-size:18px;border:1.5px solid var(--line)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.07)}100%{transform:none;opacity:1}}
+@media(max-width:600px){.app h1{font-size:18px}.bar{min-height:46px}.tabs.many{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}.many .tab{min-width:0;min-height:42px;padding:0;font-size:17px}.many .tab.all{font-size:15px}.tabs:not(.many){flex-wrap:nowrap}.tabs:not(.many) .tab{flex:1;min-width:0;padding:4px}.tabs:not(.many) .all{flex:2.4}}
+@media(max-width:860px){.app{padding:8px 14px 18px}.tabs{margin:4px 0 10px;gap:6px}.tab{border-radius:13px}.play{grid-template-columns:minmax(0,1fr);gap:12px}.wheel{width:min(91vw,calc(100svh - 425px))}.card{padding:15px;min-height:0;border-radius:24px}.how{font-size:15px;text-align:center}.word{min-height:112px;font-size:56px}.set{font-size:clamp(25px,7.6vw,40px);gap:6px 14px}.set u{min-width:70px;height:78px;font-size:46px;border-radius:20px;padding:0 8px}.set p{gap:0 16px}.btn{min-height:56px;font-size:17px}.msg{font-size:18px;min-height:25px;margin-bottom:5px}.cnt{margin-top:10px}}
+@media(min-width:601px) and (max-width:860px){.wheel{width:min(80vw,calc(100svh - 520px))}.word{min-height:165px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
+</style></head><body><main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1>Колесо слов: закрытый слог</h1><button class="snd" id="snd" type="button" aria-label="Звук колеса" aria-pressed="true">🔊</button></header>
+<div class="tabs" id="tabs" lang="ru" role="group" aria-label="Гласные"></div>
+<div class="play"><div class="wheel" id="wheel"><svg viewBox="-260 -260 520 520" aria-hidden="true"><circle r="256" fill="#fff"/><g id="rot"></g><circle r="249" fill="none" stroke="#fff" stroke-width="5"/></svg><button class="hub" id="hub" type="button" lang="en" aria-label="Крутить колесо">Spin!</button><svg class="ptr" viewBox="0 0 60 50" aria-hidden="true"><path d="M4 25 56 3v44z" fill="#D2452F" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></div>
+<section class="card"><p class="how" id="how"></p><div class="word q" id="word" lang="en" aria-live="polite">?</div><div class="msg" id="msg" lang="en"></div>
+<div class="row"><button class="btn go" id="go" type="button">Крутить колесо</button><button class="btn ok" id="ok" type="button">Прочитано ✓</button><button class="btn more" id="more" type="button">Повторю ещё раз</button></div>
+<div class="cnt"><span id="num"></span><div class="line"><i id="bar"></i></div></div></section></div>
+<section class="done" id="done" hidden><p>Уже прочитали</p><div class="chips" id="chips" lang="en"></div></section>
+</main><script>
+const MODE = "closed", WORDS = {"a": [["cat", "bat", "rat", "hat", "mat", "sat"], ["dad", "pad", "bad", "sad", "mad"], ["fan", "man", "pan", "can"], ["ram", "jam", "yam", "dam"], ["cap", "map", "nap", "tap"], ["bag", "rag", "cab", "ant", "yak", "ax"]], "e": [["jet", "net", "wet", "pet", "vet"], ["ten", "hen", "pen", "men"], ["web", "egg", "red", "bed", "eggs"]], "i": [["lip", "tip", "sip", "rip"], ["pin", "fin", "bin", "win"], ["fig", "wig", "big", "dig", "pig"], ["pit", "hit", "kid", "lid", "pits"], ["bib", "rib", "six", "mix", "pink", "lips"]], "o": [["pot", "hot", "cot", "dot", "not"], ["top", "mop", "hop", "pop"], ["fox", "ox", "box"], ["log", "dog", "frog", "rod"]], "u": [["jug", "hug", "bug", "rug", "mug"], ["sun", "bun", "run", "fun"], ["gum", "hum", "sum", "drum"], ["nut", "hut", "cut", "cub", "tub", "bus"], ["up", "cup", "pup", "bud", "mud"]]};
+const $ = id => document.getElementById(id), shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const KEYS = Object.keys(WORDS), COL = ["#FFC9B8", "#BFE0F2", "#FBE09A", "#CBE6BE", "#E3CFF0", "#FFD3A6"], PRAISE = ["Great!", "Super!", "Well done!", "Cool!", "Good job!"], MAX = 12; // на колесе не больше 12 наборов, остальные приходят на место прочитанных
+let on = new Set(KEYS), queue = [], wheel = [], read = [], total = 0, angle = 0, busy = false, cur = null, last = "", run = 0;
+/* ---------- тихий стук колеса ---------- */
+let ctx, sound = true;
+const beep = (f, d, v) => { if (!sound) return; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.frequency.value = f; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.start(t); o.stop(t + d); } catch (e) { } };
+$("snd").onclick = () => { sound = !sound; $("snd").textContent = sound ? "🔊" : "🔇"; $("snd").setAttribute("aria-pressed", sound); };
+/* ---------- подсветка: гласная / немая e / буквосочетание ---------- */
+const paint = (w, k) => { const i = w.toLowerCase().indexOf(k), n = k.length, mute = MODE === "open" && /[^aeiou]e$/i.test(w) && i < w.length - 1; return w.slice(0, i) + `<b>${w.slice(i, i + n)}</b>` + (mute ? w.slice(i + n, -1) + "<i>e</i>" : w.slice(i + n)); };
+const label = k => MODE === "team" ? k : k.toUpperCase(), row = x => `<div class="set"><u>${label(x.k)}</u><p>${x.w.map(w => `<span>${paint(w, x.k)}</span>`).join("")}</p></div>`;
+function draw() {
+  const n = wheel.length, s = 360 / n, pt = a => [250 * Math.cos(a * Math.PI / 180), 250 * Math.sin(a * Math.PI / 180)].map(x => x.toFixed(2)).join(" ");
+  const col = i => COL[n % COL.length === 1 && i === n - 1 && n > 1 ? 2 : i % COL.length]; // соседние дольки всегда разного цвета
+  $("rot").innerHTML = wheel.map((x, i) => `<g transform="rotate(${i * s})">${n === 1 ? `<circle r="250" fill="${COL[0]}"/>` : `<path d="M0 0L${pt(-s / 2)}A250 250 0 ${s > 180 ? 1 : 0} 1 ${pt(s / 2)}Z" fill="${col(i)}" stroke="#fff" stroke-width="3"/>`}<text x="154" font-size="${n > 8 ? 60 : 74}">${label(x.k)}</text></g>`).join("");
+  turn(angle);
+}
+const turn = a => $("rot").setAttribute("transform", `rotate(${a})`);
+function status() { $("num").textContent = `Наборы: ${read.length} из ${total}`; $("bar").style.width = read.length / total * 100 + "%"; $("done").hidden = !read.length; $("chips").innerHTML = read.map(x => `<span><b>${label(x.k)}:</b> ${x.w.join(", ")}</span>`).join(""); }
+function stage(s) { // ready — крутим, read — читаем, end — всё прочитали
+  $("go").hidden = s === "read"; $("ok").hidden = $("more").hidden = s !== "read"; $("go").textContent = s === "end" ? "Играть ещё раз" : "Крутить колесо"; $("go").disabled = $("hub").disabled = false; $("hub").style.visibility = s === "ready" ? "visible" : "hidden";
+  $("how").textContent = s === "read" ? "Прочитай слова вслух." : s === "end" ? "Все слова прочитаны!" : "Покрути колесо и прочитай слова.";
+  if (s !== "read") { $("word").className = "word q"; $("word").textContent = s === "end" ? "🏆" : "?"; }
+}
+/* одинаковые буквы по возможности не стоят рядом */
+const mix = a => { let best = a, b = 99; for (let t = 0; t < 60 && b; t++) { const x = shuffle(a), c = x.filter((s, i) => s.k === x[(i + 1) % x.length].k).length; if (c < b) [best, b] = [x, c]; } return best; };
+function start() {
+  run++; busy = false; cur = null; last = null; read = []; angle = 0; const all = KEYS.filter(k => on.has(k)).flatMap(k => WORDS[k].map(w => ({ w, k })));
+  total = all.length; queue = shuffle(all); wheel = mix(queue.splice(0, MAX)); $("wheel").classList.remove("busy"); $("msg").textContent = ""; draw(); status(); stage("ready");
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", t.dataset.k ? on.size < KEYS.length && on.has(t.dataset.k) : on.size === KEYS.length));
+}
+function spin() {
+  if (busy || cur) return; if (!wheel.length) return start();
+  busy = true; $("go").disabled = $("hub").disabled = true; $("wheel").classList.add("busy"); $("msg").textContent = ""; $("word").className = "word q"; $("word").textContent = "?";
+  const n = wheel.length, s = 360 / n, can = wheel.map((_, i) => i).filter(i => n === 1 || wheel[i] !== last), i = can[Math.floor(Math.random() * can.length)], me = run;
+  const from = angle % 360, to = from + 360 * 5 + ((((-i * s - from) % 360) + 360) % 360) + (n > 1 ? (Math.random() - .5) * s * .6 : 0), T = matchMedia("(prefers-reduced-motion:reduce)").matches ? 300 : 3800, t0 = performance.now(); let tick = 0;
+  const step = now => {
+    if (me !== run) return; const p = Math.min(1, Math.max(0, now - t0) / T); angle = from + (to - from) * (1 - Math.pow(1 - p, 3.4)); turn(angle);
+    const k = Math.floor((angle + s / 2) / Math.max(s, 15)); if (k !== tick) { tick = k; beep(720, .035, .035); }
+    if (p < 1) return requestAnimationFrame(step);
+    busy = false; cur = wheel[i]; last = cur; $("word").className = "word"; $("word").innerHTML = row(cur); stage("read"); fit();  beep(660, .3, .06); setTimeout(() => beep(880, .35, .05), 110);
+  };
+  requestAnimationFrame(step);
+}
+/* длинные слова (elephant, alphabet): строчка чуть уменьшается, чтобы поместиться */
+function fit() { const p = document.querySelector(".set p"); if (!p) return; p.style.fontSize = ""; let f = parseFloat(getComputedStyle(p).fontSize); while (p.scrollWidth > p.clientWidth && f > 14) p.style.fontSize = --f + "px"; }
+addEventListener("resize", fit);
+function answer(ok) {
+  if (!cur) return; const i = wheel.indexOf(cur); $("wheel").classList.remove("busy");
+  if (ok) { read.push(cur); if (queue.length) wheel[i] = queue.pop(); else { wheel.splice(i, 1); } $("msg").textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)]; beep(780, .2, .05); } else $("msg").textContent = "";
+  cur = null; status(); if (wheel.length) { draw(); stage("ready"); } else { $("rot").innerHTML = `<circle r="250" fill="#CBE6BE"/><text font-size="62">Well done!</text>`; turn(0); stage("end"); }
+}
+$("tabs").classList.toggle("many", KEYS.length > 8); $("tabs").innerHTML = KEYS.map(k => `<button class="tab" type="button" lang="en" data-k="${k}">${MODE === "team" ? k : k.toUpperCase()}</button>`).join("") + `<button class="tab all" type="button">${KEYS.length > 8 ? "Все" : "Все вместе"}</button>`;
+/* можно включить сразу несколько букв или сочетаний */
+$("tabs").onclick = e => { const t = e.target.closest(".tab"); if (!t) return; const k = t.dataset.k; if (!k) on = new Set(on.size === KEYS.length ? [KEYS[0]] : KEYS); else if (on.size === KEYS.length) on = new Set([k]); else if (on.has(k)) { if (on.size > 1) on.delete(k); } else on.add(k); start(); };
+$("wheel").onclick = () => { if (wheel.length) spin(); }; $("go").onclick = spin; $("ok").onclick = () => answer(true); $("more").onclick = () => answer(false); start();
+</script></body></html>
