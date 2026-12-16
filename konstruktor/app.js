@@ -151,7 +151,7 @@
     if (edit) $("#pe-title").focus();
   }
 
-  function example() { form.querySelector('[name=grade][value="2"]').checked = true; fillTopics("g2-family"); form.duration.value = "40"; form.focus.value = ""; form.revision.checked = true; form.querySelector('[name=level][value="mixed"]').checked = true; const t = KU_TOPICS.find(x => x.id === "g2-family"); compose({ req: { grade: 2, durationMinutes: 40, focus: "", level: "mixed", revision: true }, topic: t }, KU_PROVIDER.demo); }
+  function example() { form.querySelector('[name=grade][value="2"]').checked = true; fillTopics("g2-family"); form.duration.value = "40"; form.focus.value = ""; form.revision.checked = true; form.querySelector('[name=level][value="mixed"]').checked = true; const t = KU_TOPICS.find(x => x.id === "g2-family"); return compose({ req: { grade: 2, durationMinutes: 40, focus: "", level: "mixed", revision: true }, topic: t }, KU_PROVIDER.demo); }
 
   form.addEventListener("submit", e => { e.preventDefault(); compose(read()); });
   form.addEventListener("change", e => { fail(""); if (e.target.name === "grade") fillTopics(); if (e.target.name === "topic") topicInfo(); });
@@ -159,6 +159,12 @@
   if (KU_PROVIDER.config.aiEndpoint) $("#kuModeBox").replaceChildren(h("b", {}, "Подключён ИИ."), " План составляет модель, а задания проверяются по каталогу.");
   fillTopics(); progView();
   const old = store.get("ku.plan");
-  if (/[?&]primer=1/.test(location.search)) example();
-  else { try { if (!old || !old.plan.stages.every(s => s.exercises.every(e => byId(e.id)))) throw 0; cur = old; render(); } catch (e) { cur = null; empty(); } }
+  /* переход с главной: ?klass=2&tema=g2-family; адрес очищаем, чтобы обновление страницы не стёрло правки */
+  const arg = new URLSearchParams(location.search), asked = topics.find(t => t.id === arg.get("tema") && String(t.grade) === arg.get("klass")) || null, demoPlan = arg.get("primer") === "1";
+  if (location.search) history.replaceState(null, "", location.pathname + location.hash);
+  if (demoPlan || asked) {
+    const back = old && old.plan ? () => { cur = old; save(); render(); } : null;
+    let job; if (demoPlan) job = example(); else { form.querySelector('[name=grade][value="' + asked.grade + '"]').checked = true; fillTopics(asked.id); job = compose(read()); }
+    if (back) job.then(() => toast("Прежний план заменён новым", back));
+  } else { try { if (!old || !old.plan.stages.every(s => s.exercises.every(e => byId(e.id)))) throw 0; cur = old; render(); } catch (e) { cur = null; empty(); } }
 })();
