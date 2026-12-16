@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pop the Balloons! — бесплатная игра по английскому: слова по темам</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: лопай воздушные шарики с нужными словами. Животные, еда, одежда, игрушки, семья, комнаты.">
+<link rel="canonical" href="https://mariagames.ru/igry/pop-the-balloons.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Pop the Balloons! — бесплатная игра по английскому: слова по темам"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: лопай воздушные шарики с нужными словами. Животные, еда, одежда, игрушки, семья, комнаты."><meta property="og:url" content="https://mariagames.ru/igry/pop-the-balloons.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-balloons.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.scene{aspect-ratio:3/2;container-type:size;background:url(img/race/sweet.webp) 50% 100%/cover;touch-action:manipulation}
+.b{position:absolute;bottom:0;width:21cqw;height:29cqw;padding:0;translate:-50% 0;animation:up var(--t) linear infinite;animation-delay:var(--w);z-index:2}.b>span{position:relative;display:grid;place-items:center;width:100%;height:23.5cqw;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;background:radial-gradient(circle at 32% 26%,#fff 0 5%,#ffffff99 8%,transparent 24%),radial-gradient(circle at 40% 35%,var(--c1),var(--c2) 78%);font-weight:800;font-size:clamp(14px,3.4cqw,27px);line-height:1.05;color:#fff;text-shadow:0 1px 3px #0007,0 0 6px #0004;text-align:center;padding:0 1cqw;box-shadow:0 1cqw 2.4cqw #2d314226}
+.b>span::after{content:"";position:absolute;left:50%;top:99%;border:1.1cqw solid transparent;border-bottom-color:var(--c2);border-top:0;translate:-50% 0}.b>i{position:absolute;left:50%;top:24.6cqw;width:2px;height:5cqw;background:#ffffffcc}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(-104cqh)}}
+.b.no>span{animation:shake .4s}.b:focus-visible{outline:none}.b:focus-visible>span{outline:4px solid #2d3142}
+.still .b{animation:none;bottom:var(--y)}
+.bang{position:absolute;z-index:5;translate:-50% -50%;pointer-events:none;width:24cqw;height:24cqw;display:grid;place-items:center;animation:bang 1.3s ease-out forwards}.bang img{width:80%;height:80%;object-fit:contain;filter:drop-shadow(0 .8cqw 1cqw #2d314244)}.bang img.sq{border-radius:50%;object-fit:cover;border:.7cqw solid #fff}.bang b{font-size:8cqw}
+.bang::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#E8B04A 0 12deg,transparent 12deg 30deg);-webkit-mask:radial-gradient(circle,transparent 54%,#000 55% 68%,transparent 69%);mask:radial-gradient(circle,transparent 54%,#000 55% 68%,transparent 69%);animation:ring .5s ease-out forwards}
+@keyframes bang{0%{scale:.5}18%{scale:1.15}30%,75%{scale:1;opacity:1}100%{scale:.9;opacity:0;transform:translateY(-8cqh)}}@keyframes ring{from{scale:.4}to{scale:1.35;opacity:0}}
+.left{display:flex;gap:8px;margin-bottom:12px}.left i{width:26px;height:33px;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;background:#DCE4EA}.left i.on{background:radial-gradient(circle at 35% 30%,#fff,#E8B04A 45%)}
+.got{display:flex;flex-wrap:wrap;gap:8px}.got span{background:var(--okbg);color:#2c5f39;border-radius:99px;padding:6px 15px;font-weight:700;font-size:18px;animation:pop .25s}
+.final .pic .zoo{display:flex;gap:10px;justify-content:center;align-items:center;height:100%}.final .pic .zoo i{width:90px;height:108px;border-radius:50% 50% 50% 50%/46% 46% 54% 54%;background:radial-gradient(circle at 32% 26%,#fff 0 5%,#ffffff99 8%,transparent 24%),radial-gradient(circle at 40% 35%,var(--c1),var(--c2) 78%)}.final .pic .zoo img{height:150px;margin:0;object-fit:contain}
+@media(max-width:860px){.scene{aspect-ratio:1/1.02}.b{width:23.5cqw;height:33cqw}.b>span{height:26.5cqw}.b>i{top:27.6cqw}.final .pic{height:auto!important}.final .pic .zoo i{width:54px;height:66px}.final .pic .zoo img{height:110px;width:auto}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Pop the Balloons!</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Воздушные шарики со словами"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+
+<script>
+const scene = $("#scene"), CALM = matchMedia("(prefers-reduced-motion:reduce)").matches; scene.classList.toggle("still", CALM);
+const COL = [["#FF9A8B", "#E0524A"], ["#8FD0F5", "#3C8FC9"], ["#FFD98A", "#DE9320"], ["#A9DB9B", "#4C9A4A"], ["#F7ADD0", "#D3578F"], ["#C3B4F0", "#7A63C4"]];
+/* слова по темам; у большинства есть картинка — она появляется, когда шарик лопнул */
+const W = {
+  animals: ["cat", "dog", "bird", "frog", "horse", "mouse", "rabbit", "snake", "elephant", "duck"], food: ["apple", "banana", "orange", "carrot", "cake", "biscuit", "sandwich"],
+  clothes: ["hat", "coat", "jeans", "shoes", "socks", "skirt", "shorts"], toys: ["ball", "train", "doll", "teddy bear", "toy soldier"], family: ["mummy", "daddy", "sister", "brother", "grandma", "grandpa"], rooms: ["kitchen", "bedroom", "bathroom", "living room"]
+};
+const FILE = { "teddy bear": "teddy", "toy soldier": "soldier", "living room": "living" }, DIR = { animals: "animals/", food: "food/", clothes: "clothes/", toys: "toys/", family: "family/face_", rooms: "rooms/" };
+const PIC = {}; Object.entries(W).forEach(([k, l]) => l.forEach(w => { PIC[w] = [`img/${DIR[k]}${FILE[w] || w}.webp`, k === "family" || k === "rooms"]; }));
+const DO = ["run", "jump", "swim", "fly", "sing", "dance", "climb", "read"], MANY = [["cat", "cats"], ["ball", "balls"], ["child", "children"], ["mouse", "mice"], ["man", "men"], ["woman", "women"], ["foot", "feet"], ["tooth", "teeth"]];
+const ING = [["read", "reading"], ["eat", "eating"], ["sleep", "sleeping"], ["swim", "swimming"], ["dance", "dancing"], ["sing", "singing"], ["run", "running"], ["jump", "jumping"]], SHE = [["get up", "gets up"], ["go home", "goes home"], ["have lunch", "has lunch"], ["watch TV", "watches TV"], ["play", "plays"], ["sing", "sings"], ["read", "reads"], ["drink milk", "drinks milk"]];
+const some = (a, n) => shuffle(a).slice(0, n);
+/* 8 шариков в 4 рядах: в одном ряду скорость одна, поэтому шарики не сталкиваются */
+const level = ({ q, good, bad, hint, how }) => ({
+  how: how || "Прочитай и лопни нужные шарики.", hint, q, full: "", show() { scene.innerHTML = ""; },
+  custom(quiz) {
+    const left = el("div", "left", "<i></i>".repeat(good.length)), got = el("div", "got"); $("#answers").append(left, got); let n = 0; const T = shuffle([13, 15, 16.5, 14.2]), C = shuffle(COL.concat(some(COL, 2)));
+    shuffle([...good.map(w => [w, 1]), ...bad.map(w => [w, 0])]).forEach(([w, ok], i) => {
+      const lane = i % 4, t = T[lane], b = el("button", "b", `<span>${w}</span><i></i>`); b.type = "button"; b.dataset.ok = ok;
+      b.style.cssText = `left:${13 + lane * 24.7}%;--t:${t}s;--w:${(-t * ((lane * .13 + (i > 3 ? .5 : 0) + .24) % 1)).toFixed(2)}s;--y:${i > 3 ? 52 : 6}%;--c1:${C[i][0]};--c2:${C[i][1]}`;
+      const hit = () => {
+        if (quiz.over || b.dataset.off) return; if (!ok) { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); return quiz.wrong(); }
+        b.dataset.off = 1; const r = $("span", b).getBoundingClientRect(), s = scene.getBoundingClientRect(), p = PIC[w], x = el("div", "bang", p ? `<img${p[1] ? ' class="sq"' : ""} src="${p[0]}" alt="">` : "<b>⭐</b>");
+        x.style.left = r.left - s.left + r.width / 2 + "px"; x.style.top = Math.min(s.height * .86, Math.max(s.height * .14, r.top - s.top + r.height / 2)) + "px"; scene.append(x); setTimeout(() => x.remove(), 1300); b.remove();
+        left.children[n++].classList.add("on"); got.append(el("span", "", w)); $("#fb").innerHTML = ""; if (n === good.length) quiz.right(); else Sound.play("wear");
+      };
+      b.onpointerdown = e => { if (e.button > 0) return; e.preventDefault(); hit(); }; b.onclick = e => { if (e.detail === 0) hit(); }; scene.append(b);
+    });
+  }
+});
+const topic = k => { const others = Object.keys(W).filter(x => x !== k); return level({ q: `Find the ${k}!`, good: some(W[k], 4), bad: some(some(others, 2).flatMap(o => some(W[o], 3)), 4), hint: "Это слово из другой темы." }); };
+const pairs = (list, q, hint, how) => { const p = some(list, 8); return level({ q, good: p.slice(0, 4).map(x => x[1]), bad: p.slice(4).map(x => x[0]), hint, how }); };
+Object.values(PIC).forEach(p => { new Image().src = p[0]; });
+new Quiz({
+  words: ["animals", "food", "clothes", "toys", "family", "rooms", "children, mice, feet", "He is reading.", "She has lunch."], pic: () => `<div class="zoo">${[0, 1].map(i => `<i style="--c1:${COL[i][0]};--c2:${COL[i][1]}"></i>`).join("")}<img src="img/ask/d_joy.webp" alt="">${[2, 3].map(i => `<i style="--c1:${COL[i][0]};--c2:${COL[i][1]}"></i>`).join("")}</div>`,
+  make() {
+    const t = shuffle(Object.keys(W));
+    return [...t.slice(0, 4).map(topic), level({ q: "I can ___.", good: some(DO, 4), bad: some([...W.animals, ...W.food, ...W.toys], 4), hint: "Нужно слово-действие.", how: "Лопни шарики со словами, которые подходят в предложение." }),
+      pairs(MANY, "One cat, two cats", "Это слово про одного. Ищи слова, когда их много.", "Лопни слова, которые значат «много»."), topic(t[4]),
+      pairs(ING, "He is ___ now.", "После is нужно слово с -ing.", "Лопни шарики со словами, которые подходят в предложение."), topic(t[5]),
+      pairs(SHE, "She ___ every day.", "She — она одна: нужно слово с -s или has.", "Лопни шарики со словами, которые подходят в предложение.")];
+  }
+});
+</script>
+</body>
+</html>

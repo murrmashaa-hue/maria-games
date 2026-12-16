@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guess Who! — бесплатная игра по английскому: has got / hasn’t got</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: читай подсказки She has got fair hair, He hasn’t got a hat, закрывай карточки и угадай, кто это.">
+<link rel="canonical" href="https://mariagames.ru/igry/guess-who.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Guess Who! — бесплатная игра по английскому: has got / hasn’t got"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: читай подсказки She has got fair hair, He hasn’t got a hat, закрывай карточки и угадай, кто это."><meta property="og:url" content="https://mariagames.ru/igry/guess-who.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-who.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.scene{aspect-ratio:4/3.02;container-type:size;background:linear-gradient(160deg,#DCE9F2,#E4EBDD)}
+.kids{position:absolute;inset:1.6cqw;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:1.4cqw}
+.kid{position:relative;padding:0;perspective:80cqw;border-radius:2cqw;min-width:0;min-height:0}.kid>span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s}.kid.off>span{transform:rotateY(180deg)}
+.kid i,.kid em{position:absolute;inset:0;border-radius:2cqw;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;box-shadow:0 .6cqw 1.6cqw #2d314226}.kid em{transform:rotateY(180deg);background:radial-gradient(circle,#A9C9DE 20%,#8FB5CF 21% 22%,transparent 23%) 0 0/5cqw 5cqw,#9CC3DE}
+.kid img{position:absolute;inset:.7cqw .7cqw auto;width:calc(100% - 1.4cqw);height:calc(100% - 5.2cqw);object-fit:contain;object-position:50% 100%;border-radius:1.5cqw}.kid b{position:absolute;left:0;right:0;bottom:.3cqw;font-size:clamp(11px,2.9cqw,21px);line-height:1.4;text-align:center;font-style:normal}
+@media(hover:hover){.kid:not(:disabled):hover{transform:translateY(-.5cqw)}}.kid:disabled{cursor:default}.kid.no{animation:shake .4s}.kid.win i{box-shadow:0 0 0 1cqw #E8B04A}.kid.win{animation:hop .7s;z-index:2}@keyframes hop{35%{transform:translateY(-6%) scale(1.05)}65%{transform:scale(1.05,.97)}}
+.solo{position:absolute;inset:4cqh 0;display:grid;place-items:center}.solo div{height:92cqh;aspect-ratio:.86;background:#fff;border-radius:3cqw;padding:1.6cqw;box-shadow:0 1.4cqw 4cqw #2d314233;animation:pop .35s}.solo img{width:100%;height:calc(100% - 9cqh);object-fit:cover;object-position:50% 20%;border-radius:2cqw;display:block}.solo b{display:block;text-align:center;font-size:7cqh;line-height:9.4cqh}.solo.joy div{animation:hop .7s}
+.log{display:grid;gap:6px;margin-bottom:12px}.log span{font-weight:700;font-size:16px;color:var(--soft)}.log span::before{content:"✓ ";color:#4C9A4A}
+.cnt{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:var(--honey2);border-radius:99px;padding:8px 16px;color:var(--honeyInk)}
+.ans{font-weight:800;font-size:23px;color:#2c5f39;margin:-8px 0 12px;animation:pop .25s}
+.final .pic .zoo{display:flex;gap:10px;justify-content:center;align-items:center;height:100%}.final .pic .zoo img{height:80%;border-radius:20px;border:6px solid #fff;box-shadow:0 6px 18px #2d314226;margin:0}
+@media(max-width:860px){.log span{font-size:15px}.log{margin-bottom:9px}.final .pic{height:auto!important}.final .pic .zoo{width:100%;height:auto;gap:8px}.final .pic .zoo img{flex:1 1 0;min-width:0;height:auto}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Guess Who!</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Карточки с детьми"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+
+<script>
+/* собрать фразу; среди слов есть лишние */
+function sentence(quiz, words, extra, done) {
+  const slots = el("div", "slots"), tiles = el("div", "tiles");
+  shuffle([...words, ...extra]).forEach(w => { const b = el("button", "tile", w); b.type = "button"; b.onclick = () => {
+    if (quiz.over || slots.classList.contains("no")) return; Sound.play("tap"); (b.parentNode === tiles ? slots : tiles).append(b);
+    if (slots.children.length < words.length) return; const now = [...slots.children].map(x => x.textContent);
+    if (now.join() === words.join()) { slots.classList.add("ok"); slots.querySelectorAll("button").forEach(x => { x.disabled = true; }); tiles.innerHTML = ""; done && done(); quiz.right(); }
+    else { slots.classList.add("no"); quiz.wrong(); setTimeout(() => { slots.classList.remove("no"); const k = now.findIndex((x, i) => x !== words[i]); [...slots.children].slice(k).forEach(x => tiles.append(x)); }, 900); }
+  }; tiles.append(b); });
+  $("#answers").append(slots, tiles);
+}
+
+PRAISE.splice(PRAISE.indexOf("Yes!"), 1); // в игре есть ответы Yes / No
+const scene = $("#scene"), src = k => `img/who/${k}.webp`, cap = s => s[0].toUpperCase() + s.slice(1);
+/* g — девочка, hair, long, hat — цвет шляпы или "", toy */
+const K = (g, hair, long, hat, toy) => ({ g, hair, long, hat, toy }), KIDS = {
+  ann: K(1, "fair", 1, "", "ball"), kate: K(1, "dark", 1, "red", "book"), jill: K(1, "fair", 0, "green", "teddy bear"), pam: K(1, "dark", 0, "", "ball"), sue: K(1, "fair", 1, "blue", "teddy bear"), maya: K(1, "dark", 1, "", "book"),
+  sam: K(0, "fair", 0, "", "ball"), ben: K(0, "dark", 0, "yellow", "ball"), tim: K(0, "dark", 0, "", "book"), max: K(0, "fair", 0, "red", "teddy bear"), tom: K(0, "dark", 0, "", "teddy bear"), bill: K(0, "fair", 0, "green", "book")
+}, ALL = Object.keys(KIDS);
+const BG = {ann: "#d1e6ef", kate: "#fde2a7", jill: "#fcd4db", pam: "#fcd0bb", sue: "#c6e7d5", maya: "#e2d3e8", sam: "#fef0d5", ben: "#cae5f1", tim: "#d0e7bb", max: "#fcbfad", tom: "#fde8a4", bill: "#e4d1e5"}; // фон портрета: продолжает картинку по краям карточки
+/* признаки: t — проверка, has — что у него есть */
+const F = [
+  ...["fair", "dark"].map(c => ({ id: "hair", has: `${c} hair`, t: k => k.hair === c })), { id: "long", has: "long hair", t: k => !!k.long }, { id: "long", has: "short hair", t: k => !k.long },
+  { id: "hat", has: "a hat", t: k => !!k.hat }, ...["red", "green", "blue", "yellow"].map(c => ({ id: "hatc", has: `a ${c} hat`, t: k => k.hat === c })), ...["ball", "book", "teddy bear"].map(y => ({ id: "toy", has: `a ${y}`, t: k => k.toy === y }))
+];
+const say = (p, f, yes) => `${p} ${yes ? "has got" : "hasn’t got"} ${f.has}.`;
+const board = () => { scene.innerHTML = `<div class="kids">${shuffle(ALL).map(k => `<button type="button" class="kid" data-k="${k}" aria-label="${cap(k)}"><span><i><img src="${src(k)}" alt="" style="background:${BG[k]}"><b lang="en">${cap(k)}</b></i><em></em></span></button>`).join("")}</div>`; };
+const card = k => [...scene.querySelectorAll(".kid")].find(b => b.dataset.k === k);
+/* общая часть: закрыть всех, кто не подходит; когда закрыты — next() */
+function closing(quiz, secret, next) {
+  const st = { left: [...ALL], bad: [], test: null }, cnt = el("div", "cnt");
+  st.use = test => { st.test = test; st.bad = st.left.filter(k => !test(KIDS[k])); upd(); };
+  const upd = () => { cnt.textContent = `Осталось закрыть: ${st.bad.length}`; cnt.hidden = !st.bad.length; };
+  scene.querySelectorAll(".kid").forEach(b => { b.onclick = () => {
+    if (quiz.over || !st.test || !st.bad.length || b.classList.contains("off")) return; const k = b.dataset.k;
+    if (!st.bad.includes(k)) { b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); return quiz.wrong(); }
+    b.classList.add("off"); b.disabled = true; st.bad = st.bad.filter(x => x !== k); st.left = st.left.filter(x => x !== k); $("#fb").innerHTML = ""; upd(); Sound.play("tap");
+    if (!st.bad.length) { st.test = null; st.left.length === 1 ? setTimeout(() => { card(secret).classList.add("win"); quiz.t.full = `It’s ${cap(secret)}!`; $("#q").textContent = "Who is it?"; quiz.right(); }, 550) : setTimeout(next, 650); }
+  }; });
+  return { st, cnt };
+}
+/* полезный следующий признак: закрывает хотя бы одного, но не всё сразу, если можно */
+const nextF = (st, secret, used) => { const s = KIDS[secret], list = F.filter(f => !used.includes(f.id) && st.left.some(k => f.t(KIDS[k]) !== f.t(s)));
+  const score = f => { const keep = st.left.filter(k => f.t(KIDS[k]) === f.t(s)).length; return Math.abs(keep - Math.max(1, st.left.length / 2)) + (f.id === "hatc" && !f.t(s) ? 9 : 0) + Math.random(); }; return list.sort((a, b) => score(a) - score(b))[0]; };
+/* дракончик загадал: читаем подсказки по одной */
+const clues = secret => ({
+  how: "Дракончик кого-то загадал. Прочитай подсказку и закрой всех, кто не подходит.", hint: "Эта карточка подходит, её оставляем.", q: "", full: "", show: board,
+  custom(quiz) {
+    const s = KIDS[secret], p = s.g ? "She" : "He", log = el("div", "log"), used = []; let now = "";
+    const next = () => { if (now) log.append(el("span", "", now)); const f = nextF(c.st, secret, used); used.push(f.id === "hatc" ? "hat" : f.id); now = say(p, f, f.t(s)); $("#q").textContent = now; c.st.use(k => f.t(k) === f.t(s)); };
+    const c = closing(quiz, secret, next); $("#answers").append(log, c.cnt); now = `It’s a ${s.g ? "girl" : "boy"}.`; $("#q").textContent = now; c.st.use(k => k.g === s.g);
+  }
+});
+/* ребёнок сам выбирает вопрос, дракончик отвечает */
+const asking = secret => ({
+  how: "", hint: "Эта карточка подходит, её оставляем.", q: "", full: "", show: board,
+  custom(quiz) {
+    const s = KIDS[secret], p = s.g ? "she" : "he", box = el("div", "log"), opts = el("div", "opts"), used = []; let was = "";
+    const next = () => {
+      if (was) box.append(el("span", "", was)); $("#how").textContent = "Выбери вопрос к дракончику."; $("#q").textContent = "Ask a question."; opts.innerHTML = ""; opts.classList.remove("done"); opts.hidden = false;
+      const list = []; for (const f of shuffle(F.filter(f => !used.includes(f.id)))) { const yes = c.st.left.filter(k => f.t(KIDS[k])).length; if (yes && yes < c.st.left.length && !list.some(x => x.id === f.id) && list.length < 3) list.push(f); }
+      list.forEach(f => { const b = el("button", "opt", `Has ${p} got ${f.has}?`); b.type = "button"; b.onclick = () => {
+        const y = f.t(s); if (y || f.id === "hat" || f.id === "long" || f.id === "hair") used.push(f.id); if (f.id === "hatc" && y) used.push("hat"); if (f.id === "hat" && !y) used.push("hatc");
+        was = say(cap(p), f, y); Sound.play("wear"); opts.hidden = true; $("#how").textContent = "Закрой всех, кто не подходит."; $("#q").innerHTML = `Has ${p} got ${f.has}?<br><span style="color:#2c5f39">${y ? `Yes, ${p} has.` : `No, ${p} hasn’t.`}</span>`; c.st.use(k => f.t(k) === y); }; opts.append(b); });
+    };
+    const c = closing(quiz, secret, next); $("#answers").append(box, opts, c.cnt); opts.hidden = true; was = `It’s a ${s.g ? "girl" : "boy"}.`; $("#how").textContent = "Дракончик кого-то загадал. Закрой всех, кто не подходит."; $("#q").textContent = was; c.st.use(k => k.g === s.g);
+  }
+});
+const solo = k => { scene.innerHTML = `<div class="solo"><div><img src="${src(k)}" alt=""><b lang="en">${cap(k)}</b></div></div>`; }, joy = () => $(".solo", scene).classList.add("joy");
+const gap = (k, yes) => { const s = KIDS[k], f = pick(F.filter(f => f.t(s) === yes && (yes || ["hat", "toy", "hair"].includes(f.id)))); return { how: "Посмотри на картинку и вставь слова.", hint: "Посмотри на картинку ещё раз: есть или нет?", q: `${cap(k)} ___ ${f.has}.`, opts: ["has got", "hasn’t got"], keep: true, cols: "two", ans: yes ? "has got" : "hasn’t got", full: "", show: () => solo(k), done: joy }; };
+const tell = k => { const s = KIDS[k], f = pick(F.filter(f => f.t(s) && f.id !== "hat")); return { how: "Расскажи о картинке: собери предложение. Одно слово лишнее.", hint: "She и he — has got. I, you, they — have got.", q: "What can you say?", full: "", show: () => solo(k), custom(quiz) { sentence(quiz, [s.g ? "She" : "He", "has", "got", ...f.has.split(" ")], ["have"], joy); } }; };
+ALL.forEach(k => { new Image().src = src(k); });
+new Quiz({
+  words: ["fair hair", "dark hair", "long hair", "short hair", "a hat", "a ball", "a book", "a teddy bear", "He has got…", "She hasn’t got…"], pic: () => `<div class="zoo">${["ann", "ben", "maya"].map(k => `<img src="${src(k)}" alt="">`).join("")}</div>`,
+  make() {
+    const G = shuffle(ALL.filter(k => KIDS[k].g)), B = shuffle(ALL.filter(k => !KIDS[k].g)), m = []; G.forEach((k, i) => m.push(...shuffle([k, B[i]])));
+    return [clues(m[0]), gap(m[1], true), gap(m[2], false), clues(m[3]), tell(m[4]), gap(m[5], Math.random() < .5), asking(m[6]), tell(m[7]), clues(m[8]), tell(m[9]), asking(m[10])];
+  }
+});
+</script>
+</body>
+</html>

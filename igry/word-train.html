@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Word Train — бесплатная игра по английскому: порядок слов в Present Continuous</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: прицепи вагоны-слова по порядку и отправь поезд. Present Continuous: предложения, отрицания и вопросы.">
+<link rel="canonical" href="https://mariagames.ru/igry/word-train.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="The Word Train — бесплатная игра по английскому: порядок слов в Present Continuous"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: прицепи вагоны-слова по порядку и отправь поезд. Present Continuous: предложения, отрицания и вопросы."><meta property="og:url" content="https://mariagames.ru/igry/word-train.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-train.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.fly{position:fixed!important;z-index:99;pointer-events:none;translate:-50% -50%;margin:0!important;rotate:-3deg;box-shadow:0 16px 30px #2d314240!important;animation:none!important}
+.scene{aspect-ratio:3/2;container-type:size;background:linear-gradient(#BFDDF0,#EAF6F4 58%,#BFDB9E 58%,#A8CB86)}
+.hill{position:absolute;left:-10%;right:-10%;top:44cqh;height:40cqh;background:radial-gradient(ellipse 30% 60% at 22% 60%,#CBE3AE 99%,transparent),radial-gradient(ellipse 36% 70% at 74% 60%,#BEDAA0 99%,transparent)}
+.photo{position:absolute;left:50%;top:4cqh;height:60cqh;aspect-ratio:1;translate:-50% 0;background:#fff;padding:1.6cqh;border-radius:3cqh;box-shadow:0 1.6cqh 4cqh #2d314244;animation:pop .35s;z-index:2}.photo img{width:100%;height:100%;object-fit:cover;border-radius:2cqh;display:block}.photo.dg{background:radial-gradient(circle,#fff,#E4EEF4)}.photo.dg img{object-fit:contain}
+.rail{position:absolute;left:0;right:0;bottom:5.4cqh;height:2cqh;background:#8D8F98;box-shadow:0 .5cqh 0 #6E7079}.rail::after{content:"";position:absolute;left:0;right:0;top:2cqh;height:2.4cqh;background:repeating-linear-gradient(90deg,#9A6B43 0 3cqw,transparent 3cqw 5.4cqw)}
+.train{position:absolute;left:1.6cqw;bottom:7cqh;display:flex;align-items:flex-end;gap:.9cqw;z-index:3;animation:come .9s cubic-bezier(.2,.8,.3,1)}@keyframes come{from{transform:translateX(105cqw)}}
+.train>img{height:24cqh;width:auto;display:block;margin-bottom:-.6cqh}.car{position:relative;min-width:12.6cqw;height:12.4cqh;margin-bottom:3cqh;border-radius:1.6cqh 1.6cqh .8cqh .8cqh;background:linear-gradient(#ffffff55,transparent 40%),var(--c);display:grid;place-items:center;padding:0 1.3cqw;color:#fff;font-weight:800;font-size:clamp(12.5px,3cqw,25px);text-shadow:0 1px 2px #0006;white-space:nowrap;box-shadow:inset 0 0 0 .4cqh #0000001f}
+.car.empty{background:#ffffffb8;box-shadow:inset 0 0 0 .5cqh var(--c);cursor:default}.car::before,.car::after{content:"";position:absolute;bottom:-3.4cqh;width:4.6cqh;height:4.6cqh;border-radius:50%;background:radial-gradient(circle,#F6E7C4 26%,#4A4E5C 28%)}.car::before{left:1.2cqw}.car::after{right:1.2cqw}.car.over{background:#FCE3A6}
+.train.no{animation:shake .4s}.train.go{animation:chug .5s ease-in-out 3}@keyframes chug{50%{transform:translate(-.7cqw,-.6cqh)}}.train.go .car::before,.train.go .car::after{animation:spin .5s linear 3}@media(max-width:340px){.car{font-size:11.5px}}@keyframes spin{to{rotate:-360deg}}
+.puff{position:absolute;left:6.5cqw;bottom:31cqh;width:6cqh;height:6cqh;border-radius:50%;background:#fff;opacity:0;z-index:2}.go~.puff{animation:puff 1.2s ease-out 2}.go~.puff+.puff{animation-delay:.4s}@keyframes puff{0%{opacity:.95;transform:scale(.5)}100%{opacity:0;transform:translate(7cqw,-16cqh) scale(2.2)}}
+.tiles .tile{touch-action:none;cursor:grab;font-size:21px;min-height:52px;padding:7px 18px}.tile.fly{min-height:0}
+.final .pic .zoo{display:flex;gap:6px;justify-content:center;align-items:flex-end;height:100%}.final .pic .zoo img{height:64%;margin:0;object-fit:contain}.final .pic .zoo img:last-child{height:92%}
+@media(max-width:860px){.scene{aspect-ratio:1.2}.car{padding:0 1.15cqw;height:11.5cqh}.train{left:.8cqw;gap:.6cqw}.train>img{height:10.8cqw}.final .pic{height:22svh!important}.final .pic .zoo img:last-child{display:block}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">The Word Train</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Поезд из слов"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script>
+PRAISE.splice(PRAISE.indexOf("Yes!"), 1); // в игре есть вопросы с ответом Yes / No
+const scene = $("#scene"), COL = ["#E0574C", "#3C8FC9", "#DE9320", "#4C9A4A", "#B45BA0", "#4E6BB5"];
+const PH = {
+  He: { kite: "flying a kite", sleeping: "sleeping", tree: "climbing a tree", music: "listening to music", basketball: "playing basketball", reading_b: "reading a book", eating: "eating" },
+  She: { bike: "riding a bike", piano: "playing the piano", swimming: "swimming", reading_g: "reading a book", painting: "painting a picture" },
+  They: { sandcastle: "making a sandcastle", football: "playing football", dancing: "dancing", painting2: "painting a picture" }
+};
+const BE = { He: "is", She: "is", They: "are" }, low = s => s.toLowerCase(), cap = s => s[0].toUpperCase() + s.slice(1);
+/* words — вагоны по порядку; знак в конце стоит на последнем вагоне */
+const train = (pic, words, how, hint, full = "") => ({
+  how, hint, q: words[words.length - 1].endsWith("?") ? "Make a question." : "Make a sentence.", full: full || words.join(" "),
+  show() { scene.innerHTML = `<div class="hill"></div><div class="photo${pic.startsWith("d_") ? " dg" : ""}"><img src="img/${pic.startsWith("d_") ? "ask" : "doing"}/${pic}.webp" alt=""></div><div class="rail"></div><div class="train" lang="en"><img src="img/toys/train.webp" alt="Паровоз">${words.map((_, i) => `<div class="car empty" style="--c:${COL[i]}" aria-label="Вагон ${i + 1}"></div>`).join("")}</div><i class="puff"></i><i class="puff"></i>`; },
+  custom(quiz) {
+    const t = $(".train", scene), cars = [...t.querySelectorAll(".car")], tiles = el("div", "tiles"), me = quiz.t; let lock = false; $("#answers").append(tiles);
+    const free = () => cars.find(c => !c.b), put = (b, c) => {
+      if (lock || quiz.over || !c) return; if (c.b) back(c); c.b = b; c.textContent = b.textContent; c.classList.remove("empty"); b.hidden = true; $("#fb").innerHTML = "";
+      if (free()) return Sound.play("tap");
+      const bad = cars.findIndex((x, i) => x.textContent !== words[i]); if (bad < 0) { lock = true; t.classList.add("go"); return quiz.right(); }
+      lock = true; t.classList.remove("no"); void t.offsetWidth; t.style.animation = ""; t.classList.add("no"); quiz.wrong();
+      setTimeout(() => { if (quiz.t !== me) return; t.classList.remove("no"); t.style.animation = "none"; cars.slice(bad).forEach(back); lock = false; }, 1000); // верное начало поезда остаётся
+    };
+    const back = c => { if (!c.b) return; c.b.hidden = false; c.b = null; c.textContent = ""; c.classList.add("empty"); };
+    cars.forEach(c => { c.onclick = () => { if (!lock && !quiz.over && c.b) { back(c); Sound.play("tap"); } }; });
+    let mix; do mix = shuffle(words); while (mix.join() === words.join());
+    mix.forEach(w => { const b = el("button", "tile", w); b.type = "button"; tiles.append(b); dragify(b, { targets: () => cars, drop: c => put(b, c), tap: () => put(b, free()) }); });
+  }
+});
+const SAY = "Прицепи вагоны по порядку: нажимай на слова или перетаскивай их.", yesNo = "Вопрос начинается с Is или Are, потом — кто, потом — действие.";
+const yes = (w, p) => train(p, `${w} ${BE[w]} ${PH[w][p]}.`.split(" "), SAY, "Сначала кто, потом is или are, потом действие.");
+const not = (w, p, x) => train(p, `${w} ${BE[w]}n’t ${x}.`.split(" "), "Чего здесь НЕ делают? Прицепи вагоны по порядку.", "Сначала кто, потом isn’t или aren’t, потом действие.", `${w} ${BE[w]} ${PH[w][p]}.`);
+const isIt = (w, p) => train(p, `${cap(BE[w])} ${low(w)} ${PH[w][p]}?`.split(" "), "Собери поезд-вопрос.", yesNo, `Yes, ${low(w)} ${BE[w]}.`);
+const what = (w, p) => train(p, `What ${BE[w]} ${low(w)} doing?`.split(" "), "Собери поезд-вопрос.", "Вопрос начинается с What, потом is или are.", `${w} ${BE[w]} ${PH[w][p]}.`);
+Object.values(PH).flatMap(Object.keys).forEach(p => { new Image().src = `img/doing/${p}.webp`; });
+new Quiz({
+  words: ["He is sleeping.", "She isn’t swimming.", "Are they dancing?", "What is he doing?"], pic: () => `<div class="zoo"><img src="img/toys/train.webp" alt=""><img src="img/ask/d_joy.webp" alt=""></div>`,
+  make() {
+    const D = {}, take = w => { if (!D[w] || !D[w].length) D[w] = shuffle(Object.keys(PH[w])); return D[w].shift(); }, all = Object.keys(PH), n = shuffle(all), hs = shuffle(["He", "She"]);
+    const other = (w, p) => pick([...new Set(Object.values(PH).flatMap(o => Object.values(o)))].filter(x => x.split(" ")[0] !== PH[w][p].split(" ")[0]));
+    const short = { He: pick(["sleeping", "eating"]), She: "swimming", They: "dancing" }; all.forEach(w => { D[w] = shuffle(Object.keys(PH[w]).filter(p => p !== short[w])); });
+    /* короткие предложения → длинные → отрицания → вопросы → всё вместе */
+    return [yes(hs[0], short[hs[0]]), yes("They", short.They), train("d_joy", ["I", "am", "dancing."], "Что говорит дракончик? Прицепи вагоны по порядку.", "Сначала I, потом am."), ...n.map(w => yes(w, take(w))),
+      ...shuffle(all).map(w => { const p = take(w); return not(w, p, other(w, p)); }), ...shuffle(all).map(w => isIt(w, take(w))), what(hs[1], take(hs[1])), what("They", take("They")), yes(hs[0], take(hs[0])), isIt(hs[1], take(hs[1]))];
+  }
+});
+</script>
+</body>
+</html>
