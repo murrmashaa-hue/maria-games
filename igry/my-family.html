@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>My family — бесплатная игра по английскому про семью</title>
-<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: mum, dad, sister, brother, grandma, grandpa и фраза This is my mum.">
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: mummy, daddy, sister, brother, grandma, grandpa и фраза This is my mummy.">
 <link rel="canonical" href="https://mariagames.ru/igry/my-family.html">
 <link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="My family — бесплатная игра по английскому про семью"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: mum, dad, sister, brother, grandma, grandpa и фраза This is my mum."><meta property="og:url" content="https://mariagames.ru/igry/my-family.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-family.jpg">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="My family — бесплатная игра по английскому про семью"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: mummy, daddy, sister, brother, grandma, grandpa и фраза This is my mummy."><meta property="og:url" content="https://mariagames.ru/igry/my-family.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-family.jpg">
 <meta name="theme-color" content="#FBFBF8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -42,12 +42,12 @@
 <script>
 /* id: [середина по X, ширина, низ, слой] в процентах от картинки; near — похожие варианты ответа */
 const FAM = {
-  grandpa: { at: [11.5, 23.5, -5, 2], near: ["dad", "brother", "grandma"] },
-  grandma: { at: [29, 21.5, -20, 1], near: ["mum", "sister", "grandpa"] },
-  sister: { at: [44.5, 19, -4, 4], near: ["brother", "mum", "grandma"] },
-  dad: { at: [58.5, 23, -5, 2], near: ["grandpa", "brother", "mum"] },
-  brother: { at: [73.5, 18.5, -4, 4], near: ["sister", "dad", "grandpa"] },
-  mum: { at: [89, 20, -5, 2], near: ["sister", "grandma", "dad"] }
+  grandpa: { at: [11.5, 23.5, -5, 2], near: ["daddy", "brother", "grandma"] },
+  grandma: { at: [29, 21.5, -20, 1], near: ["mummy", "sister", "grandpa"] },
+  sister: { at: [44.5, 19, -4, 4], near: ["brother", "mummy", "grandma"] },
+  daddy: { at: [58.5, 23, -5, 2], near: ["grandpa", "brother", "mummy"] },
+  brother: { at: [73.5, 18.5, -4, 4], near: ["sister", "daddy", "grandpa"] },
+  mummy: { at: [89, 20, -5, 2], near: ["sister", "grandma", "daddy"] }
 };
 const IDS = Object.keys(FAM), scene = $("#scene"), P = {};
 IDS.forEach((id, i) => {
@@ -72,7 +72,7 @@ const find = id => ({
 });
 
 new Quiz({
-  words: ["mum", "dad", "sister", "brother", "grandma", "grandpa"], pic: '<img src="img/card-family.webp" alt="Большая семья">',
+  words: ["mummy", "daddy", "sister", "brother", "grandma", "grandpa"], pic: '<img src="img/card-family.webp" alt="Большая семья">',
   make() {
     /* шесть разных людей, потом двое повторяются в другом виде задания */
     const [a, b, c, d, e, f] = shuffle(IDS);

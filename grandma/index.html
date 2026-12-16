@@ -232,7 +232,7 @@ body.titling .brand{opacity:0}
 .mf{transform:rotateY(180deg);background:#fff;overflow:hidden}
 .mf.face{background:#DDF0E8}
 .mf img{width:100%;height:100%;object-fit:cover}
-.mf span{font-size:40px;font-weight:800;color:var(--brown)}
+.mf span{font-size:34px;font-weight:800;color:var(--brown)}
 .mc.got .mf{border-color:var(--mint2);box-shadow:0 6px 0 #86C7AE,0 0 0 5px rgba(160,220,200,.6)}
 .mcap{text-align:center;font-size:40px;font-weight:800;margin-top:12px;min-height:50px;color:var(--brown)}
 .mcap b{color:var(--teal-d)}
@@ -760,7 +760,7 @@ async function choose({ q, options, correct, hand = false, onWrong, wide = false
   box.innerHTML = ''; unask();
   return errors;
 }
-/* gap fill helper: "She ___ my mum." → choose am / is / are */
+/* gap fill helper: "She ___ my mummy." → choose am / is / are */
 function gapQ(sentence) { return sentence.replace('___', '<span class="gap">&nbsp;</span>'); }
 async function gap(sentence, correct, opts = {}) {
   return choose({ q: gapQ(sentence), options: ['am', 'is', 'are'], correct, fill: true, ...opts });
@@ -865,7 +865,8 @@ function button(label, cls = '') {
 }
 
 /* ---------- task: memory — flip cards, match a face with a family word ---------- */
-const FAMILY_LINE = { mum: 'She is my mum.', dad: 'He is my dad.', sister: 'She is my sister.', brother: 'He is my brother.', grandpa: 'He is my grandpa.', grandma: 'She is my grandma.' };
+const FAMILY_WORD = { mum: 'mummy', dad: 'daddy' };
+const FAMILY_LINE = { mum: 'She is my mummy.', dad: 'He is my daddy.', sister: 'She is my sister.', brother: 'He is my brother.', grandpa: 'He is my grandpa.', grandma: 'She is my grandma.' };
 async function memory({ keys }) {
   const id = G.runId;
   ask('Find the pairs!', true);
@@ -883,7 +884,7 @@ async function memory({ keys }) {
       if (found === keys.length) setTimeout(res, FAST ? 50 : 1400);
     };
     const els = deck.map((c, i) => {
-      const front = c.t === 'face' ? `<img src="${ASSETS['obj/face_' + c.k]}" alt="">` : `<span>${c.k}</span>`;
+      const front = c.t === 'face' ? `<img src="${ASSETS['obj/face_' + c.k]}" alt="">` : `<span>${FAMILY_WORD[c.k] || c.k}</span>`;
       const d = el('button', 'mc', `<div class="mi"><div class="mb">${STAR('#FFF6E0')}</div><div class="mf ${c.t}">${front}</div></div>`);
       d.style.animationDelay = (i * 0.05) + 's'; c.el = d; grid.appendChild(d);
       tap(d, () => {
@@ -1090,7 +1091,7 @@ async function scene2() {
   await uncover();
   const mum = C('mum'), dad = C('dad'), sis = C('sister'), bro = C('brother'), alex = C('alex');
   const S = .78;
-  const intro = [[mum, 190, 'left', "I am <b>Anna</b>. I am <b>Alex's mum</b>!"], [dad, 410, 'left', "I am <b>Mark</b>. I am <b>Alex's dad</b>!"], [sis, 640, 'bottom', "I am <b>Lily</b>. I am <b>Alex's sister</b>!"], [bro, 860, 'right', "I am <b>Tom</b>. I am <b>Alex's brother</b>!"], [alex, 1085, 'right', 'I am <b>Alex</b>!']];
+  const intro = [[mum, 190, 'left', "I am <b>Anna</b>. I am <b>Alex's mummy</b>!"], [dad, 410, 'left', "I am <b>Mark</b>. I am <b>Alex's daddy</b>!"], [sis, 640, 'bottom', "I am <b>Lily</b>. I am <b>Alex's sister</b>!"], [bro, 860, 'right', "I am <b>Tom</b>. I am <b>Alex's brother</b>!"], [alex, 1085, 'right', 'I am <b>Alex</b>!']];
   for (const [c, x, from, line] of intro) {
     await c.enter(x, 0, S, from, 1);
     c.tagged(true); c.hop();
@@ -1098,16 +1099,16 @@ async function scene2() {
   }
   // Task A: Who is …? Name tags stay on: they show names, not family words, so the task still checks mum/dad/sister/brother
   const all = [mum, dad, sis, bro, alex];
-  const selfLine = c => ({ mum: "I am Anna, Alex's mum!", dad: "I am Mark, Alex's dad!", sister: "I am Lily, Alex's sister!", brother: "I am Tom, Alex's brother!", alex: 'I am Alex!' })[c.id];
-  const rounds = [["Who is <b>Alex's mum</b>?", mum], ["Who is <b>Alex's brother</b>?", bro], ["Who is <b>Alex's dad</b>?", dad], ["Who is <b>Alex's sister</b>?", sis]];
+  const selfLine = c => ({ mum: "I am Anna, Alex's mummy!", dad: "I am Mark, Alex's daddy!", sister: "I am Lily, Alex's sister!", brother: "I am Tom, Alex's brother!", alex: 'I am Alex!' })[c.id];
+  const rounds = [["Who is <b>Alex's mummy</b>?", mum], ["Who is <b>Alex's brother</b>?", bro], ["Who is <b>Alex's daddy</b>?", dad], ["Who is <b>Alex's sister</b>?", sis]];
   for (const [q, target] of rounds) {
     await pickChar({ q, among: all, correct: target, wrongLine: c => c === alex && target === bro ? 'I am Alex! <b>Tom</b> is my brother.' : selfLine(c), rightLine: c => 'Yes! ' + selfLine(c) });
   }
   await say(alex, 'Great! Now listen…');
   // Task B: Is he / Is she …?
   const yn = [
-    [dad, 'Is <b>he</b> my dad?', 'Yes, he is.', 'No, he isn\'t.', 'Yes, he is.', "I am Mark, Alex's dad!"],
-    [sis, 'Is <b>she</b> my mum?', 'Yes, she is.', 'No, she isn\'t.', 'No, she isn\'t.', "I am Lily, Alex's sister!"],
+    [dad, 'Is <b>he</b> my daddy?', 'Yes, he is.', 'No, he isn\'t.', 'Yes, he is.', "I am Mark, Alex's daddy!"],
+    [sis, 'Is <b>she</b> my mummy?', 'Yes, she is.', 'No, she isn\'t.', 'No, she isn\'t.', "I am Lily, Alex's sister!"],
     [bro, "Is <b>he</b> Alex's brother?", 'Yes, he is.', 'No, he isn\'t.', 'Yes, he is.', "I am Tom, Alex's brother!"],
     [alex, "Is <b>he</b> Alex's brother?", 'Yes, he is.', 'No, he isn\'t.', 'No, he isn\'t.', 'I am Alex!'],
   ];
@@ -1120,8 +1121,8 @@ async function scene2() {
   await say(alex, 'Help me! What do I say?');
   const rs = [
     [[sis], ['He is my sister.', 'She is my sister.'], 'She is my sister.'],
-    [[dad], ['He is my dad.', 'He are my dad.'], 'He is my dad.'],
-    [[mum], ['She is my mum.', 'He is my mum.'], 'She is my mum.'],
+    [[dad], ['He is my daddy.', 'He are my daddy.'], 'He is my daddy.'],
+    [[mum], ['She is my mummy.', 'He is my mummy.'], 'She is my mummy.'],
     [[sis, bro], ['They is happy.', 'They are happy.'], 'They are happy.'],
   ];
   for (const [who, opts, right] of rs) {
@@ -1143,19 +1144,19 @@ async function scene3() {
   const mum = C('mum'), dad = C('dad'), alex = C('alex'), sis = C('sister'), bro = C('brother');
   await alex.enter(1120, 0, .78, 'right', 1);
   await mum.enter(400, -10, .95, 'left', 1);
-  await say(alex, 'My mum is in the kitchen.');
+  await say(alex, 'My mummy is in the kitchen.');
   spotlight([mum]);
-  await gap('She ___ my mum.', 'is');
-  spotlight(null); good(mum); await say(mum, "Yes! I am Alex's mum. The cake is ready!");
+  await gap('She ___ my mummy.', 'is');
+  spotlight(null); good(mum); await say(mum, "Yes! I am Alex's mummy. The cake is ready!");
   Todo.tick('cake'); sparkle(330, 520, 16, 160);
   // Dad brings the present
   const pr = addPresent(700, 540, .82, [], '#fg'); pr.style.opacity = 0;
   await dad.enter(820, -10, .9, 'right', 1);
   pr.style.transition = 'opacity .4s'; pr.style.opacity = 1; Audio.sfx('pop');
   spotlight([dad]);
-  await gap('He ___ my dad.', 'is');
+  await gap('He ___ my daddy.', 'is');
   spotlight(null); good(dad); pr.classList.add('shake');
-  await say(dad, "I am Alex's dad. The present is ready!");
+  await say(dad, "I am Alex's daddy. The present is ready!");
   Todo.tick('present');
   spotlight([alex]); alex.glow(true);
   await gap('I ___ Alex.', 'am');
@@ -1213,7 +1214,7 @@ async function scene4() {
   const peek = async (c, x, s) => { c.place(x, -c.dh * s - 10, s, 1); $('#chars').appendChild(c.el); c.el.getBoundingClientRect(); Audio.sfx('boing'); c.place(x, peekB(c, s), s, 1); await wait(800); };
   const duck = c => { Audio.sfx('duck'); c.place(c.x, -c.dh * c.s - 10); setTimeout(() => { if (c.b < 0) c.el.remove(); }, 800); };
   // peek-a-boo rounds
-  const rounds = [[bro, 330, .8, 'No, he isn\'t.', "I am Tom, Alex's brother!"], [dad, 660, .78, 'No, he isn\'t.', "I am Mark, Alex's dad!"], [gpa, 400, .8, 'Yes, he is.', "I am Alex's grandpa!"]];
+  const rounds = [[bro, 330, .8, 'No, he isn\'t.', "I am Tom, Alex's brother!"], [dad, 660, .78, 'No, he isn\'t.', "I am Mark, Alex's daddy!"], [gpa, 400, .8, 'Yes, he is.', "I am Alex's grandpa!"]];
   for (const [c, x, s, right, line] of rounds) {
     await peek(c, x, s);
     await choose({ q: 'Is <b>he</b> my grandpa?', options: ['Yes, he is.', 'No, he isn\'t.'], correct: right, wide: true, onWrong: () => { c.hmm(); quip(c, line, 2400); } });
@@ -1232,8 +1233,8 @@ async function scene4() {
   const fr = addFrame('mum', 570, 190);
   fr.animate([{ transform: 'scale(.2) rotate(-20deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: 'cubic-bezier(.3,1.5,.5,1)' });
   await wait(400);
-  await choose({ q: 'Is <b>she</b> my grandma?', options: ['Yes, she is.', 'No, she isn\'t.'], correct: 'No, she isn\'t.', wide: true, onWrong: () => quip(alex, 'Hmm… She is my mum!', 2400) });
-  good(alex); await say(alex, 'Yes! <b>She is</b> my mum.');
+  await choose({ q: 'Is <b>she</b> my grandma?', options: ['Yes, she is.', 'No, she isn\'t.'], correct: 'No, she isn\'t.', wide: true, onWrong: () => quip(alex, 'Hmm… She is my mummy!', 2400) });
+  good(alex); await say(alex, 'Yes! <b>She is</b> my mummy.');
   fr.classList.add('flip'); Audio.sfx('page');
   setTimeout(() => { fr.querySelector('.pic').setAttribute('style', portraitBg('grandma')); }, 350);
   await wait(800);
@@ -1276,12 +1277,12 @@ async function scene5() {
   Audio.sfx('appear');
   await say(alex, '<b>We are</b> ready!');
   await say(alex, "Let's play with the words!");
-  await sortBe({ items: shuffle([['I', 'am'], ['She', 'is'], ['He', 'is'], ['We', 'are'], ['They', 'are'], ['Grandpa', 'is'], ['Mum and Dad', 'are']]).slice(0, 6) });
+  await sortBe({ items: shuffle([['I', 'am'], ['She', 'is'], ['He', 'is'], ['We', 'are'], ['They', 'are'], ['Grandpa', 'is'], ['Mummy and Daddy', 'are']]).slice(0, 6) });
   await say(alex, 'Super! Now look at the cake!');
   const R = [
     [[alex], 'I ___ Alex.', 'am'],
-    [[mum], 'She ___ my mum.', 'is'],
-    [[dad], 'He ___ my dad.', 'is'],
+    [[mum], 'She ___ my mummy.', 'is'],
+    [[dad], 'He ___ my daddy.', 'is'],
     [[sis, bro], 'They ___ happy.', 'are'],
     [[mum, dad, gpa, sis, alex, bro], 'We ___ a family.', 'are'],
   ];

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopping Basket — бесплатная игра: продукты и числа на английском</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: прочитай список покупок, собери корзину и посчитай продукты на кассе. Apples, bananas, carrots и числа.">
+<link rel="canonical" href="https://mariagames.ru/igry/shopping-basket.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Shopping Basket — бесплатная игра: продукты и числа на английском"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: прочитай список покупок, собери корзину и посчитай продукты на кассе. Apples, bananas, carrots и числа."><meta property="og:url" content="https://mariagames.ru/igry/shopping-basket.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-basket.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.shop{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(310px,1fr);grid-template-areas:"s l" "s a";grid-template-rows:auto 1fr;gap:16px 22px}
+.st{grid-area:s;container-type:inline-size;align-self:start;position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.store{position:relative;height:72cqw;background:linear-gradient(#FFF3DA,#FBE3BC 62%,#E9C793 62.2%,#DDB37A);overflow:hidden;user-select:none;-webkit-user-select:none}
+.awn{position:absolute;inset:0 0 auto;height:5.4cqw;background:repeating-linear-gradient(90deg,#EF5A4E 0 6.25cqw,#fff 6.25cqw 12.5cqw);box-shadow:0 .5cqw 1.4cqw #7a4a1a40;z-index:3}
+.awn::after{content:"";position:absolute;left:0;right:0;top:100%;height:3.1cqw;background:radial-gradient(circle at 50% 0,#EF5A4E 3.05cqw,transparent 3.12cqw) 0 0/12.5cqw 100%,radial-gradient(circle at 50% 0,#fff 3.05cqw,transparent 3.12cqw) 6.25cqw 0/12.5cqw 100%}
+.shelf{position:absolute;left:0;right:0;height:17cqw;display:grid;grid-template-columns:1fr 1fr}
+.shelf:nth-of-type(2){top:8.6cqw}.shelf:nth-of-type(3){top:27.2cqw}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-2.1cqw;height:4.6cqw;background:url(img/food/plank.webp) center/100% 100%;box-shadow:0 1cqw 1.6cqw #7a4a1a38;z-index:0}
+.bay{position:relative;z-index:1;width:100%;height:100%;touch-action:none;cursor:grab;border-radius:2cqw}
+.bay:focus-visible{outline-offset:-4px}
+.it{position:absolute;width:9.4cqw;height:9.4cqw;pointer-events:none;-webkit-user-drag:none}
+.bay .it{filter:drop-shadow(0 .35cqw .3cqw #6b3d1466)}
+@media(hover:hover){.bay:hover .it.top{transform:translateY(-.8cqw) scale(1.06)}}.bay .it{transition:transform .15s}
+.bk{position:absolute;left:50%;bottom:1.6cqw;width:50cqw;margin-left:-25cqw;height:20cqw;z-index:2;transition:transform .15s}
+.bk>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.bk .front{z-index:30}
+.bk::before{content:"";position:absolute;left:4%;right:4%;bottom:-.6cqw;height:3cqw;border-radius:50%;background:#7a4a1a55;filter:blur(1cqw)}
+.bk.over{transform:scale(1.04)}.bk.hop{animation:hop .3s}@keyframes hop{40%{transform:translateY(.8cqw) scale(1.02,.97)}}
+.bk button{position:absolute;width:9.4cqw;height:9.4cqw;touch-action:none;border-radius:2cqw}.bk button .it{position:static;width:100%;height:100%;display:block;filter:drop-shadow(0 .3cqw .3cqw #6b3d1455)}
+.bk button.odd{animation:wob 1s infinite}@keyframes wob{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.flyer{position:fixed;z-index:99;pointer-events:none;left:0;top:0;filter:drop-shadow(0 10px 10px #0003)}
+.list{grid-area:l;background:#fff linear-gradient(#DCE9F2,#DCE9F2) 0 0/100% 0 no-repeat;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--sh)}
+.list h2{font-size:15px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.list ul{list-style:none;padding:0;display:grid}
+.row1{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:56px;border-bottom:2px dashed var(--line);padding:8px 2px;border-radius:10px}
+.row1:last-child{border:0}.row1 b{font-size:clamp(24px,2.4vw,31px);font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.row1 b i{font-style:normal;color:#C2611B}.row1.full b::after{content:" ✓";color:var(--ok)}
+.cs{display:flex;flex-wrap:wrap;gap:6px}.cs i{width:25px;height:25px;border-radius:50%;border:3px solid #C9DDEA;background:#fff;transition:.2s}.cs i.on{background:#8DB58A;border-color:#6E9C6B;animation:pop .25s}.cs i.more{background:#F3B34B;border-color:#C98718}
+.row1.wd .cs i.on{animation:none}.row1.wd .cs i:last-child{animation:pop .25s}.row1.wd .cs{flex-basis:100%;min-height:25px}.store img[src*=carrot]{scale:1.16}.act:has(.msg) #tip{display:none}
+.row1.look{animation:pulse .7s 3;background:var(--nobg)}@keyframes pulse{50%{box-shadow:0 0 0 7px #E8B04A66}}
+.row1 em{font-style:normal;font-weight:700;font-size:15px;color:var(--no)}
+.ex{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--no);padding-top:8px}.ex img{width:38px;height:38px}
+.act{grid-area:a;display:flex;flex-direction:column;gap:12px}.act .btn{width:100%}.act .tip{font-size:16px;font-weight:600;color:var(--soft);min-height:24px}
+.act .msg{animation:pop .25s}.btn.pale{background:#fff;border:2px solid var(--honey);color:var(--ink)}
+.starline{display:flex;gap:4px}.starline svg{width:26px;height:26px;fill:#E2E4DE}.starline svg.on{fill:var(--honey);animation:pop .4s}
+.prog.p2{justify-content:space-between}
+/* касса */
+.till{position:absolute;inset:0;background:linear-gradient(#EAF2F8,#D5E5EF 60%,#C6D8E3)}
+.belt{position:absolute;left:0;right:0;bottom:12cqw;height:8.5cqw;background:repeating-linear-gradient(90deg,#3c414c 0 2.4cqw,#474d59 2.4cqw 4.8cqw);animation:belt .8s linear infinite;border-top:.8cqw solid #6b7280;border-bottom:1.6cqw solid #2b2f38}@keyframes belt{to{background-position:4.8cqw 0}}
+.desk{position:absolute;left:0;right:0;bottom:0;height:12cqw;background:url(img/food/plank.webp) center/100% 180%}
+.gate{position:absolute;left:50%;bottom:16cqw;width:17cqw;margin-left:-8.5cqw;height:25cqw;border:2.4cqw solid #8fa3b3;border-bottom:0;border-radius:4cqw 4cqw 0 0;background:linear-gradient(#fff5,#fff0);z-index:4;box-shadow:0 .5cqw 1cqw #0002}
+.gate::after{content:"";position:absolute;left:0;right:0;bottom:6cqw;height:.7cqw;background:#ff3b30;box-shadow:0 0 1.6cqw #ff3b30;opacity:.35}.gate.beep::after{opacity:1}
+.lcd{position:absolute;top:4cqw;left:50%;translate:-50% 0;min-width:44cqw;padding:1.6cqw 3cqw;border-radius:3cqw;background:#26323f;color:#B9F5C4;text-align:center;font-weight:800;font-size:7cqw;line-height:1.15;border:.9cqw solid #8fa3b3;z-index:5;white-space:nowrap}
+.lcd small{display:block;font-size:3.6cqw;color:#fff;min-height:4.2cqw}
+.mv{position:absolute;width:13.5cqw;height:13.5cqw;bottom:17.6cqw;left:-15cqw;z-index:3;filter:drop-shadow(0 .4cqw .4cqw #0005)}
+.bill{display:flex;flex-wrap:wrap;gap:8px}.bill span{background:var(--okbg);color:#2c5f39;font-weight:800;font-size:19px;border-radius:12px;padding:6px 12px}
+.fin-food{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.fin-food img{width:78px;height:78px}
+.bigstars{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.bigstars svg{width:46px;height:46px;fill:var(--honey);animation:pop .4s both}
+@media(max-width:860px){.shop{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "s" "a";grid-template-rows:none;gap:10px}.list{padding:10px 16px}.list h2{display:none}.row1{min-height:42px;padding:4px 2px}.cs i{width:21px;height:21px}}
+@media(max-width:560px){.store{height:104cqw}.shelf{height:25cqw}.shelf:nth-of-type(2){top:9cqw}.shelf:nth-of-type(3){top:38cqw}.shelf::after{height:5.4cqw;bottom:-2.4cqw}.bk{width:76cqw;margin-left:-38cqw;height:30.4cqw}.bk button{width:13.4cqw;height:13.4cqw}.row1 b{font-size:23px}.gate{bottom:20cqw;height:34cqw}.belt{bottom:16cqw}.desk{height:16cqw}.mv{bottom:21.6cqw;width:17cqw;height:17cqw;left:-19cqw}.lcd{font-size:10cqw;min-width:60cqw}.lcd small{font-size:5.4cqw;min-height:6.4cqw}}
+@media(prefers-reduced-motion:reduce){.belt,.row1.look,.bk button.odd{animation:none}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Shopping Basket</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+<div class="prog p2"><span id="num"></span><div class="starline" id="stars"></div></div>
+<div class="shop"><div class="st"><div class="store" id="store"></div></div><div class="list"><h2>Список покупок</h2><ul id="list" lang="en"></ul><div id="extra"></div></div><div class="act" id="act"></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=4"></script>
+<script>
+const GOODS = { apple: "apples", banana: "bananas", orange: "oranges", carrot: "carrots", tomato: "tomatoes", cookie: "cookies", sandwich: "sandwiches" };
+const NUM = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], KEYS = Object.keys(GOODS);
+const name = (k, n) => n === 1 ? k : GOODS[k], img = (k, c = "it") => `<img class="${c}" src="img/food/${k}.webp" alt="" draggable="false">`, rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+KEYS.forEach(k => { new Image().src = `img/food/${k}.webp`; });
+
+/* Шесть заказов: 1–2 — один продукт и цифра, 3–4 — два и три продукта, 5–6 — число словом */
+let orders, at, got, stock, cap, kinds, busy, run = 0, words;
+function makeOrders() {
+  let bag = []; const next = () => { if (!bag.length) bag = shuffle(KEYS); return bag.pop(); }, some = n => { const a = []; while (a.length < n) { const k = next(); if (!a.includes(k)) a.push(k); } return a; };
+  const digits = (n, sum) => { let a; do a = Array.from({ length: n }, () => rnd(1, 5)); while (a.reduce((x, y) => x + y) > sum || new Set(a).size < n); return a; };
+  const big = shuffle([6, 7, 8, 9]), [a, b] = shuffle([1, 2, 3, 4, 5]), o = (ks, ns, w) => ({ w, rows: ks.map((k, i) => ({ k, n: ns[i] })) });
+  return [o(some(1), [Math.max(a, 2)]), o(some(1), [b]), o(some(2), digits(2, 9)), o(some(3), digits(3, 10)), o(some(1), [big[0]], true), o(some(2), [rnd(3, 5), big[1]].sort(() => Math.random() - .5), true)];
+}
+const need = k => (orders[at].rows.find(r => r.k === k) || { n: 0 }).n, count = k => got.filter(g => g === k).length;
+function start() { orders = makeOrders(); at = 0; words = new Set(); $("#final").hidden = true; $("#game").hidden = false; order(); }
+function order() {
+  run++; busy = false; got = []; const O = orders[at], mine = O.rows.map(r => r.k);
+  kinds = shuffle([...mine, ...shuffle(KEYS.filter(k => !mine.includes(k))).slice(0, 4 - mine.length)]);
+  stock = Object.fromEntries(kinds.map(k => [k, Math.min(10, Math.max(O.w ? 7 : 5, need(k) + rnd(1, 2)))]));
+  cap = { ...stock };
+  $("#num").textContent = `Заказ ${at + 1} из ${orders.length}`; stars6();
+  $("#store").innerHTML = `<div class="awn"></div><div class="shelf"></div><div class="shelf"></div><div class="bk" id="bk"><img src="img/food/basket.webp" alt=""><div id="in"></div><img class="front" src="img/food/basket-front.webp" alt=""></div>`;
+  const sh = document.querySelectorAll(".shelf");
+  kinds.forEach((k, i) => { const b = el("button", "bay"); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", `Полка ${i + 1}: взять один`); grab(b, k, true); sh[i >> 1].append(b); });
+  $("#act").innerHTML = `<p class="tip" id="tip">${O.w ? "Посчитай продукты и положи в корзину столько, сколько написано." : "Положи в корзину всё по списку. Лишнее можно вернуть на полку."}</p><div id="say" role="status"></div><button class="btn pale" type="button" id="pay">На кассу →</button>`;
+  $("#pay").onclick = pay; draw(); scrollTo(0, 0);
+}
+function stars6() { $("#stars").innerHTML = orders.map((_, i) => STAR.replace("<svg", `<svg class="${i < at ? "on" : ""}"`)).join(""); $("#stars").setAttribute("aria-label", `Звёзд: ${at}`); }
+
+/* ---------- рисуем полки, корзину и список ---------- */
+const phone = () => innerWidth <= 560;
+function drawShelf(k) {
+  const b = $(`.bay[data-k="${k}"]`), n = cap[k], left = stock[k], w = phone() ? 10.4 : 9.4, per = phone() ? 4 : 5, rows = Math.ceil(n / per), gap = Math.min(w * .98, (48 - w) / (per - 1));
+  let h = ""; for (let i = left - 1; i >= 0; i--) { const r = Math.floor(i / per), c = i % per, inRow = Math.min(per, n - r * per), x = 25 - ((inRow - 1) * gap + w) / 2 + c * gap, y = r * (phone() ? 6.2 : 5.4) * (rows > 2 ? .85 : 1); h += img(k, "it" + (i === left - 1 ? " top" : "")).replace("<img", `<img style="left:${x}cqw;bottom:${y}cqw;width:${w}cqw;height:${w}cqw;z-index:${9 - r}"`); }
+  b.innerHTML = h;
+}
+function drawBasket() {
+  const box = $("#in"), n = got.length, f = phone() ? 1.45 : 1, w = 9.4 * (phone() ? 1.42 : 1), W = phone() ? 76 : 50, per = n <= 5 ? 5 : n <= 12 ? 6 : 8, rows = Math.ceil(n / per); box.innerHTML = "";
+  got.forEach((k, i) => {
+    const r = Math.floor(i / per), inRow = Math.min(per, n - r * per), span = W * .80 - w, g = Math.min(w * .92, span / Math.max(1, inRow - 1)), b = el("button", "", img(k)); b.type = "button"; b.setAttribute("aria-label", "Вернуть на полку");
+    b.style.left = W / 2 - ((inRow - 1) * g + w) / 2 + (i % per) * g + "cqw"; b.style.bottom = (12.8 + r * 4.6) * f + "cqw"; b.style.zIndex = 20 - r;
+    if (!orders[at].w && count(k) > need(k) || !need(k)) b.classList.add("odd"); b.dataset.i = i; grab(b, k, false, i); box.append(b);
+  });
+}
+function drawList() {
+  const O = orders[at];
+  $("#list").innerHTML = O.rows.map(r => {
+    const c = count(r.k), full = !O.w && c === r.n; let dots = "";
+    if (O.w) dots = '<i class="on"></i>'.repeat(c); else for (let i = 0; i < Math.max(r.n, c); i++) dots += `<i class="${i >= r.n ? "more" : i < c ? "on" : ""}"></i>`;
+    return `<li class="row1${full ? " full" : ""}${O.w ? " wd" : ""}" data-k="${r.k}"><b><i>${O.w ? NUM[r.n] : r.n}</i> ${name(r.k, r.n)}</b><span class="cs" aria-hidden="true">${dots}</span>${!O.w && c > r.n ? '<em lang="ru">Лишнее: верни на полку</em>' : ""}</li>`;
+  }).join("");
+  const odd = kinds.filter(k => !need(k) && count(k));
+  $("#extra").innerHTML = odd.length ? `<div class="ex">${odd.map(k => img(k, "")).join("")}<span>Этого нет в списке. Верни на полку.</span></div>` : "";
+}
+const done = () => kinds.every(k => count(k) === need(k));
+function draw() { kinds.forEach(drawShelf); drawBasket(); drawList(); if (!orders[at].w) { $("#pay").classList.toggle("honey", done()); $("#pay").classList.toggle("pale", !done()); } else { $("#pay").classList.add("honey"); $("#pay").classList.remove("pale"); } }
+addEventListener("resize", () => { if (!busy && got && $("#bk")) draw(); });
+
+/* ---------- взять и вернуть: нажать или перетащить ---------- */
+const rect = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; };
+function fly(k, a, b, then) {
+  const f = el("img", "flyer"); f.src = `img/food/${k}.webp`; f.alt = ""; f.style.width = f.style.height = a.w + "px"; document.body.append(f);
+  const s = b.w / a.w, t = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`, dx = (b.w - a.w) / 2;
+  const an = f.animate([{ transform: t(a.x, a.y, 1) }, { transform: t((a.x + b.x + dx) / 2, Math.min(a.y, b.y) - 40, 1.1), offset: .5 }, { transform: t(b.x + dx, b.y + dx, s) }], { duration: 330, easing: "ease-in-out" });
+  let end = false; const fin = () => { if (end) return; end = true; f.remove(); then && then(); }; an.onfinish = fin; setTimeout(fin, 450);
+}
+function put(k, from) {
+  if (busy || !stock[k]) return; if (got.length >= 16) { Sound.play("no"); $("#say").innerHTML = '<div class="msg no">Корзина полная. Верни лишнее на полку.</div>'; return; }
+  const a = from || rect($(`.bay[data-k="${k}"] .top`)); stock[k]--; got.push(k); got.sort((x, y) => kinds.indexOf(x) - kinds.indexOf(y)); $("#say").innerHTML = ""; draw();
+  const t = [...document.querySelectorAll("#in button")].filter((_, i) => got[i] === k).pop(); t.style.opacity = 0; const id = run;
+  fly(k, a, rect(t), () => { if (id !== run) return; t.style.opacity = ""; const b = $("#bk"); if (!b) return; b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); });
+  Sound.play(need(k) ? "wear" : "tap"); if (!orders[at].w && done()) $("#say").innerHTML = `<div class="msg ok"><b lang="en">${pick(PRAISE)}</b></div>`;
+}
+function back(k, from) {
+  if (busy) return; const i = got.lastIndexOf(k); if (i < 0) return; const a = from || rect(document.querySelectorAll("#in button")[i]);
+  got.splice(i, 1); stock[k]++; $("#say").innerHTML = ""; draw(); fly(k, a, rect($(`.bay[data-k="${k}"] .top`))); Sound.play("tap");
+}
+function grab(b, k, shelf) {
+  const act = r => shelf ? put(k, r) : back(k, r);
+  b.onclick = e => { if (e.detail === 0) act(); };
+  b.onpointerdown = e => {
+    if (e.button > 0 || busy || shelf && !stock[k]) return; b.setPointerCapture(e.pointerId); const x0 = e.clientX, y0 = e.clientY, src = shelf ? $(".top", b) : b, r0 = rect(src); let f = null;
+    const over = ev => { const r = $("#bk").getBoundingClientRect(); return ev.clientX > r.left - 20 && ev.clientX < r.right + 20 && ev.clientY > r.top - 50; };
+    const pos = ev => { f.style.transform = `translate(${ev.clientX - r0.w / 2}px,${ev.clientY - r0.w / 2}px) scale(1.15)`; };
+    b.onpointermove = ev => { if (!f) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; f = el("img", "flyer"); f.src = `img/food/${k}.webp`; f.style.width = f.style.height = r0.w + "px"; document.body.append(f); src.style.opacity = 0; } pos(ev); $("#bk").classList.toggle("over", shelf && over(ev)); };
+    b.onpointerup = b.onpointercancel = ev => {
+      b.onpointermove = b.onpointerup = b.onpointercancel = null; $("#bk").classList.remove("over"); if (!f) { if (ev.type === "pointerup") act(); return; }
+      const r = { x: ev.clientX - r0.w / 2, y: ev.clientY - r0.w / 2, w: r0.w }; f.remove();
+      if (ev.type === "pointerup" && shelf === over(ev)) act(r); else fly(k, r, r0, () => { src.style.opacity = ""; });
+    };
+  };
+}
+
+/* ---------- касса ---------- */
+function pay() {
+  if (busy) return; const O = orders[at];
+  if (!done()) {
+    Sound.play("no"); const odd = kinds.some(k => !need(k) && count(k)); let t = [];
+    O.rows.forEach(r => { const c = count(r.k); if (c === r.n) return; const li = $(`.row1[data-k="${r.k}"]`); li.classList.add("look"); if (O.w) { const e = el("em", "", c < r.n ? "Мало: добавь ещё" : "Много: верни лишнее"); e.lang = "ru"; $("em", li)?.remove(); li.append(e); } else if (c < r.n) t.push(`${r.n - c} ${name(r.k, r.n - c)}`); });
+    $("#say").innerHTML = `<div class="msg no">${O.w ? '<b lang="en">Count again!</b>' : t.length ? `Ещё нужно: <b lang="en">${t.join(", ")}</b>` : odd || 1 ? "Верни лишнее на полку." : ""}</div>`; return;
+  }
+  busy = true; run++; const id = run, K = window.matchMedia("(prefers-reduced-motion:reduce)").matches ? .6 : 1; $("#act").innerHTML = '<p class="tip">Считай вместе с кассой.</p><div class="bill" id="bill" lang="en"></div>';
+  $("#store").innerHTML = '<div class="till"><div class="belt"></div><div class="desk"></div><div class="gate" id="gate"></div><div class="lcd" id="lcd" lang="en">0<small></small></div></div>';
+  if (innerWidth <= 860) $(".st").scrollIntoView({ block: "nearest" });
+  const items = O.rows.flatMap(r => Array.from({ length: r.n }, (_, i) => ({ ...r, i: i + 1 }))), step = 850 * K, later = (f, ms) => setTimeout(() => { if (id === run) f(); }, ms); let t = 250;
+  items.forEach(x => {
+    later(() => { const m = el("img", "mv"); m.src = `img/food/${x.k}.webp`; m.alt = ""; $(".till").append(m); m.animate([{ left: "-16cqw" }, { left: "102cqw" }], { duration: step * 2.6, easing: "linear", fill: "forwards" }).onfinish = () => m.remove(); }, t);
+    later(() => { $("#lcd").innerHTML = `${x.i}<small>${NUM[x.i]}</small>`; const g = $("#gate"); g.classList.add("beep"); setTimeout(() => g.classList.remove("beep"), 180); if (Sound.on) { Sound.play("tap"); } if (x.i === x.n) $("#bill").append(el("span", "", `${O.w ? NUM[x.n] : x.n} ${name(x.k, x.n)} ✓`)); }, t + step * 1.3);
+    t += step + (x.i === x.n ? step * .9 : 0);
+  });
+  later(() => {
+    O.rows.forEach(r => words.add(r.k)); at++; stars6(); Sound.play("ok"); $("#lcd").innerHTML = `${STAR.replace("<svg", '<svg style="width:1.15em;height:1.15em;fill:#F2BE4A;vertical-align:middle"')}<small>Thank you!</small>`;
+    const last = at === orders.length, a = $("#act"); $(".tip", a).remove(); a.insertAdjacentHTML("beforeend", `<div class="msg ok" role="status"><b lang="en">${pick(PRAISE)}</b> Звезда твоя!</div><button class="btn honey" type="button" id="next">${last ? "Итог →" : "Новый заказ →"}</button>`);
+    $("#next").onclick = () => { Sound.play("tap"); last ? finish() : order(); }; $("#next").focus({ preventScroll: true }); $("#next").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, t + step * .9);
+}
+function finish() {
+  run++; $("#game").hidden = true; $("#store").innerHTML = ""; const f = $("#final"); f.hidden = false; Sound.play("end");
+  f.innerHTML = `<div class="bigstars" role="img" aria-label="${orders.length} звёзд">${orders.map((_, i) => STAR.replace("<svg", `<svg style="animation-delay:${i * .12}s"`)).join("")}</div><h2 lang="en">Well done!</h2><div class="fin-food">${[...words].map(k => img(k, "")).join("")}</div><div class="words" lang="en">${orders.flatMap(o => o.rows.map(r => `<span>${o.w ? NUM[r.n] : r.n} ${name(r.k, r.n)}</span>`)).join("")}</div>
+    <div class="row"><button class="btn honey" type="button" id="again">Play again</button><a class="btn light" href="../besplatnye-materialy.html">Все игры</a></div>`;
+  $("#again").onclick = start; scrollTo(0, 0);
+}
+start();
+</script>
+</body>
+</html>

@@ -78,7 +78,7 @@
 const FAM = {
   grandpa: { at: [10, 22, -5, 2], be: "He" }, grandma: { at: [25.5, 20, -20, 1], be: "She" },
   sister: { at: [37.5, 17.5, -5, 4], be: "She" }, brother: { at: [64, 17.5, -5, 4], be: "He" },
-  dad: { at: [76.5, 21.5, -5, 2], be: "He" }, mum: { at: [91, 19, -5, 3], be: "She" },
+  daddy: { at: [76.5, 21.5, -5, 2], be: "He" }, mummy: { at: [91, 19, -5, 3], be: "She" },
   me: { at: [50.5, 20, -6, 6] }
 };
 const VERBS = ["am", "is", "are"], IDS = Object.keys(FAM), esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
@@ -89,8 +89,8 @@ const file = id => id === "me" ? hero : id;
    За три раунда каждое слово встречается и с is, и с are */
 function makeTasks() {
   const one = id => ({ who: [id], a: FAM[id].be, v: "is", b: `my ${id}.` }), they = (ids, w) => ({ who: ids, a: "They", v: "are", b: `my ${w}.` });
-  const parents = they(["mum", "dad"], "mum and dad"), kids = they(["sister", "brother"], "sister and brother"), grand = they(["grandma", "grandpa"], "grandparents");
-  const [s, p] = [[["dad", "mum"], [kids, grand]], [["sister", "brother"], [parents, grand]], [["grandma", "grandpa"], [kids, parents]]][round++ % 3];
+  const parents = they(["mummy", "daddy"], "mummy and daddy"), kids = they(["sister", "brother"], "sister and brother"), grand = they(["grandma", "grandpa"], "grandparents");
+  const [s, p] = [[["daddy", "mummy"], [kids, grand]], [["sister", "brother"], [parents, grand]], [["grandma", "grandpa"], [kids, parents]]][round++ % 3];
   return [{ who: ["me"], a: "I", v: "am", b: `${kid}.` }, ...shuffle(s).map(one), ...shuffle(p)];
 }
 const text = t => `${t.a} ${t.v} ${t.b}`;

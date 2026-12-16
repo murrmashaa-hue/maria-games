@@ -1,0 +1,27 @@
+/* Анаграммы: слово из букв */
+.an{display:grid;place-items:center;min-height:min(62vh,540px);align-self:stretch;background:radial-gradient(circle at 50% 42%,#fff,#EAF2F8 70%)}
+.an.food{background:radial-gradient(circle at 50% 42%,#FFFDF4,#FBE9C6 75%)}.an.family{background:radial-gradient(circle at 50% 42%,#fff,#E4EBDD 75%)}
+.an .art{width:min(66%,400px);height:auto;aspect-ratio:1;display:grid;place-items:center;animation:pop .35s}
+.an .art svg{width:100%;height:100%}.an .art img{width:100%;max-width:none;height:auto;object-fit:contain}.an.food .art img{filter:drop-shadow(0 18px 14px #8a5e0e3d)}
+.an.yes .art{animation:joy .6s}@keyframes joy{30%{transform:translateY(-18px) rotate(-4deg)}65%{transform:translateY(0) rotate(4deg)}}
+.cells,.lets{display:flex;flex-wrap:nowrap;justify-content:center;gap:var(--g);--g:8px}
+.lets{flex-wrap:wrap;margin-top:22px;min-height:calc(var(--s)*2 + 8px);align-content:flex-start}
+.wbox{--s:min(62px,calc((100% - 7*8px)/8));container-type:inline-size}
+.cell,.let{flex:none;width:var(--w);height:calc(var(--w)*1.12);border-radius:14px}
+.cell{border:2.5px dashed #B9D0E0;background:#F6FAFD;display:grid;place-items:center}
+.cell.over{border-color:var(--honey);background:var(--honey2)}
+.let{font-weight:800;font-size:calc(var(--w)*.56);line-height:1;background:var(--honey2);border:2px solid #EBD39B;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 #E3C47F;cursor:grab;padding:0 0 .08em}
+.cell .let{width:100%;height:100%;animation:pop .18s}
+.cell.good{border-style:solid;border-color:#8DB58A;background:var(--okbg)}.cell.good .let{background:#fff;border-color:transparent;box-shadow:none;color:#2c5f39;cursor:default}
+.cell.bad .let{animation:shake .35s;background:var(--nobg);border-color:#E3A765}
+.let.fly{position:fixed;z-index:99;pointer-events:none;translate:-50% -50%;width:var(--fw);height:calc(var(--fw)*1.12);font-size:calc(var(--fw)*.56);box-shadow:0 12px 24px #0003}
+.let.clue{animation:clue .8s infinite alternate}@keyframes clue{to{box-shadow:0 0 0 6px #E8B04A99}}
+.wbox.seven,.wbox{--w:min(60px,calc((100cqw - 7*8px)/8))}
+.wbox .cells,.wbox .lets{--w:min(60px,calc((100cqw - (var(--n) - 1)*8px)/var(--n)))}.wbox .lets{--w:min(60px,calc((100cqw - 32px)/5))}
+.pairs .art img{object-fit:contain}
+@media(max-width:860px){.an{min-height:0;height:min(34svh,300px)}.an .art{width:auto;height:88%}.task .q{margin:2px 0 12px}.lets{margin-top:14px}}
+.final .pic:has(.pairs){height:auto}
+/* портрет в круглой рамке */
+.an.family .art{width:min(58%,360px);border-radius:50%;border:8px solid #fff;background:linear-gradient(160deg,#DCE9F2,#F6E7C4);box-shadow:0 12px 30px #2d314226;overflow:hidden}
+.an.family .art img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:none;mask-image:none}
+@media(max-width:860px){.an.family .art{width:auto;height:90%;border-width:6px}}

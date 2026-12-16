@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family anagrams — семья на английском, слова из букв</title>
+<meta name="description" content="Бесплатная игра для 2–3 класса: семья на английском. Посмотри на картинку и собери слово из перепутанных букв: mummy, daddy, sister, brother, grandma, grandpa.">
+<link rel="canonical" href="https://mariagames.ru/igry/anagrams-family.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Family anagrams — семья на английском, слова из букв"><meta property="og:description" content="Бесплатная игра для 2–3 класса: семья на английском. Посмотри на картинку и собери слово из перепутанных букв: mummy, daddy, sister, brother, grandma, grandpa."><meta property="og:url" content="https://mariagames.ru/igry/anagrams-family.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-anagrams-family.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<link rel="stylesheet" href="cards.css?v=4">
+<link rel="stylesheet" href="anagrams.css?v=1">
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Family anagrams</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+<div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+<div class="play"><div class="scene an" id="scene"></div><div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=4"></script>
+<script src="cards.js?v=3"></script>
+<script src="anagrams.js?v=1"></script>
+<script>anagrams("family");</script>
+</body>
+</html>

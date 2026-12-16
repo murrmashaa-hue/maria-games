@@ -2,8 +2,9 @@
 const PAINT = { red: ["#F0615F", "#CE3438"], orange: ["#FBA85C", "#E97C1E"], yellow: ["#FFE17A", "#F2BE1F"], green: ["#7CCB80", "#43994B"], blue: ["#6AA3EE", "#2A65C8"], purple: ["#AC8BE6", "#7449BD"], pink: ["#FFB3D3", "#F071A8"], black: ["#5B5E70", "#25262F"] };
 const blob = c => `<svg viewBox="0 0 200 160" aria-hidden="true"><defs><radialGradient id="pt-${c}" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${PAINT[c][0]}"/><stop offset="1" stop-color="${PAINT[c][1]}"/></radialGradient></defs><g fill="url(#pt-${c})"><path d="M52 34c18-22 40-4 56-12 22-11 42-4 46 16 3 14 24 14 28 32 5 22-18 26-20 42-2 20-26 28-44 18-14-8-22 12-42 10-20-2-18-20-34-26-20-8-32-26-22-44 8-14 22-20 32-36z"/><circle cx="26" cy="32" r="10"/><circle cx="178" cy="126" r="9"/><circle cx="182" cy="30" r="6"/></g><path d="M62 52c8-12 20-16 32-16" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".6"/><circle cx="50" cy="70" r="5" fill="#fff" opacity=".6"/></svg>`;
 const SETS = {
+  food: { words: ["apple", "banana", "orange", "carrot", "tomato", "cookie", "sandwich"], art: w => `<span class="art"><img src="img/food/${w}.webp" alt=""></span>` },
   colours: { words: Object.keys(PAINT), art: w => `<span class="art">${blob(w)}</span>` },
-  family: { words: ["mum", "dad", "sister", "brother", "grandma", "grandpa"], art: w => `<span class="art face"><img src="img/family/face_${w}.webp" alt=""></span>` },
+  family: { words: ["mummy", "daddy", "sister", "brother", "grandma", "grandpa"], art: w => `<span class="art face"><img src="img/family/face_${w}.webp" alt=""></span>` },
   furniture: { words: ["bed", "chair", "desk", "table", "lamp", "sofa"], art: w => `<span class="art"><svg viewBox="${BOX[w]}" aria-hidden="true">${ART[w]}</svg></span>` }
 };
 function cardGame(name) {
