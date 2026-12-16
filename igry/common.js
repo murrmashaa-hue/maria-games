@@ -105,7 +105,7 @@ class Quiz {
     $("#game").hidden = true; f.hidden = false; Sound.play("end");
     if (typeof this.pic === "function") { $("#scene").innerHTML = ""; $("#answers").innerHTML = ""; } // иначе цвета итоговой картинки берутся из скрытой сцены
     f.innerHTML = `<div class="pic">${typeof this.pic === "function" ? this.pic() : this.pic}</div><h2>Well done!</h2>${stars(good, n)}<p class="res">С первого раза: ${good} из ${n}</p><div class="words">${this.words.map(w => `<span>${w}</span>`).join("")}</div>
-      <div class="row"><button class="btn honey" type="button" id="again">Играть ещё раз</button>${this.other ? `<button class="btn light" type="button" id="other">${this.other[0]}</button>` : ""}<a class="btn light" href="../besplatnye-igry.html">Все игры</a></div>`;
+      <div class="row"><button class="btn honey" type="button" id="again">Играть ещё раз</button>${this.other ? `<button class="btn light" type="button" id="other">${this.other[0]}</button>` : ""}<a class="btn light" href="../besplatnye-materialy.html">Все игры</a></div>`;
     $("#again").onclick = () => this.start(); if (this.other) $("#other").onclick = this.other[1]; scrollTo(0, 0);
   }
 }

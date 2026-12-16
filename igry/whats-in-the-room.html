@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#FBFBF8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="games.css?v=2">
+<link rel="stylesheet" href="games.css?v=4">
 <style>
 .scene svg{display:block;width:100%;height:auto;touch-action:manipulation}
 .pi{transform-box:fill-box;transform-origin:50% 100%}.pc.yes .pi{animation:yes .7s ease 2}
@@ -35,7 +35,7 @@
 </head>
 <body>
 <main class="app">
-<header class="bar"><a class="back" href="../besplatnye-igry.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">What’s in the room?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">What’s in the room?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
 <section id="game">
   <div class="modes"><button type="button" id="mAsk">8 вопросов</button><button type="button" id="mBuild">Собери комнату</button></div>
   <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
@@ -44,8 +44,8 @@
 </section>
 <section id="final" class="final" hidden></section>
 </main>
-<script src="common.js?v=2"></script>
-<script src="room.js?v=2"></script>
+<script src="common.js?v=4"></script>
+<script src="room.js?v=4"></script>
 <script>
 const scene = $("#scene"), NUM = ["", "one", "two", "three", "four"];
 const cheer = t => () => scene.querySelectorAll(`.pc[data-t="${t}"]`).forEach(p => p.classList.add("yes"));
@@ -98,53 +98,55 @@ const place = r => {
 let built = () => "";
 function buildTasks() {
   const plan = buildPlan(), done = [];              // done: [предмет, место]
-  const left = shuffle(plan.steps.map(s => s.t));   // порядок картинок в лотке не меняется
+  const left = shuffle(plan.steps.map((s, i) => ({ t: s.t, k: s.t + i })));   // порядок картинок в лотке не меняется
   const items = extra => { const all = extra ? [...done, extra] : done; return [...all].sort((a, b) => (b[1].on === "under") - (a[1].on === "under")).map(([t, p]) => plan.item(t, p)); };
+  inRoom.splice(0, 9, ...new Set(left.map(o => o.t)));
   built = () => roomSvg(items());
   return plan.steps.map((step, n) => ({
     how: "Выбери предмет и нажми на его место.", q: step.text, full: step.text,
     custom(quiz) {
       const busy = p => done.some(d => d[1] === p);
-      /* первый предмет: одно место, ведь «in the room» верно для любого; дальше видны все свободные места */
-      const free = plan.places.filter(p => !busy(p) && (n === 0 ? p === plan.places[0] : p.on === "floor" || done.some(d => d[0] === plan.base)));
+      /* «in the room» верно для любого места на полу, поэтому там показываем одно; в остальных видны все свободные */
+      const free = plan.places.filter(p => !busy(p) && (p.on === "floor" ? !step.any || p === step.p : !step.any && done.some(d => d[0] === p.base)));
       const circles = free.map((p, i) => `<g class="spot" role="button" tabindex="0" aria-label="Место ${i + 1}" data-i="${i}" transform="translate(${p.x} ${p.y - 46})"><circle r="64" fill="transparent"/><circle class="r" r="50"/></g>`).join("");
       const box = el("div", "things"); let sel = null, lock = false, dragged = false;
       const paint = () => { scene.innerHTML = roomSvg(items(), circles); scene.querySelectorAll(".spot").forEach(s => { s.onclick = () => drop(sel, +s.dataset.i); s.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drop(sel, +s.dataset.i); } }; }); };
-      const choose = t => { sel = t; box.querySelectorAll(".thing").forEach(b => { b.classList.toggle("sel", b.dataset.t === t); b.setAttribute("aria-pressed", b.dataset.t === t); }); };
-      const drop = (t, i) => {
+      const choose = k => { sel = k; box.querySelectorAll(".thing").forEach(b => { b.classList.toggle("sel", b.dataset.k === k); b.setAttribute("aria-pressed", b.dataset.k === k); }); };
+      const drop = (k, i) => {
         if (quiz.over || lock) return;
-        if (!t) { $("#fb").innerHTML = '<div class="msg no" role="status" lang="ru">Сначала выбери предмет.</div>'; box.querySelectorAll(".thing:not(.gone)").forEach(b => { b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge"); }); return; }
-        const p = free[i], b = box.querySelector(`[data-t="${t}"]`); lock = true; b.classList.add("gone");
+        if (!k) { $("#fb").innerHTML = '<div class="msg no" role="status" lang="ru">Сначала выбери предмет.</div>'; box.querySelectorAll(".thing:not(.gone)").forEach(b => { b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge"); }); return; }
+        const p = free[i], b = box.querySelector(`[data-k="${k}"]`), t = b.dataset.t; lock = true; b.classList.add("gone");
         scene.innerHTML = roomSvg(items([t, p]));
-        if (t === step.t && p.want === t) { done.push([t, p]); cheer(t)(); quiz.right(); box.querySelectorAll(".thing").forEach(x => x.disabled = true); }
-        else { quiz.wrong(); setTimeout(() => { if (!box.isConnected) return; b.classList.remove("gone"); lock = false; choose(null); if (left.length - done.length === 1) choose(t); paint(); }, 1200); }
+        if (t === step.t && p === step.p) { done.push([t, p, k]); cheer(t)(); quiz.right(); box.querySelectorAll(".thing").forEach(x => x.disabled = true); }
+        else { quiz.wrong(); setTimeout(() => { if (!box.isConnected) return; b.classList.remove("gone"); lock = false; choose(null); if (left.length - done.length === 1) choose(k); paint(); }, 1200); }
       };
-      left.forEach(t => {
-        const b = el("button", "thing" + (done.some(d => d[0] === t) ? " gone" : ""), `<svg viewBox="${BOX[t]}" aria-hidden="true">${ART[t]}</svg>`); b.type = "button"; b.dataset.t = t; b.setAttribute("aria-label", t);
-        b.onclick = () => { if (dragged) { dragged = false; return; } if (quiz.over || lock) return; Sound.play("tap"); if ($("#fb .msg[lang]")) $("#fb").innerHTML = ""; choose(t); };
+      left.forEach(({ t, k }) => {
+        const b = el("button", "thing" + (done.some(d => d[2] === k) ? " gone" : ""), `<svg viewBox="${BOX[t]}" aria-hidden="true">${ART[t]}</svg>`); b.type = "button"; b.dataset.t = t; b.dataset.k = k; b.setAttribute("aria-label", t);
+        b.onclick = () => { if (dragged) { dragged = false; return; } if (quiz.over || lock) return; Sound.play("tap"); if ($("#fb .msg[lang]")) $("#fb").innerHTML = ""; choose(k); };
         b.onpointerdown = e => {
           if (quiz.over || lock || e.button > 0) return; dragged = false; b.setPointerCapture(e.pointerId); const x0 = e.clientX, y0 = e.clientY; let f = null;
           const spots = [...scene.querySelectorAll(".spot")];
           const near = ev => { let r = null, bd = 1e9; spots.forEach(s => { const q = $(".r", s).getBoundingClientRect(), d = Math.hypot(q.left + q.width / 2 - ev.clientX, q.top + q.height / 2 - ev.clientY); if (d < bd) { bd = d; r = s; } }); return bd < Math.max(44, scene.clientWidth * .085) ? r : null; };
           b.onpointermove = ev => {
-            if (!f) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; dragged = true; choose(t); f = $("svg", b).cloneNode(true); f.setAttribute("class", "fly big"); document.body.append(f); $("svg", b).style.opacity = .25; }
+            if (!f) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; dragged = true; choose(k); f = $("svg", b).cloneNode(true); f.setAttribute("class", "fly big"); document.body.append(f); $("svg", b).style.opacity = .25; }
             f.style.left = ev.clientX + "px"; f.style.top = ev.clientY + "px"; const s = near(ev); spots.forEach(k => k.classList.toggle("over", k === s));
           };
           b.onpointerup = b.onpointercancel = ev => {
             b.onpointermove = b.onpointerup = b.onpointercancel = null; if (!f) return; f.remove(); $("svg", b).style.opacity = ""; spots.forEach(k => k.classList.remove("over"));
-            setTimeout(() => { dragged = false; }, 60); const s = ev.type === "pointerup" && near(ev); if (s) drop(t, +s.dataset.i);
+            setTimeout(() => { dragged = false; }, 60); const s = ev.type === "pointerup" && near(ev); if (s) drop(k, +s.dataset.i);
           };
         };
         box.append(b);
       });
-      $("#answers").append(box); paint(); if (left.length - done.length === 1) choose(step.t);
+      $("#answers").append(box); paint(); if (left.length - done.length === 1) choose(left.find(o => !done.some(d => d[2] === o.k)).k);
     }
   }));
 }
 
 const WORDS = ["bed", "chair", "desk", "table", "lamp", "sofa"];
 function mode(m) { $("#mAsk").setAttribute("aria-pressed", m === "ask"); $("#mBuild").setAttribute("aria-pressed", m === "build"); m === "ask" ? ask() : build(); }
-const build = () => new Quiz({ words: WORDS, pic: () => built(), other: ["8 вопросов", () => mode("ask")], make: buildTasks });
+const inRoom = [];   // слова на итоге: только то, что стоит в этой комнате
+const build = () => new Quiz({ words: inRoom, pic: () => built(), other: ["8 вопросов", () => mode("ask")], make: buildTasks });
 const ask = () => new Quiz({
   words: WORDS, other: ["Собери комнату", () => mode("build")], pic: '<img src="img/card-room.webp" alt="Комната с мебелью">',
   make() {

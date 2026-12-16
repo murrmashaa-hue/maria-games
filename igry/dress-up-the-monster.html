@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#FBFBF8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="games.css?v=2">
+<link rel="stylesheet" href="games.css?v=4">
 <style>
 .look{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(400px,1fr);gap:22px}
 .stage{position:relative;border-radius:var(--r);overflow:hidden;background:url(img/milo/room.webp) center 60%/cover;box-shadow:var(--sh);height:min(calc(100svh - 110px),720px);min-height:430px;container-type:size}
@@ -60,7 +60,7 @@
 </head>
 <body>
 <main class="app">
-<header class="bar"><a class="back" href="../besplatnye-igry.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Dress up the monster!</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Dress up the monster!</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
 <section id="game" class="look">
   <div class="stage" id="stage"><div class="say" id="say" lang="en" role="status"></div><div class="milo" id="milo"></div></div>
   <div class="side">
@@ -74,7 +74,7 @@
 </section>
 <section id="final" class="final" hidden></section>
 </main>
-<script src="common.js?v=2"></script>
+<script src="common.js?v=4"></script>
 <script>
 /* ---------- данные ---------- */
 const ITEMS = { hat: "hat", tshirt: "T-shirt", shirt: "shirt", jacket: "jacket", dress: "dress", trousers: "trousers", jeans: "jeans", trainers: "trainers", shoes: "shoes" };
@@ -186,7 +186,7 @@ function taskColor(c) { if (st.busy || !st.act) return; const t = T.list[T.i]; i
 function finish(title, extra, ids) {
   Sound.play("end"); face(null); const f = $("#final"), was = st.mode; $("#game").hidden = true; f.hidden = false;
   f.innerHTML = `<div class="pic"><div class="milo">${milo.innerHTML}</div></div><h2 lang="en">${title}</h2>${extra}<div class="words" lang="en">${ids.map(id => `<span>${ITEMS[id]}</span>`).join("")}</div>
-    <div class="row"><button class="btn honey" type="button" id="again">Играть ещё раз</button><button class="btn light" type="button" id="other">${was === "free" ? "6 заданий" : "Свой образ"}</button><a class="btn light" href="../besplatnye-igry.html">Все игры</a></div>`;
+    <div class="row"><button class="btn honey" type="button" id="again">Играть ещё раз</button><button class="btn light" type="button" id="other">${was === "free" ? "6 заданий" : "Свой образ"}</button><a class="btn light" href="../besplatnye-materialy.html">Все игры</a></div>`;
   f.querySelectorAll(".in1").forEach(x => x.classList.remove("in1")); f.querySelector('[data-f="happy"]').classList.add("on"); f.querySelector(".milo").classList.add("hop");
   const go = fn => () => { f.hidden = true; $("#game").hidden = false; fn(); scrollTo(0, 0); };
   $("#again").onclick = go(was === "free" ? free : tasks); $("#other").onclick = go(was === "free" ? tasks : free); scrollTo(0, 0);
