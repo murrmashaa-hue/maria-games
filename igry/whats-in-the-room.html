@@ -26,7 +26,7 @@
 .final .pic img,.final .pic svg{border-radius:20px}.final .pic svg{height:100%;max-width:100%;display:block;margin:auto}
 .modes{display:grid;grid-template-columns:1fr 1fr;background:#F0F1EC;border-radius:99px;padding:5px;max-width:440px;margin:0 auto 12px}
 .modes button{min-height:44px;border-radius:99px;font-weight:700;font-size:16px;color:var(--soft)}.modes button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(45,49,66,.12)}
-.things{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.things{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .thing{height:92px;padding:8px;border-radius:18px;background:var(--sky2);border:2.5px solid #C9DDEA;touch-action:none;cursor:grab;display:grid;place-items:center;user-select:none;-webkit-user-select:none}
 .thing svg{width:100%;height:100%;display:block;pointer-events:none;min-height:0}.thing.sel{border-color:var(--honey);background:#FDF5E0}.thing.gone{visibility:hidden}.thing.nudge{animation:shake .35s}
 .fly.big{width:150px;height:112px;translate:-50% -55%}
@@ -45,12 +45,12 @@
 <section id="final" class="final" hidden></section>
 </main>
 <script src="common.js?v=5"></script>
-<script src="room.js?v=5"></script>
+<script src="room.js?v=6"></script>
 <script>
 const scene = $("#scene"), NUM = ["", "one", "two", "three", "four"];
 const cheer = t => () => scene.querySelectorAll(`.pc[data-t="${t}"]`).forEach(p => p.classList.add("yes"));
 const draw = (r, no) => () => { scene.innerHTML = roomSvg(r.items.filter(i => i[0] !== no)); };
-const word = s => ["bed", "sofa", "lamp", "chair", "table", "desk"].find(w => s.split(" ").slice(2, 5).some(x => x.startsWith(w)));
+const word = s => ["bed", "sofa", "lamp", "chair", "table", "desk", "cat"].find(w => s.split(" ").slice(2, 5).some(x => x.startsWith(w)));
 
 const isAre = (r, a) => { const s = pick(r[a]); return { how: "Посмотри на картинку. Вставь слово.", hint: "Посчитай: предмет один или их несколько?", q: s, opts: ["is", "are"], keep: true, cols: "two", ans: a, full: s.replace("___", a), show: draw(r), done: cheer(word(s)) }; };
 const where = r => {
@@ -67,19 +67,18 @@ const place = r => {
   return {
     how: "Поставь предмет, как в предложении: перетащи его или нажми на кружок.", q: goal[0], full: goal[0],
     show() {
-      const rest = r.items.filter(i => i[0] !== "lamp");
+      const rest = r.items.filter(i => i[0] !== "cat");
       scene.innerHTML = roomSvg(rest, shuffle(r.spots).map(s => `<g class="spot" role="button" tabindex="0" aria-label="Место для предмета" data-i="${r.spots.indexOf(s)}" transform="translate(${s[1]} ${s[2] - 62})"><circle r="78" fill="transparent"/><circle class="r" r="50"/></g>`).join(""));
     },
     custom(quiz) {
-      const box = el("div", "lampBox", `<svg viewBox="-60 -140 120 150" aria-hidden="true">${ROOM_DEFS}${ART.lamp}</svg>`), src = $("svg", box), spots = [...scene.querySelectorAll(".spot")];
+      const box = el("div", "lampBox", `<svg viewBox="-58 -132 116 142" aria-hidden="true">${ROOM_DEFS}${ART.cat}</svg>`), src = $("svg", box), spots = [...scene.querySelectorAll(".spot")];
       $("#answers").append(box);
       const drop = i => {
         if (quiz.over || box.classList.contains("out")) return; const s = r.spots[i], ok = s === goal;
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.innerHTML = piece(["lamp", s[1], s[2]]);
-        /* «под столом» — рисуем за столешницей */
-        const pcs = scene.querySelectorAll(".pc"), top = s[0].includes("under") ? [...pcs].find(p => /desk|table/.test(p.dataset.t)) : scene.querySelector(".spot"); top.before(g);
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.innerHTML = piece(["cat", s[1], s[2]]);
+        scene.querySelector(".spot").before(g);
         box.classList.add("out"); spots.forEach(x => x.classList.add("used"));
-        if (ok) { cheer("lamp")(); quiz.right(); } else { quiz.wrong(); setTimeout(() => { if (quiz.over || !box.isConnected) return; g.remove(); box.classList.remove("out"); spots.forEach(x => x.classList.remove("used")); }, 1100); }
+        if (ok) { cheer("cat")(); quiz.right(); } else { quiz.wrong(); setTimeout(() => { if (quiz.over || !box.isConnected) return; g.remove(); box.classList.remove("out"); spots.forEach(x => x.classList.remove("used")); }, 1100); }
       };
       spots.forEach(s => { s.onclick = () => drop(+s.dataset.i); s.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); drop(+s.dataset.i); } }; });
       src.onpointerdown = e => {
@@ -94,12 +93,12 @@ const place = r => {
   };
 };
 
-/* ---------- собрать комнату по описаниям: 6 предметов ---------- */
+/* ---------- собрать комнату по описаниям: 5 предметов мебели, лампа и кошка ---------- */
 let built = () => "";
 function buildTasks() {
   const plan = buildPlan(), done = [];              // done: [предмет, место]
   const left = shuffle(plan.steps.map((s, i) => ({ t: s.t, k: s.t + i })));   // порядок картинок в лотке не меняется
-  const items = extra => { const all = extra ? [...done, extra] : done; return [...all].sort((a, b) => (b[1].on === "under") - (a[1].on === "under")).map(([t, p]) => plan.item(t, p)); };
+  const items = extra => { const all = extra ? [...done, extra] : done; return all.map(([t, p]) => plan.item(t, p)); };
   inRoom.splice(0, 9, ...new Set(left.map(o => o.t)));
   built = () => roomSvg(items());
   return plan.steps.map((step, n) => ({
@@ -116,7 +115,7 @@ function buildTasks() {
         if (quiz.over || lock) return;
         if (!k) { $("#fb").innerHTML = '<div class="msg no" role="status" lang="ru">Сначала выбери предмет.</div>'; box.querySelectorAll(".thing:not(.gone)").forEach(b => { b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge"); }); return; }
         const p = free[i], b = box.querySelector(`[data-k="${k}"]`), t = b.dataset.t; lock = true; b.classList.add("gone");
-        scene.innerHTML = roomSvg(items([t, p]));
+        scene.innerHTML = fits(t, p) ? roomSvg(items([t, p])) : roomSvg(items());
         if (t === step.t && p === step.p) { done.push([t, p, k]); cheer(t)(); quiz.right(); box.querySelectorAll(".thing").forEach(x => x.disabled = true); }
         else { quiz.wrong(); setTimeout(() => { if (!box.isConnected) return; b.classList.remove("gone"); lock = false; choose(null); if (left.length - done.length === 1) choose(k); paint(); }, 1200); }
       };
@@ -143,7 +142,7 @@ function buildTasks() {
   }));
 }
 
-const WORDS = ["bed", "chair", "desk", "table", "lamp", "sofa"];
+const WORDS = ["bed", "chair", "desk", "table", "lamp", "sofa", "cat"];
 function mode(m) { $("#mAsk").setAttribute("aria-pressed", m === "ask"); $("#mBuild").setAttribute("aria-pressed", m === "build"); m === "ask" ? ask() : build(); }
 const inRoom = [];   // слова на итоге: только то, что стоит в этой комнате
 const build = () => new Quiz({ words: inRoom, pic: () => built(), other: ["8 вопросов", () => mode("ask")], make: buildTasks });

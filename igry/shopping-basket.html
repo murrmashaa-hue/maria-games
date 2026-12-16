@@ -78,7 +78,7 @@
 </main>
 <script src="common.js?v=5"></script>
 <script>
-const GOODS = { apple: "apples", banana: "bananas", orange: "oranges", carrot: "carrots", tomato: "tomatoes", cookie: "cookies", sandwich: "sandwiches" };
+const GOODS = { apple: "apples", banana: "bananas", orange: "oranges", carrot: "carrots", cake: "cakes", biscuit: "biscuits", sandwich: "sandwiches" };
 const NUM = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], KEYS = Object.keys(GOODS);
 const name = (k, n) => n === 1 ? k : GOODS[k], img = (k, c = "it") => `<img class="${c}" src="img/food/${k}.webp" alt="" draggable="false">`, rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 KEYS.forEach(k => { new Image().src = `img/food/${k}.webp`; });

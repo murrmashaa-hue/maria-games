@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dress up the monster! — бесплатная игра на тему «Одежда»</title>
-<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: одень монстрика Мило, выбери цвета и повтори слова hat, jeans, T-shirt, jacket, dress.">
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: одень монстрика Мило, выбери цвета и повтори слова hat, jeans, T-shirt, jacket, skirt.">
 <link rel="canonical" href="https://mariagames.ru/igry/dress-up-the-monster.html">
 <link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Dress up the monster! — бесплатная игра на тему «Одежда»"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: одень монстрика Мило, выбери цвета и повтори слова hat, jeans, T-shirt, jacket, dress."><meta property="og:url" content="https://mariagames.ru/igry/dress-up-the-monster.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-milo.jpg">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Dress up the monster! — бесплатная игра на тему «Одежда»"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: одень монстрика Мило, выбери цвета и повтори слова hat, jeans, T-shirt, jacket, skirt."><meta property="og:url" content="https://mariagames.ru/igry/dress-up-the-monster.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-milo.jpg">
 <meta name="theme-color" content="#FBFBF8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
 .modes button{min-height:46px;border-radius:99px;font-weight:700;font-size:16px;color:var(--soft)}.modes button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(45,49,66,.12)}
 .side .prog{margin:0}
 .side .how{min-height:21px}
-.items{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1}
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1}
 .item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;min-height:112px;padding:10px 6px 8px;border-radius:18px;background:var(--sky2);border:2.5px solid transparent;font-weight:800;font-size:17px;transition:transform .12s,background .15s}
 .item img{height:68px;width:88%;object-fit:contain;flex:1 1 60px;min-height:0;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(45,49,66,.14))}
 .item:active{transform:scale(.96)}@media(hover:hover){.item:hover{background:var(--sky)}}
@@ -77,13 +77,13 @@
 <script src="common.js?v=5"></script>
 <script>
 /* ---------- данные ---------- */
-const ITEMS = { hat: "hat", tshirt: "T-shirt", shirt: "shirt", jacket: "jacket", dress: "dress", trousers: "trousers", jeans: "jeans", trainers: "trainers", shoes: "shoes" };
-const SLOT = { hat: "hat", tshirt: "top", shirt: "top", jacket: "top", dress: "dress", trousers: "legs", jeans: "legs", trainers: "feet", shoes: "feet" };
-const LAYERS = ["legs", "feet", "top", "dress", "hat"];
-const COLORS = { red: ["#E23A3E", "Красный"], orange: ["#F58C32", "Оранжевый"], yellow: ["#FACD34", "Жёлтый"], green: ["#54B05A", "Зелёный"], blue: ["#3476DE", "Синий"], purple: ["#8A62D0", "Фиолетовый"], pink: ["#FA86B8", "Розовый"], black: ["#363844", "Чёрный"] };
-const START = { hat: "yellow", tshirt: "red", shirt: "blue", jacket: "green", dress: "pink", trousers: "purple", jeans: "blue", trainers: "red", shoes: "black" };
-/* a red hat, an orange dress, но blue jeans — без артикля */
-const look = (id, c) => (["trousers", "jeans", "trainers", "shoes"].includes(id) ? "" : c === "orange" ? "an " : "a ") + `${c} ${ITEMS[id]}`;
+const ITEMS = { hat: "hat", tshirt: "T-shirt", shirt: "shirt", jacket: "jacket", skirt: "skirt", shorts: "shorts", jeans: "jeans", shoes: "shoes" };
+const SLOT = { hat: "hat", tshirt: "top", shirt: "top", jacket: "top", skirt: "legs", shorts: "legs", jeans: "legs", shoes: "feet" };
+const LAYERS = ["legs", "feet", "top", "hat"];
+const COLORS = { red: ["#E23A3E", "Красный"], yellow: ["#FACD34", "Жёлтый"], green: ["#54B05A", "Зелёный"], blue: ["#3476DE", "Синий"], pink: ["#FA86B8", "Розовый"], brown: ["#8F5B37", "Коричневый"], white: ["#FFFFFF", "Белый"], black: ["#363844", "Чёрный"] };
+const START = { hat: "yellow", tshirt: "red", shirt: "blue", jacket: "green", skirt: "pink", shorts: "brown", jeans: "blue", shoes: "black" };
+/* a red hat, но blue jeans — без артикля */
+const look = (id, c) => (["shorts", "jeans", "shoes"].includes(id) ? "" : "a ") + `${c} ${ITEMS[id]}`;
 const wow = id => { const p = look(id, st.color[id]); return `${pick(["Wow!", "Cool!", "Great!"])} ${p[0].toUpperCase() + p.slice(1)}!`; };
 const JOY = ["I like it!", "Wow!", "Cool!", "Great!", "Thank you!"];
 
@@ -111,7 +111,7 @@ function confetti() {
 function joy(text) { face(pick(["happy", "laugh"]), 1700); move(pick(["hop", "spin"])); confetti(); if (text) bubble(text); }
 
 /* ---------- одежда ---------- */
-function put(id) { const s = SLOT[id]; if (s === "dress") { delete st.on.top; delete st.on.legs; } if (s === "top" || s === "legs") delete st.on.dress; st.on[s] = id; }
+function put(id) { st.on[SLOT[id]] = id; }
 function off(id) { if (st.on[SLOT[id]] === id) delete st.on[SLOT[id]]; }
 const worn = id => st.on[SLOT[id]] === id;
 function draw(fresh) {
@@ -148,8 +148,7 @@ function freeItem(id) {
 function freeColor(c) { if (!st.act) return; st.color[st.act] = c; if (!worn(st.act)) put(st.act); Sound.play("wear"); draw(st.act); joy(wow(st.act)); }
 function random() {
   st.on = {}; const ids = [];
-  if (Math.random() < .35) ids.push("dress"); else ids.push(pick(["tshirt", "shirt", "jacket"]), pick(["trousers", "jeans"]));
-  ids.push(pick(["trainers", "shoes"])); if (Math.random() < .7) ids.push("hat");
+  ids.push(pick(["tshirt", "shirt", "jacket"]), pick(["shorts", "jeans", "skirt"]), "shoes"); if (Math.random() < .7) ids.push("hat");
   const cs = shuffle(Object.keys(COLORS)); ids.forEach((id, i) => { st.color[id] = cs[i]; put(id); });
   st.act = null; Sound.play("wear"); draw(); milo.querySelectorAll(".g").forEach(g => { g.classList.remove("in1"); void g.offsetWidth; g.classList.add("in1"); }); joy("Wow!"); $("#how").textContent = HINT;
 }

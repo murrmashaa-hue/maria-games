@@ -56,11 +56,11 @@
 const scene = $("#scene"), W = { sunny: "It’s sunny.", raining: "It’s raining.", windy: "It’s windy.", cold: "It’s cold.", hot: "It’s hot." }, KEYS = Object.keys(W);
 /* солнце видно и на пляже, и в ветреный день, поэтому эти картинки вместе не показываем */
 const FAIR = ["sunny", "windy", "hot"], others = w => FAIR.includes(w) ? ["raining", "cold"] : [w === "cold" ? "raining" : "cold", pick(FAIR)];
-const ITEMS = { hat: "hat", tshirt: "T-shirt", shirt: "shirt", jacket: "jacket", trousers: "trousers", jeans: "jeans", trainers: "trainers", shoes: "shoes" }, MANY = ["trousers", "jeans", "trainers", "shoes"];
-const SLOT = { hat: "hat", tshirt: "top", shirt: "top", jacket: "top", trousers: "legs", jeans: "legs", trainers: "feet", shoes: "feet" }, LAYERS = ["legs", "feet", "top", "hat"], COL = ["red", "orange", "yellow", "green", "blue", "purple", "pink", "black"];
+const ITEMS = { hat: "hat", tshirt: "T-shirt", shirt: "shirt", jacket: "jacket", shorts: "shorts", jeans: "jeans", skirt: "skirt", shoes: "shoes" }, MANY = ["shorts", "jeans", "shoes"];
+const SLOT = { hat: "hat", tshirt: "top", shirt: "top", jacket: "top", shorts: "legs", jeans: "legs", skirt: "legs", shoes: "feet" }, LAYERS = ["legs", "feet", "top", "hat"], COL = ["red", "yellow", "green", "blue", "pink", "brown", "white", "black"];
 /* одежда подходит к погоде */
-const FIT = { sunny: [["tshirt", "shirt"], ["jeans", "trousers"]], windy: [["jacket"], ["jeans", "trousers"]], raining: [["jacket"], ["trousers", "jeans"], ["shoes"]], cold: [["hat"], ["jacket"], ["trousers", "jeans"]], hot: [["hat"], ["tshirt"], ["trainers"]] };
-const look = ([id, c]) => (MANY.includes(id) ? "" : c === "orange" ? "an " : "a ") + `${c} ${ITEMS[id]}`;
+const FIT = { sunny: [["tshirt", "shirt"], ["jeans", "shorts"]], windy: [["jacket"], ["jeans"]], raining: [["jacket"], ["jeans"], ["shoes"]], cold: [["hat"], ["jacket"], ["jeans"]], hot: [["hat"], ["tshirt"], ["shorts"]] };
+const look = ([id, c]) => (MANY.includes(id) ? "" : "a ") + `${c} ${ITEMS[id]}`;
 
 function sky(w) {
   const n = { raining: 46, cold: 34, windy: 9 }[w] || 0, k = { raining: "rain", cold: "snow", windy: "leaf" }[w]; let h = "";
