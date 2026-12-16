@@ -24,26 +24,35 @@
 .scene>svg{position:absolute;inset:0;width:100%;height:100%}.scene>.front{z-index:6;pointer-events:none}
 .act{position:absolute;width:20cqw;translate:-50% 0;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none}
 .act.ready{cursor:grab;z-index:8}.act.ready .in{animation:hop .8s ease-in-out infinite}.act.held .in{animation:none;scale:1.1;filter:drop-shadow(0 10px 10px #2d314244)}
-.beast{display:block;width:100%;height:auto;overflow:visible}.beast .wide{display:none}.open .beast .wide{display:block}.open .beast .shut{display:none}
-.in{transform-origin:50% 100%}.beast g{transform-box:fill-box}
-.eye{transform-origin:50% 50%;animation:blink 4.2s infinite}@keyframes blink{0%,95%,100%{transform:none}97%{transform:scaleY(.12)}}
-.swimmer{transform:scale(.8);transform-origin:50% 60%}.free .bowl{display:none}.free .swimmer{transform:none}
-.walk .in{animation:wob .34s ease-in-out infinite}.walk .ll{animation:st1 .34s infinite}.walk .rl{animation:st1 .34s .17s infinite}.walk .la{transform-origin:70% 5%;animation:sw .34s infinite alternate}.walk .ra{transform-origin:30% 5%;animation:sw .34s infinite alternate-reverse}
-.fast .in,.fast .ll,.fast .rl,.fast .la,.fast .ra{animation-duration:.2s}
-.flap .la{transform-origin:85% 10%;animation:fl .2s infinite alternate}.flap .ra{transform-origin:15% 10%;animation:fr .2s infinite alternate}
-.joy .in{animation:joy .5s ease 3}.sway .in{animation:sway .5s ease-in-out infinite alternate}.dance .in{animation:dan 1s ease-in-out infinite}.dance .la{transform-origin:80% 10%;animation:fl .25s infinite alternate}.dance .ra{transform-origin:20% 10%;animation:fr .25s .12s infinite alternate}
+/* зверёк — полоса из семи кадров */
+.beast{position:relative;width:100%;aspect-ratio:200/210}
+.beast i,.beast b{position:absolute;left:-20%;top:-20.95%;width:140%;height:124.76%;background:0 0/700% 100% no-repeat;pointer-events:none}
+.b-dog i{background-image:url(img/3d/dog.webp)}.b-monkey i{background-image:url(img/3d/monkey.webp)}.b-bird i{background-image:url(img/3d/bird.webp)}.b-frog i{background-image:url(img/3d/frog.webp)}.b-fish i{background-image:url(img/3d/fish.webp)}
+.b-fish i{scale:.74;transform-origin:50% 70%;translate:0 2%}.b-fish b{background:url(img/3d/bowl.webp) 0 0/100% 100%}.free .b-fish b{display:none}.free .b-fish i{scale:1.12}
+.beast i{animation:blink 4.2s steps(1) infinite}
+@keyframes blink{0%{background-position:0 0}95%{background-position:16.667% 0}98%{background-position:0 0}}
+@keyframes step{0%{background-position:33.333% 0}50%{background-position:50% 0}}@keyframes wings{0%{background-position:66.667% 0}50%{background-position:83.333% 0}}
+.walk .beast i,.free .beast i{animation:step .34s steps(1) infinite}.fast .beast i{animation-duration:.2s}
+.open .beast i{animation:none;background-position:100% 0}.flap .beast i{animation:wings .26s steps(1) infinite}.joy .beast i,.party .beast i{animation:none;background-position:66.667% 0}
+.dance .beast i{animation:wings .5s steps(1) infinite}.dizzy .beast i{animation:none;background-position:83.333% 0}.free.joy .b-fish i,.free.sway .b-fish i{animation:step .3s steps(1) infinite}
+.walk.left .beast{transform:scaleX(-1)}
+/* мягкая тень на земле, в прыжке пропадает */
+.act::before{content:"";position:absolute;left:14%;right:14%;bottom:-3%;height:11%;border-radius:50%;background:radial-gradient(closest-side,#1b2410a6,#1b241000);transition:opacity .15s}.act.air::before,.act.free::before,.act.held::before{opacity:0}
+.in{position:relative;transform-origin:50% 100%}
+.walk .in{animation:wob .34s ease-in-out infinite}
+.fast .in{animation-duration:.2s}
+.joy .in{animation:joy .5s ease 3}.sway .in{animation:sway .5s ease-in-out infinite alternate}.dance .in{animation:dan 1s ease-in-out infinite}
 .dizzy .in{animation:diz .5s linear infinite}.shiver .in{animation:shv .12s linear infinite}.noo .in{animation:shake .4s}
-.tail{transform-origin:10% 80%;animation:tl .5s ease-in-out infinite alternate}@keyframes tl{to{transform:rotate(10deg)}}
-@keyframes hop{50%{transform:translateY(-7%)}}@keyframes wob{25%{transform:translateY(-4%) rotate(-3deg)}75%{transform:translateY(-4%) rotate(3deg)}}@keyframes st1{50%{transform:translateY(-9px)}}@keyframes sw{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
-@keyframes fl{from{transform:rotate(20deg)}to{transform:rotate(95deg)}}@keyframes fr{from{transform:rotate(-20deg)}to{transform:rotate(-95deg)}}@keyframes joy{35%{transform:translateY(-16%) scale(1.03,1.05)}70%{transform:scale(1.07,.92)}}
+@keyframes hop{50%{transform:translateY(-7%)}}@keyframes wob{25%{transform:translateY(-4%) rotate(-3deg)}75%{transform:translateY(-4%) rotate(3deg)}}
+@keyframes joy{35%{transform:translateY(-16%) scale(1.03,1.05)}70%{transform:scale(1.07,.92)}}
 @keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}@keyframes dan{0%,100%{transform:translateX(-14%) rotate(-9deg)}25%{transform:translateY(-13%) scaleX(1)}50%{transform:translateX(14%) rotate(9deg)}75%{transform:translateY(-13%) scaleX(-1)}}
 @keyframes diz{25%{transform:rotate(-13deg)}75%{transform:rotate(13deg)}}@keyframes shv{50%{transform:translateX(3%)}}
 .goal{position:absolute;z-index:7;width:17cqw;aspect-ratio:1;translate:-50% 0;border-radius:50%;border:4px dashed var(--honey);background:#FFF8E6A6;animation:gl 1s ease-in-out infinite;pointer-events:none}.goal.over{background:#FFE9B0;border-style:solid}@keyframes gl{50%{transform:scale(1.09)}}
 .sign{position:absolute;z-index:3;width:13cqw;aspect-ratio:1;padding:1.6cqw;border-radius:2.4cqw;background:linear-gradient(#F7DDB4,#E3B77D);border:.6cqw solid #A4764A;color:#5B3A1B;box-shadow:0 3px 8px #2d314233}.sign svg{width:100%;height:100%;display:block}.sign.look{animation:look .5s ease 3;z-index:9}@keyframes look{50%{transform:scale(1.28);background:#FFE9B0}}
 .pop{position:absolute;z-index:12;translate:-50% 0;background:#fff;border-radius:99px;padding:.6cqw 2.4cqw;font-weight:800;font-size:clamp(14px,3.1cqw,27px);white-space:nowrap;box-shadow:0 5px 14px #2d314233;animation:pop .25s}
 .fx{position:absolute;z-index:9;pointer-events:none;font-weight:800;font-size:6cqw;line-height:1;color:#E8574F}.drop{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#8FD0EF;border:2px solid #fff}.dust{width:3cqw;height:3cqw;border-radius:50%;background:#fff;opacity:.8}
-.late{opacity:0;transition:opacity .5s}.beam{opacity:.25;transition:opacity .4s}.lit .beam,.lit .late{opacity:1}.lit .tile{animation:tile .5s steps(2) infinite}.tile.t1{animation-delay:.16s!important}.tile.t2{animation-delay:.32s!important}@keyframes tile{50%{opacity:.4}}
-.flag .cloth{transform-box:fill-box;transform-origin:0 50%;animation:wv 1.2s ease-in-out infinite alternate}@keyframes wv{to{transform:skewY(5deg) scaleX(.94)}}
+.late{opacity:0;transition:opacity .5s}.beam{opacity:.25;transition:opacity .4s}.lit .beam,.lit .late{opacity:1}path.tile{fill:#fff;opacity:0}.lit path.tile{animation:tile .6s steps(1) infinite}.tile.t1{animation-delay:.2s!important}.tile.t2{animation-delay:.4s!important}@keyframes tile{0%{opacity:.55}34%{opacity:0}}
+.flag{transform-box:fill-box;transform-origin:12% 100%;animation:wv 1.4s ease-in-out infinite alternate}@keyframes wv{from{transform:rotate(-1.5deg)}to{transform:rotate(2deg)}}
 
 .q{margin:4px 0 12px}
 .team{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -72,9 +81,8 @@
 <section id="final" class="final" hidden></section>
 </main>
 <script src="common.js?v=4"></script>
-<script src="rescue-art.js?v=1"></script>
+<script src="rescue-art.js?v=2"></script>
 <script>
-document.body.insertAdjacentHTML("afterbegin", ART_DEFS);
 /* yes / no — кто точно умеет и кто точно нет. Спорных «no» нет: например, обезьяны плавать умеют, поэтому у реки обезьянки не бывает.
    lead — герой, который есть всегда; odd — лишний глагол среди карточек */
 const FACTS = {
@@ -108,9 +116,9 @@ const cls = (...c) => { A.el.className = ["act", ...c].join(" "); };
 function place(id, x, y) { if (A) A.el.remove(); A = { id, el: el("div", "act", `<div class="in">${beast(id)}</div>`) }; at(A, x, y); scene.append(A.el); }
 /* движение по дуге: h — высота прыжка, wave — покачивание */
 async function go(x, y, ms, h = 0, wave = 0) {
-  const o = A, x0 = o.x, y0 = o.y, n = 24, fr = [];
+  const o = A, x0 = o.x, y0 = o.y, n = 24, fr = []; o.el.classList.toggle("left", x < x0); if (h || Math.abs(y - y0) > 1) o.el.classList.add("air");
   for (let i = 0; i <= n; i++) { const t = i / n; fr.push({ left: x0 + (x - x0) * t + "%", bottom: y0 + (y - y0) * t + 4 * h * t * (1 - t) + wave * Math.sin(t * Math.PI * 6) + "%" }); }
-  o.el.animate(fr, { duration: ms, easing: h ? "linear" : "ease-in-out" }); at(o, x, y); await sleep(ms);
+  o.el.animate(fr, { duration: ms, easing: h ? "linear" : "ease-in-out" }); at(o, x, y); await sleep(ms); if (!o.el.classList.contains("free")) o.el.classList.remove("air");
 }
 const bubble = (t, ms = 1300) => { scene.querySelectorAll(".pop").forEach(p => p.remove()); const p = el("div", "pop", t); p.lang = "en"; p.style.left = Math.min(84, Math.max(16, A.x)) + "%"; p.style.bottom = Math.min(86, A.y + 33) + "%"; scene.append(p); setTimeout(() => p.remove(), ms); };
 function fx(kind, n, html = "") { for (let i = 0; i < n; i++) { const p = el("div", "fx " + kind, html); p.style.left = A.x + "%"; p.style.bottom = A.y + (html ? 28 : 9) + "%"; scene.append(p); const dx = (Math.random() - .5) * (html ? 190 : 130), up = html ? 130 + Math.random() * 90 : 40 + Math.random() * 60; p.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx}px,${-up}%)`, opacity: 1, offset: .5 }, { transform: `translate(${dx * 1.4}px,${html ? -up * 2 : 60}%)`, opacity: 0 }], { duration: html ? 1500 : 800, delay: i * (html ? 260 : 25), fill: "both", easing: "ease-out" }); setTimeout(() => p.remove(), 1700 + i * 260); } }
