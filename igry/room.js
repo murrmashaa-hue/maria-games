@@ -74,4 +74,23 @@ const ROOMS = [
     prep: [["The lamps are ___ the table.", "on", "lamp"], ["The sofa is ___ the room.", "in", "sofa"], ["The table is ___ the sofa.", "next to", "table"]]
   }
 ];
+/* ---------- «Собери комнату» ----------
+   Пять мест на полу идут подряд, поэтому у каждого предложения «next to» ровно одно верное место. */
+const BUILDS = [["sofa", "table", "chair", "bed", "desk"], ["bed", "desk", "chair", "table", "sofa"], ["sofa", "desk", "chair", "bed", "table"], ["bed", "table", "chair", "sofa", "desk"]];
+const SIZE = { bed: 448, sofa: 396, desk: 312, table: 294, chair: 132 };
+const BOX = { bed: "-235 -232 470 246", sofa: "-206 -214 412 228", desk: "-166 -204 332 218", table: "-156 -226 312 240", chair: "-76 -248 152 262", lamp: "-60 -142 120 152" };
+function buildPlan() {
+  const order = pick(BUILDS), mirror = Math.random() < .5, S = .71, Y = 648, places = [], gap = 12;
+  let x = (1200 - order.reduce((a, t) => a + SIZE[t] * S, 0) - gap * 4) / 2;
+  order.forEach(t => { const w = SIZE[t] * S; places.push({ x: x + w / 2, y: Y, on: "floor", want: t }); x += w + gap; });
+  if (mirror) places.forEach(p => { p.x = 1200 - p.x; });
+  const base = order[1], tx = places[1].x, h = base === "table" ? 194 : 192, dx = base === "desk" ? -58 * S : 0;
+  places.push({ x: tx, y: Y - h * S, on: "on" }, { x: tx + dx, y: Y - 3, on: "under" });
+  const prep = pick(["on", "under"]); places.find(p => p.on === prep).want = "lamp";
+  const steps = order.map((t, i) => ({ t, text: i ? `There is a ${t} next to the ${order[i - 1]}.` : `There is a ${t} in the room.` }));
+  steps.push({ t: "lamp", text: `There is a lamp ${prep} the ${base}.` });
+  /* стул поворачиваем сиденьем к столу, который стоит перед ним */
+  const item = (t, p) => [t, p.x, p.y, t === "chair" && !mirror, S];
+  return { places, steps, base, item };
+}
 function roomSvg(items, extra = "") { return `<svg viewBox="0 0 1200 760" role="img" aria-label="Комната с мебелью">${ROOM_DEFS}${BACK}${items.map(piece).join("")}${extra}</svg>`; }

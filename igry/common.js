@@ -45,7 +45,7 @@ function stars(good, total) { const n = good >= total * .85 ? 3 : good >= total 
          { ..., build:[слова] }  — собрать фразу
          { ..., custom(api) }    — ответ прямо на картинке: api.right() / api.wrong()        */
 class Quiz {
-  constructor({ make, words, pic }) { this.make = make; this.words = words; this.pic = pic; this.start(); }
+  constructor({ make, words, pic, other }) { Object.assign(this, { make, words, pic, other }); this.start(); }
   start() { this.tasks = this.make(); this.i = 0; this.marks = []; $("#final").hidden = true; $("#game").hidden = false; this.show(); }
   progress() {
     $("#num").textContent = `Задание ${this.i + 1} из ${this.tasks.length}`;
@@ -103,8 +103,9 @@ class Quiz {
   end() {
     const good = this.marks.filter(m => m === "ok").length, n = this.tasks.length, f = $("#final");
     $("#game").hidden = true; f.hidden = false; Sound.play("end");
-    f.innerHTML = `<div class="pic">${this.pic}</div><h2>Well done!</h2>${stars(good, n)}<p class="res">С первого раза: ${good} из ${n}</p><div class="words">${this.words.map(w => `<span>${w}</span>`).join("")}</div>
-      <div class="row"><button class="btn honey" type="button" id="again">Играть ещё раз</button><a class="btn light" href="../besplatnye-igry.html">Все игры</a></div>`;
-    $("#again").onclick = () => this.start(); scrollTo(0, 0);
+    if (typeof this.pic === "function") { $("#scene").innerHTML = ""; $("#answers").innerHTML = ""; } // иначе цвета итоговой картинки берутся из скрытой сцены
+    f.innerHTML = `<div class="pic">${typeof this.pic === "function" ? this.pic() : this.pic}</div><h2>Well done!</h2>${stars(good, n)}<p class="res">С первого раза: ${good} из ${n}</p><div class="words">${this.words.map(w => `<span>${w}</span>`).join("")}</div>
+      <div class="row"><button class="btn honey" type="button" id="again">Играть ещё раз</button>${this.other ? `<button class="btn light" type="button" id="other">${this.other[0]}</button>` : ""}<a class="btn light" href="../besplatnye-igry.html">Все игры</a></div>`;
+    $("#again").onclick = () => this.start(); if (this.other) $("#other").onclick = this.other[1]; scrollTo(0, 0);
   }
 }
