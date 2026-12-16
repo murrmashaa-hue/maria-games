@@ -1,10 +1,11 @@
 /* Анаграммы: картинка → собрать слово из перепутанных букв (нажать или перетащить) */
+const MANY = ["jeans", "shoes", "socks", "shorts"];
 function anagrams(name) {
   const set = SETS[name], scene = $("#scene"); scene.classList.add(name);
   if (name === "furniture") document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${ROOM_DEFS}</svg>`);
   const mix = w => { let m; do m = shuffle([...w]); while (m.join("") === w || m[0] === w[0] && w.length > 3 && Math.random() < .7 || ["palm"].includes(m.join(""))); return m; };
   const task = w => ({
-    how: "Собери слово из букв.", q: name === "family" ? "Who’s this?" : "What’s this?", full: name === "family" ? `This is my ${w}.` : `It’s ${/^[aeiou]/.test(w) ? "an" : "a"} ${w}.`,
+    how: "Собери слово из букв.", q: name === "family" ? "Who’s this?" : MANY.includes(w) ? "What are these?" : "What’s this?", full: MANY.includes(w) ? `They’re ${w}.` : name === "family" ? `This is my ${w}.` : `It’s ${/^[aeiou]/.test(w) ? "an" : "a"} ${w}.`,
     show() { scene.classList.remove("yes"); scene.innerHTML = set.art(w); }, done() { scene.classList.add("yes"); },
     custom(quiz) {
       const box = el("div", "wbox"), cells = el("div", "cells"), lets = el("div", "lets"); box.style.setProperty("--n", w.length); let lock = false;

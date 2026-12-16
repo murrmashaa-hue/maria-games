@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is It a Cat? — бесплатная игра по английскому: вопросы с глаголом to be</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: спроси Is it a cat? или Are they happy?, открой волшебную дверь и ответь Yes, it is. / No, it isn’t.">
+<link rel="canonical" href="https://mariagames.ru/igry/is-it-a-cat.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Is It a Cat? — бесплатная игра по английскому: вопросы с глаголом to be"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: спроси Is it a cat? или Are they happy?, открой волшебную дверь и ответь Yes, it is. / No, it isn’t."><meta property="og:url" content="https://mariagames.ru/igry/is-it-a-cat.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-ask.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.scene{aspect-ratio:1200/800;container-type:size;background:url(img/ask/town.webp) 50% 60%/cover}
+.door{position:absolute;left:56%;bottom:5cqh;height:80cqh;translate:-50% 0;filter:drop-shadow(0 1.6cqh 2cqh #2d314255)}.door.knock{animation:knock .5s}
+@keyframes knock{20%{transform:translateX(-1.2%) rotate(-.8deg)}45%{transform:translateX(1.2%) rotate(.8deg)}70%{transform:translateX(-.8%)}}
+.dr{position:absolute;left:3cqw;bottom:4cqh;height:52cqh;filter:drop-shadow(0 1.2cqh 1.4cqh #2d314244);animation:br 3s ease-in-out infinite;transform-origin:50% 100%}.dr.big{left:50%;height:86cqh;translate:-50% 0;bottom:3cqh}.dr.joy{animation:hop .7s ease}
+@keyframes br{50%{transform:scale(1.015,.985)}}@keyframes hop{35%{transform:translateY(-9%)}65%{transform:scale(1.05,.95)}}
+.qb{position:absolute;left:3cqw;top:7cqh;max-width:46cqw;background:#fff;border-radius:3.4cqh 3.4cqh 3.4cqh .8cqh;padding:1.8cqh 3.2cqh;font-weight:800;font-size:clamp(16px,5.6cqh,30px);line-height:1.2;box-shadow:0 1cqh 2.4cqh #2d314233;z-index:4;animation:pop .25s}.qb.r{left:auto;right:3cqw;max-width:40cqw}
+.card{position:absolute;left:62%;top:50%;width:74cqh;height:74cqh;margin:-37cqh 0 0 -37cqh;background:#fff;border:1.8cqh solid #fff;border-radius:4cqh;overflow:hidden;display:grid;place-items:center;box-shadow:0 2cqh 5cqh #2d314259;animation:out .65s cubic-bezier(.3,1.3,.5,1)}@keyframes out{0%{transform:translate(-8%,10%) scale(.25);opacity:0}}
+.card.cut{background:radial-gradient(circle at 50% 42%,#fff,#E4EEF4 78%)}.card img{width:100%;height:100%;object-fit:cover;border-radius:2.4cqh}.card.cut img{width:80%;height:80%;object-fit:contain;border-radius:0}.card.yes{box-shadow:0 0 0 1cqh #8DB58A,0 2cqh 5cqh #2d314259}
+.three3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.three3 .opt{text-align:center}
+.final .pic .zoo{display:flex;gap:12px;justify-content:center;align-items:center;height:100%}.final .pic .zoo img{height:82%;border-radius:20px;margin:0;object-fit:contain}.final .pic .zoo img:nth-child(2){height:100%}
+@media(max-width:860px){.final .pic{height:auto!important}.final .pic .zoo{height:auto;gap:8px;width:100%}.final .pic .zoo img,.final .pic .zoo img:nth-child(2){flex:1 1 0;min-width:0;height:auto;max-height:24svh}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Is It a Cat?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Волшебная дверь"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+
+<script>
+const scene = $("#scene");
+/* кто за дверью: картинка, вопрос с ответом «да» и вопросы с ответом «нет» */
+const DOORS = {
+  he: [["s4_11", "sad", ["happy"]], ["s4_10", "happy", ["sad"]], ["s1_13", "in the kitchen", ["in the garden", "in the bathroom"]], ["s1_10", "in the garden", ["in the kitchen", "in the bedroom"]], ["s6_02", "in the park", ["in the kitchen", "in the bedroom"]]],
+  she: [["s4_01", "sad", ["happy"]], ["s4_02", "happy", ["sad"]], ["s1_11", "in the kitchen", ["in the garden", "in the bathroom"]], ["s1_20", "in the garden", ["in the kitchen", "in the bedroom"]], ["s4_22", "in the bedroom", ["in the kitchen", "in the park"]]],
+  it: [["s4_13", "a cat", ["a dog", "a mouse"]], ["s4_21", "white", ["black", "brown"]], ["animals/rabbit", "a rabbit", ["a cat", "a frog"]], ["animals/elephant", "an elephant", ["a horse", "a mouse"]], ["animals/frog", "green", ["red", "pink"]], ["train", "a train", ["a ball", "a doll"]], ["teddy", "a teddy bear", ["a doll", "a train"]], ["animals/bird", "a bird", ["a fish", "a rabbit"]], ["clothes/hat", "a hat", ["a skirt", "a coat"]]],
+  they: [["clothes/socks", "socks", ["shoes", "jeans"]], ["clothes/shoes", "shoes", ["socks", "shorts"]], ["s5_23", "books", ["pens", "balls"]], ["s5_11", "girls", ["boys"]], ["s6_03", "in the cinema", ["in the park", "in the garden"]], ["s3_01", "happy", ["sad"]], ["s6_00", "at the zoo", ["at school"]]],
+  you: [["", "happy", ["sad"]]]
+};
+const BE = { he: "Is", she: "Is", it: "Is", they: "Are", you: "Are" }, IS = { he: ["he is", "he isn’t"], she: ["she is", "she isn’t"], it: ["it is", "it isn’t"], they: ["they are", "they aren’t"], you: ["I am", "I’m not"] };
+const url = p => `img/${p.includes("/") ? p : "ask/" + p}.webp`, cut = p => !/^s\d/.test(p);
+const answer = (w, yes) => `${yes ? "Yes" : "No"}, ${IS[w][yes ? 0 : 1]}.`;
+const bubble = (t, r) => { scene.querySelectorAll(".qb").forEach(x => x.remove()); const b = el("div", "qb" + (r ? " r" : ""), t); b.lang = "en"; scene.append(b); };
+["door0", "door1", "d_think", "d_point", "d_joy"].forEach(f => { new Image().src = url(f); });
+
+/* шаг 1 — задать вопрос, дверь открывается; шаг 2 — посмотреть и ответить */
+const door = (w, [pic, good, bad], yes, build) => {
+  const x = yes ? good : pick(bad), ask = `${BE[w]} ${w} ${x}?`, ans = answer(w, yes), me = w === "you";
+  return {
+    how: build ? "Собери вопрос, и дверь откроется." : "Вставь слово в вопрос, и дверь откроется.", q: build ? "Ask a question." : `___ ${w} ${x}?`, full: "", ans: BE[w],
+    hint: build ? "Вопрос начинается с Is или Are." : "Он, она, оно (he, she, it) — Is. Они и ты (they, you) — Are.",
+    show() { if (pic) new Image().src = url(pic); scene.innerHTML = me ? `<img class="dr big" src="${url("d_think")}" alt="Дракончик">` : `<img class="dr" src="${url("d_think")}" alt="Дракончик"><img class="door" src="${url("door0")}" alt="Закрытая дверь">`; if (me) { $("#how").textContent = build ? "Собери вопрос дракончику." : "Спроси дракончика: вставь слово в вопрос."; } },
+    custom(quiz) {
+      const box = $("#answers"), open = () => {
+        Sound.play("ok"); $("#fb").innerHTML = ""; box.innerHTML = ""; const d = $(".door", scene);
+        $("#q").innerHTML = ask; quiz.t.hint = me ? "Посмотри, какое у дракончика настроение." : "Посмотри на картинку и проверь вопрос ещё раз.";
+        const reveal = () => {
+          if (quiz.t !== t) return; if (me) scene.innerHTML = `<img class="dr big joy" src="${url("d_joy")}" alt="Дракончик">`;
+          else { d.src = url("door1"); $(".dr", scene).src = url("d_point"); scene.append(el("div", "card" + (cut(pic) ? " cut" : ""), `<img src="${url(pic)}" alt="">`)); }
+          bubble(ask, me); $("#how").textContent = me ? "Посмотри на дракончика и ответь за него." : "Посмотри, кто за дверью, и ответь.";
+          /* среди ответов есть другое местоимение: ответ должен подходить к вопросу */
+          const other = { he: "she", she: "he", it: "they", they: "it", you: "he" }[w];
+          t.opts2 = shuffle([ans, answer(w, !yes), answer(other, yes)]); const o = el("div", "opts");
+          t.opts2.forEach(a => { const b = el("button", "opt", a); b.type = "button"; b.onclick = () => {
+            if (quiz.over) return; if (a !== ans) { b.classList.add("no"); b.disabled = true; if (a === answer(other, yes)) quiz.t.hint = `В вопросе ${w}, а в ответе?`; else quiz.t.hint = "Посмотри на картинку ещё раз."; return quiz.wrong(); }
+            b.classList.add("ok"); o.classList.add("done"); o.querySelectorAll("button").forEach(y => { y.disabled = true; }); ($(".card", scene) || {}).className += " yes"; const r = $(".dr", scene); r.src = url("d_joy"); r.classList.remove("joy"); void r.offsetWidth; r.classList.add("joy"); quiz.right();
+          }; o.append(b); }); box.append(o);
+        };
+        if (d) { d.classList.add("knock"); setTimeout(reveal, 520); } else reveal();
+      }, t = quiz.t;
+      if (build) {
+        const words = [BE[w], w, ...(/^(in|at) /.test(x) ? [x.split(" ")[0], x.split(" ").slice(1).join(" ") + "?"] : [x + "?"])];
+        const slots = el("div", "slots"), tiles = el("div", "tiles"); let mix; do mix = shuffle(words); while (mix.join() === words.join());
+        mix.forEach(v => { const b = el("button", "tile", v); b.type = "button"; b.onclick = () => {
+          if (slots.classList.contains("no") || slots.classList.contains("ok")) return; Sound.play("tap"); (b.parentNode === tiles ? slots : tiles).append(b);
+          if (slots.children.length < words.length) return; const now = [...slots.children].map(y => y.textContent);
+          if (now.join() === words.join()) { slots.classList.add("ok"); setTimeout(open, 450); }
+          else { slots.classList.add("no"); quiz.wrong(); setTimeout(() => { slots.classList.remove("no"); const k = now.findIndex((y, i) => y !== words[i]); [...slots.children].slice(k).forEach(y => tiles.append(y)); }, 900); }
+        }; tiles.append(b); }); box.append(slots, tiles);
+      } else {
+        const g = el("div", "three3"); ["Am", "Is", "Are"].forEach(v => { const b = el("button", "opt", v); b.type = "button"; b.onclick = () => {
+          if (g.dataset.ok) return; if (v !== BE[w]) { b.classList.add("no"); b.disabled = true; return quiz.wrong(); }
+          g.dataset.ok = 1; b.classList.add("ok"); const s = $("#q .gap"); s.textContent = v; s.classList.add("ok"); setTimeout(open, 450); }; g.append(b); }); box.append(g);
+      }
+    }
+  };
+};
+new Quiz({
+  words: ["Is he…?", "Is she…?", "Is it…?", "Are they…?", "Are you…?", "Yes, it is.", "No, it isn’t."], pic: () => `<div class="zoo"><img src="${url("s4_10")}" alt=""><img src="${url("d_joy")}" alt=""><img src="${url("s4_13")}" alt=""></div>`,
+  make() {
+    const D = Object.fromEntries(Object.entries(DOORS).map(([k, v]) => [k, shuffle(v)])), yes = shuffle([1, 1, 1, 1, 0, 0, 0, 0]);
+    /* сначала вставляем слово, потом собираем вопрос целиком */
+    const a = shuffle(["he", "it", "she", "they"]), b = shuffle(["it", "they", Math.random() < .5 ? "he" : "she"]), take = w => D[w].shift();
+    return [...a.map((w, i) => door(w, take(w), !!yes[i], false)), door("you", take("you"), !!yes[4], false), ...b.map((w, i) => door(w, take(w), !!yes[5 + i], true))];
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where Is Grandma? — бесплатная игра по английскому про комнаты в доме</title>
+<meta name="description" content="Бесплатная игра по английскому для 2–3 класса: посели семью в доме и скажи, кто где: He is in the kitchen. She is in the garden.">
+<link rel="canonical" href="https://mariagames.ru/igry/where-is-grandma.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Where Is Grandma? — бесплатная игра по английскому про комнаты в доме"><meta property="og:description" content="Бесплатная игра по английскому для 2–3 класса: посели семью в доме и скажи, кто где: He is in the kitchen. She is in the garden."><meta property="og:url" content="https://mariagames.ru/igry/where-is-grandma.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-rooms.jpg">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4">
+<style>
+.fly{position:fixed!important;z-index:99;pointer-events:none;translate:-50% -50%;margin:0!important;rotate:-3deg;box-shadow:0 16px 30px #2d314240!important;animation:none!important}
+.scene{aspect-ratio:1200/860;container-type:size;background:linear-gradient(#BFDDF0,#EAF4F8 62%,#B9D69A 62%,#A5C885)}
+.house{position:absolute;inset:0}
+.roof{position:absolute;left:1.5cqw;width:70cqw;top:1.5cqh;height:17cqh;background:repeating-linear-gradient(#C9705A 0 2.6cqh,#BC6450 2.6cqh 3cqh);clip-path:polygon(16% 0,84% 0,100% 100%,0 100%)}
+.walls{position:absolute;left:4cqw;width:65cqw;top:18cqh;height:79cqh;background:#F7EBD3;border-radius:0 0 1.4cqw 1.4cqw;box-shadow:0 1.4cqh 3cqh #2d314233}
+.rm{position:absolute;overflow:hidden;padding:0;background-size:cover;background-position:50% 60%;cursor:default;border-radius:1.2cqw;box-shadow:inset 0 0 0 .35cqw #fff9}
+.rm.bedroom{left:5.2cqw;top:20cqh;width:31cqw;height:36.5cqh;background-position:42% 70%}.rm.bathroom{left:37.2cqw;top:20cqh;width:30.6cqw;height:36.5cqh}
+.rm.living{left:5.2cqw;top:58.5cqh;width:31cqw;height:36.5cqh}.rm.kitchen{left:37.2cqw;top:58.5cqh;width:30.6cqw;height:36.5cqh}
+.rm.garden{left:71cqw;top:30cqh;width:27.5cqw;height:65cqh;background-position:12% 50%}
+.rm.free{cursor:pointer;animation:glow 1.5s ease-in-out infinite}.rm.free:hover,.rm.over{box-shadow:inset 0 0 0 .8cqw #E8B04A}.rm.bad{animation:shake .4s;box-shadow:inset 0 0 0 .8cqw #E3A765}.rm.yes{box-shadow:inset 0 0 0 .8cqw #8DB58A}
+@keyframes glow{50%{box-shadow:inset 0 0 0 .8cqw #F3CF80}}
+.man{position:absolute;bottom:-4%;left:50%;height:calc(var(--h)*90%);translate:-50% 0;pointer-events:none;filter:drop-shadow(0 .5cqh .8cqh #2d314266)}
+.rm.garden .man{height:calc(var(--h)*62%);bottom:2%}.rm.kitchen .man{left:76%}.rm.bedroom .man,.rm.bathroom .man{left:60%}
+.in1 .man{animation:drop .5s cubic-bezier(.3,1.5,.5,1)}@keyframes drop{0%{transform:translateY(-30%);opacity:0}}
+.zoom{position:absolute;inset:0;background-size:cover;background-position:50% 60%;animation:zin .45s ease-out}@keyframes zin{0%{transform:scale(.45);border-radius:10%;opacity:.3}}
+.zoom.garden{background-position:30% 60%}.zoom .man{height:calc(var(--h)*88cqh);bottom:-3cqh;animation:drop .6s .2s cubic-bezier(.3,1.5,.5,1) backwards}.zoom.kitchen .man{left:78%}.zoom.bathroom .man{left:57%}.zoom.bedroom .man{left:68%}.zoom.living .man{left:44%}.zoom.garden .man{left:40%}
+.zoom.joy .man{animation:hop .7s ease}@keyframes hop{35%{transform:translateY(-7%)}65%{transform:scale(1.04,.96)}}
+.who{display:flex;align-items:center;gap:14px;background:var(--sky2);border:2.5px solid #C9DDEA;border-radius:20px;padding:8px 20px 8px 10px;cursor:grab;touch-action:none;font-weight:800;font-size:21px;user-select:none;-webkit-user-select:none}.who img{width:96px;height:96px;object-fit:cover;object-position:50% 12%;border-radius:50%;background:linear-gradient(160deg,#DCE9F2,#F6E7C4);border:4px solid #fff;pointer-events:none}.who.gone{visibility:hidden}.who.nudge{animation:shake .35s}
+.sent{font-weight:800;font-size:clamp(21px,2.2vw,26px);margin:-6px 0 14px}.sent .gap{min-width:52px}.sent .gap.wide{min-width:120px}
+.grp{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}.grp .opt{text-align:center;min-height:52px;font-size:19px;padding:8px 10px}.grp.r .opt:last-child{grid-column:1/-1}.grp.done .opt:not(.ok){opacity:.45}
+.fb{min-height:118px}
+.final .pic .mini{position:relative;height:100%;aspect-ratio:1200/860;container-type:size;margin:auto;border-radius:20px;overflow:hidden;background:linear-gradient(#BFDDF0,#EAF4F8 62%,#B9D69A 62%,#A5C885);max-width:100%}.final .mini .man{width:auto;max-width:none;margin:0;height:calc(var(--h)*90%)}.final .mini .rm.garden .man{height:calc(var(--h)*62%)}
+@media(max-width:860px){.who img{width:72px;height:72px}.grp{gap:7px;margin-bottom:8px}.grp .opt{min-height:46px;font-size:17px;padding:6px}.sent{margin:-4px 0 9px}.fb{min-height:0}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Where Is Grandma?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Дом с комнатами и садом"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script>
+const scene = $("#scene"), ROOMS = { kitchen: "kitchen", living: "living room", bedroom: "bedroom", bathroom: "bathroom", garden: "garden" }, KEYS = Object.keys(ROOMS);
+/* he — местоимение, h — рост на картинке */
+const PEOPLE = { mummy: { he: "She", h: .96 }, daddy: { he: "He", h: 1 }, sister: { he: "She", h: .8 }, brother: { he: "He", h: .8 }, grandma: { he: "She", h: .95 }, grandpa: { he: "He", h: .97 } };
+const my = p => /sister|brother/.test(p) ? `my ${p}` : p, bg = r => `background-image:url(img/rooms/${r}.webp)`, cap = s => s[0].toUpperCase() + s.slice(1);
+const say = (p, r) => `${PEOPLE[p].he} is in the ${ROOMS[r]}.`;
+const man = p => `<img class="man" style="--h:${PEOPLE[p].h}" src="img/family/${p}.webp" alt="">`;
+let at = {};                                   // кто в какой комнате
+const house = fresh => `<div class="house"><div class="roof"></div><div class="walls"></div>${KEYS.map((r, i) => { const p = Object.keys(at).find(k => at[k] === r); return `<button type="button" class="rm ${r}${p && p === fresh ? " in1 yes" : ""}" data-r="${r}" aria-label="Комната ${i + 1}" style="${bg(r)}" disabled>${p ? man(p) : ""}</button>`; }).join("")}</div>`;
+const rooms = () => [...scene.querySelectorAll(".rm")], free = () => rooms().filter(b => !Object.values(at).includes(b.dataset.r));
+[...KEYS.map(r => `rooms/${r}`), ...Object.keys(PEOPLE).map(p => `family/${p}`)].forEach(f => { new Image().src = `img/${f}.webp`; });
+
+/* карточка героя: перетащить в комнату или просто нажать на комнату */
+function card(p, put) {
+  const c = el("div", "who", `<img src="img/family/${p}.webp" alt=""><span>${my(p)}</span>`); c.setAttribute("role", "button"); $("#answers").append(c);
+  free().forEach(b => { b.disabled = false; b.classList.add("free"); b.onclick = () => put(b.dataset.r, b, c); });
+  dragify(c, { targets: () => [...scene.querySelectorAll(".rm.free")], drop: b => put(b.dataset.r, b, c), tap: () => { c.classList.remove("nudge"); void c.offsetWidth; c.classList.add("nudge"); } });
+}
+/* 1: прочитать и поставить героя в нужную комнату */
+const read = (p, r, first) => ({
+  how: "Прочитай и поставь героя в нужную комнату.", hint: "Прочитай название комнаты ещё раз.", q: `${cap(my(p))} is in the ${ROOMS[r]}.`, full: say(p, r),
+  show() { if (first) at = {}; scene.innerHTML = house(); },
+  custom(quiz) {
+    card(p, (x, b, c) => {
+      if (quiz.over) return;
+      if (x !== r) { b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); return quiz.wrong(); }
+      at[p] = r; c.remove(); scene.innerHTML = house(p); quiz.right();
+    });
+  }
+});
+/* 2: ребёнок сам выбирает комнату, а потом отвечает, где герой */
+const tell = (p, first) => ({
+  how: "Выбери комнату: перетащи туда героя или нажми на неё.", q: `Where is ${my(p)}?`, full: "",
+  show() { if (first) at = {}; scene.innerHTML = house(); },
+  custom(quiz) {
+    card(p, (r, b, c) => {
+      if (at[p]) return; at[p] = r; c.remove(); Sound.play("wear");
+      scene.innerHTML = `<div class="zoom ${r}" style="${bg(r)}">${man(p)}</div>`; $("#how").textContent = "Ответь на вопрос: выбери слово и комнату.";
+      const box = $("#answers"); let he = 0, ro = 0; box.innerHTML = '<p class="sent"><span class="gap">&nbsp;</span> is in the <span class="gap wide">&nbsp;</span>.</p>';
+      const gaps = box.querySelectorAll(".gap");
+      const group = (cls, list, ans, gap, hint, ok) => {
+        const g = el("div", "grp " + cls);
+        list.forEach(w => { const o = el("button", "opt", w); o.type = "button"; o.onclick = () => {
+          if (quiz.over || g.classList.contains("done")) return;
+          if (w !== ans) { o.classList.add("no"); o.disabled = true; quiz.t.hint = hint; return quiz.wrong(); }
+          o.classList.add("ok"); g.classList.add("done"); g.querySelectorAll("button").forEach(x => { x.disabled = true; }); gap.textContent = w; gap.classList.add("ok"); $("#fb").innerHTML = ""; ok();
+          if (he && ro) { $(".zoom", scene).classList.add("joy"); quiz.right(); } else Sound.play("tap");
+        }; g.append(o); });
+        box.append(g);
+      };
+      group("h", ["He", "She"], PEOPLE[p].he, gaps[0], "Это мальчик или девочка, мужчина или женщина?", () => { he = 1; });
+      group("r", Object.values(ROOMS), ROOMS[r], gaps[1], "Посмотри, что стоит в комнате.", () => { ro = 1; });
+    });
+  }
+});
+new Quiz({
+  words: [...Object.values(ROOMS), "He is in…", "She is in…"], pic: () => `<div class="mini">${house()}</div>`,
+  make() {
+    const [w, m] = [shuffle(["mummy", "sister", "grandma"]), shuffle(["daddy", "brother", "grandpa"])], rs = shuffle(KEYS), a = shuffle([w[0], m[0], Math.random() < .5 ? w[1] : m[1]]);
+    /* во второй части пять героев, начиная с тех, кого ещё не было */
+    const rest = [...w, ...m].filter(p => !a.includes(p)), five = [...shuffle(rest), ...a.slice(0, 2)];
+    return [...a.map((p, i) => read(p, rs[i], !i)), ...five.map((p, i) => tell(p, !i))];
+  }
+});
+</script>
+</body>
+</html>
