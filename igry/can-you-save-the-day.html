@@ -24,17 +24,18 @@
 .scene>svg{position:absolute;inset:0;width:100%;height:100%}.scene>.front{z-index:6;pointer-events:none}
 .act{position:absolute;width:20cqw;translate:-50% 0;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none}
 .act.ready{cursor:grab;z-index:8}.act.ready .in{animation:hop .8s ease-in-out infinite}.act.held .in{animation:none;scale:1.1;filter:drop-shadow(0 10px 10px #2d314244)}
-/* зверёк — полоса из семи кадров */
+/* зверёк — один рисунок, движение делаем поворотом и сжатием */
 .beast{position:relative;width:100%;aspect-ratio:200/210}
-.beast i,.beast b{position:absolute;left:-20%;top:-20.95%;width:140%;height:124.76%;background:0 0/700% 100% no-repeat;pointer-events:none}
-.b-dog i{background-image:url(img/3d/dog.webp)}.b-monkey i{background-image:url(img/3d/monkey.webp)}.b-bird i{background-image:url(img/3d/bird.webp)}.b-frog i{background-image:url(img/3d/frog.webp)}.b-fish i{background-image:url(img/3d/fish.webp)}
-.b-fish i{scale:.74;transform-origin:50% 70%;translate:0 2%}.b-fish b{background:url(img/3d/bowl.webp) 0 0/100% 100%}.free .b-fish b{display:none}.free .b-fish i{scale:1.12}
-.beast i{animation:blink 4.2s steps(1) infinite}
-@keyframes blink{0%{background-position:0 0}95%{background-position:16.667% 0}98%{background-position:0 0}}
-@keyframes step{0%{background-position:33.333% 0}50%{background-position:50% 0}}@keyframes wings{0%{background-position:66.667% 0}50%{background-position:83.333% 0}}
-.walk .beast i,.free .beast i{animation:step .34s steps(1) infinite}.fast .beast i{animation-duration:.2s}
-.open .beast i{animation:none;background-position:100% 0}.flap .beast i{animation:wings .26s steps(1) infinite}.joy .beast i,.party .beast i{animation:none;background-position:66.667% 0}
-.dance .beast i{animation:wings .5s steps(1) infinite}.dizzy .beast i{animation:none;background-position:83.333% 0}.free.joy .b-fish i,.free.sway .b-fish i{animation:step .3s steps(1) infinite}
+.beast i{position:absolute;inset:0;background:50% 100%/contain no-repeat;transform-origin:50% 100%;pointer-events:none;animation:breathe 3s ease-in-out infinite}
+.beast b{position:absolute;left:-20%;top:-20.95%;width:140%;height:124.76%;background:url(img/3d/bowl.webp) 0 0/100% 100%;pointer-events:none}
+.b-dog i{background-image:url(img/animals/dog-r.webp)}.b-rabbit i{background-image:url(img/animals/rabbit-r.webp)}.b-bird i{background-image:url(img/animals/bird.webp)}.b-frog i{background-image:url(img/animals/frog.webp)}.b-fish i{background-image:url(img/animals/fish-r.webp)}
+.b-fish i{scale:.62;translate:0 6%;transform-origin:50% 50%}.free .b-fish b{display:none}.free .b-fish i{scale:1;translate:0 0}
+@keyframes breathe{50%{transform:scale(1.015,.975)}}@keyframes step{0%,100%{transform:scale(1.04,.95)}50%{transform:translateY(-5%) scale(.97,1.05)}}
+@keyframes wings{0%,100%{transform:none}50%{transform:translateY(5%) scale(.8,1.07)}}@keyframes fishy{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) scaleX(.93)}}@keyframes chirp{0%,100%{transform:none}50%{transform:scale(1.05,.95) rotate(-3deg)}}
+.walk .beast i,.free .beast i{animation:step .34s ease-in-out infinite}.fast .beast i{animation-duration:.2s}
+.open .beast i{animation:chirp .4s ease-in-out infinite}.flap .beast i{animation:none;transform:scale(.94,1.08)}.flap .b-bird i{animation:wings .24s ease-in-out infinite}
+.dance .beast i{animation:chirp .5s ease-in-out infinite}.free .b-fish i,.free.sway .b-fish i,.free.joy .b-fish i{animation:fishy .5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.beast i{animation:none!important}}
 .walk.left .beast{transform:scaleX(-1)}
 /* мягкая тень на земле, в прыжке пропадает */
 .act::before{content:"";position:absolute;left:14%;right:14%;bottom:-3%;height:11%;border-radius:50%;background:radial-gradient(closest-side,#1b2410a6,#1b241000);transition:opacity .15s}.act.air::before,.act.free::before,.act.held::before{opacity:0}
@@ -81,18 +82,18 @@
 <section id="final" class="final" hidden></section>
 </main>
 <script src="common.js?v=5"></script>
-<script src="rescue-art.js?v=2"></script>
+<script src="rescue-art.js?v=3"></script>
 <script>
-/* yes / no — кто точно умеет и кто точно нет. Спорных «no» нет: например, обезьяны плавать умеют, поэтому у реки обезьянки не бывает.
-   sure — кого брать в вопросы Can…?, если про остальных можно поспорить;
+/* yes / no — кто точно умеет и кто точно нет. Спорных «no» нет: например, кролики плавать умеют, поэтому у реки кролика не бывает.
+   танец умеет каждый, кто захочет, поэтому в бонусных вопросах Can…? его нет;
    lead — герой, который есть всегда; odd — лишний глагол среди карточек */
 const FACTS = {
   swim: { yes: ["fish", "frog", "dog"], no: ["bird"], odd: "sing", lead: "fish" },
-  jump: { yes: ["frog", "dog", "monkey"], no: ["fish"], odd: "fly" },
-  fly: { yes: ["bird"], no: ["dog", "monkey", "fish", "frog"], odd: "swim" },
-  run: { yes: ["dog", "monkey"], no: ["fish", "frog"], odd: "fly" },
+  jump: { yes: ["frog", "dog", "rabbit"], no: ["fish"], odd: "fly" },
+  fly: { yes: ["bird"], no: ["dog", "rabbit", "fish", "frog"], odd: "swim" },
+  run: { yes: ["dog", "rabbit"], no: ["fish", "frog"], odd: "fly" },
   sing: { yes: ["bird"], no: ["frog", "fish"], odd: "run" },
-  dance: { yes: ["monkey", "dog"], no: ["fish"], odd: "swim", sure: ["monkey"] }
+  dance: { yes: ["rabbit", "dog"], no: ["fish"], odd: "swim" }
 };
 /* новые глаголы вводим постепенно: по четыре препятствия за раунд */
 const ROUNDS = [["swim", "jump", "sing", "fly"], ["run", "fly", "dance", "jump"], ["sing", "swim", "run", "dance"]];
@@ -229,7 +230,7 @@ function play() {
 
   /* ---------- бонус: Can the frog jump? ---------- */
   function bonus() {
-    const pool = shuffle(verbs), ask = shuffle([true, false, Math.random() < .5]).map((able, n) => { const v = pool[n]; return { v, able, id: pick(able ? FACTS[v].sure || FACTS[v].yes : FACTS[v].no) }; }); let k = 0;
+    const pool = shuffle(verbs.filter(v => v !== "dance")), ask = shuffle([true, false, Math.random() < .5]).map((able, n) => { const v = pool[n]; return { v, able, id: pick(able ? FACTS[v].yes : FACTS[v].no) }; }); let k = 0;
     const show = () => {
       const { v, able, id } = ask[k], ans = able ? "Yes, it can." : "No, it can’t.", q = `Can the ${id} ${v}?`; map(stops, verbs.length); setScene(v); place(id, ...SCENES[v].start); how(`Бонус: вопрос ${k + 1} из ${ask.length}`); $("#q").textContent = q; box.innerHTML = fb.innerHTML = ""; top0();
       const w = el("div", "opts"); let over = false;
@@ -245,7 +246,7 @@ function play() {
   function finish() {
     run++; $("#game").hidden = true; scene.innerHTML = ""; const f = $("#final"); f.hidden = false; Sound.play("end");
     const mark = t => t.replace(/can’t/g, '<b class="n">can’t</b>').replace(/\b(can|Can)\b(?!’)/g, "<b>$1</b>");
-    f.innerHTML = `${BADGE}<h2 lang="en">You saved the day!</h2><div class="party">${["frog", "bird", "dog", "monkey", "fish"].map(b => `<div><div class="in">${beast(b)}</div></div>`).join("")}</div><div class="all" lang="en">${said.map(t => `<span${t.includes("?") ? ' class="ask"' : ""}>${mark(t)}</span>`).join("")}</div>
+    f.innerHTML = `${BADGE}<h2 lang="en">You saved the day!</h2><div class="party">${["frog", "bird", "dog", "rabbit", "fish"].map(b => `<div><div class="in">${beast(b)}</div></div>`).join("")}</div><div class="all" lang="en">${said.map(t => `<span${t.includes("?") ? ' class="ask"' : ""}>${mark(t)}</span>`).join("")}</div>
       <div class="row"><button class="btn honey" type="button" id="again" lang="en">Play again</button><a class="btn light" href="../besplatnye-materialy.html">Все игры</a></div>`;
     $("#again").onclick = () => { Sound.play("tap"); play(); }; scrollTo(0, 0);
   }

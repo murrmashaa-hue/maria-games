@@ -1,6 +1,5 @@
-/* Can You Save the Day? — зверята и сцены: картинки из своего 3D-рендера (gen/scene3d.html) */
+/* Can You Save the Day? — сцены из своего 3D-рендера (gen/scene3d.html), зверята — рисунки из img/animals */
 const IMG = k => `img/3d/${k}.webp`;
-/* В полосе семь кадров: стоит, моргнул, шаг, шаг, руки вверх, руки в стороны, поёт */
 const beast = id => `<div class="beast b-${id}" aria-hidden="true"><i></i>${id === "fish" ? "<b></b>" : ""}</div>`;
 
 /* значок действия на табличке */
@@ -40,5 +39,6 @@ const SCENES = {
     back: back("dance") + tiles() + `<defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6FF" stop-opacity=".6"/><stop offset="1" stop-color="#FFE6FF" stop-opacity=".08"/></linearGradient><filter id="fB"><feGaussianBlur stdDeviation="8"/></filter></defs><g class="beam"><path d="M590 200L300 560h210zM610 200l290 360H690zM597 225L560 560h90z" fill="url(#gB)" filter="url(#fB)"/></g><g class="late">${flag(945, 566)}</g>`, front: ""
   }
 };
-[...Object.keys(SCENES), "flag", "mic", "cloud", "bowl", "dog", "monkey", "bird", "frog", "fish"].forEach(k => { new Image().src = IMG(k); });
+[...Object.keys(SCENES), "flag", "mic", "cloud", "bowl"].forEach(k => { new Image().src = IMG(k); });
+["dog-r", "rabbit-r", "bird", "frog", "fish-r"].forEach(k => { new Image().src = `img/animals/${k}.webp`; });
 const sceneSvg = s => `<svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
