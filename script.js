@@ -1,11 +1,10 @@
 /* ===== НАСТРОЙКИ: впишите свой ник в Telegram (без @) ===== */
 const TELEGRAM = "kuskay_m";
 
-/* Имя Telegram-бота (без @). Кнопки с data-bot="frostholm" открывают бота сразу на игре,
-   data-bot="order" — на заказе своей игры, data-bot="" — на главном меню бота */
-const BOT = "englishchildrengame";
+/* Кнопки с data-bot ведут в Telegram-канал (бот больше не используется) */
+const CHANNEL = "englishgamesmaria";
 document.querySelectorAll("[data-bot]").forEach(a => {
-  a.href = "https://t.me/" + BOT + (a.dataset.bot ? "?start=" + encodeURIComponent(a.dataset.bot) : "");
+  a.href = "https://t.me/" + CHANNEL;
   a.target = "_blank"; a.rel = "noopener";
 });
 
