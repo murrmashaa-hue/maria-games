@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where Were You Yesterday? — игра was / were и чувства, 4 класс</title>
+<meta name="description" content="Бесплатная игра по английскому для 4 класса: рассмотри фото «вчера» и «сейчас». Чувства: happy, sad, angry, scared, tired, hungry, bored и was / were.">
+<link rel="canonical" href="https://mariagames.ru/igry/where-were-you.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Where Were You Yesterday? — игра was / were и чувства, 4 класс"><meta property="og:description" content="Бесплатная игра по английскому для 4 класса: рассмотри фото «вчера» и «сейчас». Чувства: happy, sad, angry, scared, tired, hungry, bored и was / were."><meta property="og:url" content="https://mariagames.ru/igry/where-were-you.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-yesterday.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.ph{top:52%}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Where Were You Yesterday?","description":"Бесплатная игра по английскому для 4 класса: рассмотри фото «вчера» и «сейчас». Чувства: happy, sad, angry, scared, tired, hungry, bored и was / were.","url":"https://mariagames.ru/igry/where-were-you.html","image":"https://mariagames.ru/igry/img/card-yesterday.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Чувства","Прошедшее время","was / were"],"timeRequired":"PT10M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Where Were You Yesterday?"}]}]}</script><!--/TLD-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Where Were You Yesterday?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Фотографии: вчера и сейчас"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Рассмотри фотографии: что дети чувствовали вчера и где были. Занимает 10 минут, подходит для 4 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Слова:</b> <span lang="en">happy, sad, angry, scared, tired, hungry, bored, thirsty</span>.</p>
+<p><b>Грамматика:</b> was / were.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="look-and-remember.html">Look and Remember</a> — прошедшее время, there was / there were</li><li><a href="hare-and-tortoise.html">The Hare and the Tortoise</a> — сказка, Past Simple: -ed</li><li><a href="my-holiday-album.html">My Holiday Album</a> — каникулы, Past Simple: неправильные глаголы</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const FE = { happy: "She", sad: "He", angry: "She", scared: "He", tired: "She", hungry: "He", bored: "She", thirsty: "He" }, K = Object.keys(FE); preload([...K.map(k => "feel/" + k), "memo/funfair", "memo/cake", "memo/present", "memo/sea"]);
+const WH = { funfair: ["They", "at the park"], cake: ["He", "at home"], present: ["She", "at Grandma’s house"], sea: ["He", "at the beach"] }, be = w => (w === "They" ? "were" : "was");
+const other = (k, n) => some(K.filter(x => x !== k && !(k === "sad" && x === "bored") && !(k === "bored" && /sad|tired/.test(x)) && !(k === "hungry" && x === "sad") && !(k === "tired" && x === "bored")), n);
+const feel = (k, t) => choose("Посмотри на картинку. Что чувствует ребёнок?", FE[k] + " " + (t === "now" ? "is" : "was") + " ___" + (t === "now" ? " now." : " yesterday."), [k, ...other(k, 2)], photo("feel/" + k, t), { hint: "Посмотри на лицо." });
+const face = k => tap("Прочитай и нажми на нужную картинку.", FE[k] + " was " + k + " yesterday.", [k, ...other(k, 3)].map((x, i) => ({ p: "feel/" + x, sq: 1, ok: !i })), { full: cap(k) + "!", hint: "Посмотри на лица детей." });
+const tense = (k, now) => choose("Это вчера или сейчас? Посмотри на подпись.", FE[k] + " ___ " + k + (now ? " now." : " yesterday."), now ? ["is", "was"] : ["was", "is"], photo("feel/" + k, now ? "now" : "yesterday"), { hint: "Yesterday — вчера: was. Now — сейчас: is." });
+const was = (k, when) => choose("Выбери was или were.", WH[k][0] + " ___ " + WH[k][1] + " " + when + ".", be(WH[k][0]) === "was" ? ["was", "were"] : ["were", "was"], photo("memo/" + k, when), { hint: "He, she — was. They — were." });
+const yes = (k, x) => { const w = WH[k][0], b = be(w), l = w.toLowerCase(), t = x === k, y = "Yes, " + l + " " + b + ".", n = "No, " + l + " " + b + "n’t."; return choose("Посмотри на фото и ответь.", cap(b) + " " + l + " " + WH[x][1] + " yesterday?", t ? [y, n] : [n, y], photo("memo/" + k, "yesterday"), { cols: "", full: w + " " + b + " " + WH[k][1] + ".", hint: "Посмотри, где дети на фото." }); };
+const ord = (s, p, t, hint) => build("Поставь слова по порядку.", s, photo(p, t), { hint });
+new Quiz({
+  words: [...K, "I was", "They were", "wasn’t", "weren’t"], pic: () => '<div class="zoo">' + ["angry", "happy", "scared"].map(k => img("feel/" + k, "sq")).join("") + "</div>",
+  make() { const a = shuffle(K), b = shuffle(K), w = shuffle(["cake", "present", "sea"]), x = k => pick(Object.keys(WH).filter(y => y !== k && WH[y][0] !== "They" === (WH[k][0] !== "They"))), them = ["yesterday", "last Sunday"];
+    return [feel(a[0], "now"), feel(a[1], "yesterday"), face(a[2]), tense(b[0], false), tense(b[1], true), was("funfair", them[0]), was(w[0], "last week"), face(a[3]), yes("funfair", "funfair"), yes(w[1], x(w[1])), ord("Where were you yesterday?", "memo/funfair", "yesterday", "Вопрос начинается с Where were."), tense(b[2], false), was(w[2], "last Sunday"), feel(a[4], "yesterday"), yes(w[0], w[0]), ord(WH[w[1]][0] + " was " + WH[w[1]][1] + " yesterday.", "memo/" + w[1], "yesterday", "Сначала кто, потом was и место."), ord("They weren’t at school yesterday.", "memo/funfair", "yesterday", "Сначала They, потом weren’t.")]; }
+});
+</script>
+</body>
+</html>

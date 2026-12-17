@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Look and Remember — игра на память: There was / There were, 4 класс</title>
+<meta name="description" content="Бесплатная игра по английскому для 4 класса: запомни картинку и ответь, что на ней было. There was, There were, How many, first, second, third.">
+<link rel="canonical" href="https://mariagames.ru/igry/look-and-remember.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Look and Remember — игра на память: There was / There were, 4 класс"><meta property="og:description" content="Бесплатная игра по английскому для 4 класса: запомни картинку и ответь, что на ней было. There was, There were, How many, first, second, third."><meta property="og:url" content="https://mariagames.ru/igry/look-and-remember.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-remember.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.scene{background:linear-gradient(#FBF3E2,#F6E7C4 66%,#C99A66 66%,#B98552)}.things{position:absolute;inset:0;padding:5cqh 6cqw;background:linear-gradient(#FDF7E8,#F6E7C4);display:flex;flex-wrap:wrap;align-content:space-evenly;align-items:flex-end;justify-content:space-evenly;gap:2cqh 2cqw}.things img{height:var(--h,26cqh);max-width:22cqw;object-fit:contain;filter:drop-shadow(0 .8cqh .8cqh #5b3a1a55)}
+.line{position:absolute;left:3cqw;right:3cqw;bottom:12cqh;display:grid;grid-template-columns:repeat(var(--n),1fr);align-items:end;gap:1cqw}.line div{display:grid;justify-items:center;gap:1.4cqh;min-width:0}.line img{height:38cqh;width:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 .8cqh .8cqh #5b3a1a55)}.line b{background:#fff;border-radius:50%;width:2em;height:2em;display:grid;place-items:center;font-size:clamp(12px,2.8cqw,22px)}
+.cur{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#B83A44 0 3cqw,#CE5560 3cqw 5cqw,#A53039 5cqw 6.4cqw);transition:transform .8s cubic-bezier(.5,0,.3,1);z-index:5;box-shadow:0 0 3cqh #0005}.cur.l{left:0;transform:translateX(-94%)}.cur.r{right:0;transform:translateX(94%)}.shut .cur{transform:none}.scene>.cards{z-index:6}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Look and Remember","description":"Бесплатная игра по английскому для 4 класса: запомни картинку и ответь, что на ней было. There was, There were, How many, first, second, third.","url":"https://mariagames.ru/igry/look-and-remember.html","image":"https://mariagames.ru/igry/img/card-remember.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Прошедшее время","Порядковые числительные","there was / there were"],"timeRequired":"PT15M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Look and Remember"}]}]}</script><!--/TLD-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Look and Remember</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Сцена с занавесом"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Запомни картинку, закрой занавес и ответь, что там было. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Слова:</b> <span lang="en">first, second, third, fourth, fifth</span>.</p>
+<p><b>Грамматика:</b> there was / there were.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="where-were-you.html">Where Were You Yesterday?</a> — чувства, was / were</li><li><a href="hare-and-tortoise.html">The Hare and the Tortoise</a> — сказка, Past Simple: -ed</li><li><a href="my-holiday-album.html">My Holiday Album</a> — каникулы, Past Simple: неправильные глаголы</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const PL = { apple: "apples", banana: "bananas", carrot: "carrots", ball: "balls", teddy: "teddy bears", doll: "dolls", cat: "cats", rabbit: "rabbits", duck: "ducks", mouse: "mice", frog: "frogs", lion: "lions", monkey: "monkeys", tortoise: "tortoises", book: "books", hat: "hats" }, ONE = { teddy: "teddy bear" };
+const DIR = { apple: "food", banana: "food", carrot: "food", ball: "toys", teddy: "toys", doll: "toys", lion: "zoo", monkey: "zoo", tortoise: "zoo", book: "school", hat: "clothes" }, src = k => (DIR[k] || "animals") + "/" + k, K = Object.keys(PL), w1 = k => ONE[k] || k; preload(K.map(src));
+const NUM = " one two three four five six".split(" "), ORD = " first second third fourth fifth sixth".split(" "), CUR = '<i class="cur l"></i><i class="cur r"></i>';
+/* сначала смотрим, потом занавес закрывается и появляется вопрос */
+const memo = (html, t) => ({ ...t, how: "Запомни картинку. Потом нажми кнопку — занавес закроется.", realHow: t.how, realQ: t.q, q: "Look and remember!", opts: null, o2: t.opts,
+  show() { scene.classList.remove("shut"); scene.innerHTML = html + CUR; },
+  custom(quiz) { const b = el("button", "btn", "I remember!"), me = this; b.type = "button"; b.id = "ready"; $("#answers").append(b); b.onclick = () => { b.remove(); Sound.play("wear"); scene.classList.add("shut"); $("#how").textContent = me.realHow; $("#q").innerHTML = me.realQ.replace("___", '<span class="gap">&nbsp;</span>'); if (me.cards) { const c = tap("", "", me.cards, { back() { } }); setTimeout(() => { if (quiz.t === me) { c.show(); c.custom(quiz); } }, 700); } else { me.opts = me.o2; quiz.options($("#answers"), { ...me, opts: me.o2 }); } }; },
+  done() { const c = $(".cards", scene); setTimeout(() => { if (c) c.remove(); scene.classList.remove("shut"); }, t.cards ? 900 : 250); } });
+const pics = l => '<div class="things" style="--h:' + (l.length > 6 ? 25 : 36) + 'cqh">' + shuffle(l).map(k => img(src(k))).join("") + "</div>", rep = (k, n) => Array(n).fill(k);
+const many = () => { const [a, b] = some(K, 2), n = pick([3, 4, 5]), m = pick([2, 3, 4].filter(x => x !== n)); return memo(pics([...rep(a, n), ...rep(b, m)]), choose("Сколько их было? Выбери ответ.", "How many " + PL[a] + " were there?", [n, m, n === 5 ? 6 : n + 1 === m ? n + 2 : n + 1].map(x => cap(NUM[x]) + "."), null, { full: "There were " + NUM[n] + " " + PL[a] + ".", hint: "Вспомни картинку." })); };
+const was = one => { const [a, b, c] = some(K, 3), n = pick([2, 3]); return memo(pics([a, ...rep(b, n), c]), choose("Выбери was или were.", one ? "There ___ one " + w1(a) + "." : "There ___ " + NUM[n] + " " + PL[b] + ".", one ? ["was", "were"] : ["were", "was"], null, { hint: "Один предмет — was, несколько — were." })); };
+const art = k => (/^[aeiou]/.test(w1(k)) ? "an " : "a ") + w1(k);
+const yes = t => { const l = some(K, 6), x = t ? l[0] : l[5], o = ["Yes, there was.", "No, there wasn’t."]; return memo(pics(l.slice(0, 5)), choose("Это было на картинке?", "Was there " + art(x) + "?", t ? o : o.reverse(), null, { cols: "", full: "There " + (t ? "was " : "wasn’t ") + art(x) + ".", hint: "Вспомни картинку." })); };
+const which = n => { const l = some(K, 6); return memo(pics(l.slice(0, n)), { how: "Что было на картинке? Нажми на " + (n === 3 ? "три картинки." : "четыре картинки."), q: "What was there?", full: "There was " + l.slice(0, n).map(art).join(", ") + ".", hint: "Этого там не было.", cards: l.map((k, i) => ({ p: src(k), alt: w1(k), ok: i < n })) }); };
+const AN = ["cat", "rabbit", "duck", "frog", "lion", "monkey", "tortoise", "mouse"], line = l => '<div class="line" style="--n:' + l.length + '">' + l.map((k, i) => "<div>" + img(src(k)) + "<b>" + (i + 1) + "</b></div>").join("") + "</div>";
+const who = (n, i) => { const l = some(AN, n); return memo(line(l), { how: "Животные стояли по порядку. Нажми на нужное.", q: "Who was " + ORD[i] + "?", full: "The " + l[i - 1] + " was " + ORD[i] + ".", hint: "Вспомни, кто стоял под этим номером.", cards: some(l, n).map(k => ({ p: src(k), alt: k, ok: k === l[i - 1] })) }); };
+const ord = (n, i) => { const l = some(AN, n); return memo(line(l), choose("Каким по счёту было это животное?", "The " + l[i - 1] + " was ___.", [i, ...some([1, 2, 3, 4, 5].filter(x => x !== i && x <= n), 2)].map(x => ORD[x]), null, { hint: "Вспомни номер животного." })); };
+new Quiz({
+  words: ["There was a cat.", "There were two ducks.", "Was there a book?", "first", "second", "third", "fourth", "fifth"], pic: () => '<div class="zoo">' + ["monkey", "lion", "tortoise"].map(k => img("zoo/" + k)).join("") + "</div>",
+  make() { scene.classList.remove("shut"); const y = shuffle([true, false, pick([true, false])]), i = shuffle([1, 2, 3, 4]); return [which(3), was(true), many(), who(4, i[0]), yes(y[0]), was(false), ord(4, i[1]), which(4), many(), yes(y[1]), who(5, i[2]), was(pick([true, false])), ord(5, 5), yes(y[2]), many()]; }
+});
+</script>
+</body>
+</html>

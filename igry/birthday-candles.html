@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Candles — игра «Числа и возраст» по английскому, 2 класс</title>
+<meta name="description" content="Бесплатная игра по английскому для 2 класса: поставь на торт столько свечей, сколько лет ребёнку. Числа 1–10, How old are you? — I’m seven.">
+<link rel="canonical" href="https://mariagames.ru/igry/birthday-candles.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Birthday Candles — игра «Числа и возраст» по английскому, 2 класс"><meta property="og:description" content="Бесплатная игра по английскому для 2 класса: поставь на торт столько свечей, сколько лет ребёнку. Числа 1–10, How old are you? — I’m seven."><meta property="og:url" content="https://mariagames.ru/igry/birthday-candles.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-candles.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.scene{background:url(img/rooms/party.webp) 50% 100%/cover}
+.cake{position:absolute;left:50%;bottom:5cqh;width:64cqw;max-width:98cqh;translate:-50% 0;padding:0;display:block;cursor:default}.cake>img{width:100%;display:block;filter:drop-shadow(0 1cqh 1.6cqh #5b3a1a44)}button.cake{cursor:pointer}
+.cn{position:absolute;width:3.2%;height:24%;translate:-50% -100%;border-radius:99px;background:repeating-linear-gradient(160deg,#ffffffcc 0 12%,transparent 12% 26%),var(--c);box-shadow:inset -2px 0 3px #0002;animation:drop .3s;z-index:2}.cn::before{content:"";position:absolute;left:50%;bottom:102%;width:88%;height:40%;translate:-50% 0;border-radius:50% 50% 50% 50%/70% 70% 34% 34%;background:radial-gradient(circle at 50% 72%,#fff6c9 0 22%,#FFC531 48%,#F58A1F);box-shadow:0 0 14px #ffce5c;animation:fl 1s ease-in-out infinite alternate}
+@keyframes drop{from{transform:translateY(-60%);opacity:0}}@keyframes fl{to{transform:scale(.9,1.1) rotate(3deg)}}
+.kid{position:absolute;left:3cqw;top:3cqh;display:flex;align-items:center;gap:3cqw;z-index:4}.kid>img{height:25cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:.9cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}.kid .say::after{left:-1.4cqh;top:50%;translate:-50% -50%;border:1.8cqh solid transparent;border-right-color:#fff;border-left:0}.wait{color:#9aa0ad}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.pm button{min-height:60px;border-radius:18px;background:var(--sky2);border:2px solid #C9DDEA;font-weight:800;font-size:30px;line-height:1}.go{width:100%}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Birthday Candles","description":"Бесплатная игра по английскому для 2 класса: поставь на торт столько свечей, сколько лет ребёнку. Числа 1–10, How old are you? — I’m seven.","url":"https://mariagames.ru/igry/birthday-candles.html","image":"https://mariagames.ru/igry/img/card-candles.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Числа","День рождения","How old are you?"],"timeRequired":"PT10M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Birthday Candles"}]}]}</script><!--/TLD-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Birthday Candles</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Торт со свечами"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Прочитай, сколько лет ребёнку, и поставь на торт столько свечей. Занимает 7–10 минут, подходит для 2 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Слова:</b> <span lang="en">one, two, three, four, five, six, seven, eight, nine, ten, birthday, cake</span>.</p>
+<p><b>Грамматика:</b> How old are you?</p>
+<h3>Ещё для урока</h3>
+<ul><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const NUM = " one two three four five six seven eight nine ten".split(" "), N = ["ann", "ben", "bill", "jill", "kate", "max", "pam", "sam", "sue", "tim", "tom"], COL = ["#E0574C", "#3C8FC9", "#E8B04A", "#5BA658", "#C46AAB"]; preload(N.map(n => "who/" + n));
+/* места свечей: сначала передний ряд, потом задний */
+const POS = [[50, 27], [35, 25.5], [65, 25.5], [21, 22], [79, 22], [43, 15], [57, 15], [29, 14], [71, 14], [50, 8]].map(p => [p[0], p[1]]);
+const draw = (n, text, kid, btn) => { scene.innerHTML = '<div class="kid">' + img("who/" + kid) + '<div class="say' + (text.startsWith("·") ? " wait" : "") + '" lang="en">' + text + "</div></div><" + (btn ? 'button type="button" aria-label="Поставить свечу"' : "div") + ' class="cake">' + img("food/bday") + "</" + (btn ? "button" : "div") + ">"; light(n); };
+const light = n => { const c = $(".cake", scene); while (c.querySelectorAll(".cn").length > n) c.querySelector(".cn:last-of-type").remove(); for (let i = c.querySelectorAll(".cn").length; i < n; i++) { const s = el("i", "cn"); s.style.cssText = "left:" + POS[i][0] + "%;top:" + POS[i][1] + "%;--c:" + COL[i % 5] + ";z-index:" + Math.round(POS[i][1]); c.append(s); } };
+const put = (n, kid) => ({ how: "Сколько лет? Поставь столько свечей на торт и нажми «Готово».", q: "“" + pick(["I’m " + NUM[n] + " today!", "I’m " + NUM[n] + "!"]) + "”", full: "I’m " + NUM[n] + ".", hint: "Посчитай свечи ещё раз.", sol: n,
+  show() { draw(0, this.q.slice(1, -1), kid, true); },
+  custom(quiz) { let k = 0; const set = d => { if (quiz.over) return; k = Math.max(0, Math.min(10, k + d)); Sound.play("tap"); light(k); $("#fb").innerHTML = ""; }, pm = el("div", "pm", '<button type="button" id="minus" aria-label="Убрать свечу">−</button><button type="button" id="plus" aria-label="Добавить свечу">+</button>'), go = el("button", "btn go", "Готово"); go.type = "button"; go.id = "go"; go.lang = "ru"; $("#answers").append(pm, go);
+    $("#plus").onclick = $(".cake", scene).onclick = () => set(1); $("#minus").onclick = () => set(-1); go.onclick = () => { if (quiz.over) return; if (k === n) { pm.remove(); go.remove(); quiz.right(); } else quiz.wrong(); }; } });
+const count = (n, kid) => { const o = shuffle([n - 2, n - 1, n + 1, n + 2].filter(x => x > 0 && x < 11)).slice(0, 2); return choose("Посчитай свечи и ответь за ребёнка.", "“How old are you?”", [n, ...o].map(x => "I’m " + NUM[x] + "."), () => draw(n, "· · ·", kid), { hint: "Посчитай свечи на торте.", done() { const s = $(".say", scene); s.textContent = "I’m " + NUM[n] + "."; s.classList.remove("wait"); } }); };
+const find = n => { const o = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(x => x !== n)).slice(0, 5); return tap("Прочитай слово и нажми на это число.", NUM[n], [n, ...o].map((x, i) => ({ t: x, ok: !i })), { full: n + " — " + NUM[n], hint: "Прочитай слово ещё раз." }); };
+const order = (s, n, kid, hint) => build("Поставь слова по порядку.", s, () => draw(n, "· · ·", kid), { hint, done() { const x = $(".say", scene); x.textContent = s; x.classList.remove("wait"); } });
+new Quiz({
+  words: ["one, two, three", "four, five, six", "seven, eight", "nine, ten", "How old are you?", "I’m seven."], pic: img("food/bday"),
+  make() { const s = shuffle([2, 3, 4, 5]), b = shuffle([6, 7, 8, 9, 10]), c = shuffle([3, 4, 5, 6]), d = shuffle([7, 8, 9, 10]), f = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), k = shuffle([...N, ...N]), K = () => k.pop();
+    return [find(f[0]), put(s[0], K()), count(c[0], K()), put(s[1], K()), find(f[1]), count(c[1], K()), put(b[0], K()), order("How old are you?", 5, K(), "Вопрос начинается с How old."), count(d[0], K()), put(b[1], K()), find(f[2]), count(d[1], K()), order("Happy birthday to you!", 7, K(), "Сначала Happy birthday."), put(b[2], K()), count(d[2], K()), put(b[3], K())]; }
+});
+</script>
+</body>
+</html>

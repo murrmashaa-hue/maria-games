@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My School Day — игра «Школьные предметы» по английскому, 3 класс</title>
+<meta name="description" content="Бесплатная игра по английскому для 3 класса: заполни расписание на доске. Maths, Art, PE, Music, Science, числа 11–20, We have / don’t have.">
+<link rel="canonical" href="https://mariagames.ru/igry/my-school-day.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="My School Day — игра «Школьные предметы» по английскому, 3 класс"><meta property="og:description" content="Бесплатная игра по английскому для 3 класса: заполни расписание на доске. Maths, Art, PE, Music, Science, числа 11–20, We have / don’t have."><meta property="og:url" content="https://mariagames.ru/igry/my-school-day.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-schoolday.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.scene{background:none}.cls{position:absolute;left:50%;top:0;height:100%;aspect-ratio:3/2;translate:-50% 0;background:url(img/school/class.webp) 0 0/100% 100%}
+.brd{position:absolute;left:14%;top:14%;width:64%;height:55%;display:grid;gap:2%;padding:1.4%;color:#fff;align-content:center}
+.les{position:relative;display:grid;justify-items:center;align-content:start;gap:6%;border:.5cqh dashed #ffffff88;border-radius:2.6cqh;color:#fff;font-weight:800;font-size:clamp(16px,6cqh,40px);height:44cqh;padding:1.4cqh 0}.les.full,.les.fix{border-style:solid;border-color:#ffffff55;background:#ffffff1c}.les .in{display:grid;justify-items:center;gap:1cqh}.les img{height:20cqh;max-width:92%;object-fit:contain;display:block}.les span{font-size:clamp(12px,4.2cqh,27px)}.les.over{outline-color:#E8B04A}
+.chalk{display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(46px,25cqh,160px);height:100%;text-shadow:0 0 6px #ffffff55}.dr{position:absolute;left:50%;bottom:2cqh;height:50cqh;translate:-50% 0;filter:drop-shadow(0 1cqh 1.2cqh #0003)}.it{position:absolute;left:50%;bottom:8cqh;height:52cqh;max-width:60cqw;object-fit:contain;translate:-50% 0;filter:drop-shadow(0 1cqh 1.2cqh #0004)}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"My School Day","description":"Бесплатная игра по английскому для 3 класса: заполни расписание на доске. Maths, Art, PE, Music, Science, числа 11–20, We have / don’t have.","url":"https://mariagames.ru/igry/my-school-day.html","image":"https://mariagames.ru/igry/img/card-schoolday.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Школьные предметы","Школа","have / don’t have","числа 11–20"],"timeRequired":"PT10M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"My School Day"}]}]}</script><!--/TLD-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">My School Day</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Доска с расписанием"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Заполни расписание на доске и расскажи, какие уроки сегодня. Занимает 10 минут, подходит для 3 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Слова:</b> <span lang="en">English, Maths, Geography, PE, History, Science, Art, Music, lesson, library, break</span>.</p>
+<p><b>Грамматика:</b> have / don’t have, числа 11–20.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="pack-your-school-bag.html">Pack Your School Bag</a> — школьные вещи, команды и Don’t</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const SB = { english: "English", maths: "Maths", geography: "Geography", pe: "PE", history: "History", science: "Science", art: "Art", music: "Music" }, K = Object.keys(SB), N = ["", "one", "two", "three", "four"]; preload(K.map(k => "subj/" + k));
+const board = h => '<div class="cls"><div class="brd">' + h + "</div></div>", grid = (n, h) => board('<div style="display:grid;gap:2.4%;grid-template-columns:repeat(' + n + ',1fr)">' + h + "</div>");
+const fill = (n, more) => { const l = some(K, n), rest = some(K.filter(k => !l.includes(k)), more); return place("Поставь уроки в расписание: нажми на предмет, потом на место. Можно перетаскивать.", l.map((k, i) => "Lesson " + N[i + 1] + " is " + SB[k] + ".").join(" "), grid(n, l.map((k, i) => '<button type="button" class="les" data-slot="' + k + '" aria-label="Урок ' + (i + 1) + '">' + (i + 1) + "</button>").join("")), [...l, ...rest].map(k => ({ p: "subj/" + k, to: l.includes(k) ? k : "", alt: "Школьный предмет" })), { tray: n + more > 4 ? "" : "four", hint: "Найди номер урока и прочитай предмет." }); };
+const today = yes => { const l = some(K, 4), k = yes ? pick(l) : pick(K.filter(x => !l.includes(x))); return choose("Посмотри на доску: есть ли сегодня этот урок?", "We ___ " + SB[k] + " today.", yes ? ["have", "don’t have"] : ["don’t have", "have"], () => { scene.innerHTML = grid(4, l.map((x, i) => '<div class="les fix">' + (i + 1) + '<div class="in">' + img("subj/" + x) + "</div></div>").join("")); }, { keep: true, opts: ["have", "don’t have"], hint: "Есть урок — have, нет урока — don’t have." }); };
+const CLUE = { maths: "2 + 10 = 12", pe: "Run, jump and play football!", art: "Red, blue, green and yellow!", music: "Sing and dance!", english: "A, B, C! Hello!" };
+const what = k => { const o = some(K.filter(x => x !== k && !(k === "english" && x === "geography")), 3); return tap("Какой это урок? Нажми на картинку.", CLUE[k], [k, ...o].map((x, i) => ({ p: "subj/" + x, ok: !i })), { full: "It’s " + SB[k] + ".", hint: "Подумай, на каком уроке это делают." }); };
+const num = (t, opts) => choose("Прочитай число на доске и выбери слово.", "What number is it?", opts, () => { scene.innerHTML = board('<div class="chalk">' + t + "</div>"); }, { hint: "Числа от 13 до 19 заканчиваются на -teen." });
+const life = (q, opts, p, hint) => choose("Выбери слово.", q, opts, () => { scene.innerHTML = '<div class="cls"></div>' + img(p, "it"); }, { hint });
+const ord = (s, hint, k) => build("Поставь слова по порядку.", s, () => { scene.innerHTML = '<div class="cls"></div>' + img(k, "it"); }, { hint });
+new Quiz({
+  words: [...Object.values(SB), "We have Maths.", "We don’t have Art.", "library", "break", "uniform"], pic: () => '<div class="zoo">' + ["art", "geography", "music"].map(k => img("subj/" + k)).join("") + "</div>",
+  make() { const w = some(Object.keys(CLUE), 3), y = shuffle([true, false, true]), n = shuffle([["13", ["thirteen", "three", "twelve"]], ["15", ["fifteen", "five", "fourteen"]], ["12", ["twelve", "two", "twenty"]], ["20", ["twenty", "twelve", "two"]], ["18", ["eighteen", "eight", "nineteen"]], ["11", ["eleven", "twelve", "one"]]]), s = shuffle([["10 + 4", ["fourteen", "four", "fifteen"]], ["9 + 8", ["seventeen", "seven", "eighteen"]], ["10 + 6", ["sixteen", "six", "seventeen"]]]);
+    return [fill(2, 2), what(w[0]), today(y[0]), num(...n[0]), fill(3, 2), life("The books are in the ___.", ["library", "break", "uniform"], "school/book", "Library — комната с книгами."), what(w[1]), today(y[1]), ord("What’s your favourite subject?", "Вопрос начинается с What’s.", "ask/d_think"), num(...n[1]), fill(3, 3), life("It’s ___ time! We can play!", ["break", "lesson", "uniform"], "toys/ball", "Break — перемена."), today(y[2]), what(w[2]), num(...s[0]), ord("We have four lessons today.", "Сначала We have.", "school/bag"), fill(4, 2)]; }
+});
+</script>
+</body>
+</html>

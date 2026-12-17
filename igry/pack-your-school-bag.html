@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pack Your School Bag — игра «Школьные вещи» по английскому, 3 класс</title>
+<meta name="description" content="Бесплатная игра по английскому для 3 класса: собери рюкзак. Pen, pencil, rubber, ruler, book, pencil case и команды: Open your book! Don’t be late!">
+<link rel="canonical" href="https://mariagames.ru/igry/pack-your-school-bag.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Pack Your School Bag — игра «Школьные вещи» по английскому, 3 класс"><meta property="og:description" content="Бесплатная игра по английскому для 3 класса: собери рюкзак. Pen, pencil, rubber, ruler, book, pencil case и команды: Open your book! Don’t be late!"><meta property="og:url" content="https://mariagames.ru/igry/pack-your-school-bag.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-bag.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.scene{background:url(img/school/class.webp) 50% 100%/cover}
+.bagx{position:absolute;left:50%;bottom:7cqh;height:66cqh;translate:-50% 0;background:none;border-radius:4cqh;display:block}.bagx>img{height:100%;display:block;filter:drop-shadow(0 1.4cqh 1.6cqh #3b2a1666)}.bagx .in{position:absolute;bottom:38cqh;left:50%;height:27cqh;translate:calc(-50% + var(--x,0px)) 0;animation:into .5s;z-index:-1}.bagx{isolation:isolate}.bagx .in img{height:100%;display:block;filter:drop-shadow(0 .6cqh .8cqh #0004)}.bagx .in:nth-of-type(1){--x:-11cqh;rotate:-8deg}.bagx .in:nth-of-type(2){--x:10cqh;rotate:7deg}.bagx .in:nth-of-type(3){--x:0px;bottom:44cqh}.bagx .front{position:absolute;inset:0;clip-path:inset(47% 0 0 0);height:100%}
+@keyframes into{from{transform:translateY(-30cqh);opacity:0}}
+.teach{position:absolute;left:50%;bottom:4cqh;height:56cqh;translate:-50% 0;filter:drop-shadow(0 1.2cqh 1.4cqh #2d314244)}.say.up{position:absolute;left:50%;top:21cqh;translate:-50% 0;white-space:nowrap}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pack Your School Bag","description":"Бесплатная игра по английскому для 3 класса: собери рюкзак. Pen, pencil, rubber, ruler, book, pencil case и команды: Open your book! Don’t be late!","url":"https://mariagames.ru/igry/pack-your-school-bag.html","image":"https://mariagames.ru/igry/img/card-bag.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Школьные вещи","Школа","команды и Don’t"],"timeRequired":"PT10M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Pack Your School Bag"}]}]}</script><!--/TLD-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Pack Your School Bag</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Школьный рюкзак на парте"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Прочитай, что просят взять, и собери рюкзак. Занимает 7–10 минут, подходит для 3 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Слова:</b> <span lang="en">pen, pencil, rubber, ruler, book, pencil case, school bag</span>.</p>
+<p><b>Грамматика:</b> команды и Don’t.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="my-school-day.html">My School Day</a> — школьные предметы, have / don’t have</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const IT = ["pen", "pencil", "rubber", "ruler", "book", "case"], WORD = { case: "pencil case" }; preload([...IT.map(x => "school/" + x), "school/openbag", "ask/d_point"]);
+const BAG = '<button type="button" class="bagx" data-slot="bag" data-multi aria-label="Рюкзак">' + img("school/openbag") + img("school/openbag", "front") + "</button>";
+const pack = (q, need, hint = "Прочитай ещё раз: какие вещи нужны?") => place("Положи в рюкзак то, что просят: нажимай или перетаскивай.", q, BAG, IT.map(p => ({ p: "school/" + p, to: need.includes(p) ? "bag" : "", alt: "Предмет" })), { tray: "six", hint, full: need.map(x => "a " + (WORD[x] || x)).join(", ") });
+const teacher = t => () => { scene.innerHTML = '<div class="say up" lang="en">' + t + "</div>" + img("ask/d_point", "teach"); };
+const cmd = (q, opts, hint) => choose("Что говорит дракончик-учитель? Выбери слово.", q, opts, teacher("· · ·"), { hint, done() { $(".say", scene).textContent = q.replace("___", opts[0]); } });
+const ord = (s, hint) => build("Собери команду.", s, teacher("· · ·"), { q: "Make a sentence.", hint, done() { $(".say", scene).textContent = s; } });
+new Quiz({
+  words: ["pen", "pencil", "rubber", "ruler", "book", "pencil case", "Open your book!", "Don’t be late!"], pic: img("school/bag"),
+  make() { const a = shuffle(["pen", "rubber", "ruler", "book"]), w = x => WORD[x] || x, b = some(IT, 2), c = some(IT.filter(x => !b.includes(x)), 2), d = some(IT, 2), e = some(IT, 3), clue = shuffle([["It’s for my pens and pencils.", ["case"]], ["It’s long. It isn’t a pen or a pencil.", ["ruler"]], ["Open it and read!", ["book"]], ["Write with it! It isn’t a pencil.", ["pen"]]]), H = "Догадайся, о какой вещи говорят.";
+    return [pack("Take the " + a[0] + "!", [a[0]]), pack("Take the " + b.map(w).join(" and the ") + "!", b), cmd("___ your book, please!", ["Open", "Stand", "Sit"], "Open — открой."), pack(...clue[0], H), pack("Take the " + c.map(w).join(" and the ") + "!", c), cmd("___ be late!", ["Don’t", "Isn’t", "Not"], "Запрет начинается с Don’t."), pack(...clue[1], H),
+      pack("Don’t take the " + w(d[0]) + ". Take the " + w(d[1]) + ".", [d[1]], "Don’t take — не бери."), ord("Don’t sit on the desk!", "Запрет начинается с Don’t."), pack("Take the " + w(e[0]) + ", the " + w(e[1]) + " and the " + w(e[2]) + "!", e), cmd("Sit ___, please!", ["down", "late", "open"], "Sit down — садись."), pack(...clue[2], H), ord("Close your books, please.", "Команда начинается с действия."),
+      pack(...clue[3], H), cmd("Stand ___, please!", ["up", "late", "open"], "Stand up — встань."), ord("Take your school bag!", "Команда начинается с действия.")]; }
+});
+</script>
+</body>
+</html>

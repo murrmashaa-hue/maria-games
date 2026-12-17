@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Town — игра «Город и предлоги места» по английскому, 4 класс</title>
+<meta name="description" content="Бесплатная игра по английскому для 4 класса: построй улицу по описанию. Café, hospital, cinema, post office, next to, opposite, between, Where’s the…?">
+<link rel="canonical" href="https://mariagames.ru/igry/our-town.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Our Town — игра «Город и предлоги места» по английскому, 4 класс"><meta property="og:description" content="Бесплатная игра по английскому для 4 класса: построй улицу по описанию. Café, hospital, cinema, post office, next to, opposite, between, Where’s the…?"><meta property="og:url" content="https://mariagames.ru/igry/our-town.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-town.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.scene{background:linear-gradient(#CFE6C0,#B9D7A4)}.town{position:absolute;inset:0}.road{position:absolute;left:0;right:0;top:44cqh;height:12cqh;background:#9DA3AE;box-shadow:0 -1cqh 0 #E4DFD2,0 1cqh 0 #E4DFD2}.road::after{content:"";position:absolute;left:0;right:0;top:50%;height:.9cqh;translate:0 -50%;background:repeating-linear-gradient(90deg,#fff 0 5cqw,transparent 5cqw 9cqw)}
+.lot{position:absolute;width:29cqw;height:39cqh;translate:-50% 0;border-radius:2.4cqh;color:var(--ink)}.lot[data-slot]{border:.5cqh dashed #6f9160;background:#ffffff66;font-size:7cqh;font-weight:800;color:#6f9160}.lot[data-slot].full{border-color:transparent;background:none;font-size:0}.lot img{position:absolute;left:0;bottom:6cqh;width:100%;height:33cqh;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 .6cqh .7cqh #2d314233)}.lot span{position:absolute;left:50%;bottom:0;translate:-50% 0;background:#fff;border-radius:99px;font-weight:800;font-size:clamp(11px,2.5cqw,20px);padding:.1em .8em;white-space:nowrap;box-shadow:0 1px 5px #2d314233}
+button.lot[data-ok]{cursor:pointer}@media(hover:hover){button.lot[data-ok]:hover{transform:scale(1.04)}}.lot.no{animation:shake .35s;opacity:.5}.lot.ok span{background:#3F7D4E;color:#fff}.lot .in{position:absolute;inset:0;animation:pop .4s}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Our Town","description":"Бесплатная игра по английскому для 4 класса: построй улицу по описанию. Café, hospital, cinema, post office, next to, opposite, between, Where’s the…?","url":"https://mariagames.ru/igry/our-town.html","image":"https://mariagames.ru/igry/img/card-town.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Город","next to / opposite / between","Where’s the…?"],"timeRequired":"PT15M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Our Town"}]}]}</script><!--/TLD-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Our Town</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Улица города"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Построй улицу по описанию и найди нужные здания. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Слова:</b> <span lang="en">hospital, café, cinema, baker’s, greengrocer’s, post office, station, school</span>.</p>
+<p><b>Грамматика:</b> next to / opposite / between, Where’s the…?</p>
+<h3>Ещё для урока</h3>
+<ul><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const B = { school: "school", hospital: "hospital", cafe: "café", cinema: "cinema", bakers: "baker’s", greengrocers: "greengrocer’s", post: "post office", station: "station" }, K = Object.keys(B); preload(K.map(k => "town/" + k));
+const XY = { t1: [17, 3], t2: [50, 3], t3: [83, 3], b1: [17, 58], b2: [50, 58], b3: [83, 58] }, L = Object.keys(XY), opp = l => (l[0] === "t" ? "b" : "t") + l[1];
+/* m: место → здание; slots: место → здание, которое туда нужно поставить (пустые места тоже кнопки) */
+const town = (m, { slots, ask } = {}) => '<div class="town" lang="en"><div class="road"></div>' + L.map(l => { const st = 'style="left:' + XY[l][0] + "%;top:" + XY[l][1] + '%"', k = m[l], h = k ? img("town/" + k) + "<span>" + B[k] + "</span>" : ""; return k ? (ask ? '<button type="button" class="lot" data-ok="' + (k === ask ? 1 : 0) + '" ' + st + ">" + h + "</button>" : '<div class="lot" ' + st + ">" + h + "</div>") : slots ? '<button type="button" class="lot" data-slot="' + (slots[l] || "x" + l) + '" aria-label="Пустое место" ' + st + ">?</button>" : ""; }).join("") + "</div>";
+const full = () => { const k = shuffle(K), m = {}; L.forEach((l, i) => { m[l] = k[i]; }); return m; };
+const HOW = "Поставь здание на место: нажми на него, потом на место. Можно перетаскивать.", HINT = "Next to — рядом, opposite — напротив, between — между.";
+const one = kind => { const [a, x, y] = some(K, 3), r = pick(["t", "b"]), c = pick(["1", "3"]); let m, l, q;
+  if (kind === "between") { m = { [r + 1]: x, [r + 3]: y }; l = r + 2; q = "between the " + B[x] + " and the " + B[y]; } else if (kind === "opposite") { const n = pick(["1", "2", "3"]); m = { [r + n]: x }; l = opp(r + n); q = "opposite the " + B[x]; } else { m = { [r + c]: x }; l = r + 2; q = "next to the " + B[x]; }
+  return place(HOW, "The " + B[a] + " is " + q + ".", town(m, { slots: { [l]: a } }), [{ p: "town/" + a, cap: B[a], to: a }], { tray: "two", hint: HINT }); };
+const two = kind => { const [a, b, x, y] = some(K, 4), r = pick(["t", "b"]), c = pick(["1", "3"]);
+  const [m, s, q] = kind ? [{ [r + 1]: x, [r + 3]: y }, { [r + 2]: a, [opp(r + 2)]: b }, "The " + B[a] + " is between the " + B[x] + " and the " + B[y] + ". The " + B[b] + " is opposite the " + B[a] + "."] : [{ [r + c]: x }, { [r + 2]: a, [opp(r + c)]: b }, "The " + B[a] + " is next to the " + B[x] + ". The " + B[b] + " is opposite the " + B[x] + "."];
+  return place(HOW, q, town(m, { slots: s }), [a, b].map(k => ({ p: "town/" + k, cap: B[k], to: k })), { tray: "two", hint: HINT }); };
+const where = kind => { const m = full(), r = pick(["t", "b"]), n = pick(["1", "3"]), k = m[r + 2], H = "Посмотри на улицу."; const [q, o] = kind === "between" ? ["The " + B[k] + " is ___ the " + B[m[r + 1]] + " and the " + B[m[r + 3]] + ".", ["between", "opposite", "next to"]] : kind === "opposite" ? ["The " + B[m[r + n]] + " is ___ the " + B[m[opp(r + n)]] + ".", ["opposite", "next to", "between"]] : ["The " + B[m[r + n]] + " is ___ the " + B[k] + ".", ["next to", "opposite", "between"]]; return choose("Посмотри на улицу и выбери слова.", q, o, () => { scene.innerHTML = town(m); }, { hint: HINT }); };
+const find = (q, k, m, hint) => ({ how: "Нажми на нужное здание.", q, full: "The " + B[k] + "!", hint, show() { scene.innerHTML = town(m, { ask: k }); }, custom(quiz) { tapOn(quiz, [...scene.querySelectorAll(".lot")]); } });
+const CLUE = { bakers: "You can buy bread here.", greengrocers: "You can buy apples and carrots here.", station: "The train stops here.", cafe: "You can have tea and cake here.", school: "Children have lessons here." };
+const clue = k => { const m = full(), l = L.find(x => m[x] === k); if (!l) { const p = pick(L); m[p] = k; } return find(CLUE[k], k, m, "Что это за место? Прочитай ещё раз."); };
+const what = opposite => { const m = full(), r = pick(["t", "b"]), n = pick(["1", "2", "3"]); return opposite ? find("It’s opposite the " + B[m[r + n]] + ". What is it?", m[opp(r + n)], m, HINT) : find("It’s between the " + B[m[r + 1]] + " and the " + B[m[r + 3]] + ". What is it?", m[r + 2], m, HINT); };
+const ord = (s, hint) => build("Поставь слова по порядку.", s, () => { scene.innerHTML = town(full()); }, { hint });
+new Quiz({
+  words: [...Object.values(B), "next to", "opposite", "between", "Where’s the café?"], pic: () => '<div class="zoo">' + ["cafe", "school", "bakers"].map(k => img("town/" + k)).join("") + "</div>",
+  make() { const c = shuffle(Object.keys(CLUE)); return [clue(c[0]), one("next"), one("opposite"), clue(c[1]), one("between"), where("opposite"), what(true), where("between"), two(0), ord("Excuse me, where’s the café?", "Сначала Excuse me, потом where’s."), where("next"), clue(c[2]), one(pick(["between", "opposite"])), what(false), two(1), ord("The cinema is next to the station.", "Сначала место, потом is next to.")]; }
+});
+</script>
+</body>
+</html>

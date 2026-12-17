@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoo Champions — игра «Сравнение животных» по английскому, 4 класс</title>
+<meta name="description" content="Бесплатная игра по английскому для 4 класса: сравни животных зоопарка. Taller, bigger, faster, heavier than и правила зоопарка с must и mustn’t.">
+<link rel="canonical" href="https://mariagames.ru/igry/zoo-champions.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Zoo Champions — игра «Сравнение животных» по английскому, 4 класс"><meta property="og:description" content="Бесплатная игра по английскому для 4 класса: сравни животных зоопарка. Taller, bigger, faster, heavier than и правила зоопарка с must и mustn’t."><meta property="og:url" content="https://mariagames.ru/igry/zoo-champions.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-zoo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.scene{background:url(img/animals/meadow.webp) 50% 100%/cover}
+.duo{position:absolute;inset:5cqh 4cqw 5cqh;display:flex;gap:4cqw}.an{position:relative;display:flex;align-items:flex-end;justify-content:center;border-radius:4cqh;padding:2cqh 1cqw;min-width:24cqw;flex:1 1 auto}button.an{background:#ffffff59;border:.5cqh solid #ffffffcc}.an img{max-width:100%;max-height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 .8cqh .9cqh #2d314244)}.an span{position:absolute;left:50%;top:1.4cqh;translate:-50% 0;background:#fff;border-radius:99px;padding:.1em .9em;font-weight:800;font-size:clamp(14px,3cqw,24px);box-shadow:0 2px 8px #2d314233;z-index:2;white-space:nowrap}
+button.an{cursor:pointer}.an.no{animation:shake .35s;opacity:.5}.an.ok{border-color:#8DB58A;background:#ffffffa6}
+.sign{position:absolute;left:50%;top:50%;translate:-50% -50%;width:80cqh;height:80cqh;border-radius:6cqh;border:2cqh solid #5BA658;background:#fff;box-shadow:0 1.6cqh 4cqh #2d314233;animation:pop .35s}.sign img{width:100%;height:100%;object-fit:cover;border-radius:4cqh;display:block}.sign::after{content:"✓";position:absolute;right:-4cqh;top:-4cqh;width:17cqh;height:17cqh;border-radius:50%;background:#5BA658;color:#fff;font-size:11cqh;font-weight:800;display:grid;place-items:center;border:1cqh solid #fff}.sign.x{border-color:#D8483E}.sign.x::after{content:"✕";background:#D8483E}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Zoo Champions","description":"Бесплатная игра по английскому для 4 класса: сравни животных зоопарка. Taller, bigger, faster, heavier than и правила зоопарка с must и mustn’t.","url":"https://mariagames.ru/igry/zoo-champions.html","image":"https://mariagames.ru/igry/img/card-zoo.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Животные","Зоопарк","сравнительная степень","must / mustn’t"],"timeRequired":"PT10M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Zoo Champions"}]}]}</script><!--/TLD-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Zoo Champions</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Животные зоопарка"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Сравни животных зоопарка и вспомни правила для посетителей. Занимает 10 минут, подходит для 4 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Слова:</b> <span lang="en">giraffe, elephant, lion, monkey, hippo, tortoise, whale, dolphin</span>.</p>
+<p><b>Грамматика:</b> сравнительная степень, must / mustn’t.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="can-you-save-the-day.html">Can You Save the Day?</a> — животные, can / can’t</li><li><a href="guess-the-animal.html">Guess the Animal</a> — животные, have got</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+/* размер на картинке (высота, %) — чтобы сравнение было видно */
+const A = { giraffe: ["zoo", 100], elephant: ["animals", 88], lion: ["zoo", 56], monkey: ["zoo", 42], hippo: ["zoo", 64], crocodile: ["zoo", 40], tortoise: ["zoo", 28], whale: ["zoo", 92], dolphin: ["zoo", 50], horse: ["animals", 72], mouse: ["animals", 18], rabbit: ["animals", 30] }; preload(Object.keys(A).map(k => A[k][0] + "/" + k));
+const one = (k, t, ok) => "<" + t + (t === "button" ? ' type="button" data-ok="' + ok + '"' : "") + ' class="an"><img src="img/' + A[k][0] + "/" + k + '.webp" alt="" style="height:calc(' + A[k][1] / 100 + ' * min(76cqh, 46cqw))"><span>' + k + "</span></" + t + ">";
+const duo = (a, b, t) => { scene.innerHTML = '<div class="duo" lang="en">' + shuffle([[a, 1], [b, 0]]).map(x => one(x[0], t, x[1])).join("") + "</div>"; };
+/* прилагательное: сравнительная форма и пары «первый больше второго» */
+const F = { tall: ["taller", "shorter", [["giraffe", "lion"], ["giraffe", "elephant"], ["horse", "monkey"], ["elephant", "hippo"]]], big: ["bigger", "smaller", [["elephant", "lion"], ["whale", "dolphin"], ["hippo", "monkey"], ["lion", "rabbit"]]], fast: ["faster", "slower", [["horse", "hippo"], ["lion", "tortoise"], ["rabbit", "tortoise"], ["horse", "elephant"]]], heavy: ["heavier", "smaller", [["elephant", "horse"], ["whale", "dolphin"], ["hippo", "lion"], ["elephant", "monkey"]]], small: ["smaller", "bigger", [["mouse", "rabbit"], ["monkey", "elephant"], ["tortoise", "hippo"], ["mouse", "monkey"]]], slow: ["slower", "faster", [["tortoise", "horse"], ["tortoise", "rabbit"], ["elephant", "horse"], ["tortoise", "lion"]]] };
+const S = (a, f, b) => "The " + a + " is " + f + " than the " + b + ".";
+const ask = k => { const [f, , p] = F[k], [a, b] = pick(p); return { how: "Сравни животных и нажми на нужное.", q: "Who is " + f + "?", full: S(a, f, b), hint: "Прочитай слово ещё раз и сравни.", show() { duo(a, b, "button"); }, custom(quiz) { tapOn(quiz, [...scene.querySelectorAll(".an")]); } }; };
+const form = k => { const [f, o, p] = F[k], [a, b] = pick(p); return choose("Сравни животных и выбери слово.", S(a, "___", b), [f, k, o], () => duo(a, b, "div"), { hint: "Перед than нужно слово на -er." }); };
+const ord = k => { const [f, , p] = F[k], [a, b] = pick(p); return build("Сравни животных: поставь слова по порядку. Кто " + ({ tall: "выше", big: "больше", fast: "быстрее", heavy: "тяжелее", small: "меньше", slow: "медленнее" })[k] + "?", S(a, f, b), () => duo(a, b, "div"), { hint: "Сначала одно животное, потом is, слово на -er и than." }); };
+const RULES = [["feed the animals", 0, "feed"], ["read the rules", 1, "read"], ["go near the lions", 0, "near"], ["be quiet near sleeping animals", 1, "quiet"], ["put your rubbish in the bin", 1, "bin"], ["climb the trees", 0, "climb"]]; preload(RULES.map(r => "rules/" + r[2]));
+const rule = r => choose("Посмотри на знак: так нужно или нельзя делать? Выбери слово.", "You ___ " + r[0] + ".", r[1] ? ["must", "mustn’t"] : ["mustn’t", "must"], () => { scene.innerHTML = '<div class="sign' + (r[1] ? "" : " x") + '">' + img("rules/" + r[2]) + "</div>"; }, { hint: "Must — нужно, mustn’t — нельзя." });
+new Quiz({
+  words: ["taller", "bigger", "faster", "slower", "heavier", "smaller", "must", "mustn’t"], pic: () => '<div class="zoo">' + ["giraffe", "lion", "monkey"].map(k => img("zoo/" + k)).join("") + "</div>",
+  make() { const k = shuffle(Object.keys(F)), m = shuffle(Object.keys(F)), r = shuffle(RULES.filter(x => x[1])).slice(0, 2).concat(shuffle(RULES.filter(x => !x[1])).slice(0, 2)), q = shuffle(r); return [ask(k[0]), ask(k[1]), form(m[0]), rule(q[0]), ask(k[2]), form(m[1]), ord(m[2]), rule(q[1]), ask(k[3]), form(m[3]), ask(k[4]), rule(q[2]), ord(m[4]), form(m[5]), rule(q[3]), ord(k[5])]; }
+});
+</script>
+</body>
+</html>

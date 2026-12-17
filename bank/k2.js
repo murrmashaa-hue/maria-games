@@ -1,7 +1,7 @@
 /* Банк заданий · 2 класс. Форматы — в player.js. В строках: первый вариант ответа верный, {cat} — картинка, ___ — пропуск, после // — подсказка. */
 BANK[2] = { book: "Spotlight 2", mods: [
 { n: "Вводный блок", en: "Let’s Go!", ru: "Буквы, приветствие, семья", subs: [
-{ t: "Знакомство и классные фразы", w: "hello, goodbye, name, yes, no", g: "I’m…, My name is…, What’s your name?, How are you?", x: "or sue tim pam jill bill hello goodbye name yes no i am my is what your how are you fine thank thanks and tom ann kate sam max ben", games: [],
+{ t: "Знакомство и классные фразы", w: "hello, goodbye, name, yes, no", g: "I’m…, My name is…, What’s your name?, How are you?", x: "or sue tim pam jill bill hello goodbye name yes no i am my is what your how are you fine thank thanks and tom ann kate sam max ben", games: ["hello-friends"],
 p: [
 C("Что ответить?", "Выбери ответ.//What’s your name? — спрашивают имя. How are you? — спрашивают, как дела.", ["What’s your name?|My name is Tom.|Fine, thanks.|Goodbye!", "How are you?|Fine, thank you.|I’m Ann.|Yes.", "Hello! I’m Kate.|Hello, Kate!|Goodbye, Kate!|Fine, thanks.", "Goodbye, Sam!|Goodbye!|Hello!|I’m fine.", "{who/tom} Hello! What’s your name?|I’m Tom.|How are you?|Thank you."]),
 M("Соедини половинки", "Найди пары.", ["What’s your|name?", "How are|you?", "My name|is Max.", "Fine,|thank you.", "I’m|Kate."]),
@@ -57,7 +57,7 @@ r: R("Where’s the cat?", "This is my house. Where’s my cat? Is it in the kit
 wr: W("Где это?", "Посмотри на картинку и впиши предлог или фразу.", ["{apple@on@table} It’s ___ the table.|on", "{cat@under@chair} It’s ___ the chair.|under", "{rabbit@in@box} It’s ___ the box.|in", "{dog@under@table} Where’s the dog? It’s …|It’s under the table|under the table|the dog is under the table", "{radio@on@desk} Where’s the radio? It’s …|It’s on the desk|on the desk|the radio is on the desk"]) }] },
 
 { n: "Модуль 2", en: "My Birthday!", ru: "Мой день рождения", subs: [
-{ t: "Возраст и числа", w: "one–ten, birthday, candle, cake, party, present", g: "How old are you? — I’m…", x: "one two three four five six seven eight nine ten birthday candle cake party present happy old how many today", games: ["pop-the-balloons"],
+{ t: "Возраст и числа", w: "one–ten, birthday, candle, cake, party, present", g: "How old are you? — I’m…", x: "one two three four five six seven eight nine ten birthday candle cake party present happy old how many today", games: ["birthday-candles", "pop-the-balloons"],
 p: [
 M("Цифра и слово", "Соедини цифру со словом.", ["3|three", "5|five", "7|seven", "8|eight", "2|two", "10|ten"]),
 C("Сколько тортов?", "Посчитай и выбери число.", ["{4*cake}|four|five|three", "{6*apple}|six|seven|five", "{9*ball}|nine|ten|eight", "{1*cake}|one|two|three", "{7*apple}|seven|six|eight", "{5*ball}|five|four|nine"]),
