@@ -131,7 +131,8 @@
     gm(s, card) {
       const g = s.game;
       card.innerHTML = head(s, `<span lang="en">${esc(g.title)}</span>. Поиграйте около ${s.min} минут. Закончить можно раньше: нажмите «Дальше».`) + teacher(s) + `<div class="uGame"><iframe src="${esc(g.url)}" title="Игра ${esc(g.title)}" allow="autoplay"></iframe></div><p class="uSm"><a href="${esc(g.url)}" target="_blank" rel="noopener">Открыть игру в новой вкладке</a></p>`;
-      const f = $("iframe", card); f.onload = () => { try { const d = f.contentDocument, st = d.createElement("style"); st.textContent = ".back,.tInfo,footer{display:none!important}"; d.head.append(st); } catch (e) { } };
+      const f = $("iframe", card), hide = () => { try { const d = f.contentDocument; if (!d || !d.head || d.getElementById("uHide")) return !!(d && d.getElementById("uHide")); const st = d.createElement("style"); st.id = "uHide"; st.textContent = ".back,.tInfo,footer{display:none!important}"; d.head.append(st); return true; } catch (e) { return true; } };
+      f.onload = hide; let tries = 0; const tick = setInterval(() => { if ((f.contentDocument && f.contentDocument.URL !== "about:blank" && hide()) || ++tries > 200) clearInterval(tick); }, 50);
       card.append(nav());
     },
     rf(s, card) {
