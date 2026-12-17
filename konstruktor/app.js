@@ -1,4 +1,4 @@
-/* Экран конструктора. Данные: catalog.js и curriculum-demo.js, логика: planner.js, источник плана: provider.js.
+/* Экран конструктора. Данные: catalog.js, curriculum-demo.js и program.js (подтемы банка), логика: planner.js и urok/lesson.js, источник плана: provider.js.
    Всё введённое остаётся в этом браузере (localStorage). */
 (() => {
   const P = KU_PLANNER, CAT = KU_CATALOG, SITE = "https://mariagames.ru/", $ = s => document.querySelector(s), byId = id => CAT.find(x => x.id === id);
@@ -27,12 +27,13 @@
   const grade = () => +form.grade.value || 0;
   function fillTopics(keep) {
     const g = grade(), sel = form.topic, list = topics.filter(t => t.grade === g);
-    sel.disabled = !g; sel.replaceChildren(h("option", { value: "" }, g ? "Выберите тему" : "Сначала выберите класс"), ...list.map(t => h("option", { value: t.id }, t.title)), ...(g ? [h("option", { value: OTHER }, "Другая тема — впишу свою")] : []));
+    const groups = [...new Set(list.map(t => t.group || ""))], opt = t => h("option", { value: t.id }, t.title);
+    sel.disabled = !g; sel.replaceChildren(h("option", { value: "" }, g ? "Выберите тему" : "Сначала выберите класс"), ...groups.map(n => n ? h("optgroup", { label: n }, list.filter(t => t.group === n).map(opt)) : list.filter(t => !t.group).map(opt)).flat(), ...(g ? [h("option", { value: OTHER }, "Другая тема — впишу свою")] : []));
     sel.value = keep && [...sel.options].some(o => o.value === keep) ? keep : ""; topicInfo();
   }
   function topicInfo() {
     const t = topics.find(x => x.id === form.topic.value), box = $("#kuTopicInfo"); $("#kuOwn").hidden = form.topic.value !== OTHER; box.hidden = !t;
-    if (t) box.replaceChildren(...[t.vocabulary.length ? h("div", {}, h("b", {}, "Слова: "), t.vocabulary.join(", ")) : null, t.grammar.length ? h("div", {}, h("b", {}, "Грамматика: "), t.grammar.join(", ")) : null, h("div", {}, h("b", {}, "Источник: "), t.source)].filter(Boolean));
+    if (t) box.replaceChildren(...[t.lesson ? h("div.kuLes", {}, "Есть готовый урок: после составления плана его можно провести по кнопке «Начать урок».") : null, t.vocabulary.length ? h("div", {}, h("b", {}, "Слова: "), t.vocabulary.join(", ")) : null, t.grammar.length ? h("div", {}, h("b", {}, "Грамматика: "), t.grammar.join(", ")) : null, h("div", {}, h("b", {}, "Источник: "), t.source)].filter(Boolean));
   }
   const fail = (msg, el) => { const b = $("#kuErr"); b.textContent = msg; b.hidden = !msg; if (el) el.focus(); };
   function read() {
@@ -54,15 +55,50 @@
     out.setAttribute("aria-busy", "true"); out.replaceChildren(h("div.kuState", { role: "status" }, dragon("d_think"), h("b", {}, "Составляю план…"), h("p", {}, "Сверяю тему с программой и каталогом.")));
     if (innerWidth <= 900) out.scrollIntoView({ block: "start" });
     try {
-      const [res] = await Promise.all([provider.generate(input.req, input.topic, CAT), new Promise(r => setTimeout(r, 400))]); if (my !== run) return;
+      const [res] = await Promise.all([input.topic.lesson && window.UROK_LESSON ? lessonPlan(input.req, input.topic) : provider.generate(input.req, input.topic, CAT), new Promise(r => setTimeout(r, 400))]); if (my !== run) return;
       cur = { plan: res.plan, extras: res.extras.map(m => ({ id: m.ex.id, why: m.why })), noMatch: res.noMatch, focusMissing: res.focusMissing, level: input.req.level }; save(); render(); $("#kuTitle").focus({ preventScroll: true });
     } catch (e) {
-      if (my !== run) return; const ai = provider.mode === "ai";
+      if (my !== run) return; console.error(e); const ai = provider.mode === "ai";
       out.replaceChildren(h("div.kuState", { role: "alert" }, dragon("d_point"), h("b", {}, "Не получилось составить план"), h("p", {}, ai ? "Сервис ИИ сейчас не ответил. Можно попробовать ещё раз или составить план в демо-режиме." : "Попробуйте ещё раз. Если не поможет, обновите страницу."),
         h("div.kuBar", {}, h("button.btn", { type: "button", onclick: () => compose(input, provider) }, "Попробовать ещё раз"), ai && h("button.btn.light", { type: "button", onclick: () => compose(input, KU_PROVIDER.demo) }, "Составить в демо-режиме"))));
     } finally { if (my === run) out.removeAttribute("aria-busy"); }
   }
   const save = () => { if (!cur) return; P.sync(cur.plan); store.set("ku.plan", cur); };
+
+  /* ---------- проходной урок из банка заданий (urok/lesson.js) ---------- */
+  const KIND = { hi: "warmup", wu: "warmup", nw: "intro", ls: "intro", gr: "intro", vx: "practice", gx: "practice", lp: "practice", br: "practice", tk: "practice", gm: "consolidation", rd: "consolidation", wr: "consolidation", rp: "consolidation", rf: "wrapup" };
+  const FORM = { C: "выбор ответа", M: "найди пару", O: "порядок слов", S: "разложи по группам", W: "впиши ответ", L: "слово из букв", R: "текст и вопросы", G: "слова в тексте", Q: "по порядку", X: "найди ошибку", A: "аудирование" };
+  const many = e => e.k === "S" ? Object.values(e.groups).flat().length : e.k === "G" ? (e.text.match(/\[/g) || []).length : e.items.length;
+  const end = s => /[.?!…]$/.test(s) ? s : s + ".";
+  function describe(s, L) {
+    const ex = s.ex ? "«" + s.ex.t.replace(/^Вспомним прошлый урок: /, "") + "» (" + FORM[s.ex.k] + ", " + many(s.ex) + " заданий)" : "";
+    return (({
+      hi: () => "Приветствие. Цели для детей: " + end(L.can.join("; ")),
+      wu: () => "Повторяем прошлую подтему «" + s.fromName + "»: " + ex + ".",
+      nw: () => "Новые слова: " + L.words.map(w => w.en).join(", ") + ". Картинка, слушаем, повторяем хором и по одному.",
+      ls: () => "Аудирование: слушаем слово и выбираем картинку или написание.",
+      vx: () => "Тренируем слова: " + ex + ".",
+      br: () => "Физкультминутка: дети повторяют слова урока и двигаются.",
+      gr: () => (s.rev ? "Повторяем правило: " : "Новая грамматика: ") + s.cards.map(c => UROK_GRAM[c].t).join("; ") + ". Сначала примеры и вопрос «Что ты заметил?», потом правило и схема.",
+      gx: () => "Тренируем грамматику: " + ex + ".",
+      lp: () => "Аудирование: слушаем фразу и выбираем её из трёх.",
+      rp: () => "Повторяем подтему «" + s.fromName + "»: " + ex + ".",
+      tk: () => "Говорим в парах. " + (L.talk[0] || "") + " Образец: " + L.talk.slice(1).join(" — "),
+      gm: () => "Интерактивная игра на 5–8 минут.",
+      rd: () => "Чтение: " + ex + ".",
+      wr: () => "Письмо: " + ex + ".",
+      rf: () => "Рефлексия: дети оценивают себя по целям урока, смотрят, что повторить." + (L.homework.length ? " Домашнее задание: " + L.homework.map(x => x.game ? "игра «" + x.game.title + "»" : "«" + x.ex.t.replace(/^Вспомним прошлый урок: /, "") + "»").join(", ") + "." : "")
+    })[s.kind] || (() => ""))();
+  }
+  function lessonPlan(req, topic) {
+    const L = UROK_LESSON.build(topic.lesson, req.durationMinutes, req.level), base = P.buildDemoPlan(req, topic, CAT);
+    const stages = L.stages.map(s => ({ id: s.code, kind: KIND[s.kind] || "practice", run: s.code, title: s.title, minutes: s.min, text: describe(s, L), ideas: [], exercises: s.game ? [{ id: s.game.id, why: "Игра к этой подтеме из банка заданий." }] : [] }));
+    const plan = P.sync({ grade: req.grade, topicId: topic.id, topic: topic.title, topicSource: topic.source, durationMinutes: req.durationMinutes, objective: "К концу урока ученики смогут: " + end(L.can.join("; ")), stages, attachedExerciseIds: [], generatedMode: "demo", lesson: topic.lesson, level: req.level, createdAt: new Date().toISOString() });
+    return { plan, extras: base.matches.filter(m => !plan.attachedExerciseIds.includes(m.ex.id)), noMatch: false, focusMissing: [] };
+  }
+  /* ссылка на урок: этапы плана в том порядке, который оставил преподаватель */
+  const lessonUrl = p => { const codes = p.stages.flatMap(s => [...(s.run ? [s.run] : []), ...s.exercises.filter(e => !(s.run && /^gm/.test(s.run) && e === s.exercises[0])).map(e => "g:" + e.id)]); return "urok.html?id=" + p.lesson + "&d=" + p.durationMinutes + "&l=" + (p.level || "mixed") + "&s=" + codes.join("."); };
+  async function lessonLink() { const u = SITE + lessonUrl(cur.plan); try { await navigator.clipboard.writeText(u); toast("Ссылка на урок скопирована"); } catch (e) { prompt("Ссылка на урок:", u); } }
 
   /* ---------- план ---------- */
   const grow = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; };
@@ -101,6 +137,7 @@
       !p.topicId && h("p.kuNote.warn", {}, "Этой темы нет в программе конструктора. План составлен по вашим словам и грамматике, это не тема официальной программы."),
       cur.noMatch && h("p.kuNote.warn", { id: "kuNoMatch" }, h("b", {}, P.NO_MATCH + ". "), "Ниже план без заданий: в этапах есть приёмы из статей сайта. Можно выбрать другую тему или добавить задание вручную."),
       cur.focusMissing.length > 0 && h("p.kuNote.warn", {}, "Для «" + cur.focusMissing.join("», «") + "» в каталоге задания нет. Эту часть урока проведите без него."),
+      p.lesson && h("div.kuStart", {}, h("div", {}, h("b", {}, "Готовый урок по этому плану"), h("p", {}, "Разминка, новые слова, теория, тренировка, игра и рефлексия. Урок идёт по этапам плана: если убрать или переставить этап, урок изменится.")), h("div.kuBar", {}, h("a.btn.honey", { href: lessonUrl(p), target: "_blank", rel: "noopener" }, "▶ Начать урок"), h("button.btn.light", { type: "button", onclick: lessonLink }, "Ссылка на урок"))),
       h("div.kuBar", {}, h("button.btn", { type: "button", onclick: copy }, "Скопировать план"), h("button.btn.light", { type: "button", onclick: print }, "Распечатать"), h("button.kuLink", { type: "button", onclick: () => { const back = snapshot(); cur = null; store.del("ku.plan"); empty(); toast("План убран", back); } }, "Начать заново")),
       h("div.kuGoal", {}, h("label.t", { for: "kuObj" }, "Цель урока"), (() => { const a = area(p.objective, "Цель урока", v => p.objective = v); a.id = "kuObj"; return a; })(), h("small", {}, "Источник темы: " + (p.topicSource || "не указан"))),
       h("ol.kuStages", {}, p.stages.map(stageView)),
@@ -117,6 +154,7 @@
     const p = cur.plan, L = ["ЧЕРНОВИК ПЛАНА УРОКА", p.topic, p.grade + " класс, " + p.durationMinutes + " минут (" + modeName(p) + ")", "", "Цель урока: " + p.objective, ""];
     if (cur.noMatch && !p.attachedExerciseIds.length) L.push(P.NO_MATCH + ".", "");
     p.stages.forEach((s, i) => { L.push((i + 1) + ". " + (s.title || "Этап") + " — " + s.minutes + " мин"); if (s.text) L.push(s.text); s.exercises.forEach(e => { const ex = byId(e.id); L.push("Задание: " + ex.title + " (" + P.TYPES[ex.type] + ", " + P.minutes(ex) + (P.paid(ex) ? ", платно" : "") + ")", SITE + ex.url, ...(e.why ? [e.why] : [])); }); (s.ideas || []).forEach(d => L.push("Без экрана: " + P.dot(d.title) + " " + d.text + " " + SITE + d.url)); L.push(""); });
+    if (p.lesson) L.push("Провести урок: " + SITE + lessonUrl(p), "");
     L.push("План — это черновик для преподавателя. Проверьте его перед занятием."); return L.join("\n");
   }
   async function copy() {
@@ -146,12 +184,12 @@
     } }, f("Тема", "title", edit.title), f("Класс", "grade", String(edit.grade || grade() || 2)), f("Слова через запятую", "vocabulary", (edit.vocabulary || []).join(", "), true), f("Грамматика через запятую", "grammar", (edit.grammar || []).join(", "), true), f("Источник (учебник, страница, документ)", "source", edit.source), f("Образец фразы (необязательно)", "notes", edit.notes),
       h("div.wide.kuBar", {}, h("button.btn", {}, "Сохранить тему"), h("button.kuLink", { type: "button", onclick: () => progView() }, "Отмена")));
     const file = h("input", { type: "file", accept: ".json,application/json", hidden: true, onchange: async e => { const x = e.target.files[0]; if (!x) return; try { const d = JSON.parse(await x.text()), list = cleanTopics(Array.isArray(d) ? d : d.topics); if (!list) throw 0; const old = topics, was = own; setTopics(list, true); toast("Загружено тем: " + list.length, () => setTopics(old, was)); } catch (er) { toast("Файл не подошёл: нужен JSON со списком тем"); } } });
-    prog.replaceChildren(...[h("p", {}, own ? "Сейчас используется ваша программа. Она хранится только в этом браузере." : "Сейчас загружены " + topics.length + " демонстрационных тем. Это не полная и не официальная программа."),
+    prog.replaceChildren(...[h("p", {}, own ? "Сейчас используется ваша программа. Она хранится только в этом браузере." : "Сейчас загружены " + topics.length + " тем: модули и подтемы Spotlight 2–4, как в банке заданий, и новогодние уроки. Порядок тем сверяйте со своим изданием учебника."),
       h("div.kuBar", {}, h("button.btn", { type: "button", onclick: () => progView({}) }, "+ Добавить тему"), h("button.btn.light", { type: "button", onclick: () => file.click() }, "Загрузить файл"), h("button.btn.light", { type: "button", onclick: () => { const a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify({ topics }, null, 2)], { type: "application/json" })), download: "programma.json" }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); } }, "Скачать файл"), own && h("button.kuLink", { type: "button", onclick: () => { const old = topics; setTopics(KU_TOPICS, false); toast("Возвращены демо-темы", () => setTopics(old, true)); } }, "Вернуть демо-темы")), file, editor, h("ul", {}, topics.map(row))].filter(Boolean));
     if (edit) $("#pe-title").focus();
   }
 
-  function example() { form.querySelector('[name=grade][value="2"]').checked = true; fillTopics("g2-family"); form.duration.value = "40"; form.focus.value = ""; form.revision.checked = true; form.querySelector('[name=level][value="mixed"]').checked = true; const t = KU_TOPICS.find(x => x.id === "g2-family"); return compose({ req: { grade: 2, durationMinutes: 40, focus: "", level: "mixed", revision: true }, topic: t }, KU_PROVIDER.demo); }
+  function example() { form.querySelector('[name=grade][value="2"]').checked = true; const ex = KU_TOPICS.some(x => x.id === "u2-0-3") ? "u2-0-3" : "g2-family"; fillTopics(ex); form.duration.value = "40"; form.focus.value = ""; form.revision.checked = true; form.querySelector('[name=level][value="mixed"]').checked = true; const t = KU_TOPICS.find(x => x.id === ex); return compose({ req: { grade: 2, durationMinutes: 40, focus: "", level: "mixed", revision: true }, topic: t }, KU_PROVIDER.demo); }
 
   form.addEventListener("submit", e => { e.preventDefault(); compose(read()); });
   form.addEventListener("change", e => { fail(""); if (e.target.name === "grade") fillTopics(); if (e.target.name === "topic") topicInfo(); });
@@ -160,7 +198,7 @@
   fillTopics(); progView();
   const old = store.get("ku.plan");
   /* переход с главной: ?klass=2&tema=g2-family; адрес очищаем, чтобы обновление страницы не стёрло правки */
-  const arg = new URLSearchParams(location.search), asked = topics.find(t => t.id === arg.get("tema") && String(t.grade) === arg.get("klass")) || null, demoPlan = arg.get("primer") === "1";
+  const arg = new URLSearchParams(location.search), tema = (window.KU_ALIAS || {})[arg.get("tema")] || arg.get("tema"), asked = topics.find(t => t.id === tema && String(t.grade) === arg.get("klass")) || null, demoPlan = arg.get("primer") === "1";
   if (location.search) history.replaceState(null, "", location.pathname + location.hash);
   if (demoPlan || asked) {
     const back = old && old.plan ? () => { cur = old; save(); render(); } : null;

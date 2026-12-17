@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Конструктор уроков английского: план урока для 2–3 класса</title>
-<meta name="description" content="Составьте план урока английского для 2–3 класса: выберите тему, получите черновик по этапам и подходящие игры из каталога. Бесплатно, демо-режим.">
+<title>Конструктор уроков английского для 2–4 класса: план и готовый урок</title>
+<meta name="description" content="План урока английского для 2–4 класса по Spotlight и готовый урок по кнопке «Начать»: разминка, новые слова, теория, тренировка, игра, рефлексия. Бесплатно.">
 <link rel="canonical" href="https://mariagames.ru/konstruktor-urokov.html">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Maria Games">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Конструктор уроков английского: план урока для 2–3 класса">
-<meta property="og:description" content="Составьте план урока английского для 2–3 класса: выберите тему, получите черновик по этапам и подходящие игры из каталога. Бесплатно, демо-режим.">
+<meta property="og:title" content="Конструктор уроков английского для 2–4 класса: план и готовый урок">
+<meta property="og:description" content="План урока английского для 2–4 класса по Spotlight и готовый урок по кнопке «Начать»: разминка, новые слова, теория, тренировка, игра, рефлексия. Бесплатно.">
 <meta property="og:url" content="https://mariagames.ru/konstruktor-urokov.html">
 <meta property="og:image" content="https://mariagames.ru/igry/img/og-milo.jpg">
 <meta name="author" content="Кушкай Мария Андреевна">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=991">
-<link rel="stylesheet" href="konstruktor/konstruktor.css?v=1">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Конструктор уроков", "url": "https://mariagames.ru/konstruktor-urokov.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Любой браузер", "inLanguage": "ru", "isAccessibleForFree": true, "description": "Демо-версия: составляет черновик плана урока английского для 2–3 класса по готовым правилам."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mariagames.ru/"}, {"@type": "ListItem", "position": 2, "name": "Конструктор уроков"}]}]}</script>
+<link rel="stylesheet" href="konstruktor/konstruktor.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Конструктор уроков", "url": "https://mariagames.ru/konstruktor-urokov.html", "applicationCategory": "EducationalApplication", "operatingSystem": "Любой браузер", "inLanguage": "ru", "isAccessibleForFree": true, "description": "Составляет план урока английского для 2–4 класса по готовым правилам и проводит урок по этапам: слова, теория, упражнения, игра, рефлексия."}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://mariagames.ru/"}, {"@type": "ListItem", "position": 2, "name": "Конструктор уроков"}]}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -31,15 +31,16 @@
 <main class="ku"><div class="wrap">
   <span class="hand" style="font-size:27px">для учителя</span>
   <h1>Конструктор уроков</h1>
-  <p class="lead">Выберите класс и тему — получите черновик плана урока и подходящие игры и упражнения из каталога.</p>
-  <p class="kuMode" id="kuModeBox"><b>Демо-режим.</b> <span>План собирается по готовым правилам, ИИ пока не подключён. Темы программы — демонстрационный пример, задания и ссылки — настоящие.</span></p>
+  <p class="lead">Выберите класс и тему — получите план урока по этапам и готовый урок: его можно провести на интерактивной доске или отправить ученику по ссылке.</p>
+  <p class="kuMode" id="kuModeBox"><b>Демо-режим.</b> <span>План собирается по готовым правилам, ИИ пока не подключён. Темы — модули и подтемы Spotlight 2–4, как в банке заданий. Задания, теория и ссылки — настоящие.</span></p>
 
   <div class="kuGrid">
     <form class="kuForm ym-disable-keys" id="kuForm" novalidate autocomplete="off">
       <h2>Ваш урок</h2>
       <fieldset class="f"><legend>Класс</legend><div class="seg">
         <label><input type="radio" name="grade" value="2"><span>2 класс</span></label>
-        <label><input type="radio" name="grade" value="3"><span>3 класс</span></label></div></fieldset>
+        <label><input type="radio" name="grade" value="3"><span>3 класс</span></label>
+        <label><input type="radio" name="grade" value="4"><span>4 класс</span></label></div></fieldset>
       <div class="f"><label class="t" for="kuTopic">Тема</label><select id="kuTopic" name="topic"></select><div class="kuSrc" id="kuTopicInfo" hidden></div></div>
       <div id="kuOwn" hidden>
         <div class="kuSrc f">Этой темы нет в программе конструктора. План будет составлен по словам и грамматике, которые вы впишете.</div>
@@ -66,6 +67,7 @@
       <div class="step"><p>Вы выбираете класс и тему.</p></div>
       <div class="step"><p>Конструктор сверяется с программой и каталогом.</p></div>
       <div class="step"><p>Вы получаете план, который можно проверить и изменить.</p></div>
+      <div class="step"><p>Кнопка «Начать урок» проводит урок по этапам: от разминки до рефлексии.</p></div>
     </div>
   </section>
 
@@ -84,8 +86,16 @@
 <script src="script.js?v=977"></script>
 <script src="konstruktor/catalog.js?v=2"></script>
 <script src="konstruktor/curriculum-demo.js?v=1"></script>
+<script src="bank/core.js?v=3"></script>
+<script src="bank/k2.js?v=3"></script>
+<script src="bank/k3.js?v=3"></script>
+<script src="bank/k4.js?v=3"></script>
+<script src="urok/grammar.js?v=1"></script>
+<script src="urok/data.js?v=1"></script>
+<script src="urok/lesson.js?v=1"></script>
+<script src="konstruktor/program.js?v=1"></script>
 <script src="konstruktor/planner.js?v=1"></script>
 <script src="konstruktor/provider.js?v=1"></script>
-<script src="konstruktor/app.js?v=2"></script>
+<script src="konstruktor/app.js?v=3"></script>
 </body>
 </html>

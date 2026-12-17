@@ -8,7 +8,7 @@
   const face = ok => `<svg class="face ${ok ? "ok" : "no"}" viewBox="0 0 40 40" role="img" aria-label="${ok ? "да" : "нет"}"><circle cx="20" cy="20" r="18"/><circle class="e" cx="14" cy="16" r="2.4"/><circle class="e" cx="26" cy="16" r="2.4"/><path d="${ok ? "M12 24q8 8 16 0" : "M12 29q8-8 16 0"}"/></svg>`;
 
   /* ---------- картинки: {cat}, {3*cat}, {cat@under@table}, {clock:7:30}, {#D9392F} ---------- */
-  const img = (n, st = "") => { const p = P[n]; return `<img src="igry/img/${p[0]}.webp" width="${p[1]}" height="${p[2]}" alt="" ${st && `style="${st}"`}>`; };
+  const img = (n, st = "") => { const p = P[n]; if (!p) return `<img src="igry/img/${n}.webp" alt="" ${st && `style="${st}"`}>`; return `<img src="igry/img/${p[0]}.webp" width="${p[1]}" height="${p[2]}" alt="" ${st && `style="${st}"`}>`; };
   const BASE = { table: [66, .84], desk: [60, .84], chair: [36, .5], bed: [84, .56], sofa: [78, .5], box: [50, .5], lamp: [36, 0] };
   function place(a, prep, b) {
     const H = (n, w) => w * P[n][2] / P[n][1] * 4 / 3, [bw, top] = BASE[b], bh = H(b, bw); let aw = 24, left, bot, bl = (100 - bw) / 2, z = 2, clip = "";
@@ -45,12 +45,14 @@
   /* ---------- звук ---------- */
   let on = true, ctx; try { on = localStorage.getItem("gameSound") !== "0"; } catch (e) { }
   const beep = n => { if (!on) return; try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); ({ ok: [523, 659, 784], no: [260, 220], tap: [520], end: [523, 659, 784, 1047] })[n].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(), s = ctx.currentTime + i * .09; o.frequency.value = f; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.06, s + .015); g.gain.exponentialRampToValueAtTime(.0001, s + .22); o.start(s); o.stop(s + .25); }); } catch (e) { } };
-  let voice; const synth = window.speechSynthesis, findVoice = () => { const v = synth ? synth.getVoices().filter(v => /^en/i.test(v.lang) && v.localService) : []; voice = v.find(x => /en.GB/i.test(x.lang)) || v[0]; };
+  let voice; const synth = window.speechSynthesis, findVoice = () => { const v = synth ? synth.getVoices().filter(v => /^en/i.test(v.lang) && v.localService && !/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Grandma|Grandpa|Rocko|Eddy|Flo|Reed|Sandy|Shelley|Junior|Ralph|Fred|Kathy/.test(v.name)) : []; voice = v.find(x => /en.GB/i.test(x.lang) && /Daniel|Kate|Serena|Martha|Arthur|Stephanie/.test(x.name)) || v.find(x => /en.GB/i.test(x.lang)) || v.find(x => /Samantha|Karen|Moira|Tessa|Ava|Allison/.test(x.name)) || v[0]; };
   if (synth) { findVoice(); synth.addEventListener && synth.addEventListener("voiceschanged", findVoice); }
   const hush = () => synth && synth.cancel();
+  const say = (text, done) => { if (!voice) return false; hush(); const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.rate = .8; if (done) u.onend = u.onerror = done; synth.speak(u); return true; };
+  window.bankSay = say; window.bankVoice = () => (voice || findVoice(), voice); window.bankToken = token; window.bankRich = rich; window.bankHush = () => hush();
 
   /* ---------- одно упражнение ---------- */
-  let cur, list = [], marks, bad, step, miss, over;
+  let cur, list = [], marks, bad, step, miss, over, hook = null;
   const stage = () => $("#bkStage"), fb = () => $("#bkFb");
   const total = e => e.k === "S" ? Object.values(e.groups).flat().length : e.k === "G" ? (e.text.match(/\[/g) || []).length : e.items.length;
   const board = e => "MSQG".includes(e.k);
@@ -124,6 +126,14 @@
       mixed(e.items).forEach(t => { const b = el("button", "opt", esc(t)); b.type = "button"; b.onclick = () => { if (t === e.items[i]) { b.remove(); out.append(el("li", "", esc(t))); if (m) { err++; bad.push(`${i + 1}. ${esc(t)}`); } m = 0; i++; fb().innerHTML = ""; if (i === e.items.length) boardEnd(e.items.length - err); else beep("ok"); } else { m++; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 600); wrong(); } }; src.append(b); });
       stage().replaceChildren(out, src);
     },
+    A(it) {
+      const [s, ...o] = it.split("|"), allPic = o.every(isPic), v = !!voice, ear = el("button", "btn light listen", "🔊 Послушать ещё раз"); ear.type = "button";
+      stage().innerHTML = v ? "" : `<p class="q" lang="en">${esc(s)}</p>`; if (v) { ear.onclick = () => say(s); stage().append(ear); setTimeout(() => say(s), 250); }
+      const box = el("div", "opts" + (allPic ? " pic" : o.every(x => x.length < 13) ? " short" : "")); box.lang = "en";
+      mix(o).forEach(x => { const b = el("button", "opt", rich(x)); b.type = "button"; b.dataset.v = x; if (isPic(x)) b.setAttribute("aria-label", "вариант " + (box.children.length + 1));
+        b.onclick = () => { if (over) return; if (x === o[0]) { b.classList.add("ok"); $$("button", box).forEach(y => y.disabled = true); right(`<b>${esc(s)}</b>`); } else { b.classList.add("no"); b.disabled = true; wrong(); } }; box.append(b); });
+      stage().append(box);
+    },
     G(e) {
       const ans = []; const html = esc(e.text).replace(/\[([^\]]+)\]/g, (_, w) => { ans.push(w); return `<button type="button" class="gp" aria-label="пропуск ${ans.length}"></button>`; }); stage().innerHTML = `<p class="cloze" lang="en">${html}</p><div class="tiles" lang="en"></div>`;
       const gaps = $$(".gp", stage()), tiles = $(".tiles", stage()), err = new Set(); let sel, fin;
@@ -136,8 +146,8 @@
   };
   function show() {
     const e = cur.ex; miss = 0; over = false; fb().innerHTML = ""; dots();
-    if (e.k === "R") RUN.C(e.items[step]); else if (board(e)) RUN[e.k](e); else RUN[e.k](e.items[step]);
-    if (e.k !== "R" || !step) scrollTo({ top: 0, behavior: "instant" });
+    if (e.k === "R") RUN.C(e.items[step]); else if (e.k === "A") RUN.A(e.items[step]); else if (board(e)) RUN[e.k](e); else RUN[e.k](e.items[step]);
+    if (!hook && (e.k !== "R" || !step)) scrollTo({ top: 0, behavior: "instant" });
   }
   function open(id) {
     const i = list.findIndex(x => x.id === id); if (i < 0) return false; cur = { ...list[i], i }; const e = cur.ex; marks = []; bad = []; step = 0; hush();
@@ -151,8 +161,18 @@
     const say = $("#bkSay"); if (say) say.onclick = () => { if (synth.speaking) { hush(); say.textContent = "Послушать"; return; } const u = new SpeechSynthesisUtterance(e.text.replace(/^([A-Z][\w ]{1,15}):/gm, "").replace(/\n/g, " ")); u.voice = voice; u.lang = voice.lang; u.rate = .85; u.onend = u.onerror = () => say.textContent = "Послушать"; say.textContent = "Остановить"; synth.speak(u); };
     v.hidden = false; $("#bkList").hidden = true; document.body.classList.add("playing"); document.title = `${e.k === "R" ? "Чтение: " : ""}${e.t} — ${cur.subName}, ${cur.grade} класс`; show(); return true;
   }
+  /* упражнение внутри урока: urok.html */
+  window.bankMount = (e, v, done) => {
+    cur = { ex: e, i: -1 }; marks = []; bad = []; step = 0; hush(); hook = done;
+    const how = e.how.split("//")[0], rd = e.k === "R";
+    v.innerHTML = `<div class="bkProg"><p>${esc(how)}</p><span id="bkNum"></span></div><div class="bkDots" id="bkDots" aria-hidden="true"></div><div class="bkBody${rd ? " rd" : ""}">${rd ? `<article class="txt"><h2 lang="en">${esc(e.t)}</h2>${e.text.split("\n").filter(Boolean).map(p => `<p lang="en">${esc(p).replace(/^([A-Z][\w ]{1,15}):/, "<b>$1:</b>")}</p>`).join("")}${voice ? '<button type="button" class="btn light" id="bkSay">Послушать текст</button>' : ""}</article>` : ""}<div><div id="bkStage"></div><div id="bkFb" class="fb"></div></div></div>`;
+    const sb = $("#bkSay"); if (sb) sb.onclick = () => { if (synth.speaking) { hush(); sb.textContent = "Послушать текст"; return; } sb.textContent = "Остановить"; say(e.text.replace(/^([A-Z][\w ]{1,15}):/gm, "").replace(/\n/g, " "), () => sb.textContent = "Послушать текст"); };
+    show();
+  };
   function end(okc) {
-    hush(); const e = cur.ex, n = total(e), good = okc === undefined ? marks.filter(Boolean).length : okc, s = good >= n * .85 ? 3 : good >= n * .5 ? 2 : 1, nx = list[cur.i + 1], same = nx && nx.sub === cur.sub; beep("end");
+    hush(); const e = cur.ex, n = total(e), good = okc === undefined ? marks.filter(Boolean).length : okc;
+    if (hook) { const f = hook; hook = null; return f({ good, n, bad: [...bad] }); }
+    const s = good >= n * .85 ? 3 : good >= n * .5 ? 2 : 1, nx = list[cur.i + 1], same = nx && nx.sub === cur.sub; beep("end");
     $("#bkNum").textContent = ""; $("#bkDots").innerHTML = "";
     $(".bkBody").className = "bkBody"; $(".bkBody").innerHTML = `<div class="final"><div class="stars" role="img" aria-label="${s} из 3">${[0, 1, 2].map(i => `<svg class="${i < s ? "on" : ""}" viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg>`).join("")}</div><h2 lang="en">Well done!</h2><p>С первого раза: <b>${good} из ${n}</b></p>${bad.length ? `<div class="rep"><h3>Повторить</h3><ul lang="en">${bad.map(b => `<li>${b}</li>`).join("")}</ul></div>` : ""}
       <div class="row">${same ? `<a class="btn honey" href="#${nx.id}">Следующее: ${esc(nx.ex.k === "R" ? "чтение" : nx.ex.t)}</a>` : `<a class="btn honey" href="#${cur.sub}">К списку заданий</a>`}<button type="button" class="btn light" id="bkAgain">Ещё раз</button>${same ? `<a class="btn light" href="#${cur.sub}">К списку</a>` : ""}</div></div>`;
@@ -161,7 +181,7 @@
 
   /* ---------- список ---------- */
   const load = g => BANK[g] ? Promise.resolve() : new Promise((ok, no) => { const s = el("script"); s.src = `bank/k${g}.js?v=${window.BANK_V}`; s.onload = ok; s.onerror = no; document.head.append(s); });
-  const index = g => { list = []; BANK[g].mods.forEach((m, a) => m.subs.forEach((s, b) => [...s.p, s.r, s.wr].forEach((ex, c) => list.push({ id: `${g}-${a}-${b + 1}-${c + 1}`, sub: `${g}-${a}-${b + 1}`, subName: s.t, grade: g, ex })))); };
+  const index = g => { list = []; BANK[g].mods.forEach((m, a) => m.subs.forEach((s, b) => [...s.p, s.r, s.wr, ...(s.p2 || [])].forEach((ex, c) => list.push({ id: `${g}-${a}-${b + 1}-${c + 1}`, sub: `${g}-${a}-${b + 1}`, subName: s.t, grade: g, ex })))); };
   window.bankAll = () => list;
   const grade = g => { $$(".bkTab").forEach(t => t.setAttribute("aria-selected", t.dataset.g === String(g))); $$(".bkGrade").forEach(s => s.hidden = s.dataset.g !== String(g)); };
   const title = document.title;
@@ -172,6 +192,7 @@
     if (!m) return; grade(m[1]); const t = m[3] ? document.getElementById(h) : m[2] ? document.getElementById(`${m[1]}-${m[2]}`) : null;
     if (t) { let d = t; while (d) { d.open = true; d = d.parentElement.closest("details"); } t.scrollIntoView({ block: "start", behavior: "instant" }); } else if (was) scrollTo(0, 0);
   }
+  if (!$("#bkList")) return;
   $$(".bkTab").forEach((t, i, a) => { t.onclick = () => { grade(t.dataset.g); history.replaceState(null, "", "#" + t.dataset.g); }; t.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = a[(i + d + a.length) % a.length]; n.focus(); n.click(); } }; });
   addEventListener("hashchange", route); grade(2); route();
 })();

@@ -89,3 +89,5 @@
 }
 #kuOut{scroll-margin-top:100px}
 .kuToast{width:max-content}
+.kuStart{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--honey2);border-radius:18px;padding:16px 20px;margin:14px 0}.kuStart p{font-size:15px;margin-top:2px;max-width:520px}.kuStart .kuBar{margin:0}
+.kuLes{background:var(--honey2);border-radius:10px;padding:6px 10px;margin-bottom:6px;font-weight:600}

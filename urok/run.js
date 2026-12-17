@@ -1,0 +1,154 @@
+/* Проходной урок: показывает этапы из urok/lesson.js по очереди. Ответы никуда не отправляются и не сохраняются. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const arg = new URLSearchParams(location.search), id = arg.get("id") || "", dur = +arg.get("d") || 40, lvl = arg.get("l") || "mixed", pick = (arg.get("s") || "").split(".").filter(Boolean);
+  const box = $("#uBox"), say = (t, done) => window.bankSay && window.bankSay(t, done), voice = () => window.bankVoice && window.bankVoice();
+  const tok = p => !p ? "" : window.bankToken(p[0] === "{" ? p.slice(1, -1) : p), STAR = '<svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9z"/></svg>';
+  const stars = r => { const s = r.good >= r.n * .85 ? 3 : r.good >= r.n * .5 ? 2 : 1; return `<span class="stars" role="img" aria-label="${s} из 3">${[0, 1, 2].map(i => STAR.replace("<svg", `<svg class="${i < s ? "on" : ""}"`)).join("")}</span>`; };
+  const PRAISE = ["Great!", "Well done!", "Super!", "Excellent!", "Good job!"], praise = () => PRAISE[Math.random() * PRAISE.length | 0];
+  const ear = (t, label = "Послушать") => `<button type="button" class="uEar" data-say="${esc(t)}" aria-label="${label}: ${esc(t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button>`;
+  document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) say(b.dataset.say); });
+
+  const cut = x => { const i = x.indexOf("@{"), j = i >= 0 ? i : x.lastIndexOf("@"); return j >= 0 ? [x.slice(0, j), x.slice(j + 1)] : [x, ""]; };
+  const L0 = window.UROK_LESSON && UROK_LESSON.build(id, pick.length ? 999 : dur, lvl);
+  if (!L0) { box.innerHTML = `<div class="uCard uMsg"><h1>Урок не найден</h1><p>Соберите урок в <a href="konstruktor-urokov.html">конструкторе уроков</a>.</p></div>`; return; }
+  const extra = (c, k) => { const g = (window.KU_CATALOG || []).find(x => x.id === c.slice(2)); return g && /^igry\//.test(g.url) ? { code: "g" + k, kind: "gm", title: "Игра", min: 5, game: g } : null; };
+  const L = pick.length ? Object.assign({}, L0, { stages: pick.map((c, k) => /^g:/.test(c) ? extra(c, k) : L0.stages.find(s => s.code === c)).filter(Boolean) }) : L0;
+  if (pick.length) L.homework = L0.stages.filter(s => !pick.includes(s.code) && (s.ex || s.game) && !/^(wu|ls|lp)$/.test(s.kind));
+  if (!L.stages.some(s => s.kind === "hi")) L.stages.unshift(L0.stages.find(s => s.kind === "hi")); if (!L.stages.some(s => s.kind === "rf")) L.stages.push(L0.stages.find(s => s.kind === "rf"));
+  const S = L.stages, res = {}, can = []; let at = 0;
+  const place = `${L.grade} класс · ${L.modName} «${L.modEn}»`;
+  document.title = `Урок: ${L.title} — ${L.grade} класс`;
+
+  /* что подсказать учителю на каждом этапе */
+  const TIP = {
+    hi: "Поздоровайтесь, назовите тему и прочитайте цели вслух. В конце урока дети вернутся к ним и оценят себя.",
+    wu: "Быстрое повторение прошлого урока. Можно отвечать всем классом: дети называют ответ хором, один ученик нажимает.",
+    nw: "Слово звучит само. Дети повторяют хором 2–3 раза, потом 2–3 ученика по одному. Если есть картинка, не переводите: смысл даёт картинка.",
+    ls: "Аудирование: дети слушают и сначала показывают ответ рукой, потом один ученик нажимает.",
+    vx: "Тренируем слова: от узнавания к письму. Пусть ученик скажет ответ вслух, а потом нажмёт.",
+    br: "Дети встают. Повторяют слово за диктором и делают движение. 1–2 минуты.",
+    gr: "Сначала примеры: пусть дети сами заметят правило и ответят на вопрос. Потом правило и схема. Схему можно перерисовать на доску.",
+    gx: "Сначала выбор, потом порядок слов и поиск ошибок. Просите сказать фразу целиком вслух.",
+    lp: "Фраза звучит один раз. Повторить можно кнопкой.",
+    tk: "Пары 2–3 минуты. Сначала послушайте образец, потом дети говорят о себе, затем меняются ролями. Послушайте 2–3 пары.",
+    gm: "Игра закрепляет слова и грамматику урока. Можно играть всем классом на доске по очереди.",
+    rd: "Дети читают текст про себя, потом отвечают на вопросы. Текст можно послушать.",
+    wr: "Письмо: ученик пишет сам. Если не успеваете, оставьте на дом.",
+    rf: "Дети оценивают себя по целям урока. Спросите, что было легко, а что трудно."
+  };
+
+  /* ---------- каркас ---------- */
+  const bar = () => {
+    $("#uTop").innerHTML = `<a class="uBack" href="konstruktor-urokov.html" aria-label="К конструктору уроков">←</a><div class="uTtl"><span>${esc(place)}</span><b>${esc(L.title)}</b></div>
+      <ol class="uMap" aria-label="Этапы урока">${S.map((s, i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}"><button type="button" data-go="${i}" title="${esc(s.title)}" aria-label="Этап ${i + 1}: ${esc(s.title)}"${i === at ? ' aria-current="step"' : ""}>${i + 1}</button></li>`).join("")}</ol>`;
+    $$("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+  };
+  const nav = (next = "Дальше →", ok = true) => {
+    const n = el("div", "uNav"); n.innerHTML = `${at ? '<button type="button" class="btn light" id="uPrev">← Назад</button>' : "<span></span>"}<button type="button" class="btn honey" id="uNext"${ok ? "" : " hidden"}>${next}</button>`;
+    $("#uPrev", n) && ($("#uPrev", n).onclick = () => go(at - 1)); $("#uNext", n).onclick = () => go(at + 1); return n;
+  };
+  const head = (s, sub) => `<div class="uHead"><span class="uNo">Этап ${at + 1} из ${S.length} · ${s.min} мин</span><h2>${esc(s.title)}</h2>${sub ? `<p>${sub}</p>` : ""}</div>`;
+  const teacher = s => { const t = TIP[s.kind]; return t ? `<details class="uTip"><summary>Подсказка учителю</summary><p>${esc(t)}</p></details>` : ""; };
+  function go(i) {
+    if (i < 0 || i >= S.length) return; window.bankHush && window.bankHush(); clearInterval(timer); at = i; bar();
+    const s = S[at], card = el("section", "uCard k-" + s.kind); box.replaceChildren(card); (VIEW[s.kind] || VIEW.ex)(s, card);
+    scrollTo({ top: 0, behavior: "instant" }); const h = $("h2", card) || $("h1", card); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  let timer;
+
+  /* ---------- упражнение банка ---------- */
+  function exercise(s, card, intro) {
+    card.innerHTML = head(s, intro) + teacher(s); const host = el("div", "uEx"); card.append(host);
+    const run = () => window.bankMount(s.ex, host, r => { res[s.code] = Object.assign(r, { title: s.title, ex: s.ex.t }); result(s, host, r); });
+    run(); card.append(nav("Пропустить →"));
+    function result(s, host, r) {
+      host.innerHTML = `<div class="uRes">${stars(r)}<h3 lang="en">${r.good === r.n ? "Excellent!" : praise()}</h3><p>С первого раза: <b>${r.good} из ${r.n}</b></p>${r.bad.length ? `<div class="rep"><h4>Повторить</h4><ul lang="en">${r.bad.map(b => `<li>${b}</li>`).join("")}</ul></div>` : ""}<button type="button" class="btn light" id="uAgain">Ещё раз</button></div>`;
+      $("#uAgain", host).onclick = () => { host.innerHTML = ""; run(); }; $("#uNext").textContent = "Дальше →"; $("#uNext").focus({ preventScroll: true });
+    }
+  }
+
+  const VIEW = {
+    hi(s, card) {
+      card.innerHTML = `<div class="uHi"><img src="igry/img/ask/d_joy.webp" alt="" width="220"><div><p class="hand" lang="en">Hello, children!</p><span class="uNo">${esc(place)}</span><h1>${esc(L.title)}</h1>
+        <h3>Сегодня на уроке ты научишься:</h3><ul class="uCan">${L.can.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+        <p class="uSm">Этапов: ${S.length}. Около ${S.reduce((n, x) => n + x.min, 0)} минут.<span id="uNoVoice" hidden> <b>На этом устройстве нет английского голоса:</b> слова не озвучиваются, читайте их вслух сами.</span></p></div></div>` + teacher(s);
+      card.append(nav("Начать урок →")); setTimeout(() => { const n = $("#uNoVoice"); if (n && !voice()) n.hidden = false; }, 1500);
+    },
+    wu: (s, card) => exercise(s, card, `Вспомним прошлый урок «${esc(s.fromName)}».`),
+    ex: (s, card) => exercise(s, card, s.kind === "rd" ? "Прочитай текст и ответь на вопросы." : s.kind === "wr" ? "Теперь пишем сами." : s.kind === "ls" || s.kind === "lp" ? "Слушай внимательно." : ""),
+    nw(s, card) {
+      const W = L.words; let i = 0, seen = new Set();
+      card.innerHTML = head(s, "Послушай слово и повтори его вслух 2 раза.") + teacher(s) + `<div class="uWord" aria-live="polite"></div><div class="uDots" aria-hidden="true">${W.map(() => "<i></i>").join("")}</div>
+        <div class="uArrows"><button type="button" class="btn light" id="uW0" aria-label="Предыдущее слово">←</button><span id="uWn"></span><button type="button" class="btn" id="uW1">Следующее слово →</button></div>
+        <details class="uAll"><summary>Все слова урока</summary><ul lang="en">${W.map(w => `<li>${w.pic ? `<span class="p">${tok(w.pic)}</span>` : ""}<b>${esc(w.en)}</b>${!w.pic && w.ru ? ` <i lang="ru">${esc(w.ru)}</i>` : ""}</li>`).join("")}</ul></details>`;
+      const show = () => { const w = W[i]; seen.add(i);
+        $(".uWord", card).innerHTML = `<div class="pic${w.pic ? "" : " none"}">${w.pic ? tok(w.pic) : `<span lang="ru">${esc(w.ru)}</span>`}</div><p class="en" lang="en">${L.abc ? `<b class="first">${esc(w.en[0])}</b>${esc(w.en.slice(1))}` : esc(w.en)}</p>${ear(w.en)}${w.pic && w.ru && !/^\{#/.test(w.pic) ? `<details class="ru"><summary>Как это по-русски?</summary><span>${esc(w.ru)}</span></details>` : ""}`;
+        $$(".uDots i", card).forEach((d, k) => d.className = k === i ? "now" : seen.has(k) ? "ok" : ""); $("#uWn").textContent = `${i + 1} из ${W.length}`;
+        $("#uW0").disabled = !i; $("#uW1").textContent = i < W.length - 1 ? "Следующее слово →" : "Ещё раз сначала"; setTimeout(() => say(w.en), 200); };
+      $("#uW0", card).onclick = () => { i--; show(); }; $("#uW1", card).onclick = () => { i = i < W.length - 1 ? i + 1 : 0; show(); };
+      card.append(nav()); show();
+    },
+    br(s, card) {
+      const pool = []; for (let k = UROK_LESSON.order().findIndex(o => o.id === L.id); k >= 0 && pool.length < 6; k--) { const o = UROK_LESSON.order()[k], u = window.UROK[o.id]; if (u) UROK_LESSON.words(u).filter(w => w.pic && !/^\{/.test(w.pic)).forEach(w => pool.length < 8 && !pool.some(x => x.en === w.en) && pool.push(w)); }
+      const ACT = ["Хлопни в ладоши и скажи:", "Подпрыгни и скажи:", "Шагай на месте и скажи:", "Потянись вверх и скажи:", "Присядь и скажи шёпотом:", "Покружись и скажи громко:"], W = mix(pool).slice(0, 6);
+      card.innerHTML = head(s, "Встань! Повторяй слово за диктором и делай движение.") + teacher(s) + `<div class="uBreak"><img src="igry/img/ask/d_point.webp" alt="" width="200"><button type="button" class="btn honey big" id="uGo">Начать зарядку</button></div>`;
+      $("#uGo", card).onclick = () => { let k = 0; const step = () => { if (k >= W.length) { clearInterval(timer); $(".uBreak", card).innerHTML = `<p class="hand" lang="en">Great job!</p><p>Садитесь. Продолжаем урок.</p>`; return; }
+          const w = W[k++]; $(".uBreak", card).innerHTML = `<p class="act">${ACT[(k - 1) % ACT.length]}</p><div class="pic">${tok(w.pic)}</div><p class="en" lang="en">${esc(w.en)}</p><div class="uDots">${W.map((_, j) => `<i class="${j < k ? "ok" : ""}"></i>`).join("")}</div>`; say(w.en + "! " + w.en + "!"); };
+        step(); timer = setInterval(step, 5200); };
+      card.append(nav());
+    },
+    gr(s, card) {
+      card.innerHTML = head(Object.assign({}, s, { title: s.rev ? "Вспомним правило" : "Грамматика" }), "Сначала посмотри на примеры. Что ты замечаешь?") + teacher(s);
+      const cards = s.cards.map(c => Object.assign({}, UROK_GRAM[c], L.over[c] || {})), text = x => cut(x)[0], shown = new Set(), mine = (G, k) => { if (cards.length < 2) return L.ex; const own = L.ex.filter(x => new RegExp(G.hl).test(text(x))), fresh = own.filter(x => !shown.has(x)), got = fresh.length ? fresh : own.length ? own : k ? [] : L.ex; got.forEach(x => shown.add(x)); return got; };
+      cards.forEach((G, k) => {
+        const re = new RegExp(G.hl, "g"), ex = mine(G, k), part = el("div", "uGram");
+        const hl = t => esc(t).replace(re, m => `<mark>${m}</mark>`);
+        const chip = f => esc(f).replace(/\[([^\]]+)\]/g, '<span class="s">$1</span>').replace(/\{([^}]+)\}/g, '<span class="k">$1</span>');
+        part.innerHTML = `<h3>${esc(G.t)}</h3>${ex.length ? `<div class="uSee"><h4>1. Посмотри и послушай</h4><ul>${ex.map(x => { const [t, p] = cut(x); return `<li>${p ? `<span class="p">${tok(p)}</span>` : ""}<span class="t" lang="en">${hl(t)}</span>${ear(t.replace(/ — /g, ". "))}</li>`; }).join("")}</ul></div>` : ""}
+          <div class="uAsk"><h4>${ex.length ? "2" : "1"}. Что ты заметил?</h4><p>${esc(G.ask.q)}</p><div class="opts short"></div><div class="fb" aria-live="polite"></div></div>
+          <div class="uRule" hidden><h4>${ex.length ? "3" : "2"}. Правило</h4><p class="why">${esc(G.why)}</p><ul>${G.rule.map(r => `<li>${esc(r)}</li>`).join("")}</ul><div class="uForm" lang="en">${G.form.map(f => `<p>${chip(f)}</p>`).join("")}</div>${G.tip ? `<div class="uMind"><b>Запомни:</b> <span class="no" lang="en"><s>${esc(G.tip[0])}</s></span> <span class="ok" lang="en">${esc(G.tip[1])}</span></div>` : ""}</div>`;
+        const o = $(".opts", part), fb = $(".fb", part); let miss = 0;
+        mix(G.ask.o).forEach(x => { const b = el("button", "opt", esc(x)); b.type = "button"; if (!/[а-я]/i.test(x)) b.lang = "en";
+          b.onclick = () => { if (x === G.ask.o[0]) { b.classList.add("ok"); $$("button", o).forEach(y => y.disabled = true); fb.innerHTML = `<div class="msg ok"><b lang="en">${praise()}</b></div>`; open(); }
+            else { b.classList.add("no"); b.disabled = true; miss++; fb.innerHTML = `<div class="msg no"><b lang="en">Try again!</b> <span>Посмотри на примеры ещё раз.</span></div>`; if (miss > 1) open(); } }; o.append(b); });
+        const open = () => { const r = $(".uRule", part); if (!r.hidden) return; r.hidden = false; r.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+        card.append(part);
+      });
+      card.append(nav());
+    },
+    tk(s, card) {
+      const [task, ...lines] = L.talk;
+      card.innerHTML = head(s, esc(task)) + teacher(s) + `<div class="uTalk"><p class="how">1. Послушайте образец. 2. Разыграйте его с соседом, но говорите о себе. 3. Поменяйтесь ролями.</p>
+        <div class="uChat" lang="en">${lines.map((t, k) => `<div class="b ${k % 2 ? "r" : "l"}"><span class="who">${k % 2 ? "B" : "A"}</span><p>${esc(t)}</p>${ear(t)}</div>`).join("")}</div>
+        ${voice() ? '<button type="button" class="btn light" id="uAll">Послушать весь разговор</button>' : ""}</div>`;
+      const all = $("#uAll", card); if (all) all.onclick = () => { let k = 0; const next = () => { if (k < lines.length) say(lines[k++], next); }; next(); };
+      card.append(nav("Мы поговорили →"));
+    },
+    gm(s, card) {
+      const g = s.game;
+      card.innerHTML = head(s, `<span lang="en">${esc(g.title)}</span>. Поиграйте около ${s.min} минут. Закончить можно раньше: нажмите «Дальше».`) + teacher(s) + `<div class="uGame"><iframe src="${esc(g.url)}" title="Игра ${esc(g.title)}" allow="autoplay"></iframe></div><p class="uSm"><a href="${esc(g.url)}" target="_blank" rel="noopener">Открыть игру в новой вкладке</a></p>`;
+      const f = $("iframe", card); f.onload = () => { try { const d = f.contentDocument, st = d.createElement("style"); st.textContent = ".back,.tInfo,footer{display:none!important}"; d.head.append(st); } catch (e) { } };
+      card.append(nav());
+    },
+    rf(s, card) {
+      const done = Object.values(res), good = done.reduce((n, r) => n + r.good, 0), all = done.reduce((n, r) => n + r.n, 0), bad = done.flatMap(r => r.bad).slice(0, 12);
+      const FACE = [["yes", "Умею"], ["mid", "Почти"], ["no", "Пока трудно"]], face = k => `<svg class="face ${k}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="e" cx="14" cy="16" r="2.4"/><circle class="e" cx="26" cy="16" r="2.4"/><path d="${k === "yes" ? "M12 24q8 8 16 0" : k === "mid" ? "M12 26h16" : "M12 29q8-8 16 0"}"/></svg>`;
+      const hw = [...L.homework, ...S.filter(x => res[x.code] && res[x.code].good < res[x.code].n * .5 && x.ex && !/^(ls|lp|wu)$/.test(x.kind))];
+      const link = x => x.game ? `<a href="${esc(x.game.url)}" target="_blank" rel="noopener">Игра <span lang="en">${esc(x.game.title)}</span></a>` : x.n ? `<a href="bank-zadanij.html#${L.id}-${x.n}" target="_blank" rel="noopener">${x.kind === "rd" ? "Чтение" : x.kind === "wr" ? "Письмо" : "Упражнение"}: <span ${/[а-я]/i.test(x.ex.t) ? "" : 'lang="en"'}>${esc(x.ex.t)}</span></a>` : "";
+      card.innerHTML = head(s, "Оцени себя: что получилось на уроке?") + teacher(s) + `<div class="uRef"><ul class="uSelf">${L.can.map((c, i) => `<li><span>${esc(c)}</span><div role="radiogroup" aria-label="${esc(c)}">${FACE.map(([k, t]) => `<button type="button" role="radio" aria-checked="false" data-i="${i}" data-k="${k}">${face(k)}<span>${t}</span></button>`).join("")}</div></li>`).join("")}</ul>
+        ${all ? `<div class="uSum"><h3>Как прошёл урок</h3><p>Ответов с первого раза: <b>${good} из ${all}</b></p><ul>${S.filter(x => res[x.code]).map(x => `<li><span>${esc(x.title)}</span>${stars(res[x.code])}</li>`).join("")}</ul></div>` : ""}
+        ${bad.length ? `<div class="rep"><h4>Повтори эти слова и фразы</h4><ul lang="en">${bad.map(b => `<li>${b}</li>`).join("")}</ul></div>` : ""}
+        ${hw.length ? `<div class="uHome"><h3>Домашнее задание</h3><ul>${[...new Map(hw.map(x => [x.code, x])).values()].map(x => `<li>${link(x)}</li>`).join("")}</ul></div>` : ""}
+        <div class="uEnd" hidden><img src="igry/img/ask/d_joy.webp" alt="" width="180"><p class="hand" lang="en">Well done! Goodbye!</p></div></div>`;
+      $$(".uSelf button", card).forEach(b => b.onclick = () => { $$(`.uSelf button[data-i="${b.dataset.i}"]`, card).forEach(x => x.setAttribute("aria-checked", x === b)); can[b.dataset.i] = b.dataset.k; if (L.can.every((_, i) => can[i])) { $(".uEnd", card).hidden = false; } });
+      const n = nav("", false); n.innerHTML += `<a class="btn honey" href="konstruktor-urokov.html">К конструктору</a>`; n.querySelector("#uNext").remove(); const again = el("button", "btn light", "Пройти урок заново"); again.type = "button"; again.onclick = () => { Object.keys(res).forEach(k => delete res[k]); go(0); }; n.append(again); card.append(n);
+    }
+  };
+  ["ls", "vx", "gx", "lp", "rd", "wr"].forEach(k => VIEW[k] = VIEW.ex); VIEW.gm2 = VIEW.gm;
+  window.uLesson = { L, at: () => at, res }; bar(); go(0);
+  addEventListener("keydown", e => { if (e.target.closest("input,textarea")) return; if (e.key === "ArrowRight" && e.altKey) go(at + 1); if (e.key === "ArrowLeft" && e.altKey) go(at - 1); });
+})();
