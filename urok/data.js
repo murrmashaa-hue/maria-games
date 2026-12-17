@@ -81,7 +81,7 @@ U("2-5-3", { can: ["рассказывать о каникулах", "говор
 
 /* ---------- 3 класс ---------- */
 U("3-0-1", { can: ["вспомнить слова 2 класса", "считать до двадцати", "рассказывать о себе с am, is, are"],
-  words: "school bag@school/bag, pen@school/pen, pencil@school/pencil, book@school/book, ruler@school/ruler, eleven=11, twelve=12, thirteen=13, fourteen=14, fifteen=15, sixteen=16, seventeen=17, eighteen=18, nineteen=19, twenty=20", gram: ["be"], rev: true,
+  words: "school bag@school/bag, pen@school/pen, pencil@school/pencil, book@school/book, ruler@school/ruler, eleven=11, twelve=12, thirteen=13, fourteen=14, fifteen=15, sixteen=16, seventeen=17, eighteen=18, nineteen=19, twenty=20", gram: ["be"], rev: true, known: "school bag, pen, pencil, book, ruler",
   ex: ["My school bag is red.@school/bag", "The pencils are in the bag.", "I am nine."],
   talk: ["Расскажи о себе: имя, возраст, любимый цвет.", "Hello! My name is Ann. I’m nine.", "My favourite colour is blue."], v: "13" });
 U("3-1-1", { can: ["называть школьные вещи", "понимать команды учителя и давать команды"],

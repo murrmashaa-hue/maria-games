@@ -66,7 +66,7 @@
   const save = () => { if (!cur) return; P.sync(cur.plan); store.set("ku.plan", cur); };
 
   /* ---------- проходной урок из банка заданий (urok/lesson.js) ---------- */
-  const KIND = { hi: "warmup", wu: "warmup", nw: "intro", ls: "intro", gr: "intro", vx: "practice", gx: "practice", lp: "practice", br: "practice", tk: "practice", gm: "consolidation", rd: "consolidation", wr: "consolidation", rp: "consolidation", rf: "wrapup" };
+  const KIND = { hi: "warmup", wu: "warmup", nw: "intro", ow: "warmup", ls: "intro", gr: "intro", vx: "practice", gx: "practice", lp: "practice", br: "practice", tk: "practice", gm: "consolidation", rd: "consolidation", wr: "consolidation", rp: "consolidation", rf: "wrapup" };
   const FORM = { C: "выбор ответа", M: "найди пару", O: "порядок слов", S: "разложи по группам", W: "впиши ответ", L: "слово из букв", R: "текст и вопросы", G: "слова в тексте", Q: "по порядку", X: "найди ошибку", A: "аудирование" };
   const many = e => e.k === "S" ? Object.values(e.groups).flat().length : e.k === "G" ? (e.text.match(/\[/g) || []).length : e.items.length;
   const end = s => /[.?!…]$/.test(s) ? s : s + ".";
@@ -75,8 +75,9 @@
     return (({
       hi: () => "Приветствие. Цели для детей: " + end(L.can.join("; ")),
       wu: () => "Повторяем прошлую подтему «" + s.fromName + "»: " + ex + ".",
-      nw: () => "Новые слова: " + L.words.map(w => w.en).join(", ") + ". Картинка, слушаем, повторяем хором и по одному.",
-      ls: () => "Аудирование: слушаем слово и выбираем картинку или написание.",
+      nw: () => "Новые слова: " + (s.part || L.words.map((_, k) => k)).map(k => L.words[k].en).join(", ") + ". Каждое слово по циклу MPF: значение по картинке → звучание (хором и по одному) → написание.",
+      ow: () => "Вспоминаем знакомые слова: " + s.part.map(k => L.words[k].en).join(", ") + ". Ученик называет слово по картинке и проверяет себя.",
+      ls: () => "Аудирование: слушаем только что введённые слова и выбираем картинку или написание.",
       vx: () => "Тренируем слова: " + ex + ".",
       br: () => "Физкультминутка: дети повторяют слова урока и двигаются.",
       gr: () => (s.rev ? "Повторяем правило: " : "Новая грамматика: ") + s.cards.map(c => UROK_GRAM[c].t).join("; ") + ". Сначала примеры и вопрос «Что ты заметил?», потом правило и схема.",

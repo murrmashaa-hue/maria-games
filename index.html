@@ -23,7 +23,7 @@
 <meta name="author" content="Кушкай Мария Андреевна">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=991">
+<link rel="stylesheet" href="styles.css?v=992">
 </head>
 <body>
 
@@ -49,11 +49,12 @@
     <h2>Что проходите?</h2>
     <fieldset><legend>Класс</legend><div class="plSeg">
       <label><input type="radio" name="klass" value="2" checked><span>2 класс</span></label>
-      <label><input type="radio" name="klass" value="3"><span>3 класс</span></label></div></fieldset>
+      <label><input type="radio" name="klass" value="3"><span>3 класс</span></label>
+      <label><input type="radio" name="klass" value="4"><span>4 класс</span></label></div></fieldset>
     <label class="t" for="plTopic">Тема</label>
     <select id="plTopic" name="tema"></select>
     <button class="btn">Составить план урока <span class="arr">→</span></button>
-    <p class="fine">Демо-режим: план собирается по готовым правилам, без ИИ. Его можно изменить и распечатать.</p>
+    <p class="fine">Демо-режим: план собирается по готовым правилам, без ИИ. Его можно изменить, а урок — провести по кнопке «Начать урок».</p>
   </form>
 </div></section>
 
@@ -160,6 +161,7 @@
   <p class="lead reveal">Сценарии уроков, игры без подготовки и разбор тем.</p>
   <div class="slnav" aria-label="Листать статьи"><button class="sl prev" type="button" aria-label="Предыдущие статьи">‹</button><button class="sl next" type="button" aria-label="Следующие статьи">›</button></div>
   <div class="grid track reveal">
+    <a class="artCard" href="refleksiya-na-uroke-anglijskogo.html"><img src="img/og-refleksiya.jpg" alt="Рефлексия на уроке английского" loading="lazy"><div><small>Конец урока · 2–4 класс</small><h3>Рефлексия на уроке английского: 12 способов</h3><p>Светофор, «умею — почти — трудно», «билет на выход», две звезды и пожелание: что подходит какому классу.</p></div></a>
     <a class="artCard" href="test-na-uroven-anglijskogo-dlya-detej.html"><img src="img/trial/og2.jpg" alt="Тест на уровень английского для детей" loading="lazy"><div><small>Диагностика · 2–4 класс</small><h3>Тест на уровень английского для детей</h3><p>25 заданий с ответами, уровни Pre-A1–A2 и как проверить без стресса.</p></div></a>
     <a class="artCard" href="probnyj-urok-anglijskogo-dlya-detej.html"><img src="img/og-grandma.jpg" alt="Пробный урок английского для детей" loading="lazy"><div><small>Репетитору · 7–10 лет</small><h3>Как провести пробный урок английского для детей</h3><p>План на 40 минут, проверка уровня без теста и разговор с родителем.</p></div></a>
     <a class="artCard" href="odezhda-na-anglijskom-dlya-detej.html"><img src="img/og-monster.jpg" alt="Одежда на английском для детей" loading="lazy"><div><small>Тема урока · 2–3 класс</small><h3>Одежда на английском: слова, 8 игр и упражнения</h3><p>Транскрипция, частые ошибки, задания с ответами и план урока.</p></div></a>
@@ -220,11 +222,12 @@
 </div></footer>
 
 <script src="script.js?v=977"></script>
-<script src="konstruktor/curriculum-demo.js?v=1"></script>
+<script src="konstruktor/topics-home.js?v=1"></script>
 <script>
 (() => {
   const f = document.getElementById("plForm"), t = document.getElementById("plTopic");
-  const fill = () => t.replaceChildren(...KU_TOPICS.filter(x => x.grade === +f.klass.value).map(x => new Option(x.title, x.id)));
+  const fill = () => { const list = KU_HOME.filter(x => x.grade === +f.klass.value), gr = [...new Set(list.map(x => x.group))];
+    t.replaceChildren(...gr.map(g => { const o = document.createElement("optgroup"); o.label = g; o.append(...list.filter(x => x.group === g).map(x => new Option(x.title, x.id))); return o; })); };
   f.addEventListener("change", e => { if (e.target.name === "klass") fill(); }); fill();
 })();
 </script>

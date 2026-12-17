@@ -16,7 +16,7 @@
   const L0 = window.UROK_LESSON && UROK_LESSON.build(id, pick.length ? 999 : dur, lvl);
   if (!L0) { box.innerHTML = `<div class="uCard uMsg"><h1>Урок не найден</h1><p>Соберите урок в <a href="konstruktor-urokov.html">конструкторе уроков</a>.</p></div>`; return; }
   const extra = (c, k) => { const g = (window.KU_CATALOG || []).find(x => x.id === c.slice(2)); return g && /^igry\//.test(g.url) ? { code: "g" + k, kind: "gm", title: "Игра", min: 5, game: g } : null; };
-  const L = pick.length ? Object.assign({}, L0, { stages: pick.map((c, k) => /^g:/.test(c) ? extra(c, k) : L0.stages.find(s => s.code === c)).filter(Boolean) }) : L0;
+  const L = pick.length ? Object.assign({}, L0, { stages: pick.flatMap((c, k) => /^g:/.test(c) ? [extra(c, k)] : L0.stages.some(s => s.code === c) ? [L0.stages.find(s => s.code === c)] : L0.stages.filter(s => s.kind === c)).filter(Boolean) }) : L0;
   if (pick.length) L.homework = L0.stages.filter(s => !pick.includes(s.code) && (s.ex || s.game) && !/^(wu|ls|lp)$/.test(s.kind));
   if (!L.stages.some(s => s.kind === "hi")) L.stages.unshift(L0.stages.find(s => s.kind === "hi")); if (!L.stages.some(s => s.kind === "rf")) L.stages.push(L0.stages.find(s => s.kind === "rf"));
   const S = L.stages, res = {}, can = []; let at = 0;
@@ -27,7 +27,8 @@
   const TIP = {
     hi: "Поздоровайтесь, назовите тему и прочитайте цели вслух. В конце урока дети вернутся к ним и оценят себя.",
     wu: "Быстрое повторение прошлого урока. Можно отвечать всем классом: дети называют ответ хором, один ученик нажимает.",
-    nw: "Слово звучит само. Дети повторяют хором 2–3 раза, потом 2–3 ученика по одному. Если есть картинка, не переводите: смысл даёт картинка.",
+    nw: "Каждое слово — по циклу MPF. 1) Значение: покажите картинку, дети догадываются, что это; слово ещё не пишем. 2) Звучание: дети слушают, повторяют хором 2 раза, потом 2–3 ученика по одному. 3) Написание: показываем слово, читаем вместе. Сначала слышим, потом видим.",
+    ow: "Эти слова дети уже встречали. Ученик называет слово по картинке, потом нажимает на карточку и проверяет себя. Можно хором.",
     ls: "Аудирование: дети слушают и сначала показывают ответ рукой, потом один ученик нажимает.",
     vx: "Тренируем слова: от узнавания к письму. Пусть ученик скажет ответ вслух, а потом нажмёт.",
     br: "Дети встают. Повторяют слово за диктором и делают движение. 1–2 минуты.",
@@ -44,21 +45,24 @@
   /* ---------- каркас ---------- */
   const bar = () => {
     $("#uTop").innerHTML = `<a class="uBack" href="konstruktor-urokov.html" aria-label="К конструктору уроков">←</a><div class="uTtl"><span>${esc(place)}</span><b>${esc(L.title)}</b></div>
-      <ol class="uMap" aria-label="Этапы урока">${S.map((s, i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}"><button type="button" data-go="${i}" title="${esc(s.title)}" aria-label="Этап ${i + 1}: ${esc(s.title)}"${i === at ? ' aria-current="step"' : ""}>${i + 1}</button></li>`).join("")}</ol>`;
+      <ol class="uMap" aria-label="Этапы урока">${S.map((s, i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}"><button type="button" data-go="${i}" title="${esc(s.title)}" aria-label="Этап ${i + 1}: ${esc(s.title)}"${i === at ? ' aria-current="step"' : ""}>${i + 1}</button></li>`).join("")}</ol><div class="uProg" aria-hidden="true"><i style="width:${Math.round(at / Math.max(1, S.length - 1) * 100)}%"></i></div>`;
     $$("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
   };
   const nav = (next = "Дальше →", ok = true) => {
     const n = el("div", "uNav"); n.innerHTML = `${at ? '<button type="button" class="btn light" id="uPrev">← Назад</button>' : "<span></span>"}<button type="button" class="btn honey" id="uNext"${ok ? "" : " hidden"}>${next}</button>`;
     $("#uPrev", n) && ($("#uPrev", n).onclick = () => go(at - 1)); $("#uNext", n).onclick = () => go(at + 1); return n;
   };
-  const head = (s, sub) => `<div class="uHead"><span class="uNo">Этап ${at + 1} из ${S.length} · ${s.min} мин</span><h2>${esc(s.title)}</h2>${sub ? `<p>${sub}</p>` : ""}</div>`;
-  const teacher = s => { const t = TIP[s.kind]; return t ? `<details class="uTip"><summary>Подсказка учителю</summary><p>${esc(t)}</p></details>` : ""; };
+  /* фаза урока: цвет и дракончик в шапке этапа */
+  const PH = { hi: "start", wu: "start", ow: "start", nw: "new", ls: "new", gr: "new", rf: "end" }, PHN = { start: "Начало урока", new: "Новое", work: "Тренировка", end: "Итог" };
+  const PET = { start: "d_point", new: "d_point", work: "d_joy", end: "d_joy" }, phase = s => PH[s.kind] || "work";
+  const head = (s, sub) => { const f = phase(s); return `<div class="uHead"><img class="uPet" src="igry/img/ask/${s.kind === "gr" ? "d_think" : PET[f]}.webp" alt="" width="96" height="96"><span class="uPh ph-${f}"><b>${PHN[f]}</b> · Этап ${at + 1} из ${S.length} · ≈ ${s.min} мин</span><h2>${esc(s.title)}</h2>${sub ? `<p>${sub}</p>` : ""}</div>`; };
+  const teacher = s => { const t = TIP[s.kind]; return t ? `<details class="uTip"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Подсказка учителю</summary><p>${esc(t)}</p></details>` : ""; };
   function go(i) {
-    if (i < 0 || i >= S.length) return; window.bankHush && window.bankHush(); clearInterval(timer); at = i; bar();
+    if (i < 0 || i >= S.length) return; window.bankHush && window.bankHush(); clearInterval(timer); later.splice(0).forEach(clearTimeout); at = i; bar();
     const s = S[at], card = el("section", "uCard k-" + s.kind); box.replaceChildren(card); (VIEW[s.kind] || VIEW.ex)(s, card);
     scrollTo({ top: 0, behavior: "instant" }); const h = $("h2", card) || $("h1", card); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
   }
-  let timer;
+  let timer; const later = [], wait = (f, ms) => later.push(setTimeout(f, ms));
 
   /* ---------- упражнение банка ---------- */
   function exercise(s, card, intro) {
@@ -80,17 +84,46 @@
     },
     wu: (s, card) => exercise(s, card, `Вспомним прошлый урок «${esc(s.fromName)}».`),
     ex: (s, card) => exercise(s, card, s.kind === "rd" ? "Прочитай текст и ответь на вопросы." : s.kind === "wr" ? "Теперь пишем сами." : s.kind === "ls" || s.kind === "lp" ? "Слушай внимательно." : ""),
+    /* Новые слова по базовому циклу MPF: Meaning → Pronunciation → Form.
+       Значение даёт картинка (или русское слово, если картинки нет), потом слово звучит и его повторяют, и только потом видим, как оно пишется. */
     nw(s, card) {
-      const W = L.words; let i = 0, seen = new Set();
-      card.innerHTML = head(s, "Послушай слово и повтори его вслух 2 раза.") + teacher(s) + `<div class="uWord" aria-live="polite"></div><div class="uDots" aria-hidden="true">${W.map(() => "<i></i>").join("")}</div>
-        <div class="uArrows"><button type="button" class="btn light" id="uW0" aria-label="Предыдущее слово">←</button><span id="uWn"></span><button type="button" class="btn" id="uW1">Следующее слово →</button></div>
-        <details class="uAll"><summary>Все слова урока</summary><ul lang="en">${W.map(w => `<li>${w.pic ? `<span class="p">${tok(w.pic)}</span>` : ""}<b>${esc(w.en)}</b>${!w.pic && w.ru ? ` <i lang="ru">${esc(w.ru)}</i>` : ""}</li>`).join("")}</ul></details>`;
-      const show = () => { const w = W[i]; seen.add(i);
-        $(".uWord", card).innerHTML = `<div class="pic${w.pic ? "" : " none"}">${w.pic ? tok(w.pic) : `<span lang="ru">${esc(w.ru)}</span>`}</div><p class="en" lang="en">${L.abc ? `<b class="first">${esc(w.en[0])}</b>${esc(w.en.slice(1))}` : esc(w.en)}</p>${ear(w.en)}${w.pic && w.ru && !/^\{#/.test(w.pic) ? `<details class="ru"><summary>Как это по-русски?</summary><span>${esc(w.ru)}</span></details>` : ""}`;
-        $$(".uDots i", card).forEach((d, k) => d.className = k === i ? "now" : seen.has(k) ? "ok" : ""); $("#uWn").textContent = `${i + 1} из ${W.length}`;
-        $("#uW0").disabled = !i; $("#uW1").textContent = i < W.length - 1 ? "Следующее слово →" : "Ещё раз сначала"; setTimeout(() => say(w.en), 200); };
-      $("#uW0", card).onclick = () => { i--; show(); }; $("#uW1", card).onclick = () => { i = i < W.length - 1 ? i + 1 : 0; show(); };
+      const W = (s.part || L.words.map((_, k) => k)).map(k => L.words[k]), STEP = [["Значение", "Смотрим"], ["Звучание", "Слушаем и повторяем"], ["Написание", "Читаем"]];
+      let i = 0, step = 0, end = false; const seen = new Set();
+      card.innerHTML = head(s, "Смотрим → слушаем и повторяем → читаем. Так с каждым словом.") + teacher(s) + `<ol class="uMpf">${STEP.map(([a, b], k) => `<li data-k="${k}"><button type="button"><b>${"MPF"[k]}</b><span>${a}</span><small>${b}</small></button></li>`).join("")}</ol>
+        <div class="uWord" aria-live="polite"></div><div class="uDots" aria-hidden="true">${W.map(() => "<i></i>").join("")}</div>
+        <div class="uArrows"><button type="button" class="btn light" id="uW0" aria-label="Назад">←</button><span id="uWn"></span><button type="button" class="btn" id="uW1"></button></div>`;
+      const pic = w => w.pic ? tok(w.pic) : `<span class="ru" lang="ru">${esc(w.ru)}</span>`, rus = w => w.pic && w.ru && !/^\{#/.test(w.pic) ? `<details class="ru"><summary>Как это по-русски?</summary><span>${esc(w.ru)}</span></details>` : "";
+      const spell = w => w.en.split("").map((c, k) => c === " " ? "<i> </i>" : `<i style="animation-delay:${k * 70}ms"${L.abc && !k ? ' class="first"' : ""}>${esc(c)}</i>`).join("");
+      const show = () => {
+        later.splice(0).forEach(clearTimeout); window.bankHush && window.bankHush();
+        $$(".uMpf li", card).forEach((li, k) => { li.className = end ? "ok" : k === step ? "now" : k < step ? "ok" : ""; });
+        $$(".uDots i", card).forEach((d, k) => d.className = !end && k === i ? "now" : seen.has(k) ? "ok" : "");
+        const box = $(".uWord", card);
+        if (end) {
+          box.innerHTML = `<div class="uSumW"><h3>Все новые слова${s.part && L.words.length > W.length ? " этой части" : ""}</h3><p>Назови каждое слово по картинке, потом нажми и проверь себя.</p><ul lang="en">${W.map(w => `<li><button type="button" class="uFlip" data-say="${esc(w.en)}"><span class="p">${pic(w)}</span><b>${esc(w.en)}</b></button></li>`).join("")}</ul></div>`;
+          $$(".uFlip", box).forEach(b => b.onclick = () => b.classList.add("open"));
+          $(".uDots", card).hidden = true; $("#uWn").textContent = "Готово"; $("#uW1").textContent = "Ещё раз сначала"; $("#uW0").disabled = false; return;
+        }
+        const w = W[i]; box.className = "uWord st" + step; $(".uDots", card).hidden = false;
+        if (step === 0) box.innerHTML = `<div class="pic">${pic(w)}</div><p class="q">${w.pic ? "Что это? Как ты думаешь?" : "Как это сказать по-английски?"}</p>`;
+        if (step === 1) { box.innerHTML = `<div class="pic sm">${pic(w)}</div><div class="uSay">${ear(w.en)}<ol class="uRep"><li>Слушай</li><li>Повтори хором — 2 раза</li><li>Скажи сам</li></ol></div><p class="en hide" aria-hidden="true">• • •</p>`;
+          const rep = $$(".uRep li", box), lit = k => rep.forEach((x, j) => x.className = j < k ? "ok" : j === k ? "now" : "");
+          lit(0); wait(() => say(w.en, () => wait(() => say(w.en), 500)), 250); wait(() => lit(1), 2600); wait(() => lit(2), 7000); }
+        if (step === 2) { box.innerHTML = `<div class="pic sm">${pic(w)}</div><p class="en spell" lang="en">${spell(w)}</p>${ear(w.en)}${rus(w)}`; seen.add(i); wait(() => say(w.en), 300 + w.en.length * 70); }
+        $("#uWn").textContent = `${i + 1} из ${W.length}`; $("#uWn").title = "Слово"; $("#uW0").disabled = !i && !step;
+        $("#uW1").textContent = step === 0 ? "Послушать →" : step === 1 ? "Как пишется →" : i < W.length - 1 ? "Следующее слово →" : "Все слова →";
+      };
+      $("#uW1", card).onclick = () => { if (end) { end = false; i = 0; step = 0; } else if (step < 2) step++; else if (i < W.length - 1) { i++; step = 0; } else end = true; show(); };
+      $("#uW0", card).onclick = () => { if (end) end = false; else if (step) step--; else if (i) { i--; step = 2; } show(); };
+      $$(".uMpf button", card).forEach(b => b.onclick = () => { if (end) return; step = +b.parentNode.dataset.k; show(); });
       card.append(nav()); show();
+    },
+    /* знакомые слова: вспоминаем по картинке, проверяем нажатием */
+    ow(s, card) {
+      const W = s.part.map(k => L.words[k]);
+      card.innerHTML = head(s, "Эти слова ты уже знаешь. Назови слово, потом нажми на карточку и проверь себя.") + teacher(s) + `<div class="uSumW old"><ul lang="en">${W.map(w => `<li><button type="button" class="uFlip" data-say="${esc(w.en)}"><span class="p">${w.pic ? tok(w.pic) : `<span class="ru" lang="ru">${esc(w.ru)}</span>`}</span><b>${esc(w.en)}</b></button></li>`).join("")}</ul></div>`;
+      $$(".uFlip", card).forEach(b => b.onclick = () => b.classList.add("open"));
+      card.append(nav());
     },
     br(s, card) {
       const pool = []; for (let k = UROK_LESSON.order().findIndex(o => o.id === L.id); k >= 0 && pool.length < 6; k--) { const o = UROK_LESSON.order()[k], u = window.UROK[o.id]; if (u) UROK_LESSON.words(u).filter(w => w.pic && !/^\{/.test(w.pic)).forEach(w => pool.length < 8 && !pool.some(x => x.en === w.en) && pool.push(w)); }
