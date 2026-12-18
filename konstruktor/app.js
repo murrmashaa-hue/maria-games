@@ -146,7 +146,8 @@
       h("ol.kuCards", {}, p.stages.map(card)),
       h("div.kuBar", {}, h("a.btn.honey", { href: lessonUrl(p), target: "_blank", rel: "noopener" }, acc ? "▶ Начать урок" : "▶ Начать урок 🔒"),
         !acc && h("a.btn.light", { href: lessonUrl(p) + "&demo=1", target: "_blank", rel: "noopener" }, "Посмотреть демо"),
-        h("button.btn.light", { type: "button", onclick: lessonLink }, "Ссылка на урок")),
+        h("button.btn.light", { type: "button", onclick: lessonLink }, "Ссылка на урок"),
+        h("a.btn.light", { href: "kabinet.html#igry" }, "+ Своё упражнение")),
       !acc && h("small", {}, "Демо бесплатно: первые " + DEMO + " этапа урока."));
   }
   function render() {
