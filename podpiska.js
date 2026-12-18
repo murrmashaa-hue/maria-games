@@ -10,6 +10,37 @@
   function set(k, v) { try { LS.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var MG = window.MG = window.MG || {};
   MG.api = API; MG.price = PRICE;
+  /* опечатки в домене почты: yande.ru → yandex.ru, gmial.com → gmail.com */
+  MG.emailFix = function (email) {
+    var m = /^([^@\s]+)@([^@\s]+)$/.exec(String(email || "").trim().toLowerCase()); if (!m) return null;
+    var dom = m[2], best = null, bd = dom.length <= 6 ? 2 : 3, L = ["yandex.ru", "ya.ru", "mail.ru", "gmail.com", "bk.ru", "inbox.ru", "list.ru", "rambler.ru", "icloud.com", "outlook.com", "hotmail.com", "yahoo.com", "internet.ru", "me.com", "yandex.com", "googlemail.com"];
+    if (L.indexOf(dom) >= 0) return null;
+    function lev(a, b) { var d = [], i, j; for (i = 0; i <= a.length; i++) { d[i] = [i]; } for (j = 1; j <= b.length; j++) d[0][j] = j;
+      for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+    for (var k = 0; k < L.length; k++) { var x = lev(dom, L[k]); if (x < bd && (x === 1 || L[k].length > 6)) { bd = x; best = L[k]; } }
+    if (/^(yandex|gmail|rambler)\.[a-z]+$/.test(dom)) best = { yandex: "yandex.ru", gmail: "gmail.com", mail: "mail.ru", rambler: "rambler.ru" }[dom.split(".")[0]];
+    return best && best !== dom ? m[1] + "@" + best : null;
+  };
+  /* показывает «возможно, вы имели в виду …»; возвращает true, если нужно остановиться */
+  MG.askFix = function (inp, el) {
+    var v = inp.value.trim(), f = MG.emailFix(v);
+    if (!f || inp.getAttribute("data-ok") === v) return false;
+    inp.setAttribute("data-ok", v);
+    el.className = (el.className || "").replace(/\s*err/g, "") + " err"; el.textContent = "Проверьте почту: возможно, вы имели в виду ";
+    var a = D.createElement("a"); a.href = "#"; a.textContent = f; a.onclick = function (e) { e.preventDefault(); inp.value = f; inp.setAttribute("data-ok", f); el.textContent = "Исправлено: " + f + ". Нажмите кнопку ещё раз."; };
+    el.appendChild(a); el.appendChild(D.createTextNode("? Если адрес верный, нажмите кнопку ещё раз."));
+    return true;
+  };
+  /* ответ на «прислать ссылку»: если доступа нет, письмо не отправляется, показываем ссылку на оплату */
+  MG.loginNote = function (el, email, j) {
+    el.textContent = "";
+    if (j && j.active === false) {
+      el.className = (el.className || "").replace(/\s*err/g, "") + " err";
+      el.appendChild(D.createTextNode("На почту " + email + " доступ не открыт. Проверьте адрес или "));
+      var a = D.createElement("a"); a.href = (/\/igry\//.test(location.pathname) ? "../" : "") + "podpiska.html?email=" + encodeURIComponent(email); a.textContent = "откройте доступ"; el.appendChild(a);
+      el.appendChild(D.createTextNode("."));
+    } else el.textContent = "Письмо со ссылкой для входа отправлено на " + email + ". Проверьте почту и папку «Спам». Ссылка действует 1 час.";
+  };
   MG.access = function () { var a = get("mgAcc"); return a && a.until > Date.now() ? a : null; };
   MG.sid = function () { return get("mgSid"); };
   MG.check = function () {
@@ -73,8 +104,9 @@
     form.onsubmit = function (e) {
       e.preventDefault(); var em = inp.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.className = "msg err"; msg.textContent = "Проверьте адрес почты."; return; }
+      if (MG.askFix(inp, msg)) return;
       msg.className = "msg"; msg.textContent = "Отправляю…";
-      MG.login(em).then(function () { msg.className = "msg"; msg.textContent = "Письмо со ссылкой для входа отправлено на " + em + ". Проверьте почту и папку «Спам». Ссылка действует 1 час."; })
+      MG.login(em).then(function (j) { msg.className = "msg"; MG.loginNote(msg, em, j); })
         .catch(function () { msg.className = "msg err"; msg.textContent = "Не получилось связаться с сервером. Попробуйте ещё раз через минуту."; });
     };
   }

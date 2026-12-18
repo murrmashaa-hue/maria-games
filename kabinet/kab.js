@@ -18,11 +18,11 @@
   function loginView(note) {
     const msg = h("p.kMsg", { role: "status" }), inp = h("input", { type: "email", placeholder: "Почта, указанная при оплате", autocomplete: "email", required: true });
     box.replaceChildren(h("div.kLogin", {}, h("span.hand", {}, "для учителя"), h("h1", {}, "Личный кабинет"),
-      h("p", {}, note || "Войдите по почте, на которую оформлена подписка. Пароль не нужен: придёт письмо со ссылкой для входа."),
+      h("p", {}, note || "Войдите по почте, на которую открыт доступ. Пароль не нужен: придёт письмо со ссылкой для входа."),
       h("form", { novalidate: true, onsubmit: e => { e.preventDefault(); const em = inp.value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { msg.textContent = "Проверьте адрес почты."; return; }
-        msg.textContent = "Отправляю…"; MG.login(em).then(() => msg.textContent = "Письмо со ссылкой отправлено на " + em + ". Проверьте почту и папку «Спам». Ссылка действует 1 час.").catch(() => msg.textContent = "Нет связи с сервером. Попробуйте через минуту."); } },
+        if (MG.askFix(inp, msg)) return; msg.textContent = "Отправляю…"; MG.login(em).then(j => MG.loginNote(msg, em, j)).catch(() => msg.textContent = "Нет связи с сервером. Попробуйте через минуту."); } },
         inp, h("button.btn", {}, "Прислать ссылку для входа")), msg,
-      h("p.kSm", {}, "Ещё нет подписки? ", h("a", { href: "podpiska.html" }, "Что в неё входит и как оформить"))));
+      h("p.kSm", {}, "Ещё нет доступа? ", h("a", { href: "podpiska.html" }, "Что в него входит и как открыть"))));
   }
 
   /* ---------- загрузка ---------- */

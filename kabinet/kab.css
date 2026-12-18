@@ -109,3 +109,4 @@ body.pOpen{overflow:hidden}
 .pEnd .stars{font-size:52px;letter-spacing:6px;color:#d8dcd6}.pEnd .stars .on{color:var(--honey)}
 .pEnd p{font-size:18px;margin:6px 0}
 @media (max-width:560px){.pOpts{grid-template-columns:1fr}.pMatch{gap:12px}.pTile{padding:12px 12px}}
+.kMsg.err{color:#A2412C}

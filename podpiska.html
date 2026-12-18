@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=995">
-<script src="podpiska.js?v=4"></script>
+<script src="podpiska.js?v=5"></script>
 <style>
 .sub{max-width:760px;margin:0 auto;padding:34px 0 60px}
 .sub h1{margin:0 0 10px}
@@ -105,8 +105,9 @@
   ag.addEventListener("change",upd); upd();
   bf.onsubmit=function(e){ e.preventDefault(); var v=be.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ bm.className="subMsg err"; bm.textContent="Проверьте адрес почты."; be.focus(); return; }
+    if(MG.askFix(be,bm)) return;
     if(!ag.checked){ bm.className="subMsg err"; bm.textContent="Отметьте согласие с условиями оферты."; return; }
-    bm.className="subMsg"; bm.textContent="Перехожу к оплате…";
+    bm.className="subMsg"; bm.textContent="Перехожу к оплате. Доступ откроется на "+v;
     location.href=MG.api+"/buy?item=dostup&email="+encodeURIComponent(v); };
   var st=document.getElementById("subStat");
   function show(a){ if(!a)return; st.hidden=false; st.innerHTML=""; var t=document.createElement("span"); t.textContent=a.until>Date.now()?"Вы вошли как "+a.email+". Доступ открыт до "+MG.date(a.until)+". ":"Вы вошли как "+a.email+", но доступ не открыт. "; st.appendChild(t); var k=document.createElement("a"); k.href="kabinet.html"; k.textContent="Личный кабинет"; k.style.marginRight="14px"; st.appendChild(k); var b=document.createElement("a"); b.href="#"; b.textContent="Выйти"; b.onclick=function(e){e.preventDefault();MG.logout();st.hidden=true;}; st.appendChild(b); }
@@ -115,8 +116,9 @@
   var f=document.getElementById("loginForm"), em=document.getElementById("loginEmail"), msg=document.getElementById("loginMsg");
   f.onsubmit=function(e){ e.preventDefault(); var v=em.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ msg.className="subMsg err"; msg.textContent="Проверьте адрес почты."; return; }
+    if(MG.askFix(em,msg)) return;
     msg.className="subMsg"; msg.textContent="Отправляю…";
-    MG.login(v).then(function(){ msg.textContent="Письмо со ссылкой для входа отправлено на "+v+". Проверьте почту и папку «Спам». Ссылка действует 1 час."; })
+    MG.login(v).then(function(j){ msg.className="subMsg"; MG.loginNote(msg, v, j); })
       .catch(function(){ msg.className="subMsg err"; msg.textContent="Не получилось связаться с сервером. Попробуйте через минуту."; }); };
 })();
 </script>
