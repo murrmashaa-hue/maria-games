@@ -46,7 +46,7 @@
   function save() {
     set("mgKab", { email: D.email, kab: D.kab, games: D.games }); if (!can()) return;
     clearTimeout(tm); saving.textContent = "Сохраняю…";
-    tm = setTimeout(async () => { try { const r = await post("/me/save", { kab: D.kab }); saving.textContent = r.ok ? "Сохранено" : r.error === "big" ? "Слишком много текста: сократите заметки" : "Не сохранилось"; } catch (e) { saving.textContent = "Нет связи — сохранится позже"; } }, 700);
+    tm = setTimeout(async () => { try { const r = await post("/me/save", { kab: D.kab }); saving.textContent = r.ok ? "Сохранено" : r.error === "big" ? "Слишком много текста: сократите заметки" : "Не сохранилось"; } catch (e) { saving.textContent = "Нет связи — сохранится позже"; } }, 2000);
   }
 
   /* ---------- экран кабинета ---------- */

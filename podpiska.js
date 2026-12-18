@@ -23,7 +23,7 @@ window.MG_SUB_LINK = "https://auth.robokassa.ru/RecurringSubscriptionPage/Subscr
   };
   MG.login = function (email) {
     set("mgBack", location.href);
-    return fetch(API + "/auth/start", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email }) }).then(function (r) { return r.json(); });
+    return fetch(API + "/auth/start", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: email }) }).then(function (r) { return r.json(); }).then(function (j) { if (j.error === "slow") throw new Error("slow"); return j; });
   };
   MG.logout = function () {
     var sid = MG.sid(); LS.removeItem("mgSid"); LS.removeItem("mgAcc");
@@ -66,7 +66,7 @@ window.MG_SUB_LINK = "https://auth.robokassa.ru/RecurringSubscriptionPage/Subscr
       '<div class="pr">' + PRICE + ' ₽ в месяц</div>' +
       '<a class="b b1" href="' + root + 'podpiska.html">Оформить подписку</a>' +
       '<button class="b b2" type="button">Я уже подписан(а) — войти</button>' +
-      '<form novalidate><input type="email" name="email" placeholder="Почта, указанная при оплате" autocomplete="email" required><button class="b b1" type="submit">Прислать ссылку для входа</button></form>' +
+      '<form novalidate><input class="ym-disable-keys" type="email" name="email" placeholder="Почта, указанная при оплате" autocomplete="email" required><button class="b b1" type="submit">Прислать ссылку для входа</button></form>' +
       '<div class="msg" role="status"></div>' +
       '<p class="sm">Бесплатно: <a href="' + root + 'igry/word-wheel-letter-teams.html">Колесо слов</a>, <a href="' + root + 'igry/guess-who.html">Guess Who!</a>, <a href="' + root + 'igry/can-you-save-the-day.html">Can You Save the Day?</a>, <a href="' + root + 'bank-zadanij.html">банк заданий</a>.<br><a href="' + root + 'besplatnye-materialy.html">← Все задания</a></p></div>';
     D.body.appendChild(g);
