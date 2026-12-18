@@ -56,9 +56,14 @@
     const f = v.filter(x => F.test(x.name) && !M.test(x.name)), best = a => a.find(x => /enhanced|premium|natural|neural/i.test(x.name)) || a[0];
     voice = best(f.filter(x => /en.GB/i.test(x.lang))) || best(f) || v.find(x => !M.test(x.name)) || v[0]; };
   if (synth) { findVoice(); synth.addEventListener && synth.addEventListener("voiceschanged", findVoice); }
-  const hush = () => synth && synth.cancel();
-  const say = (text, done) => { if (!voice) return false; hush(); const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.rate = .8; if (done) u.onend = u.onerror = done; synth.speak(u); return true; };
-  window.bankSay = say; window.bankVoice = () => (voice || findVoice(), voice); window.bankToken = token; window.bankRich = rich; window.bankHush = () => hush();
+  let clip; const hush = () => { if (clip) { clip.onended = clip.onerror = null; clip.pause(); clip = null; } synth && synth.cancel(); };
+  /* слова, записанные учителем: urok/audio/w/*.mp3 (список — urok/audio/words.js) */
+  const recKey = t => String(t).toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), REC = window.AUDIO_WORDS || {};
+  const rec = t => REC[recKey(t)], hasRec = t => !!rec(t);
+  const sayRec = (text, done) => { hush(); const r = rec(text); clip = new Audio((window.AUDIO_ROOT || "") + "urok/audio/w/" + r + ".mp3"); if (done) clip.onended = clip.onerror = done; clip.play().catch(() => { clip = null; if (!sayTts(text, done) && done) done(); }); return true; };
+  const say = (text, done) => hasRec(text) ? sayRec(text, done) : sayTts(text, done);
+  const sayTts = (text, done) => { if (!voice) return false; hush(); const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.rate = .8; if (done) u.onend = u.onerror = done; synth.speak(u); return true; };
+  window.bankSay = say; window.bankVoice = () => (voice || findVoice(), voice); window.bankHasRec = t => hasRec(t); window.bankToken = token; window.bankRich = rich; window.bankHush = () => hush();
 
   /* ---------- одно упражнение ---------- */
   let cur, list = [], marks, bad, step, miss, over, hook = null;
@@ -137,7 +142,7 @@
       stage().innerHTML = auto(e.items.join(" ").replace(/^[A-Z][\w ]{1,15}:/gm, ""), [], 3, " strip"); stage().append(out, src);
     },
     A(it) {
-      const [s, ...o] = it.split("|"), allPic = o.every(isPic), v = !!voice, ear = el("button", "btn light listen", "🔊 Послушать ещё раз"); ear.type = "button";
+      const [s, ...o] = it.split("|"), allPic = o.every(isPic), v = !!voice || hasRec(s), ear = el("button", "btn light listen", "🔊 Послушать ещё раз"); ear.type = "button";
       stage().innerHTML = v ? "" : `<p class="q" lang="en">${esc(s)}</p>`; if (v) { ear.onclick = () => say(s); stage().append(ear); setTimeout(() => say(s), 250); }
       const box = el("div", "opts" + (allPic ? " pic" : o.every(x => x.length < 13) ? " short" : "")); box.lang = "en";
       mix(o).forEach(x => { const b = el("button", "opt", rich(x)); b.type = "button"; b.dataset.v = x; if (isPic(x)) b.setAttribute("aria-label", "вариант " + (box.children.length + 1));
