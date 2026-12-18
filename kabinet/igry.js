@@ -9,7 +9,12 @@
   const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const clean = s => String(s == null ? "" : s).trim();
   const isEn = s => /[a-z]/i.test(s) && !/[а-яё]/i.test(s);
-  const say = t => { try { if (!isEn(t) || !root.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .9; speechSynthesis.speak(u); } catch (e) {} };
+  /* женский английский голос, как в банке заданий */
+  const F = /Kate|Serena|Martha|Stephanie|Sonia|Libby|Hazel|Maisie|Mia|UK English Female|Samantha|Ava|Allison|Susan|Zoe|Nicky|Karen|Moira|Tessa|Fiona|Veena|Victoria|Aria|Jenny|Zira|Michelle|Emma|Female/i, M = /Daniel|Arthur|Oliver|Alex|Tom|Aaron|Fred|Ralph|Rishi|Gordon|Lee|Evan|Nathan|Ryan|Guy|George|Thomas|David|Mark|James|Male/i;
+  let voice = null; const pick = () => { try { const v = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang)), f = v.filter(x => F.test(x.name) && !M.test(x.name)), best = a => a.find(x => /enhanced|premium|natural|neural/i.test(x.name)) || a[0];
+    voice = best(f.filter(x => /en.GB/i.test(x.lang))) || best(f) || v.find(x => !M.test(x.name)) || v[0] || null; } catch (e) {} };
+  if (root.speechSynthesis) { pick(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", pick); }
+  const say = t => { try { if (!isEn(t) || !root.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); if (voice) u.voice = voice; u.lang = voice ? voice.lang : "en-GB"; u.rate = .9; speechSynthesis.speak(u); } catch (e) {} };
   const PRAISE = ["Well done!", "Great job!", "Super!", "Excellent!"];
 
   /* f: [поле, подпись, вид]; min/max — сколько строк */
