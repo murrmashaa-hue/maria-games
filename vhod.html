@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=995">
-<script src="podpiska.js?v=1"></script>
+<script src="podpiska.js?v=2"></script>
 <style>
 .sub{max-width:760px;margin:0 auto;padding:34px 0 60px}
 .sub h1{margin:0 0 10px}
@@ -53,7 +53,7 @@
   fetch(MG.api+"/auth/verify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:t})}).then(function(r){return r.json();}).then(function(j){
     if(!j.ok){fail("Ссылка устарела","Ссылка для входа действует 1 час и срабатывает один раз. <a href=\"podpiska.html#login\">Запросите новую</a>.");return;}
     localStorage.setItem("mgSid",JSON.stringify(j.sid)); localStorage.setItem("mgAcc",JSON.stringify({until:j.active?j.until:0,checked:Date.now(),email:j.email}));
-    if(j.active){T.textContent="Готово, вы вошли!";P.textContent="Подписка активна до "+MG.date(j.until)+". Все игры-задания и уроки открыты на этом устройстве.";B.hidden=false;}
+    if(j.active){T.textContent="Готово, вы вошли!";P.textContent="Открываю личный кабинет…";location.replace("kabinet.html");}
     else fail("Подписка не активна","Вы вошли как "+j.email.replace(/</g,"")+", но оплаченный период закончился. <a href=\"podpiska.html\">Оформить подписку</a>.");
   }).catch(function(){fail("Нет связи с сервером","Попробуйте открыть ссылку из письма ещё раз через минуту.");});
 })();

@@ -34,6 +34,8 @@ window.MG_SUB_LINK = "https://auth.robokassa.ru/RecurringSubscriptionPage/Subscr
   /* Страница без замка (podpiska.html, vhod.html) только берёт MG */
   var me = D.currentScript; if (!me || me.getAttribute("data-lock") === null) return;
 
+  /* демо урока из конструктора открыто без подписки: урок сам покажет только первые этапы */
+  if (/\/urok\.html$/.test(location.pathname) && /[?&]demo=1(&|$)/.test(location.search)) return;
   var root = /\/igry\//.test(location.pathname) ? "../" : "";
   var css = D.createElement("style");
   css.textContent =
@@ -60,7 +62,7 @@ window.MG_SUB_LINK = "https://auth.robokassa.ru/RecurringSubscriptionPage/Subscr
     g.innerHTML =
       '<div class="box"><div class="ic" aria-hidden="true">🔒</div>' +
       '<h2 id="mgT">Доступно по подписке</h2>' +
-      '<p>Все интерактивные игры-задания для 2–4 классов и готовые уроки «Начать урок» — в одной подписке. Отменить можно в любой момент.</p>' +
+      '<p>Все игры-задания для 2–4 классов, готовые уроки, личный кабинет с расписанием и конструктор своих игр — в одной подписке. Отменить можно в любой момент.</p>' +
       '<div class="pr">' + PRICE + ' ₽ в месяц</div>' +
       '<a class="b b1" href="' + root + 'podpiska.html">Оформить подписку</a>' +
       '<button class="b b2" type="button">Я уже подписан(а) — войти</button>' +

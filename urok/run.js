@@ -19,6 +19,9 @@
   const L = pick.length ? Object.assign({}, L0, { stages: pick.flatMap((c, k) => /^g:/.test(c) ? [extra(c, k)] : L0.stages.some(s => s.code === c) ? [L0.stages.find(s => s.code === c)] : L0.stages.filter(s => s.kind === c)).filter(Boolean) }) : L0;
   if (pick.length) L.homework = L0.stages.filter(s => !pick.includes(s.code) && (s.ex || s.game) && !/^(wu|ls|lp)$/.test(s.kind));
   if (!L.stages.some(s => s.kind === "hi")) L.stages.unshift(L0.stages.find(s => s.kind === "hi")); if (!L.stages.some(s => s.kind === "rf")) L.stages.push(L0.stages.find(s => s.kind === "rf"));
+  /* демо из конструктора: первые этапы бесплатно, дальше — предложение подписки */
+  const DEMO = arg.get("demo") === "1" && !(window.MG && MG.access());
+  if (DEMO) { L.stages = L.stages.slice(0, 3).concat([{ code: "demo", kind: "demo", title: "Дальше — по подписке", min: 0 }]); L.homework = []; }
   const S = L.stages, res = {}, can = []; let at = 0;
   const place = `${L.grade} класс · ${L.modName} «${L.modEn}»`;
   document.title = `Урок: ${L.title} — ${L.grade} класс`;
@@ -76,6 +79,12 @@
   }
 
   const VIEW = {
+    demo(s, card) {
+      card.innerHTML = `<div class="uHi"><img src="igry/img/ask/d_point.webp" alt="" width="200"><div><span class="uNo">Демо урока</span><h1>Это было начало урока</h1>
+        <p>Дальше: новые слова, правило, тренировка, игра, письмо и итог. Весь урок, все игры-задания и личный кабинет — по подписке, ${window.MG ? MG.price : 449} ₽ в месяц.</p>
+        <p><a class="btn honey" href="podpiska.html">Оформить подписку</a> <a class="btn light" href="podpiska.html#login">Я уже подписан(а) — войти</a></p></div></div>`;
+      card.append(nav("", false));
+    },
     hi(s, card) {
       card.innerHTML = `<div class="uHi"><img src="igry/img/ask/d_joy.webp" alt="" width="220"><div><p class="hand" lang="en">Hello, children!</p><span class="uNo">${esc(place)}</span><h1>${esc(L.title)}</h1>
         <h3>Сегодня на уроке ты научишься:</h3><ul class="uCan">${L.can.map(c => `<li>${esc(c)}</li>`).join("")}</ul>

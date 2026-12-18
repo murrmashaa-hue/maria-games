@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Подписка на интерактивные игры-задания и уроки по английскому — 449 ₽ в месяц</title>
-<meta name="description" content="Подписка mariagames.ru: 38 интерактивных игр-заданий для 2–4 классов по Spotlight и 65 готовых уроков на экране. 449 ₽ в месяц, отмена в любой момент.">
+<meta name="description" content="Подписка mariagames.ru: 38 интерактивных игр-заданий для 2–4 классов по Spotlight, 65 готовых уроков на экране, личный кабинет с расписанием и конструктор своих игр. 449 ₽ в месяц, отмена в любой момент.">
 <link rel="canonical" href="https://mariagames.ru/podpiska.html">
 <meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Подписка на игры-задания и уроки — 449 ₽ в месяц"><meta property="og:description" content="38 интерактивных игр-заданий для 2–4 классов и 65 готовых уроков на экране. Отмена в любой момент."><meta property="og:url" content="https://mariagames.ru/podpiska.html"><meta property="og:image" content="https://mariagames.ru/img/og-home.jpg">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=995">
-<script src="podpiska.js?v=1"></script>
+<script src="podpiska.js?v=2"></script>
 <style>
 .sub{max-width:760px;margin:0 auto;padding:34px 0 60px}
 .sub h1{margin:0 0 10px}
@@ -52,6 +52,11 @@
   <ul class="subList">
     <li><b>38 интерактивных игр-заданий</b> для 2–4 классов: слова, чтение, to be, have got, can, Present Continuous, Past Simple и другие темы. Играть можно на уроке и дома, на компьютере, планшете и телефоне.</li>
     <li><b>65 готовых уроков «▶ Начать урок»</b> по подтемам Spotlight 2–4: приветствие и цели, новые слова с картинками, теория, упражнения, игра и рефлексия. Порядок этапов можно менять в конструкторе.</li>
+    <li><b>Демо любого урока</b> можно посмотреть до оплаты: первые этапы открыты бесплатно.</li>
+    <li><b>Личный кабинет</b>: вход по почте без пароля, на любом устройстве.</li>
+    <li><b>Расписание уроков</b> на неделю: класс или группа, время и тема. Из расписания урок открывается в один клик.</li>
+    <li><b>Заметки</b> к урокам: что повторить, что не успели, идеи.</li>
+    <li><b>Конструктор своих игр</b>: 8 механик — «Найди пару», «Викторина», «Анаграмма», «Разложи по группам», «Пропущенное слово», «Правда или нет», «Карточки», «Колесо». Вписываете свои слова, и игра готова. Её можно открыть на доске во весь экран. Игры хранятся в кабинете, их видите только вы.</li>
     <li><b>Новые задания и уроки</b> добавляются в подписку без доплаты.</li>
   </ul>
   <label class="agree"><input type="checkbox" id="agree"><span>Я даю согласие на регулярные списания 449 ₽ раз в 30 дней с моей банковской карты до отмены подписки, на обработку персональных данных и принимаю условия <a href="oferta.html#podpiska" target="_blank">публичной оферты</a> и <a href="privacy.html" target="_blank">политики конфиденциальности</a>.</span></label>
@@ -91,7 +96,7 @@
   if(!LINK){ go.textContent="Подписка откроется совсем скоро"; }
   ag.addEventListener("change",upd); upd();
   var st=document.getElementById("subStat");
-  function show(a){ if(!a)return; st.hidden=false; st.innerHTML=""; var t=document.createElement("span"); t.textContent=a.until>Date.now()?"Вы вошли как "+a.email+". Подписка активна до "+MG.date(a.until)+". ":"Вы вошли как "+a.email+", но подписка не активна. "; st.appendChild(t); var b=document.createElement("a"); b.href="#"; b.textContent="Выйти"; b.onclick=function(e){e.preventDefault();MG.logout();st.hidden=true;}; st.appendChild(b); }
+  function show(a){ if(!a)return; st.hidden=false; st.innerHTML=""; var t=document.createElement("span"); t.textContent=a.until>Date.now()?"Вы вошли как "+a.email+". Подписка активна до "+MG.date(a.until)+". ":"Вы вошли как "+a.email+", но подписка не активна. "; st.appendChild(t); var k=document.createElement("a"); k.href="kabinet.html"; k.textContent="Личный кабинет"; k.style.marginRight="14px"; st.appendChild(k); var b=document.createElement("a"); b.href="#"; b.textContent="Выйти"; b.onclick=function(e){e.preventDefault();MG.logout();st.hidden=true;}; st.appendChild(b); }
   var a=JSON.parse(localStorage.getItem("mgAcc")||"null"); if(a) show(a);
   if(MG.sid()) MG.check().then(function(){ show(JSON.parse(localStorage.getItem("mgAcc")||"null")); }).catch(function(){});
   var f=document.getElementById("loginForm"), em=document.getElementById("loginEmail"), msg=document.getElementById("loginMsg");
