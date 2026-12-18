@@ -101,6 +101,8 @@
       card.innerHTML = head(s, "Смотрим → слушаем и повторяем → читаем. Так с каждым словом.") + teacher(s) + `<ol class="uMpf">${STEP.map(([a, b], k) => `<li data-k="${k}"><button type="button"><b>${"MPF"[k]}</b><span>${a}</span><small>${b}</small></button></li>`).join("")}</ol>
         <div class="uWord" aria-live="polite"></div><div class="uDots" aria-hidden="true">${W.map(() => "<i></i>").join("")}</div>
         <div class="uArrows"><button type="button" class="btn light" id="uW0" aria-label="Назад">←</button><span id="uWn"></span><button type="button" class="btn" id="uW1"></button></div>`;
+      /* люди на картинке: спрашиваем «Кто это?», а не «Что это?» */
+      const isWho = w => /^\{?(family|who|jobs)\//.test(w.pic) || /^(teacher|friend|boy|girl|baby|man|woman|men|women|children|child|pupil|kid|clown|king|queen|prince|princess|pirate|farmer|policeman|police officer|fireman|firefighter|cook|chef|driver|pilot|singer|dancer|family|parents|mum|dad|mummy|daddy|grandma|grandpa|granny|sister|brother|aunt|uncle|cousin)s?$/i.test(w.en.trim());
       const pic = w => w.pic ? tok(w.pic) : `<span class="ru" lang="ru">${esc(w.ru)}</span>`, rus = w => w.pic && w.ru && !/^\{#/.test(w.pic) ? `<details class="ru"><summary>Как это по-русски?</summary><span>${esc(w.ru)}</span></details>` : "";
       const spell = w => w.en.split("").map((c, k) => c === " " ? "<i> </i>" : `<i style="animation-delay:${k * 70}ms"${L.abc && !k ? ' class="first"' : ""}>${esc(c)}</i>`).join("");
       const show = () => {
@@ -114,7 +116,7 @@
           $(".uDots", card).hidden = true; $("#uWn").textContent = "Готово"; $("#uW1").textContent = "Ещё раз сначала"; $("#uW0").disabled = false; return;
         }
         const w = W[i]; box.className = "uWord st" + step; $(".uDots", card).hidden = false;
-        if (step === 0) box.innerHTML = `<div class="pic">${pic(w)}</div><p class="q">${w.pic ? "Что это? Как ты думаешь?" : "Как это сказать по-английски?"}</p>`;
+        if (step === 0) box.innerHTML = `<div class="pic">${pic(w)}</div><p class="q">${w.pic ? (isWho(w) ? "Кто это? Как ты думаешь?" : "Что это? Как ты думаешь?") : "Как это сказать по-английски?"}</p>`;
         if (step === 1) { box.innerHTML = `<div class="pic sm">${pic(w)}</div><div class="uSay">${ear(w.en)}<ol class="uRep"><li>Слушай</li><li>Повтори хором — 2 раза</li><li>Скажи сам</li></ol></div><p class="en hide" aria-hidden="true">• • •</p>`;
           const rep = $$(".uRep li", box), lit = k => rep.forEach((x, j) => x.className = j < k ? "ok" : j === k ? "now" : "");
           lit(0); wait(() => say(w.en, () => wait(() => say(w.en), 500)), 250); wait(() => lit(1), 2600); wait(() => lit(2), 7000); }
