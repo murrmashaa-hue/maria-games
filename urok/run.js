@@ -81,8 +81,8 @@
   const VIEW = {
     demo(s, card) {
       card.innerHTML = `<div class="uHi"><img src="igry/img/ask/d_point.webp" alt="" width="200"><div><span class="uNo">Демо урока</span><h1>Это было начало урока</h1>
-        <p>Дальше: новые слова, правило, тренировка, игра, письмо и итог. Весь урок, все игры-задания и личный кабинет — по подписке, ${window.MG ? MG.price : 449} ₽ в месяц.</p>
-        <p><a class="btn honey" href="podpiska.html">Оформить подписку</a> <a class="btn light" href="podpiska.html#login">Я уже подписан(а) — войти</a></p></div></div>`;
+        <p>Дальше: новые слова, правило, тренировка, игра, письмо и итог. Весь урок, все игры-задания и личный кабинет — по подписке, ${window.MG ? MG.price : 449} ₽ за 30 дней.</p>
+        <p><a class="btn honey" href="podpiska.html">Открыть доступ</a> <a class="btn light" href="podpiska.html#login">Я уже оплатил(а) — войти</a></p></div></div>`;
       card.append(nav("", false));
     },
     hi(s, card) {

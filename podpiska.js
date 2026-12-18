@@ -2,8 +2,6 @@
    Подключается в <head> платных страниц (без defer), чтобы игра не мелькала до проверки.
    Доступ хранится в браузере: mgSid — сессия, mgAcc — {until, checked, email}.
    Если сервер не отвечает, а в браузере записано, что подписка оплачена, страница открывается. */
-/* Платёжная ссылка подписки из кабинета Робокассы («Подписки» → подписка → «Платёжная ссылка») */
-window.MG_SUB_LINK = "https://auth.robokassa.ru/RecurringSubscriptionPage/Subscription/Subscribe?SubscriptionId=9983dc3b-2c80-470a-8ecc-2edeb38ee181";
 (function () {
   var API = "https://maria-games-bot.mariagames.workers.dev";
   var PRICE = 449;
@@ -61,11 +59,11 @@ window.MG_SUB_LINK = "https://auth.robokassa.ru/RecurringSubscriptionPage/Subscr
     var g = D.createElement("div"); g.id = "mgGate"; g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-labelledby", "mgT");
     g.innerHTML =
       '<div class="box"><div class="ic" aria-hidden="true">🔒</div>' +
-      '<h2 id="mgT">Доступно по подписке</h2>' +
-      '<p>Все игры-задания для 2–4 классов, готовые уроки, личный кабинет с расписанием и конструктор своих игр — в одной подписке. Отменить можно в любой момент.</p>' +
-      '<div class="pr">' + PRICE + ' ₽ в месяц</div>' +
-      '<a class="b b1" href="' + root + 'podpiska.html">Оформить подписку</a>' +
-      '<button class="b b2" type="button">Я уже подписан(а) — войти</button>' +
+      '<h2 id="mgT">Доступно после оплаты</h2>' +
+      '<p>Все игры-задания для 2–4 классов, готовые уроки, личный кабинет с расписанием и конструктор своих игр. Доступ на 30 дней, оплата разовая, без автосписаний.</p>' +
+      '<div class="pr">' + PRICE + ' ₽ за 30 дней</div>' +
+      '<a class="b b1" href="' + root + 'podpiska.html">Открыть доступ</a>' +
+      '<button class="b b2" type="button">Я уже оплатил(а) — войти</button>' +
       '<form novalidate><input class="ym-disable-keys" type="email" name="email" placeholder="Почта, указанная при оплате" autocomplete="email" required><button class="b b1" type="submit">Прислать ссылку для входа</button></form>' +
       '<div class="msg" role="status"></div>' +
       '<p class="sm">Бесплатно: <a href="' + root + 'igry/word-wheel-letter-teams.html">Колесо слов</a>, <a href="' + root + 'igry/guess-who.html">Guess Who!</a>, <a href="' + root + 'igry/can-you-save-the-day.html">Can You Save the Day?</a>, <a href="' + root + 'bank-zadanij.html">банк заданий</a>.<br><a href="' + root + 'besplatnye-materialy.html">← Все задания</a></p></div>';

@@ -54,7 +54,7 @@
     const back = get("mgBack"), backOk = back && /^https:\/\/mariagames\.ru\//.test(back) && !/vhod|podpiska|kabinet/.test(back);
     const tabs = [["raspisanie", "Расписание"], ["zametki", "Заметки"], ["igry", "Мои игры"], ["podpiska", "Подписка"]];
     box.replaceChildren(...[
-      h("div.kHead", {}, h("div", {}, h("span.hand", {}, "для учителя"), h("h1", {}, "Личный кабинет"), h("p.kWho", {}, D.email, " · ", D.active ? "подписка до " + MG.date(D.until) : h("a", { href: "podpiska.html" }, "подписка не активна — продлить"))),
+      h("div.kHead", {}, h("div", {}, h("span.hand", {}, "для учителя"), h("h1", {}, "Личный кабинет"), h("p.kWho", {}, D.email, " · ", D.active ? "доступ до " + MG.date(D.until) : h("a", { href: "podpiska.html" }, "доступ не открыт — продлить"))),
         h("div.kTop", {}, backOk && h("a.btn.light", { href: back }, "← Вернуться к заданию"), h("button.kLink", { type: "button", onclick: () => { MG.logout(); LS.removeItem("mgKab"); loginView("Вы вышли из кабинета."); } }, "Выйти"))),
       offline && h("p.kWarn", {}, "Нет связи с сервером: показана копия из этого браузера, изменения пока не сохраняются."),
       !offline && !D.active && h("p.kWarn", {}, "Оплаченный период закончился: кабинет можно посмотреть, но изменения не сохраняются. ", h("a", { href: "podpiska.html" }, "Продлить подписку")),
@@ -110,10 +110,10 @@
 
   /* ---------- подписка ---------- */
   function subInfo(p) {
-    p.replaceChildren(h("div.kSub", {}, h("p", {}, D.active ? h("b", {}, "Подписка активна до " + MG.date(D.until) + ".") : h("b", {}, "Подписка не активна."), " Стоимость — ", MG.price, " ₽ за 30 дней, списывается с карты автоматически."),
+    p.replaceChildren(h("div.kSub", {}, h("p", {}, D.active ? h("b", {}, "Доступ открыт до " + MG.date(D.until) + ".") : h("b", {}, "Доступ не открыт."), " Стоимость — ", MG.price, " ₽ за 30 дней, оплата разовая, без автосписаний."),
       h("ul", {}, ["38 интерактивных игр-заданий по Spotlight 2–4", "65 готовых уроков: проводятся с экрана по этапам", "Конструктор своих игр — 8 механик, игры хранятся в кабинете", "Расписание и заметки в личном кабинете", "Новые игры и уроки, которые выходят на сайте"].map(t => h("li", {}, t))),
-      h("p", {}, "Отменить подписку можно в любой момент по ссылке из письма Робокассы или написав на ", h("a", { href: "mailto:murr.mashaa@gmail.com" }, "murr.mashaa@gmail.com"), ". Доступ сохранится до конца оплаченного периода."),
-      !D.active && h("a.btn", { href: "podpiska.html" }, "Оформить подписку")));
+      h("p", {}, "За 3 дня до конца срока придёт письмо со ссылкой для продления. Если продлить заранее, новые 30 дней прибавятся к оставшимся. Новинки и анонсы — в Telegram-канале ", h("a", { href: "https://t.me/englishgamesmaria", target: "_blank", rel: "noopener" }, "t.me/englishgamesmaria"), "."),
+      h("a.btn", { href: "podpiska.html?email=" + encodeURIComponent(D.email || "") }, D.active ? "Продлить на 30 дней" : "Открыть доступ")));
   }
 
   load();
