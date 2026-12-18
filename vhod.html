@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вход — mariagames.ru</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="author" content="Кушкай Мария Андреевна">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=995">
+<script src="podpiska.js?v=1"></script>
+<style>
+.sub{max-width:760px;margin:0 auto;padding:34px 0 60px}
+.sub h1{margin:0 0 10px}
+.sub .lead{font-size:18px}
+.subCard{background:#fff;border-radius:28px;padding:26px 26px 22px;box-shadow:0 10px 34px rgba(45,49,66,.09);margin:22px 0}
+.subPrice{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}.subPrice b{font-size:40px;font-weight:800}.subPrice span{color:#5E6373;font-weight:600}
+.subList{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}.subList li{padding-left:32px;position:relative;line-height:1.5}.subList li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#BFE3D3;color:#2D3142;font-weight:800;font-size:13px;display:grid;place-items:center}
+.agree{display:flex;gap:12px;align-items:flex-start;background:#F4F1EA;border-radius:18px;padding:14px 16px;margin:0 0 14px;font-size:14.5px;line-height:1.5;cursor:pointer}.agree input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:#2D3142}
+.subGo{display:block;width:100%;text-align:center;border:0;border-radius:999px;padding:16px 20px;font:800 17px Manrope,system-ui,sans-serif;background:#2D3142;color:#fff;cursor:pointer;text-decoration:none}
+.subGo[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.subNote{font-size:14px;color:#5E6373;margin:12px 0 0}
+.subFree{background:#EEF3EA}
+.subLogin form{display:flex;gap:10px;flex-wrap:wrap}.subLogin input{flex:1 1 220px;border:1.5px solid #CBD3DB;border-radius:999px;padding:13px 18px;font:600 16px Manrope,system-ui,sans-serif}.subLogin button{border:0;border-radius:999px;padding:13px 22px;font:700 16px Manrope,system-ui,sans-serif;background:#E8B04A;color:#2D3142;cursor:pointer}
+.subMsg{margin:10px 0 0;font-size:15px}.subMsg.err{color:#A2412C}
+.subStat{background:#BFE3D3;border-radius:18px;padding:14px 18px;font-weight:600}
+.sub details{background:#fff;border-radius:18px;padding:14px 18px;margin:0 0 10px;box-shadow:0 4px 16px rgba(45,49,66,.06)}.sub summary{font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Игры по английскому языку</a>
+  <nav class="nav"><a class="free" href="konstruktor-urokov.html">Конструктор уроков</a><a class="free" href="bank-zadanij.html">Банк заданий</a><a class="free" href="besplatnye-materialy.html">Интерактивные задания</a><a class="free" href="podpiska.html">Подписка</a><a href="index.html#games">Сюжетные игры</a><a href="index.html#articles">Статьи</a><a href="index.html#custom">На заказ</a></nav>
+  <a class="btn" href="https://t.me/englishgamesmaria" target="_blank" rel="noopener">Telegram-канал</a>
+</div></header>
+
+<main class="doc"><div class="wrap" style="max-width:600px;text-align:center;padding-top:40px;padding-bottom:60px">
+<h1 id="vT">Входим…</h1>
+<p id="vP">Проверяю ссылку.</p>
+<p id="vB" style="margin-top:24px" hidden><a class="btn" id="vGo" href="besplatnye-materialy.html">К играм-заданиям <span class="arr">→</span></a></p>
+</div></main>
+<script>
+(function(){
+  var T=document.getElementById("vT"),P=document.getElementById("vP"),B=document.getElementById("vB"),G=document.getElementById("vGo");
+  var t=(location.hash.match(/t=([\w-]+)/)||[])[1]; history.replaceState(null,"",location.pathname);
+  var back=JSON.parse(localStorage.getItem("mgBack")||"null"); if(back&&/^https:\/\/mariagames\.ru\//.test(back)&&!/vhod\.html|podpiska\.html/.test(back)){G.href=back;G.firstChild.textContent="Вернуться к заданию ";}
+  function fail(h,p){T.textContent=h;P.innerHTML=p;}
+  if(!t){fail("Ссылка не найдена","Откройте ссылку из письма ещё раз или <a href=\"podpiska.html#login\">запросите новую</a>.");return;}
+  fetch(MG.api+"/auth/verify",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:t})}).then(function(r){return r.json();}).then(function(j){
+    if(!j.ok){fail("Ссылка устарела","Ссылка для входа действует 1 час и срабатывает один раз. <a href=\"podpiska.html#login\">Запросите новую</a>.");return;}
+    localStorage.setItem("mgSid",JSON.stringify(j.sid)); localStorage.setItem("mgAcc",JSON.stringify({until:j.active?j.until:0,checked:Date.now(),email:j.email}));
+    if(j.active){T.textContent="Готово, вы вошли!";P.textContent="Подписка активна до "+MG.date(j.until)+". Все игры-задания и уроки открыты на этом устройстве.";B.hidden=false;}
+    else fail("Подписка не активна","Вы вошли как "+j.email.replace(/</g,"")+", но оплаченный период закончился. <a href=\"podpiska.html\">Оформить подписку</a>.");
+  }).catch(function(){fail("Нет связи с сервером","Попробуйте открыть ссылку из письма ещё раз через минуту.");});
+})();
+</script>
+
+<footer><div class="wrap">
+  <div class="req">
+    <span>© <span class="year">2026</span> Кушкай Мария Андреевна. Игры, персонажи и иллюстрации — авторские.</span>
+    <span>Самозанятая (плательщик налога на профессиональный доход) · ИНН 246418545185</span>
+    <span><a href="mailto:murr.mashaa@gmail.com">murr.mashaa@gmail.com</a></span>
+  </div>
+  <nav class="legal"><a href="oferta.html">Публичная оферта</a><a href="privacy.html">Политика конфиденциальности</a></nav>
+</div></footer>
+<script src="script.js?v=990"></script>
+</body>
+</html>

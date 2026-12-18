@@ -104,7 +104,7 @@
   /* ---------- план ---------- */
   const grow = t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; };
   const area = (value, label, set) => h("textarea", { rows: "2", "aria-label": label, maxlength: "2000", oninput: e => { set(e.target.value); grow(e.target); save(); } }, value);
-  const modeName = p => p.generatedMode === "ai" ? "составлено с ИИ" : "демо-режим, без ИИ";
+  const modeName = p => p.generatedMode === "ai" ? "составлено с ИИ" : "";
   const total = () => cur.plan.stages.reduce((n, s) => n + (+s.minutes || 0), 0);
   const timeText = () => { const t = total(), d = cur.plan.durationMinutes; return "Этапы: " + t + " мин" + (t === d ? "" : t > d ? " — на " + (t - d) + " мин больше урока" : " — на " + (d - t) + " мин меньше урока"); };
   const openName = ex => ex.url.startsWith("igry/") ? "Открыть задание" : "Открыть страницу материала";
@@ -133,7 +133,7 @@
     const p = cur.plan, left = cur.extras.filter(x => !p.attachedExerciseIds.includes(x.id)).slice(0, 4), y = scrollY;
     out.replaceChildren(h("div.kuPlan.ym-hide-content", {},
       h("div.kuHead", {}, h("h2", { id: "kuTitle", tabindex: "-1" }, p.topic)),
-      h("div.kuMeta", {}, h("span.chip", {}, p.grade + " класс"), h("span.chip", {}, p.durationMinutes + " минут"), h("span.chip.honey", {}, modeName(p)), h("span.chip.sage", { id: "kuTime" }, timeText())),
+      h("div.kuMeta", {}, h("span.chip", {}, p.grade + " класс"), h("span.chip", {}, p.durationMinutes + " минут"), modeName(p) ? h("span.chip.honey", {}, modeName(p)) : "", h("span.chip.sage", { id: "kuTime" }, timeText())),
       h("p.kuNote.draft", {}, "План — это черновик для преподавателя. Проверьте его перед занятием."),
       !p.topicId && h("p.kuNote.warn", {}, "Этой темы нет в программе конструктора. План составлен по вашим словам и грамматике, это не тема официальной программы."),
       cur.noMatch && h("p.kuNote.warn", { id: "kuNoMatch" }, h("b", {}, P.NO_MATCH + ". "), "Ниже план без заданий: в этапах есть приёмы из статей сайта. Можно выбрать другую тему или добавить задание вручную."),
@@ -152,7 +152,7 @@
 
   /* ---------- копия и печать ---------- */
   function asText() {
-    const p = cur.plan, L = ["ЧЕРНОВИК ПЛАНА УРОКА", p.topic, p.grade + " класс, " + p.durationMinutes + " минут (" + modeName(p) + ")", "", "Цель урока: " + p.objective, ""];
+    const p = cur.plan, L = ["ЧЕРНОВИК ПЛАНА УРОКА", p.topic, p.grade + " класс, " + p.durationMinutes + " минут" + (modeName(p) ? " (" + modeName(p) + ")" : ""), "", "Цель урока: " + p.objective, ""];
     if (cur.noMatch && !p.attachedExerciseIds.length) L.push(P.NO_MATCH + ".", "");
     p.stages.forEach((s, i) => { L.push((i + 1) + ". " + (s.title || "Этап") + " — " + s.minutes + " мин"); if (s.text) L.push(s.text); s.exercises.forEach(e => { const ex = byId(e.id); L.push("Задание: " + ex.title + " (" + P.TYPES[ex.type] + ", " + P.minutes(ex) + (P.paid(ex) ? ", платно" : "") + ")", SITE + ex.url, ...(e.why ? [e.why] : [])); }); (s.ideas || []).forEach(d => L.push("Без экрана: " + P.dot(d.title) + " " + d.text + " " + SITE + d.url)); L.push(""); });
     if (p.lesson) L.push("Провести урок: " + SITE + lessonUrl(p), "");
@@ -165,7 +165,7 @@
   }
   function sheet() {
     if (!cur) return; const p = cur.plan;
-    $("#kuPrint").replaceChildren(h("h1", {}, p.topic), h("p.m", {}, "Черновик плана урока · " + p.grade + " класс · " + p.durationMinutes + " минут · " + modeName(p)), h("p", {}, h("b", {}, "Цель урока: "), p.objective), cur.noMatch && !p.attachedExerciseIds.length ? h("p", {}, P.NO_MATCH + ".") : "",
+    $("#kuPrint").replaceChildren(h("h1", {}, p.topic), h("p.m", {}, "Черновик плана урока · " + p.grade + " класс · " + p.durationMinutes + " минут" + (modeName(p) ? " · " + modeName(p) : "")), h("p", {}, h("b", {}, "Цель урока: "), p.objective), cur.noMatch && !p.attachedExerciseIds.length ? h("p", {}, P.NO_MATCH + ".") : "",
       ...p.stages.map((s, i) => h("section", {}, h("h2", {}, (i + 1) + ". " + (s.title || "Этап") + " — " + s.minutes + " мин"), h("p", { style: "white-space:pre-wrap" }, s.text), s.exercises.map(e => { const ex = byId(e.id); return h("div.e", {}, h("p", {}, h("b", {}, ex.title), " (" + P.TYPES[ex.type] + ", " + P.minutes(ex) + (P.paid(ex) ? ", платно" : "") + ")"), h("p", {}, SITE + ex.url), e.why && h("p.m", {}, e.why)); }), (s.ideas || []).map(d => h("p.m", {}, "Без экрана: " + P.dot(d.title) + " " + d.text)))),
       h("p.m", {}, "План — это черновик для преподавателя. Проверьте его перед занятием. mariagames.ru"));
   }
