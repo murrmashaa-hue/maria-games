@@ -35,6 +35,12 @@
   const rich = s => esc(s).replace(/\{([^}]+)\}/g, (_, t) => token(t)).replace("→ ", '<br><span class="task" lang="ru">').replace(/(<span class="task"[^>]*>)(.*)$/, "$1$2</span>");
   const split = s => { const pics = []; const txt = s.replace(/\{([^}]+)\}\s*/g, (_, t) => { pics.push(token(t)); return ""; }); return [pics.length ? `<div class="pics n${pics.length}">${pics.join("")}</div>` : "", txt.trim()]; };
   const isPic = s => /^\{.*\}$/.test(s), plain = s => s.replace(/\{[^}]+\}\s*/g, "").trim();
+  /* картинки к словам без явной пометки {…}: берём готовые иллюстрации сайта (bank/words.js) */
+  const WP = window.BANK_WORDS || {};
+  const stem = w => { w = w.toLowerCase().replace(/[’']s$/, ""); if (WP[w]) return w; for (const x of [w.replace(/ies$/, "y"), w.replace(/es$/, ""), w.replace(/s$/, "")]) if (x !== w && WP[x]) return x; return null; };
+  const keys = t => String(t || "").replace(/\{[^}]+\}/g, " ").split(/[^A-Za-z’'-]+/).map(stem).filter(Boolean);
+  const auto = (t, skip = [], max = 1, cls = "") => { const k = [...new Set(keys(t))].filter(x => !skip.includes(x)).slice(0, max); return k.length ? `<div class="pics auto n${k.length}${cls}" aria-hidden="true">${k.map(x => `<img src="igry/img/${WP[x][0]}.webp" width="${WP[x][1]}" height="${WP[x][2]}" alt="" loading="lazy">`).join("")}</div>` : ""; };
+  const yesNo = o => o.some(x => /^(yes|no)\b/i.test(x.trim()));
 
   /* ---------- сверка письменного ответа: регистр, знаки и сокращения не считаются ошибкой ---------- */
   const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.,!?;:“”"«»()]/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim()
@@ -72,7 +78,8 @@
 
   const RUN = {
     C(it) {
-      const [q, ...o] = it.split("|"), [pics, txt] = split(q), allPic = o.every(isPic);
+      const [q, ...o] = it.split("|"), [pics0, txt] = split(q), allPic = o.every(isPic);
+      const pics = pics0 || (cur.ex.k === "R" || allPic || yesNo(o) || keys(o.join(" ")).length || /загадк/i.test(cur.ex.t) ? "" : auto(txt));
       stage().innerHTML = pics + (txt ? `<p class="q" lang="en">${esc(txt).replace("___", '<span class="gap">&nbsp;</span>')}</p>` : "");
       const box = el("div", "opts" + (allPic ? " pic" : o.every(x => x.length < 13) ? " short" : "")); box.lang = "en";
       mix(o).forEach(x => { const b = el("button", "opt", rich(x)); b.type = "button"; b.dataset.v = x; if (isPic(x)) b.setAttribute("aria-label", "вариант " + (box.children.length + 1));
@@ -83,7 +90,7 @@
       const words = it.split(" "), slots = el("div", "slots"), tiles = el("div", "tiles"); slots.lang = tiles.lang = "en";
       mixed(words).forEach(w => { const b = el("button", "tile", esc(w)); b.type = "button"; b.onclick = () => { if (over || slots.classList.contains("no")) return; beep("tap"); (b.parentNode === tiles ? slots : tiles).append(b); if (slots.children.length < words.length) return;
         if ($$("button", slots).map(x => x.textContent).join(" ") === it) { slots.classList.add("ok"); right(esc(it)); } else { slots.classList.add("no"); wrong(); setTimeout(() => { slots.classList.remove("no"); const a = $$("button", slots), k = a.findIndex((x, i) => x.textContent !== words[i]); a.slice(k).forEach(x => tiles.append(x)); }, 900); } }; tiles.append(b); });
-      stage().replaceChildren(slots, tiles);
+      stage().innerHTML = auto(it); stage().append(slots, tiles);
     },
     L(it) {
       const [w, q] = it.split("|"), [pics, txt] = split(q), slots = el("div", "slots let"), tiles = el("div", "tiles let"); slots.lang = tiles.lang = "en";
@@ -93,7 +100,7 @@
       stage().append(slots, tiles);
     },
     W(it) {
-      const [q, ...a] = it.split("|"), [pics, txt] = split(q), long = a[0].split(" ").length > 2, gap = /___/.test(txt);
+      const [q, ...a] = it.split("|"), [pics0, txt] = split(q), pics = pics0 || auto(txt.replace(/→.*/, "") + " " + (a[0].split(" ").length < 3 ? a[0] : "")), long = a[0].split(" ").length > 2, gap = /___/.test(txt);
       const full = () => gap ? esc(txt).replace(/___( ___)?/, (_, x, at) => `<b>${esc(at ? a[0] : a[0][0].toUpperCase() + a[0].slice(1))}</b>`) : `<b>${esc(long ? a[0] + (/\?/.test(txt.split("→")[0]) && /вопрос/.test(txt) ? "?" : ".") : a[0])}</b>`;
       stage().innerHTML = pics + `<p class="q" lang="en">${rich(txt)}</p><form class="wr${long ? " long" : ""}"><input type="text" lang="en" aria-label="Ответ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="90" class="ym-disable-keys"><button class="btn">Проверить</button></form>`;
       const f = $("form", stage()), inp = $("input", f), good = a.map(norm);
@@ -103,7 +110,7 @@
       if (matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true });
     },
     X(it) {
-      const [q, a] = it.split("|"), [pics, txt] = split(q), box = el("div", "err"); box.lang = "en"; stage().innerHTML = pics;
+      const [q, a] = it.split("|"), [pics, txt] = split(q), box = el("div", "err"); box.lang = "en"; stage().innerHTML = pics || auto(txt.replace(/_[^_]+_/g, " ") + " " + a);
       const toks = txt.split(" ").reduce((r, w) => (/^[.,!?]+$/.test(w) && r.length ? r[r.length - 1] += w : r.push(w), r), []);
       toks.forEach(w => { const m = w.match(/^_(.+)_([.,!?]*)$/), b = el("button", "wd", esc(m ? m[1] + m[2] : w)); b.type = "button"; if (m) b.dataset.x = 1;
         b.onclick = () => { if (over) return; if (!m) { b.classList.add("no"); b.disabled = true; return wrong(); } b.innerHTML = `<s>${esc(m[1])}</s> <b>${esc(a)}</b>${m[2]}`; b.classList.add("ok"); $$("button", box).forEach(y => y.disabled = true); right(esc(txt).replace(/_([^_]+)_ ?/, (_, x) => `<b>${esc(a)}</b>` + (_.endsWith(" ") && !/_ [.,!?]/.test(txt) ? " " : ""))); }; box.append(b); });
@@ -120,14 +127,14 @@
     S(e) {
       const names = Object.keys(e.groups), all = mix(names.flatMap(n => e.groups[n].map(w => [w, n]))); let i = 0, err = 0, m = 0;
       stage().innerHTML = `<div class="card" lang="en" aria-live="polite"></div><div class="groups g${names.length}"></div>`; const card = $(".card", stage()), box = $(".groups", stage());
-      const put = () => { m = 0; card.innerHTML = i < all.length ? rich(all[i][0]) : ""; card.hidden = i >= all.length; $("#bkNum").textContent = `${Math.min(i + 1, all.length)} из ${all.length}`; };
+      const put = () => { m = 0; card.innerHTML = i < all.length ? (isPic(all[i][0]) || !stem(all[i][0]) || all[i][0].includes(" ") ? "" : auto(all[i][0], [], 1, " in")) + rich(all[i][0]) : ""; card.hidden = i >= all.length; $("#bkNum").textContent = `${Math.min(i + 1, all.length)} из ${all.length}`; };
       names.forEach(n => { const b = el("button", "group", `<b ${/[а-я]/i.test(n) ? "" : 'lang="en"'}>${rich(n)}</b><span lang="en"></span>`); b.type = "button"; b.dataset.g = n; b.onclick = () => { if (i >= all.length) return; const [w, g] = all[i]; if (g === n) { $("span", b).append(el("i", "", rich(w))); if (m) { err++; bad.push(`${rich(w)} — ${rich(n)}`); } i++; fb().innerHTML = ""; if (i === all.length) { put(); boardEnd(all.length - err); } else { beep("ok"); put(); } } else { m++; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 600); wrong(); } }; box.append(b); });
       put();
     },
     Q(e) {
       const out = el("ol", "seq"), src = el("div", "src"); out.lang = src.lang = "en"; let i = 0, m = 0, err = 0; if (e.items.every(x => x.length < 13)) { out.classList.add("sm"); src.classList.add("sm"); }
       mixed(e.items).forEach(t => { const b = el("button", "opt", esc(t)); b.type = "button"; b.onclick = () => { if (t === e.items[i]) { b.remove(); out.append(el("li", "", esc(t))); if (m) { err++; bad.push(`${i + 1}. ${esc(t)}`); } m = 0; i++; fb().innerHTML = ""; if (i === e.items.length) boardEnd(e.items.length - err); else beep("ok"); } else { m++; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 600); wrong(); } }; src.append(b); });
-      stage().replaceChildren(out, src);
+      stage().innerHTML = auto(e.items.join(" ").replace(/^[A-Z][\w ]{1,15}:/gm, ""), [], 3, " strip"); stage().append(out, src);
     },
     A(it) {
       const [s, ...o] = it.split("|"), allPic = o.every(isPic), v = !!voice, ear = el("button", "btn light listen", "🔊 Послушать ещё раз"); ear.type = "button";
@@ -138,7 +145,7 @@
       stage().append(box);
     },
     G(e) {
-      const ans = []; const html = esc(e.text).replace(/\[([^\]]+)\]/g, (_, w) => { ans.push(w); return `<button type="button" class="gp" aria-label="пропуск ${ans.length}"></button>`; }); stage().innerHTML = `<p class="cloze" lang="en">${html}</p><div class="tiles" lang="en"></div>`;
+      const ans = []; const html = esc(e.text).replace(/\[([^\]]+)\]/g, (_, w) => { ans.push(w); return `<button type="button" class="gp" aria-label="пропуск ${ans.length}"></button>`; }); stage().innerHTML = auto(e.text.replace(/\[[^\]]+\]/g, " "), keys(ans.join(" ")), 3, " strip") + `<p class="cloze" lang="en">${html}</p><div class="tiles" lang="en"></div>`;
       const gaps = $$(".gp", stage()), tiles = $(".tiles", stage()), err = new Set(); let sel, fin;
       const back = g => { if (g._t) { tiles.append(g._t); g._t = null; g.textContent = ""; g.classList.remove("full"); } };
       const aim = g => { gaps.forEach(x => x.classList.remove("sel")); sel = g; g && g.classList.add("sel"); };
@@ -157,7 +164,7 @@
     const how = e.how.split("//")[0] + (e.k === "W" && e.items.some(x => /\{no\}/.test(x)) && !/Смайлик/.test(e.how) ? " Грустный смайлик — фраза с отрицанием." : "");
     const rd = e.k === "R", v = $("#bkPlay");
     v.innerHTML = `<div class="bkBar"><a class="bkBack" href="#${cur.sub}" aria-label="К списку заданий">←</a><div class="bkTtl"><span>${cur.grade} класс · ${esc(cur.subName)}</span><h1>${esc(e.t)}</h1></div><button type="button" class="bkIc" id="bkLink" title="Скопировать ссылку на упражнение" aria-label="Скопировать ссылку на упражнение"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700l-1.200 1.200M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700l1.200-1.200"/></svg></button><button type="button" class="bkIc" id="bkSnd" aria-pressed="${on}" aria-label="Звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="wv" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="mt" d="M16 9.500l5 5m0-5l-5 5"/></svg></button></div>
-      <div class="bkProg"><p>${esc(how)}</p><span id="bkNum"></span></div><div class="bkDots" id="bkDots" aria-hidden="true"></div><div class="bkBody${rd ? " rd" : ""}">${rd ? `<article class="txt"><h2 lang="en">${esc(e.t)}</h2>${e.text.split("\n").filter(Boolean).map(p => `<p lang="en">${esc(p).replace(/^([A-Z][\w ]{1,15}):/, "<b>$1:</b>")}</p>`).join("")}${voice ? '<button type="button" class="btn light" id="bkSay">Послушать</button>' : ""}</article>` : ""}<div><div id="bkStage"></div><div id="bkFb" class="fb"></div></div></div>`;
+      <div class="bkProg"><p>${esc(how)}</p><span id="bkNum"></span></div><div class="bkDots" id="bkDots" aria-hidden="true"></div><div class="bkBody${rd ? " rd" : ""}">${rd ? `<article class="txt">${auto(e.text.replace(/^([A-Z][\w ]{1,15}):/gm, ""), [], 3, " strip")}<h2 lang="en">${esc(e.t)}</h2>${e.text.split("\n").filter(Boolean).map(p => `<p lang="en">${esc(p).replace(/^([A-Z][\w ]{1,15}):/, "<b>$1:</b>")}</p>`).join("")}${voice ? '<button type="button" class="btn light" id="bkSay">Послушать</button>' : ""}</article>` : ""}<div><div id="bkStage"></div><div id="bkFb" class="fb"></div></div></div>`;
     if (rd) $("#bkPlay h1").textContent = "Чтение";
     $("#bkSnd").onclick = ev => { on = !on; ev.currentTarget.setAttribute("aria-pressed", on); try { localStorage.setItem("gameSound", on ? "1" : "0"); } catch (x) { } beep("tap"); };
     $("#bkLink").onclick = async ev => { const b = ev.currentTarget, u = location.href; try { await navigator.clipboard.writeText(u); } catch (x) { prompt("Ссылка на упражнение:", u); return; } b.classList.add("done"); let t = $("#bkToast"); t.textContent = "Ссылка скопирована: её можно отправить ученику"; t.hidden = false; setTimeout(() => { t.hidden = true; b.classList.remove("done"); }, 2600); };
@@ -168,7 +175,7 @@
   window.bankMount = (e, v, done) => {
     cur = { ex: e, i: -1 }; marks = []; bad = []; step = 0; hush(); hook = done;
     const how = e.how.split("//")[0], rd = e.k === "R";
-    v.innerHTML = `<div class="bkProg"><p>${esc(how)}</p><span id="bkNum"></span></div><div class="bkDots" id="bkDots" aria-hidden="true"></div><div class="bkBody${rd ? " rd" : ""}">${rd ? `<article class="txt"><h2 lang="en">${esc(e.t)}</h2>${e.text.split("\n").filter(Boolean).map(p => `<p lang="en">${esc(p).replace(/^([A-Z][\w ]{1,15}):/, "<b>$1:</b>")}</p>`).join("")}${voice ? '<button type="button" class="btn light" id="bkSay">Послушать текст</button>' : ""}</article>` : ""}<div><div id="bkStage"></div><div id="bkFb" class="fb"></div></div></div>`;
+    v.innerHTML = `<div class="bkProg"><p>${esc(how)}</p><span id="bkNum"></span></div><div class="bkDots" id="bkDots" aria-hidden="true"></div><div class="bkBody${rd ? " rd" : ""}">${rd ? `<article class="txt">${auto(e.text.replace(/^([A-Z][\w ]{1,15}):/gm, ""), [], 3, " strip")}<h2 lang="en">${esc(e.t)}</h2>${e.text.split("\n").filter(Boolean).map(p => `<p lang="en">${esc(p).replace(/^([A-Z][\w ]{1,15}):/, "<b>$1:</b>")}</p>`).join("")}${voice ? '<button type="button" class="btn light" id="bkSay">Послушать текст</button>' : ""}</article>` : ""}<div><div id="bkStage"></div><div id="bkFb" class="fb"></div></div></div>`;
     const sb = $("#bkSay"); if (sb) sb.onclick = () => { if (synth.speaking) { hush(); sb.textContent = "Послушать текст"; return; } sb.textContent = "Остановить"; say(e.text.replace(/^([A-Z][\w ]{1,15}):/gm, "").replace(/\n/g, " "), () => sb.textContent = "Послушать текст"); };
     show();
   };

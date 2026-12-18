@@ -59,3 +59,10 @@ body.playing .top,body.playing footer{display:none}body.playing .bk{padding:14px
 @media (max-width:820px){.bkBody.rd{grid-template-columns:minmax(0,1fr);gap:20px}.groups.g4{grid-template-columns:1fr 1fr}.group{min-height:130px}}
 @media (max-width:560px){#bkPlay{margin:0 -10px}.bkBody{padding:16px 14px}.txt{padding:16px;font-size:18px}.pics>img{max-height:170px}.many{max-width:300px}.many img,.many.n2 img,.many.n3 img{height:68px}.pics .pill{flex-basis:auto}.opts.pic,.rd .opts.pic{grid-template-columns:1fr 1fr}.opt img{height:92px}.match{gap:8px 10px}.opt{padding:10px 12px;font-size:17px}.wr.long{flex-direction:column}.wr .btn{justify-content:center;padding:13px 18px}.wr input{font-size:19px}.groups{grid-template-columns:1fr 1fr}.final .btn{width:100%;justify-content:center}.clk{width:160px;height:160px}.bkDots{gap:4px}}
 @media (prefers-reduced-motion:reduce){.bk *{transition:none!important}}
+
+/* автокартинки к словам */
+.pics.auto>img{max-height:150px}
+.pics.auto.in{margin:0 0 6px;min-height:0}.pics.auto.in>img{max-height:110px}
+.pics.auto.strip{gap:10px;margin-bottom:12px;min-height:0}.pics.auto.strip{flex-wrap:nowrap}.pics.auto.strip>img{max-height:88px;max-width:31%;min-width:0;background:#fff;border-radius:14px;padding:4px}
+.txt .pics.auto.strip{justify-content:flex-start}
+@media (max-width:560px){.pics.auto>img{max-height:120px}.pics.auto.strip>img{max-height:70px}}
