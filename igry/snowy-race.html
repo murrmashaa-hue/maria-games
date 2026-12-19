@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snowy Race — новогодняя игра-бродилка по английскому для 2–3 класса</title>
+<meta name="description" content="Новогодняя игра-бродилка по английскому: бросай кубик, отвечай на вопросы и доведи снеговика Флурри до ёлки. Цвета, big и small, in, on, under. Можно играть вдвоём.">
+<link rel="canonical" href="https://mariagames.ru/igry/snowy-race.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Snowy Race — новогодняя игра-бродилка по английскому для 2–3 класса"><meta property="og:description" content="Новогодняя игра-бродилка по английскому: бросай кубик, отвечай на вопросы и доведи снеговика Флурри до ёлки. Цвета, big и small, in, on, under. Можно играть вдвоём."><meta property="og:url" content="https://mariagames.ru/igry/snowy-race.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-snowy.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.scene{aspect-ratio:16/9;container-type:size;background:url(img/xmas/map.webp) center/cover}
+.cell{position:absolute;width:4.2cqw;height:4.2cqw;border-radius:50%;translate:-50% -50%;background:#fff;border:.5cqw solid #B98A55;display:grid;place-items:center;font-weight:800;font-size:1.9cqw;color:#7A5730;box-shadow:0 .4cqw .7cqw #5a3a1444}.cell.plus{background:#E8B04A;border-color:#fff;color:#3b2a06;font-size:2.1cqw}.cell.end{width:5cqw;height:5cqw;background:#4C9A4A;border-color:#fff;color:#fff;font-size:2.6cqw}
+.tok{position:absolute;width:9.6cqw;translate:-50% -90%;transition:left .34s ease-in-out,top .34s ease-in-out;z-index:4;pointer-events:none}.tok img{display:block;width:100%;filter:drop-shadow(0 .5cqw .5cqw #2d314255)}.tok.side{translate:-18% -80%;z-index:3}.tok.hop img{animation:jmp .34s ease-in-out}@keyframes jmp{50%{transform:translateY(-32%)}}.tok.now::before{content:"";position:absolute;left:12%;right:12%;bottom:-4%;height:22%;border-radius:50%;border:.5cqw solid #E8B04A;background:#E8B04A55}
+.pts{display:flex;gap:12px;flex:1;justify-content:flex-end;flex-wrap:wrap}.pts span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:3px 13px 3px 5px;color:var(--ink)}.pts span.on{border-color:var(--honey);background:#FDF6E4}.pts img{width:26px;height:30px;object-fit:cover;object-position:50% 0}
+.dice{width:118px;height:118px;border-radius:28px;background:#fff;border:3px solid var(--honey);box-shadow:0 8px 0 #D9A23E,0 16px 26px #2d314226;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:16px;place-items:center;margin:4px auto 22px}.dice i{width:20px;height:20px;border-radius:50%;background:transparent}.dice i.on{background:#2D3142}.dice:active{transform:translateY(5px);box-shadow:0 3px 0 #D9A23E}.dice.roll{animation:roll .6s}@keyframes roll{30%{transform:rotate(-24deg) scale(1.08)}65%{transform:rotate(20deg) scale(1.04)}}.dice:disabled{cursor:default}
+.qp{display:flex;gap:8px;margin-bottom:10px}.qp img{height:132px;border-radius:16px;min-width:0}.qp img.cut{background:var(--sky2);padding:7px;object-fit:contain}.qp b{display:grid;place-items:center;height:110px;width:132px;border-radius:20px;background:var(--honey2);font-size:56px;color:var(--honeyInk)}
+.who{display:flex;gap:14px;align-items:center}.who img{height:74px}
+.mode{display:grid;gap:12px}.mode .btn{width:100%}
+.final .pic .zoo{display:flex;gap:26px;justify-content:center;align-items:flex-end;height:100%}.final .pic .zoo img{height:92%;margin:0}.final .pic .zoo img.sm{height:66%}
+@media(max-width:860px){.qp img{height:92px}.qp b{height:80px;width:100px;font-size:42px}.dice{width:96px;height:96px;padding:13px;margin-bottom:14px}.dice i{width:16px;height:16px}.who img{height:56px}.pts{gap:7px}.pts span{padding-right:10px}.prog{gap:8px}}
+
+.scene{aspect-ratio:16/9}.cell{border-color:#7FA9CF;color:#35618A;width:4.4cqw;height:4.4cqw}.cell.plus{font-size:2cqw}.cell.minus{background:#5B93BD;border-color:#fff;color:#fff;font-size:2cqw}.tree{position:absolute;width:11cqw;left:84.5%;top:87%;translate:-50% -100%;z-index:2;filter:drop-shadow(0 .5cqw .6cqw #2d314255)}.cell.end{opacity:0}
+.tok{width:7.4cqw;translate:-50% -88%}.tok.side{translate:0 -74%}
+.qp{align-items:flex-end;background:linear-gradient(#DCE9F2,#F4F8FB);border-radius:18px;padding:10px;justify-content:center;min-height:150px}.qp img{height:128px;border-radius:0;object-fit:contain}.qp img.s{height:66px}.cmp{position:relative;width:170px;height:132px}.cmp img{position:absolute;min-width:0}
+@media(max-width:860px){.scene{aspect-ratio:16/9}.qp{min-height:112px;padding:7px}.qp img{height:96px}.qp img.s{height:50px}.cmp{width:126px;height:98px}.cell{font-size:2.3cqw}}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Snowy Race","description":"Новогодняя игра-бродилка по английскому: бросай кубик, отвечай на вопросы и доведи снеговика Флурри до ёлки. Цвета, big и small, in, on, under. Можно играть вдвоём.","url":"https://mariagames.ru/igry/snowy-race.html","image":"https://mariagames.ru/igry/img/card-snowy.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2–3 класс","teaches":["Christmas","Новый год и Рождество","Повторение","предлоги места","can / can’t"],"timeRequired":"PT15M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Snowy Race"}]}]}</script><!--/TLD-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Snowy Race</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Зимняя карта с дорожкой от замка до новогодней ёлки"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Бросай кубик, отвечай на вопросы и веди снеговика Флурри к ёлке. Можно играть одному или вдвоём. Занимает 10–15 минут, подходит для 2–3 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Слова:</b> <span lang="en">star, bell, bauble, present, stocking, candy cane, big, small, red, blue, green</span>.</p>
+<p><b>Грамматика:</b> предлоги места, can / can’t.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="decorate-the-christmas-tree.html">Decorate the Christmas Tree</a> — christmas, предлоги места</li><li><a href="letters-to-santa.html">Letters to Santa</a> — christmas, to be</li><li><a href="dragon-race.html">Dragon Race</a> — повторение, предлоги места</li><li><a href="pop-the-balloons.html">Pop the Balloons!</a> — повторение, irregular plurals</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const NAME = ["Flurry", "Toby"], IMG = ["img/xmas/flurry-walking.webp", "img/xmas/toby-walking.webp"], N = 24, PLUS = [4, 11, 18], MINUS = [8, 15, 21];
+/* дорога на карте 1600×900; клетки ставятся на неё через равные промежутки */
+const ROAD = [[325, 592], [400, 632], [468, 670], [500, 742], [620, 775], [745, 742], [800, 680], [775, 600], [815, 530], [890, 492], [950, 450], [985, 405], [1065, 402], [1100, 450], [1112, 510], [1160, 570], [1105, 645], [1020, 672], [935, 692], [960, 765], [1080, 795], [1215, 785], [1335, 775]];
+const CELLS = (() => { const d = ROAD.slice(1).map((p, i) => Math.hypot(p[0] - ROAD[i][0], p[1] - ROAD[i][1])), all = d.reduce((a, b) => a + b); return Array.from({ length: N + 1 }, (_, k) => { let r = all * k / N, i = 0; while (i < d.length - 1 && r > d[i]) r -= d[i++]; const f = Math.min(1, r / d[i]), a = ROAD[i], b = ROAD[i + 1]; return [(a[0] + (b[0] - a[0]) * f) / 16, (a[1] + (b[1] - a[1]) * f) / 9]; }); })();
+const T = (pics, q, ans, opts, hint, full = "") => ({ how: "Посмотри на картинку и вставь слово.", q: '<div class="qp">' + [].concat(pics).map(p => p[0] === "<" ? p : p.endsWith("*") ? img("xmas/" + p.slice(0, -1), "s") : img("xmas/" + p)).join("") + "</div>" + q, opts: [ans, ...opts], cols: opts.length > 1 ? "three" : "two", ans, hint, full });
+const cmp = (...l) => '<div class="cmp">' + l.map(([p, s]) => '<img src="img/' + p + '.webp" alt="" style="' + s + '">').join("") + "</div>";
+const ON = cmp(["xmas/tree", "height:100%;left:50%;translate:-50% 0"]), UNDER = cmp(["xmas/tree", "height:100%;left:50%;translate:-50% 0"], ["xmas/present-red", "height:30%;left:57%;bottom:0"]), IN = cmp(["toys/teddy", "height:66%;left:50%;top:0;translate:-50% 0"], ["toys/box", "height:66%;left:50%;bottom:0;translate:-50% 0;clip-path:inset(38% 0 0 0)"]), BOXON = cmp(["xmas/present-green", "height:60%;left:50%;bottom:0;translate:-50% 0"], ["xmas/star", "height:44%;left:50%;top:0;translate:-50% 0"]);
+const COL = "Вспомни цвета: red — красный, blue — синий, green — зелёный, yellow — жёлтый, pink — розовый.", SIZE = "Big — большой, small — маленький.", PLACE = "On — на, in — в, under — под.", NUM = "Посчитай ещё раз.", WORD = "Посмотри на картинку ещё раз.", S = "Их много: в конце нужна s.", BE = "Посмотри на его лицо.", CAN = "Что он делает на картинке?";
+const POOL = () => [
+  T("bauble-red", "It’s a ___ bauble.", "red", ["blue", "green"], COL), T("bauble-blue", "It’s a ___ bauble.", "blue", ["yellow", "pink"], COL), T("bauble-green", "It’s a ___ bauble.", "green", ["red", "yellow"], COL), T("present-yellow", "It’s a ___ present.", "yellow", ["green", "pink"], COL), T("present-pink", "It’s a ___ present.", "pink", ["red", "blue"], COL),
+  T(["present-red", "present-blue*"], "The red present is ___.", "big", ["small"], SIZE), T(["present-green", "present-yellow*"], "The yellow present is ___.", "small", ["big"], SIZE), T(["bauble-blue*", "bauble-pink"], "The blue bauble is ___.", "small", ["big"], SIZE), T(["bauble-green*", "bauble-red"], "The big bauble is ___.", "red", ["green"], "Найди большой шар. Какого он цвета?"), T(["star", "star*"], "One star is big and one star is ___.", "small", ["big"], SIZE),
+  T(["stocking-long", "stocking-short*"], "The big stocking is ___.", "long", ["short"], "Long — длинный, short — короткий."),
+  T("bell", "It’s a ___.", "bell", ["star", "present"], WORD), T("star", "It’s a ___.", "star", ["bell", "stocking"], WORD), T("stocking", "It’s a ___.", "stocking", ["present", "bell"], WORD), T("candy-cane", "It’s a ___.", "candy cane", ["gingerbread", "star"], WORD), T("tree", "It’s a Christmas ___.", "tree", ["bell", "present"], WORD), T("gingerbread", "Is it a gingerbread man? ___", "Yes, it is.", ["No, it isn’t."], WORD), T("present-blue", "Is it a stocking? ___", "No, it isn’t.", ["Yes, it is."], WORD, "It’s a present."),
+  T(["star*", "star*", "star*"], "How many stars? ___", "Three.", ["Two.", "Four."], NUM), T(["bell*", "bell*"], "How many bells? ___", "Two.", ["Three.", "One."], NUM), T(["bauble-red*", "bauble-blue*", "bauble-green*", "bauble-pink*"], "How many baubles? ___", "Four.", ["Three.", "Five."], NUM), T(["bauble-red*", "bauble-red*"], "two red ___", "baubles", ["bauble"], S), T(["candy-cane*", "candy-cane*", "candy-cane*"], "three candy ___", "canes", ["cane"], S),
+  T(ON, "The star is ___ the tree.", "on", ["under", "in"], PLACE), T(UNDER, "The present is ___ the tree.", "under", ["on", "in"], PLACE), T(IN, "The teddy bear is ___ the box.", "in", ["on", "under"], PLACE), T(BOXON, "The star is ___ the present.", "on", ["under", "in"], PLACE),
+  T("flurry-happy", "Flurry is ___.", "happy", ["sad"], BE), T("flurry-sad", "Flurry is ___.", "sad", ["happy"], BE), T("flurry-happy", "Is Flurry sad? ___", "No, he isn’t.", ["Yes, he is."], BE, "He’s happy."), T("toby-reacting", "Toby can ___.", "jump", ["fly", "sing"], CAN), T("flurry-walking", "His hat is ___.", "red and white", ["blue and white"], "Посмотри на шапку.")
+];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const PIPS = { 1: [4], 2: [2, 6], 3: [2, 4, 6] }, pips = n => [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<i class="${PIPS[n].includes(i) ? "on" : ""}"></i>`).join("");
+class Race extends Quiz {
+  start() {
+    this.mode = this.mode || 0; this.pos = [0, 0]; this.star = [0, 0]; this.cnt = [0, 0]; this.p = 0; this.pool = shuffle(POOL()); this.tasks = []; this.marks = []; this.i = 0; this.base = 1e9; this.win = -1; $("#final").hidden = true; $("#game").hidden = false;
+    scene.innerHTML = '<img class="tree" src="img/xmas/tree.webp" alt="Новогодняя ёлка">' + CELLS.map((c, i) => i ? `<div class="cell${i === N ? " end" : PLUS.includes(i) ? " plus" : MINUS.includes(i) ? " minus" : ""}" style="left:${c[0]}%;top:${c[1]}%">${i === N ? "★" : PLUS.includes(i) ? "+2" : MINUS.includes(i) ? "−1" : i}</div>` : "").join("") + IMG.map((s, i) => `<div class="tok" id="t${i}"><img src="${s}" alt="${NAME[i]}"></div>`).join("");
+    this.place(); this.choose();
+  }
+  place() { [0, 1].forEach(i => { const t = $("#t" + i), c = CELLS[this.pos[i]]; t.style.left = c[0] + "%"; t.style.top = c[1] + "%"; t.classList.toggle("side", i === 1 && this.pos[0] === this.pos[1]); t.classList.toggle("now", i === this.p && !!this.mode); }); }
+  progress() { $("#num").textContent = this.mode === 2 ? "★ Очки" : ""; $("#dots").className = "pts"; $("#dots").innerHTML = this.mode ? [0, 1].filter(i => this.mode === 2 || !i).map(i => `<span class="${i === this.p ? "on" : ""}"><img src="${IMG[i]}" alt="${NAME[i]}">★ ${this.star[i]}</span>`).join("") : ""; }
+  choose() {
+    this.mode = 0; this.progress(); $("#how").textContent = "Кто первым дойдёт до ёлки? Бросай кубик и отвечай на вопросы. Клетка +2 везёт вперёд, −1 возвращает назад."; $("#q").textContent = "Let’s play!"; $("#fb").innerHTML = ""; const b = el("div", "mode"); $("#answers").innerHTML = ""; $("#answers").append(b);
+    [["Играю один", 1, "honey"], ["Играем вдвоём", 2, "light"]].forEach(([t, m, c]) => { const x = el("button", "btn " + c, t); x.type = "button"; x.lang = "ru"; x.dataset.mode = m; x.onclick = () => { Sound.play("wear"); this.mode = m; this.turn(); }; b.append(x); });
+  }
+  dice(n, on) { const d = el("button", "dice", pips(n)); d.type = "button"; d.setAttribute("aria-label", "Бросить кубик"); d.disabled = !on; $("#answers").innerHTML = ""; $("#answers").append(d); if (on) d.onclick = on; return d; }
+  async spin(d, n) { d.disabled = true; d.classList.add("roll"); Sound.play("tap"); for (let k = 0; k < 5; k++) { d.innerHTML = pips(1 + k % 3); await wait(110); } d.innerHTML = pips(n); await wait(450); }
+  turn() {
+    this.over = true; this.progress(); this.place(); $("#fb").innerHTML = ""; $("#how").textContent = this.mode === 2 ? "Ходит " + ["Флурри", "Тоби"][this.p] + ". Нажми на кубик." : "Твой ход. Нажми на кубик.";
+    $("#q").innerHTML = `<div class="who"><img src="${IMG[this.p]}" alt=""><span>Roll the dice!</span></div>`;
+    const d = this.dice(3, async () => { this.n = 1 + Math.floor(Math.random() * 3); await this.spin(d, this.n); if (!this.pool.length) this.pool = shuffle(POOL()); this.tasks[this.i] = this.pool.pop(); this.show(); }); if (innerWidth <= 860) scrollTo({ top: 0, behavior: "instant" });
+  }
+  async walk(i, n) {
+    const t = $("#t" + i), go = async k => { for (; k > 0 && this.pos[i] < N; k--) { this.pos[i]++; this.place(); t.classList.remove("hop"); void t.offsetWidth; t.classList.add("hop"); await wait(380); } };
+    await go(n); if (PLUS.includes(this.pos[i])) { Sound.play("wear"); await wait(250); await go(2); } else if (MINUS.includes(this.pos[i])) { Sound.play("tap"); await wait(350); this.pos[i]--; this.place(); await wait(380); }
+  }
+  async right() {
+    if (this.over) return; const i = this.p; this.cnt[i]++; if (!this.miss) this.star[i]++;
+    super.right(); const b = $("#next"); b.hidden = true; await this.walk(i, this.n);
+    if (this.pos[i] >= N) { this.win = i; b.textContent = "Итог игры →"; b.onclick = () => this.end(); } else { b.textContent = "Дальше →"; b.onclick = () => { Sound.play("tap"); this.i++; this.next(); }; }
+    b.hidden = false; b.focus({ preventScroll: true }); if (b.getBoundingClientRect().bottom > innerHeight) b.scrollIntoView({ block: "end", behavior: "smooth" });
+  }
+  async next() {
+    if (this.mode === 2) { this.p = 1 - this.p; return this.turn(); }
+    /* соперник ходит сам; он не убегает далеко вперёд и не приходит к ёлке раньше ребёнка */
+    this.p = 1; this.over = true; this.progress(); this.place(); $("#fb").innerHTML = ""; $("#how").textContent = "Теперь ходит оленёнок Тоби."; $("#q").innerHTML = `<div class="who"><img src="${IMG[1]}" alt=""><span>It’s my turn!</span></div>`; if (innerWidth <= 860) scrollTo({ top: 0, behavior: "instant" });
+    let n = this.pos[1] > this.pos[0] + 1 ? 1 : 1 + Math.floor(Math.random() * 3); n = Math.min(n, N - 1 - this.pos[1]); if (n > 0) { await this.spin(this.dice(1), n); await this.walk(1, n); await wait(250); }
+    this.p = 0; this.turn();
+  }
+  end() {
+    const w = this.win, duo = this.mode === 2; this.marks = Array.from({ length: this.cnt[w] }, (_, k) => k < this.star[w] ? "ok" : "mid"); const b = this.base; this.base = this.cnt[w]; this.pic = () => `<div class="zoo"><img src="${IMG[w]}" alt=""><img class="sm" src="${IMG[1 - w]}" alt=""></div>`; super.end(); this.base = b;
+    if (duo) { $("#final h2").textContent = `${NAME[w]} is the winner!`; $("#final .stars").remove(); $("#final .res").textContent = `С первого раза: Флурри — ${this.star[0]} из ${this.cnt[0]}, Тоби — ${this.star[1]} из ${this.cnt[1]}`; }
+  }
+}
+new Race({ words: ["big / small", "red, blue, green", "star", "bell", "bauble", "present", "stocking", "in, on, under"], make: () => [], pic: () => "" });
+</script>
+</body>
+</html>

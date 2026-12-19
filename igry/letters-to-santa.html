@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letters to Santa — новогодняя игра на чтение, английский 2–3 класс</title>
+<meta name="description" content="Помоги Санте: прочитай письма детей на английском, выбери подарок и положи его в нужную коробку. Чтение, игрушки, цвета, big и small для 2–3 класса.">
+<link rel="canonical" href="https://mariagames.ru/igry/letters-to-santa.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Letters to Santa — новогодняя игра на чтение, английский 2–3 класс"><meta property="og:description" content="Помоги Санте: прочитай письма детей на английском, выбери подарок и положи его в нужную коробку. Чтение, игрушки, цвета, big и small для 2–3 класса."><meta property="og:url" content="https://mariagames.ru/igry/letters-to-santa.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-letters.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.scene{background:url(img/xmas/snow.webp) center 70%/cover}.let{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;background:#FFFCF3;border:2px solid #EBD39B;border-radius:20px;padding:12px 14px;font-size:20px;line-height:1.35;margin-bottom:12px}.let i{width:92px;height:92px;border-radius:50%;background-size:185%;background-position:50% 24%;border:4px solid #fff;box-shadow:0 3px 10px #2d314226}
+.duo{position:absolute;inset:8cqh 5cqw;display:flex;justify-content:center;align-items:flex-end;gap:4cqw}.duo img{height:64cqh;max-width:44cqw;object-fit:contain;filter:drop-shadow(0 1cqh 1.6cqh #2d314255)}.duo img.s{height:34cqh}
+.wrap2{display:flex;align-items:center;gap:12px;margin-bottom:8px}.wrap2 img{height:84px;max-width:110px;object-fit:contain}
+.tc{background:#fffffff0}@media(max-width:860px){.let{grid-template-columns:66px 1fr;font-size:17px;gap:10px;padding:9px 11px}.let i{width:66px;height:66px}.wrap2 img{height:56px}}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Letters to Santa","description":"Помоги Санте: прочитай письма детей на английском, выбери подарок и положи его в нужную коробку. Чтение, игрушки, цвета, big и small для 2–3 класса.","url":"https://mariagames.ru/igry/letters-to-santa.html","image":"https://mariagames.ru/igry/img/card-letters.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2–3 класс","teaches":["Christmas","Новый год и Рождество","Игрушки","to be","предлоги места"],"timeRequired":"PT15M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Letters to Santa"}]}]}</script><!--/TLD-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Letters to Santa</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Игрушки и подарочные коробки"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Прочитай письма детей, выбери каждому подарок и положи его в нужную коробку. Занимает 10–15 минут, подходит для 2–3 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p><b>Слова:</b> <span lang="en">ball, doll, train, teddy bear, book, radio, soldier, hat, red, blue, green, yellow, pink</span>.</p>
+<p><b>Грамматика:</b> to be, предлоги места.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="decorate-the-christmas-tree.html">Decorate the Christmas Tree</a> — christmas, предлоги места</li><li><a href="snowy-race.html">Snowy Race</a> — christmas, предлоги места</li><li><a href="this-or-that.html">This or that?</a> — игрушки, this / that / these / those</li><li><a href="is-it-a-cat.html">Is it a cat?</a> — вопросы с to be, to be</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+/* письмо: кто, текст, подарок, лишние игрушки, название, коробка (размер, цвет), подсказка */
+const L = [
+  ["ann", "Hello! I’m Ann. I’m seven. I like football.", "toys/ball", ["toys/doll", "toys/book", "toys/train"], "ball", "small", "blue", "Football — футбол. Что для него нужно?"],
+  ["tom", "Hello! I’m Tom. I like music. I can sing and dance.", "toys/radio", ["toys/ball", "toys/teddy", "toys/soldier"], "radio", "big", "green", "Music — музыка. Что её играет?"],
+  ["maya", "Hello! I’m Maya. I don’t like dolls. My favourite colour is green.", "toys/book", ["toys/doll", "toys/train", "toys/teddy"], "book", "small", "red", "Найди зелёный подарок."],
+  ["ben", "Hello! I’m Ben. My favourite toy is red, blue and yellow. It isn’t a ball.", "toys/train", ["toys/ball", "toys/radio", "toys/book"], "train", "big", "yellow", "Какая игрушка красная, синяя и жёлтая?"],
+  ["kate", "Hello! I’m Kate. My favourite toy is an animal. It is big and brown.", "toys/teddy", ["toys/doll", "toys/soldier", "toys/book"], "teddy bear", "big", "pink", "Animal — животное, brown — коричневый."],
+  ["sam", "Hello! I’m Sam. My favourite toy is a soldier. His hat is black and his jacket is red.", "toys/soldier", ["toys/teddy", "toys/doll", "toys/train"], "soldier", "small", "green", "Hat — шапка. У кого она чёрная?"],
+  ["sue", "Hello! I’m Sue. It’s winter and it’s cold. My favourite colour is pink.", "items/hat_pink", ["items/hat_blue", "items/tshirt_pink", "items/shorts_pink"], "hat", "small", "pink", "Холодно! Что надеть зимой, чтобы было розовое?"]
+];
+const CS = ["red", "blue", "green", "yellow", "pink"], box = (c, s) => "xmas/present-" + c + "-" + s, back = () => { scene.innerHTML = ""; };
+const letter = l => '<div class="let"><i style="background-image:url(img/who/' + l[0] + '.webp)"></i><span>' + l[1] + "</span></div>";
+const duo = (...p) => () => { scene.innerHTML = '<div class="duo">' + p.map(x => x.endsWith("*") ? img(x.slice(0, -1), "s") : img(x)).join("") + "</div>"; };
+const gift = l => tap("Прочитай письмо и выбери подарок на картинке.", letter(l), [l[2], ...l[3]].map((p, i) => ({ p, ok: !i, alt: "Подарок" })), { back, hint: l[7], full: "It’s a " + l[4] + "!" });
+const pack = l => { const c = l[6], s = l[5], s2 = s === "big" ? "small" : "big", c2 = pick(CS.filter(x => x !== c)); return tap("Теперь выбери коробку для подарка.", '<div class="wrap2">' + img(l[2]) + "</div>Put the " + l[4] + " in the " + s + " " + c + " box.", [[c, s], [c, s2], [c2, s], [c2, s2]].map(([a, b], i) => ({ p: box(a, b), ok: !i, alt: "Коробка" })), { back, hint: "Проверь и размер, и цвет коробки." }); };
+const make = () => [...shuffle(L).flatMap(l => [gift(l), pack(l)]),
+  choose("Посмотри на коробки и вставь слово.", "The yellow box is ___.", ["big", "small"], duo("xmas/present-yellow", "xmas/present-red*"), { hint: "Big — большой, small — маленький." }),
+  choose("Где медвежонок? Посмотри и ответь.", "Is the teddy bear in the green box? ___", ["No, it isn’t.", "Yes, it is."], () => { scene.innerHTML = '<div class="duo"><div style="position:relative;height:72cqh;aspect-ratio:.9">' + img("toys/teddy").replace("<img", '<img style="position:absolute;top:0;left:50%;translate:-50% 0;height:46cqh"') + img("xmas/present-pink").replace("<img", '<img style="position:absolute;bottom:0;left:50%;translate:-50% 0;height:44cqh;clip-path:inset(24% 0 0 0)"') + '</div></div>'; }, { hint: "Какого цвета коробка?", full: "It’s in the pink box." }),
+  build("Все подарки готовы! Собери поздравление.", "Merry Christmas and a happy New Year!", duo("xmas/flurry-celebrating", "xmas/toby-smiling"), { q: "Make a card.", hint: "Начни со слова Merry." })];
+preload(L.flatMap(l => [l[2], "who/" + l[0]])); preload(CS.flatMap(c => [box(c, "big"), box(c, "small")]));
+new Quiz({ words: ["ball", "book", "doll", "train", "teddy bear", "soldier", "hat", "big / small", "in the box"], make, pic: () => '<div class="zoo">' + img("xmas/present-red") + img("xmas/flurry-celebrating") + img("xmas/present-green") + "</div>" });
+</script>
+</body>
+</html>
