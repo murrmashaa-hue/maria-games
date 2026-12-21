@@ -3,14 +3,14 @@
    приветствие и цели → разминка (повторяем прошлый урок) → новые слова: показ, слушание, тренировка →
    физкультминутка → грамматика: примеры, «что заметил?», правило → тренировка от узнавания к своей речи →
    разговор в парах → игра → чтение → письмо → рефлексия и домашнее задание.
-   Нужны: bank/core.js, bank/k2–k4.js, urok/grammar.js, urok/data.js, konstruktor/catalog.js. */
+   Нужны: bank/core.js, bank/k2–k5.js, urok/grammar.js, urok/data.js, urok/data5.js, konstruktor/catalog.js. */
 (function (root) {
   const B = () => root.BANK, U = () => root.UROK, CAT = () => root.KU_CATALOG || [];
   const NAME = { hi: "Hello! Цели урока", wu: "Разминка", nw: "Новые слова", ls: "Послушай и выбери", ow: "Вспомним слова", vx: "Тренируем слова", br: "Физкультминутка", gr: "Грамматика", gx: "Тренируем грамматику", lp: "Послушай фразу", rp: "Повторяем пройденное", tk: "Говорим в парах", gm: "Игра", rd: "Чтение", wr: "Письмо", rf: "Итог урока" };
   /* на сколько минут рассчитан этап */
   const EXMIN = { M: 2, S: 2, Q: 2, C: 2.5, A: 2, L: 2.5, X: 2.5, O: 3, G: 3, W: 3.5, R: 5 };
   const LEVEL = { M: 1, S: 1, Q: 1, A: 1, C: 2, L: 3, X: 3, O: 3, G: 4, W: 5, R: 2 };
-  const order = () => { const o = []; [2, 3, 4].forEach(g => B()[g] && B()[g].mods.forEach((m, a) => m.subs.forEach((s, b) => o.push({ id: `${g}-${a}-${b + 1}`, g, a, b, s, m })))); return o; };
+  const order = () => { const o = []; [2, 3, 4, 5].forEach(g => B()[g] && B()[g].mods.forEach((m, a) => m.subs.forEach((s, b) => o.push({ id: `${g}-${a}-${b + 1}`, g, a, b, s, m })))); return o; };
   const find = id => order().find(x => x.id === id);
   const words = u => (u.words ? u.words.split(/,\s*(?=[^а-яё\s])/i) : []).map(x => { const m = x.trim().match(/^([^@=]+)(?:@([^=]+))?(?:=(.+))?$/); return { en: m[1].trim(), pic: m[2] ? m[2].trim() : "", ru: m[3] ? m[3].trim() : "" }; });
   const tok = p => p ? (p[0] === "{" ? p : `{${p}}`) : "";

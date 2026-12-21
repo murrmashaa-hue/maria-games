@@ -28,13 +28,14 @@
   const lvNo = s => LV.indexOf(s) + 1, find = s => Q.items[LV.indexOf(s) % Q.items.length], lvName = s => lvNo(s) ? `Уровень ${lvNo(s)} из ${LV.length}` : s.kind === "hi" ? "Старт" : "Финиш";
   SC.mount(L.id);
   /* спутник: его выбирает ребёнок на старте */
-  const HERO = { green: ["Зелёный дракончик", p => `igry/img/ask/d_${p}.webp`], lily: ["Лили", () => "igry/img/cafe/lily.webp"], max: ["Макс", () => "igry/img/cafe/max.webp"] };
-  let hero = "green"; try { hero = HERO[localStorage.getItem("urokHero")] ? localStorage.getItem("urokHero") : hero; } catch (e) { }
-  const pose = p => HERO[hero][1](p), fem = t => hero !== "lily" ? t : t.replace(/(я|Я|^|[.!] )( ?)(нашёл|потерял|забыл|перепутал|узнал|был|готов|Нашёл|Вспомнил)(?![а-яё])/g, (m, a, b, w) => a + b + (w === "нашёл" ? "нашла" : w === "Нашёл" ? "Нашла" : w + "а"));
+  const TEEN = !!SC.teen(L.id), tp = (n, o = {}) => p => `igry/img/teen/${n}_${o[p] || p}.webp`;
+  const HERO = TEEN ? { zoe: ["Зои", tp("zoe")], leo: ["Лео", tp("leo", { point: "wave" })], max: ["Макс", tp("max", { think: "head" })] } : { green: ["Зелёный дракончик", p => `igry/img/ask/d_${p}.webp`], lily: ["Лили", () => "igry/img/cafe/lily.webp"], max: ["Макс", () => "igry/img/cafe/max.webp"] };
+  const HKEY = TEEN ? "urokHeroTeen" : "urokHero"; let hero = Object.keys(HERO)[0]; try { hero = HERO[localStorage.getItem(HKEY)] ? localStorage.getItem(HKEY) : hero; } catch (e) { }
+  const pose = p => HERO[hero][1](p), fem = t => !/^(lily|zoe)$/.test(hero) ? t : t.replace(/(я|Я|^|[.!] )( ?)(нашёл|потерял|забыл|перепутал|узнал|был|готов|Нашёл|Вспомнил)(?![а-яё])/g, (m, a, b, w) => a + b + (w === "нашёл" ? "нашла" : w === "Нашёл" ? "Нашла" : w + "а"));
   const LINES = SC.lines(L.id, LV.map(s => s.kind)), line = s => lvNo(s) ? fem(LINES[lvNo(s) - 1]) : "";
   const P = window.UROK_PLAY, nth = s => LV.filter(x => x.ex && /^[CA]$/.test(x.ex.k)).indexOf(s);
   /* движение после упражнения: команда по-английски */
-  const MOVE = [["Jump three times!", "Подпрыгни три раза!"], ["Clap your hands!", "Хлопай в ладоши!"], ["Touch your nose!", "Дотронься до носа!"], ["Turn around!", "Повернись вокруг себя!"], ["Stand up! Sit down!", "Встань! Сядь!"], ["Touch your ears!", "Дотронься до ушей!"], ["Fly like a bird!", "Полетай как птица!"], ["Jump like a frog!", "Попрыгай как лягушка!"]];
+  const MOVE = [["Jump three times!", "Подпрыгни три раза!"], ["Clap your hands!", "Хлопай в ладоши!"], ["Touch your nose!", "Дотронься до носа!"], ["Turn around!", "Повернись вокруг себя!"], ["Stand up! Sit down!", "Встань! Сядь!"], ["Touch your ears!", "Дотронься до ушей!"], ...(TEEN ? [["Stretch your arms!", "Потянись!"], ["Run on the spot!", "Беги на месте!"]] : [["Fly like a bird!", "Полетай как птица!"], ["Jump like a frog!", "Попрыгай как лягушка!"]])];
   /* дракончик отвечает на ответы: радуется или подбадривает */
   const YES = ["Yes!", "Great!", "Super!", "Cool!", "Wow!"], NO = ["Try again!", "Almost!", "One more time!"]; let calm;
   function react(ok) {
@@ -107,7 +108,7 @@
   function exercise(s, card, intro) {
     card.innerHTML = head(s, intro) + teacher(s); const host = el("div", "uEx"); card.append(host);
     new MutationObserver(m => { if (m.some(x => x.type === "attributes" ? x.target.classList.contains("no") && !/\bno\b/.test(x.oldValue || "") : [...x.addedNodes].some(n => n.nodeType === 1 && n.matches(".msg.no")))) react(false); }).observe(host, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true });
-    const run = () => window.bankMount(s.ex, host, r => { res[s.code] = Object.assign(r, { title: s.title, ex: s.ex.t }); result(s, host, r); }), dress = () => P.mount(host, s.ex, Math.max(0, nth(s)), find(s).img, pose("point"));
+    const run = () => window.bankMount(s.ex, host, r => { res[s.code] = Object.assign(r, { title: s.title, ex: s.ex.t }); result(s, host, r); }), dress = () => P.mount(host, s.ex, Math.max(0, nth(s)), find(s).img, pose("point"), TEEN);
     run(); dress(); card.append(nav("Пропустить →"));
     function result(s, host, r) {
       award(s, true); const mv = lvNo(s) % 2 ? MOVE[(lvNo(s) >> 1) % MOVE.length] : null; wait(() => say("Great job!" + (mv ? " " + mv[0] : "")), 700); clearTimeout(calm); const bub = $(".uBub", card); if (bub) { bub.className = "uBub yes"; bub.innerHTML = `<p>Ура, находка наша! Идём дальше.</p>`; $(".uPet", card).src = pose("joy"); }
@@ -118,17 +119,17 @@
 
   const VIEW = {
     demo(s, card) {
-      card.innerHTML = `<div class="uHi"><img src="igry/img/ask/d_point.webp" alt="" width="200"><div><span class="uNo">Демо урока</span><h1>Это было начало урока</h1>
+      card.innerHTML = `<div class="uHi"><img src="${pose("point")}" alt="" width="200"><div><span class="uNo">Демо урока</span><h1>Это было начало урока</h1>
         <p>Дальше: новые слова, правило, тренировка, игра, письмо и итог. Весь урок, все игры-задания и личный кабинет — по подписке, ${window.MG ? MG.price : 449} ₽ за 30 дней.</p>
         <p><a class="btn honey" href="podpiska.html">Открыть доступ</a> <a class="btn light" href="podpiska.html#login">Я уже оплатил(а) — войти</a></p></div></div>`;
       card.append(nav("", false));
     },
     hi(s, card) {
-      card.innerHTML = SC.hero + `<div class="uHi"><div class="uWho"><img id="uHero" src="${pose("joy")}" alt="" width="220"><p>Кто пойдёт с тобой?</p><div role="radiogroup" aria-label="Выбери спутника">${Object.keys(HERO).map(k => `<button type="button" role="radio" data-h="${k}" aria-checked="${k === hero}" aria-label="${HERO[k][0]}"><img src="${HERO[k][1]("joy")}" alt=""></button>`).join("")}</div></div><div><p class="hand" lang="en">Hello, children!</p><span class="uNo">${esc(place)}</span><h1>${esc(L.title)}</h1>
+      card.innerHTML = SC.hero + `<div class="uHi"><div class="uWho"><img id="uHero" src="${pose("joy")}" alt="" width="220"><p>Кто пойдёт с тобой?</p><div role="radiogroup" aria-label="Выбери спутника">${Object.keys(HERO).map(k => `<button type="button" role="radio" data-h="${k}" aria-checked="${k === hero}" aria-label="${HERO[k][0]}"><img src="${HERO[k][1]("joy")}" alt=""></button>`).join("")}</div></div><div><p class="hand" lang="en">${TEEN ? "Hello, everyone!" : "Hello, children!"}</p><span class="uNo">${esc(place)}</span><h1>${esc(L.title)}</h1>
         <div class="uQuest"><div><span>Твоя миссия</span><b>${esc(Q.title)}</b><p>${esc(Q.text)}</p><small>За каждый уровень — новая находка.</small></div><ul aria-hidden="true">${Q.items.slice(0, 3).map(f => `<li><img src="${f.img}" alt=""></li>`).join("")}<li>?</li></ul></div>
         <h3>Сегодня на уроке ты научишься:</h3><ul class="uCan">${L.can.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
         <p class="uSm"><span class="uT">Уровней: ${LV.length}. Около ${S.reduce((n, x) => n + x.min, 0)} минут.</span><span id="uNoVoice" hidden> <b>На этом устройстве нет английского голоса:</b> слова не озвучиваются, читайте их вслух сами.</span></p></div></div>` + teacher(s);
-      $$(".uWho button", card).forEach(b => b.onclick = () => { hero = b.dataset.h; try { localStorage.setItem("urokHero", hero); } catch (e) { } $$(".uWho button", card).forEach(x => x.setAttribute("aria-checked", x === b)); const i = $("#uHero", card); i.src = pose("joy"); i.classList.remove("hop"); void i.offsetWidth; i.classList.add("hop"); bar(); });
+      $$(".uWho button", card).forEach(b => b.onclick = () => { hero = b.dataset.h; try { localStorage.setItem(HKEY, hero); } catch (e) { } $$(".uWho button", card).forEach(x => x.setAttribute("aria-checked", x === b)); const i = $("#uHero", card); i.src = pose("joy"); i.classList.remove("hop"); void i.offsetWidth; i.classList.add("hop"); bar(); });
       card.append(nav("Начать игру →")); $(".uNav span", card).outerHTML = `<button type="button" class="uTch wide">${BULB}Подсказки учителю</button>`; tch(); setTimeout(() => { const n = $("#uNoVoice"); if (n && !voice()) n.hidden = false; }, 1500);
     },
     wu: (s, card) => exercise(s, card, `<span class="uT">Повторяем прошлый урок «${esc(s.fromName)}».</span>`),
@@ -142,7 +143,7 @@
         <div class="uWord" aria-live="polite"></div><div class="uDots" aria-hidden="true">${W.map(() => "<i></i>").join("")}</div>
         <div class="uArrows"><button type="button" class="btn light" id="uW0" aria-label="Назад">←</button><span id="uWn"></span><button type="button" class="btn" id="uW1"></button></div>`;
       /* люди на картинке: спрашиваем «Кто это?», а не «Что это?» */
-      const isWho = w => /^\{?(family|who|jobs)\//.test(w.pic) || /^(teacher|friend|boy|girl|baby|man|woman|men|women|children|child|pupil|kid|clown|king|queen|prince|princess|pirate|farmer|policeman|police officer|fireman|firefighter|cook|chef|driver|pilot|singer|dancer|family|parents|mum|dad|mummy|daddy|grandma|grandpa|granny|sister|brother|aunt|uncle|cousin)s?$/i.test(w.en.trim());
+      const isWho = w => /^\{?(family\/|who\/|jobs\/|teen\/p_)/.test(w.pic) || /^(teacher|friend|boy|girl|baby|man|woman|men|women|children|child|pupil|kid|clown|king|queen|prince|princess|pirate|farmer|policeman|police officer|fireman|firefighter|cook|chef|driver|pilot|singer|dancer|family|parents|mum|dad|mummy|daddy|grandma|grandpa|granny|sister|brother|aunt|uncle|cousin)s?$/i.test(w.en.trim());
       const pic = w => w.pic ? tok(w.pic) : `<span class="ru" lang="ru">${esc(w.ru)}</span>`, rus = w => w.pic && w.ru && !/^\{#/.test(w.pic) ? `<details class="ru"><summary>Как это по-русски?</summary><span>${esc(w.ru)}</span></details>` : "";
       const spell = w => w.en.split("").map((c, k) => c === " " ? "<i> </i>" : `<i style="animation-delay:${k * 70}ms"${L.abc && !k ? ' class="first"' : ""}>${esc(c)}</i>`).join("");
       const show = () => {
@@ -221,7 +222,7 @@
     },
     rf(s, card) {
       const done = Object.values(res), good = done.reduce((n, r) => n + r.good, 0), all = done.reduce((n, r) => n + r.n, 0), bad = done.flatMap(r => r.bad).slice(0, 12);
-      const full = got.size === LV.length, guests = ["igry/img/ask/d_point.webp", ...SC.GUESTS].filter(g => g !== pose("point")).slice(0, 4);
+      const full = got.size === LV.length, guests = (TEEN ? ["leo_joy", "zoe_joy", "max_joy", "dog_happy", "team_zoe"].map(x => `igry/img/teen/${x}.webp`).filter(g => g !== pose("joy")) : ["igry/img/ask/d_point.webp", ...SC.GUESTS]).filter(g => g !== pose("point")).slice(0, 4);
       const FACE = [["yes", "Умею"], ["mid", "Почти"], ["no", "Пока трудно"]], face = k => `<svg class="face ${k}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="e" cx="14" cy="16" r="2.4"/><circle class="e" cx="26" cy="16" r="2.4"/><path d="${k === "yes" ? "M12 24q8 8 16 0" : k === "mid" ? "M12 26h16" : "M12 29q8-8 16 0"}"/></svg>`;
       const hw = [...L.homework, ...S.filter(x => res[x.code] && res[x.code].good < res[x.code].n * .5 && x.ex && !/^(ls|lp|wu)$/.test(x.kind))];
       const link = x => x.game ? `<a href="${esc(x.game.url)}" target="_blank" rel="noopener">Игра <span lang="en">${esc(x.game.title)}</span></a>` : x.n ? `<a href="bank-zadanij.html#${L.id}-${x.n}" target="_blank" rel="noopener">${x.kind === "rd" ? "Чтение" : x.kind === "wr" ? "Письмо" : "Упражнение"}: <span ${/[а-я]/i.test(x.ex.t) ? "" : 'lang="en"'}>${esc(x.ex.t)}</span></a>` : "";

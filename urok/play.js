@@ -2,12 +2,14 @@
    вид выбирается по формату задания, дракончик идёт по дорожке к находке. */
 (function () {
   const HINT = { bal: "Поймай верный шарик!", feed: "Угости дракончика верным ответом!", door: "Открой нужную дверь!", sign: "Выбери верный указатель!", train: "Собери поезд из слов!", basket: "Разложи всё по корзинкам!", cube: "Собери слово из кубиков!", chalk: "Напиши ответ на доске!", brick: "Поймай слово с ошибкой!", pair: "", stone: "Перейди по камешкам!", note: "", book: "" };
+  const TEEN = { bal: "Выбери верную картинку.", door: "Какая дверь верная?", sign: "Выбери верный ответ.", train: "Собери фразу.", basket: "Разложи по группам.", cube: "Собери слово.", chalk: "Напиши ответ.", brick: "Найди слово с ошибкой.", stone: "Восстанови порядок." };
   const clean = x => x.replace(/\{[^}]+\}/g, "").trim(), isPic = x => /^\{.*\}$/.test(x);
   const total = e => e.k === "S" ? Object.values(e.groups).flat().length : e.k === "G" ? 1 : e.items.length;
   /* n — который раз за урок встретился такой формат: виды чередуются */
-  function skin(e, n) {
+  function skin(e, n, teen) {
     if (e.k === "C" || e.k === "A") {
       const o = e.items.flatMap(x => x.split("|").slice(1)), len = Math.max(...o.map(x => isPic(x) ? 0 : clean(x).length)), many = Math.max(...e.items.map(x => x.split("|").length - 1));
+      if (teen && !len) return "bal"; if (teen) return many < 4 && len < 31 ? ["door", "sign"][n % 2] : "sign";
       return len < 13 ? ["bal", "feed"][n % 2] : len < 31 && many < 4 ? ["door", "sign"][n % 2] : "sign";
     }
     return { R: "book", O: "train", S: "basket", L: "cube", W: "chalk", X: "brick", M: "pair", Q: "stone", G: "note" }[e.k];
@@ -20,9 +22,9 @@
   };
   window.UROK_PLAY = {
     skin, HINT,
-    mount(h, e, n, find, heroSrc) {
-      host = h; ex = e; oks = 0; hero = heroSrc; sk = skin(e, n); h.className = "uEx sk-" + sk;
-      const p = h.querySelector(".bkProg p"); if (p && HINT[sk]) p.insertAdjacentHTML("beforeend", ` <b>${HINT[sk]}</b>`);
+    mount(h, e, n, find, heroSrc, teen) {
+      host = h; ex = e; oks = 0; hero = heroSrc; sk = skin(e, n, teen); h.className = "uEx sk-" + sk;
+      const p = h.querySelector(".bkProg p"); const hint = teen && TEEN[sk] != null ? TEEN[sk] : HINT[sk]; if (p && hint) p.insertAdjacentHTML("beforeend", ` <b>${hint}</b>`);
       const d = h.querySelector("#bkDots"), t = document.createElement("div"); t.className = "uTrack"; t.setAttribute("aria-hidden", "true");
       t.innerHTML = `<i></i><img class="go" src="${hero}" alt=""><span><img src="${find}" alt=""></span>`; d.after(t); t.style.setProperty("--n", total(e));
       new MutationObserver(track).observe(d, { childList: true });

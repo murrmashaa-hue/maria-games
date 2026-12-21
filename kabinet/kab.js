@@ -72,7 +72,7 @@
     const S = D.kab.schedule, today = (new Date().getDay() + 6) % 7;
     const sel = h("select", { "aria-label": "День" }, DAYS.map((d, i) => h("option", { value: i, selected: i === today }, d)));
     const time = h("input", { type: "time", value: "09:00", "aria-label": "Время" }), who = h("input", { type: "text", maxlength: "60", placeholder: "Класс или группа: 3 «Б»", "aria-label": "Класс или группа" });
-    const tp = h("select", { "aria-label": "Тема урока" }, h("option", { value: "" }, "Тема — необязательно"), [2, 3, 4].map(g => h("optgroup", { label: g + " класс" }, TOP.filter(t => t.grade === g).map(t => h("option", { value: t.id }, t.title)))));
+    const tp = h("select", { "aria-label": "Тема урока" }, h("option", { value: "" }, "Тема — необязательно"), [2, 3, 4, 5].map(g => h("optgroup", { label: g + " класс" }, TOP.filter(t => t.grade === g).map(t => h("option", { value: t.id }, t.title)))));
     const add = h("form.kAdd", { onsubmit: e => { e.preventDefault(); if (!who.value.trim()) { who.focus(); return; } S.push({ id: uid(), day: +sel.value, time: time.value || "", title: who.value.trim().slice(0, 60), topic: tp.value }); save(); pane(); } },
       sel, time, who, tp, h("button.btn", { disabled: !can() }, "+ Добавить урок"));
     const item = x => { const t = topic(x.topic); return h("li", {}, h("span.tm", {}, x.time), h("div", {}, h("b", {}, x.title), t && h("a", { href: "konstruktor-urokov.html?klass=" + t.grade + "&tema=" + t.id }, t.title + " →")),

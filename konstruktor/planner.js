@@ -28,8 +28,10 @@
   const paid = ex => /платн/.test(ex.source);
 
   /* Совпадение задания с запросом. null — уверенного совпадения нет. */
+  /* 5 классу подходят задания 4 класса: темы и грамматика повторяются */
+  const suits = (ex, g) => !ex.grades.length || ex.grades.includes(g) || g === 5 && ex.grades.includes(4);
   function match(ex, q) {
-    if (ex.grades.length && !ex.grades.includes(q.grade)) return null;
+    if (!suits(ex, q.grade)) return null;
     const exWords = new Map(ex.vocabulary.map(w => [word(w), w])), words = uniq(q.vocabulary.map(word)).filter(w => exWords.has(w)).map(w => exWords.get(w));
     const exTags = tags(ex.grammar), want = tags(q.grammar), gram = want.filter(g => exTags.includes(g)), focus = (q.focusTags || []).filter(g => exTags.includes(g));
     const title = clean(q.title), topic = ex.topics.find(t => clean(t).length > 3 && title.includes(clean(t)));
@@ -128,7 +130,7 @@
     const stages = raw.stages.slice(0, 8).filter(s => s && KINDS.includes(s.kind)).map((s, i) => ({
       id: s.kind + "-" + i, kind: s.kind, title: str(s.title, 80) || NAMES[s.kind], minutes: Math.min(60, Math.max(1, Math.round(+s.minutes) || 5)), text: str(s.text, 1200), ideas: [],
       exercises: (Array.isArray(s.exercises) ? s.exercises : []).filter(e => {
-        const ex = e && catalog.find(x => x.id === e.id), ok = ex && (!ex.grades.length || ex.grades.includes(req.grade)) && !seen.has(ex.id);
+        const ex = e && catalog.find(x => x.id === e.id), ok = ex && suits(ex, req.grade) && !seen.has(ex.id);
         if (ok) seen.add(ex.id); else removed.push(String(e && e.id).slice(0, 60)); return ok;
       }).map(e => ({ id: e.id, why: str(e.why, 300) }))
     }));

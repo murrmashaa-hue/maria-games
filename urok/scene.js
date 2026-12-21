@@ -122,18 +122,20 @@
   const MORE = { 1: "И ещё немного картинок. Ты уже так много знаешь!", 3: "Тс-с! Послушай ещё разок. Что ты слышишь?" };
   const PART = { wu: [0, 1], rp: [0, 1], nw: [1, 2], ow: [1, 2], ls: [3, 2], lp: [3, 2], vx: [5, 5], gx: [5, 5], br: [10, 1], gr: [11, 1], tk: [12, 1], gm: [13, 1], gm2: [13, 1], rd: [14, 1], wr: [15, 1] };
   const src = f => `igry/img/${f}.webp`, props = (a, b) => [a, b].map((f, k) => `<img class="uProp ${k ? "r" : "l"}" src="${src(f)}" alt="">`).join("");
+  /* 4 и 5 классы оформлены как пробные уроки: urok/scene-teen.js */
+  const teen = id => /^[45]-/.test(id) && window.UROK_SCENE.TEEN, tpic = f => f.includes("/") ? f : "teen/" + f;
   window.UROK_SCENE = {
-    MAP, DEF, src,
-    quest(id) { const [a, title, text, fin] = QUEST[id] || ["toys", "Поиск сокровищ", "Проходи уровни и собирай находки!", "Мы всё нашли!"]; return { title, text, fin, items: SETS[a].map(x => { const [f, en] = x.split("="); return { img: src(f), en }; }) }; },
+    MAP, DEF, src, teen,
+    quest(id) { const T = teen(id), [a, title, text, fin] = T && T.QUEST[id] || QUEST[id] || ["toys", "Поиск сокровищ", "Проходи уровни и собирай находки!", "Мы всё нашли!"]; return { title, text, fin, items: (T ? T.SETS : SETS)[a].map(x => { const [f, en] = x.split("="); return { img: src(f), en }; }) }; },
     /* реплики по списку уровней: одинаковые этапы получают разные строки */
-    lines(id, kinds) { const T = STORY[(QUEST[id] || ["toys"])[0]], n = {}; return kinds.map(k => { const [from, len] = PART[k] || PART.vx, i = n[from] = (n[from] || 0) + 1; return i > len && MORE[from] || T[from + (i - 1) % len]; }); },
+    lines(id, kinds) { const E = teen(id), T = E ? E.STORY[(E.QUEST[id] || ["case"])[0]] : STORY[(QUEST[id] || ["toys"])[0]], n = {}; return kinds.map(k => { const [from, len] = PART[k] || PART.vx, i = n[from] = (n[from] || 0) + 1; return i > len && !E && MORE[from] || T[from + (i - 1) % len]; }); },
     GUESTS: ["cafe/lily", "cafe/gran", "cafe/dad", "cafe/max"].map(src),
     /* фон на весь экран и герои по бокам от карточки */
     mount(id) {
-      const [bg, a, b] = (MAP[id] || DEF).split("|"), s = document.createElement("div");
+      const T = teen(id), [bg, a, b] = T && T.MAP[id] ? T.MAP[id].split("|").map(tpic) : (MAP[id] || DEF).split("|"), s = document.createElement("div");
       s.id = "uScene"; s.setAttribute("aria-hidden", "true"); s.innerHTML = props(a, b);
       document.body.style.setProperty("--scene", `url("${new URL(src(bg), document.baseURI).href}")`);
-      document.body.classList.add("scn"); document.body.prepend(s);
+      document.body.classList.add("scn"); if (T) document.body.classList.add("teen"); document.body.prepend(s);
       this.hero = `<div class="uHero" aria-hidden="true">${props(a, b)}</div>`;
     },
     /* герои подпрыгивают, когда упражнение закончено */

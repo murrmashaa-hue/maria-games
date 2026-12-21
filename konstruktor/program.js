@@ -1,6 +1,6 @@
-/* Программа конструктора: подтемы банка заданий (Spotlight 2–4) в порядке модулей.
+/* Программа конструктора: подтемы банка заданий (Spotlight 2–5) в порядке модулей.
    К каждой подтеме есть проходной урок (urok.html). Новогодние темы берутся из демо-программы, урока по кнопке у них нет.
-   Нужны: bank/core.js, bank/k2–k4.js, urok/data.js, urok/lesson.js, konstruktor/curriculum-demo.js. */
+   Нужны: bank/core.js, bank/k2–k5.js, urok/data.js, urok/data5.js, urok/lesson.js, konstruktor/curriculum-demo.js. */
 (function (root) {
   if (!root.BANK || !root.UROK_LESSON) return;
   const demo = root.KU_TOPICS || [], out = [];

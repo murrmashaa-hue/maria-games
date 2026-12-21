@@ -116,7 +116,7 @@
     const list = cur.plan.stages, name = s.title || "Этап " + (i + 1);
     const move = d => { list.splice(i + d, 0, list.splice(i, 1)[0]); save(); render(); const li = out.querySelectorAll(".kuStage")[i + d], b = li.querySelector(d < 0 ? ".up" : ".down"); (b.disabled ? li.querySelector(d < 0 ? ".down" : ".up") : b).focus({ preventScroll: true }); li.scrollIntoView({ block: "nearest" }); };
     const need = s.exercises.reduce((n, e) => n + P.least(byId(e.id)), 0), over = h("p.kuNote.warn", { hidden: need <= s.minutes }, "Задания занимают от " + need + " мин — дольше этапа. Увеличьте время или уберите лишнее.");
-    const used = new Set(cur.plan.attachedExerciseIds), good = cur.extras.filter(x => !used.has(x.id)), goodIds = new Set(good.map(x => x.id)), rest = CAT.filter(x => !used.has(x.id) && !goodIds.has(x.id) && (!x.grades.length || x.grades.includes(cur.plan.grade)));
+    const used = new Set(cur.plan.attachedExerciseIds), good = cur.extras.filter(x => !used.has(x.id)), goodIds = new Set(good.map(x => x.id)), rest = CAT.filter(x => !used.has(x.id) && !goodIds.has(x.id) && (!x.grades.length || x.grades.includes(cur.plan.grade) || cur.plan.grade === 5 && x.grades.includes(4)));
     const opt = id => h("option", { value: id }, byId(id).title);
     return h("li.kuStage", { "data-kind": s.kind || "own" },
       h("div.kuTop", {}, h("input", { type: "text", value: s.title, maxlength: "80", "aria-label": "Название этапа " + (i + 1), placeholder: "Название этапа", oninput: e => { s.title = e.target.value; save(); } }),
