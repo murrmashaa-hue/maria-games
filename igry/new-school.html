@@ -38,7 +38,7 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script src="stage.js?v=2"></script>
-<script src="teen.js?v=1"></script>
+<script src="teen.js?v=2"></script>
 <script>
 const S = shuffle(["Maths", "English", "Science", "History", "Geography", "Art", "Music", "PE"]), DY = ["Monday", "Tuesday", "Friday"], TM = ["9.00", "10.00", "11.00"], tw = ["nine", "ten", "eleven"], cell = (d, t) => S[(d * 3 + t) % 8];
 const tb = view("hall", [["h5", 12, 74]], grid("Year 5 timetable", ["", ...DY], TM.map((t, i) => [t, ...DY.map((_, d) => cell(d, i))]), { x: 61, w: 72 }));

@@ -38,7 +38,7 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script src="stage.js?v=2"></script>
-<script src="teen.js?v=1"></script>
+<script src="teen.js?v=2"></script>
 <script>
 const AC = shuffle([["go fishing", "t_rod"], ["go swimming", "t_goggles"], ["ride our bikes", "t_bikes"], ["go hiking", "t_boots"]]), ac = i => tap("Куда идём? Нажми на нужную вещь.", `Let’s ${AC[i][0]}!`, [AC[i], ...some(AC.filter(x => x !== AC[i]), 2)].map(x => ({ p: TP(x[1]), ok: x === AC[i], alt: "Вещь" })), { full: `Let’s ${AC[i][0]}!`, back: view("garden"), hint: "Fishing — рыбалка, hiking — поход." });
 const RU = grid("Camp rules", ["", ""], [["swim in the lake", "✓"], ["use a phone at dinner", "✗"], ["ride a bike", "✓"], ["climb the trees", "✗"]], { x: 64, w: 62 }), RL = shuffle([["swim in the lake", 1], ["use a phone at dinner", 0], ["ride a bike", 1], ["climb the trees", 0]]), rl = ([t, y]) => choose("Посмотри на правила лагеря и выбери слово.", `You ___ ${t}.`, y ? ["can", "can’t"] : ["can’t", "can"], view("garden", [["p_kate", 14, 78]], RU), { hint: "✓ — можно, ✗ — нельзя." });

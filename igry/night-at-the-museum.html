@@ -38,7 +38,7 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script src="stage.js?v=2"></script>
-<script src="teen.js?v=1"></script>
+<script src="teen.js?v=2"></script>
 <script>
 const VB = shuffle([["Mr Henry ___ the museum at nine last night.", "closed", "closes", "close", "p_henry"], ["Mia ___ the museum yesterday.", "visited", "visits", "visit", "p_nora"], ["Mr White ___ to the museum in the evening.", "came", "comes", "come", "p_white"], ["The children ___ the cup two days ago.", "saw", "see", "sees", "h1"]]), vb = ([q, a, b, c, p]) => choose("Это было вчера. Выбери форму.", q, [a, b, c], view("museum", [[p, 50, 80]]), { hint: "Yesterday, ago, last night — прошедшее время." });
 const IR = shuffle([["go", "went"], ["see", "saw"], ["take", "took"], ["find", "found"], ["buy", "bought"], ["come", "came"], ["have", "had"]]), ir = ([a, b]) => write("Впиши форму прошедшего времени.", `${a} — ___`, b, view("museum", [], `<div class="sig" style="font-size:clamp(28px,9cqw,70px)">${a} → ?</div>`), { hint: "Это неправильный глагол, без -ed." });

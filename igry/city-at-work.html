@@ -38,7 +38,7 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script src="stage.js?v=2"></script>
-<script src="teen.js?v=1"></script>
+<script src="teen.js?v=2"></script>
 <script>
 const J = shuffle([["p_baker", "baker", "He’s carrying bread.", "bakery", "b_baker"], ["p_postman", "postman", "He’s delivering letters.", "post office", "b_post"], ["p_mechanic", "mechanic", "He repairs cars.", "garage", "b_garage"], ["p_nurse", "nurse", "She helps sick people.", "hospital", "b_hospital"], ["p_grocer", "greengrocer", "She’s selling fruit and vegetables.", "greengrocer’s", "b_grocer"]]);
 const who = j => find("Прочитай и нажми на нужного человека.", j[2], "town", row(shuffle([j, ...some(J.filter(x => x !== j), 3)]).map(x => [x[0], { ok: x === j }]), 74), { full: `${j[2]} It’s the ${j[1]}.`, hint: "Посмотри, что у них в руках." });

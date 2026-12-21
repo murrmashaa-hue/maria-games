@@ -38,7 +38,7 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script src="stage.js?v=2"></script>
-<script src="teen.js?v=1"></script>
+<script src="teen.js?v=2"></script>
 <script>
 const I = { t_jam: ["jam", "a jar of jam", 3], t_milk: ["milk", "a bottle of milk", 1], t_bread: ["bread", "a loaf of bread", 2], t_apples: ["apples", "a kilo of apples", 2], t_lemons: ["lemons", "a kilo of lemons", 4], t_oil: ["olive oil", "a bottle of olive oil", 6], t_tomatoes: ["tomatoes", "a kilo of tomatoes", 3] }, K = Object.keys(I), NUM = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 const pr = (x, n) => `<div class="price" style="left:${x}%;bottom:5cqh">£${n}</div>`, hh = k => k === "t_bread" ? 28 : 46, solo = (k, tag = 1) => view("shop", [["p_grocer", 17, 78], [k, 60, hh(k), { b: 14 }]], tag ? pr(60, I[k][2]) : "");

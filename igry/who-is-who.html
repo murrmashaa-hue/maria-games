@@ -38,7 +38,7 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script src="stage.js?v=2"></script>
-<script src="teen.js?v=1"></script>
+<script src="teen.js?v=2"></script>
 <script>
 const seen = new Set(), W = shuffle(Object.keys(PEOPLE)).filter(n => { const l = looks(n); return !seen.has(l) && seen.add(l); });
 const s = n => suspect(n, "hall", "Прочитай описание и найди гостя.", looks(n, "fat", "thin"));
@@ -53,7 +53,7 @@ const CI = { caring: [["h4", 34, 76], ["p_grandma", 66, 78]], noisy: [["max_joy"
 mission({ bg: "hall", who: [["zoe_think", 18, 78], ["p_grandma", 42, 78], ["p_baker", 64, 78], ["p_nora", 86, 78]], name: "Гости вечеринки", text: "На школьной вечеринке много гостей, а Зои никого не знает. Помоги ей узнать каждого по описанию и вернуть забытые вещи.", fin: "Теперь Зои знает всех гостей!", finWho: [["zoe_joy", 24, 78], ["p_baker", 50, 78], ["p_grandma", 76, 78]],
 parts: { n: 16, 1: [2, 5, 9, 12, 13, 16], 2: [1, 3, 4, 6, 7, 8, 11, 14, 15], 3: [13, 16, 1, 5, 10, 9, 14] }, words: ["moustache", "thin", "fat", "caring", "noisy", "naughty", "Whose?", "him", "her", "them", "Leo’s"],
 make: () => { const a = nm.slice(0, 2), b = nm.filter(x => !(nm.some(y => y[0] === "p_yoko") && x[0] === "p_dark")).slice(-3); return [s(W[0]), ob(OB[0]), label(a), pos(PO[0]), chq(CH[0], CI[CH[0][1][0]]), s(W[1]), sort("О чём эти слова? Разложи.", "Hair, build or character", { "hair": ["long", "curly", "dark"], "build": ["thin", "fat"], "character": ["caring", "naughty"] }, "hall", { hint: "Build — телосложение, character — характер." }), posW(PO[1]), ob(OB[1]), label(b), build("Собери вопрос.", "Whose glasses are these?", view("hall", [["zoe_think", 32, 78], ["t_glasses", 66, 26, { b: 26 }]]), { hint: "Начни с Whose glasses." }), chq(CH[1], CI[CH[1][1][0]]), fill("Прочитай и заполни анкету певицы.", "Lola is a singer. She’s thirty. She’s from Spain. She likes dancing.", "hall", "Star profile", [["Name", "Lola"], ["Job", "singer"], ["Country", "Spain"], ["Hobby", "dancing"]], ["actor"], { who: [["p_carmen", 16, 80]], hint: "Job — профессия, hobby — увлечение." }), s(W[2]), pos(PO[2]), order("Восстанови разговор.", "At the party", ["Look! Who’s that woman?", "Which one?", "The tall woman with long dark hair.", "That’s Lola. She’s a singer.", "She’s very pretty!"], view("hall", [["zoe_point", 26, 78], ["leo_think", 50, 78], ["p_carmen", 82, 80]]), { hint: "Первым звучит вопрос с Look!" })]; } });
-preload(["teen/bg_hall","teen/bg_Spain","teen/p_grandma","teen/p_baker","teen/p_nora","teen/p_dark","teen/p_yoko","teen/leo_wave","teen/t_umbrella","teen/max_wave","teen/t_glasses","teen/zoe_wave","teen/t_notebook","teen/p_postman","teen/t_letter","teen/max_joy","teen/h1","teen/h4","teen/zoe_joy","teen/dog_bark","teen/zoe_think","teen/p_carmen","teen/zoe_point","teen/leo_think"]);
+preload(["teen/bg_hall","teen/p_grandma","teen/p_baker","teen/p_nora","teen/p_dark","teen/p_yoko","teen/leo_wave","teen/t_umbrella","teen/max_wave","teen/t_glasses","teen/zoe_wave","teen/t_notebook","teen/p_postman","teen/t_letter","teen/max_joy","teen/h1","teen/h4","teen/zoe_joy","teen/dog_bark","teen/zoe_think","teen/p_carmen","teen/zoe_point","teen/leo_think"]);
 </script>
 </body>
 </html>

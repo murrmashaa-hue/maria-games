@@ -38,13 +38,13 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script src="stage.js?v=2"></script>
-<script src="teen.js?v=1"></script>
+<script src="teen.js?v=2"></script>
 <script>
 /* картинка, кто, сейчас, обычно, вид глагола */
 const Z = shuffle([["z_sleepy", "The hippo", "is sleeping", "Hippos", "swim in the river", "sleep"], ["z_hippo", "The hippo", "is eating a carrot", "Hippos", "eat grass", "eat"], ["z_monkeys", "The monkeys", "are sitting in the tree", "Monkeys", "climb trees", "sit"], ["z_funny", "The monkey", "is making a funny face", "Monkeys", "eat fruit", "make"], ["z_seals", "The seals", "are playing", "Seals", "eat fish", "play"]]);
 const an = (p, h = 62) => view("zoo", [[p, 50, p === "z_sleepy" ? 40 : p === "z_seals" ? 48 : h]]);
 const now = z => { const v = z[2].split(" "), rest = v.slice(2).join(" "); return choose("Смотри, что происходит сейчас. Выбери слова.", `Look! ${z[1]} ___${rest ? " " + rest : ""} now.`, [v.slice(0, 2).join(" "), z[5] + (v[0] === "is" ? "s" : ""), v[1]], an(z[0]), { hint: "Есть now — нужно is / are и -ing." }); };
-const usu = z => { const v = z[4].split(" "); return choose("Прочитай книгу зоопарка: что они делают обычно?", `${z[3]} usually ___ ${v.slice(1).join(" ")}.`, [v[0], "are " + ({ swim: "swimming", eat: "eating", climb: "climbing" })[v[0]], v[0] + "s"], view("zoo", [[z[0], 24, 46]], paper("Zoo book", ["Every day", `${z[3]}: ${z[4]}`], { x: 66, w: 52 })), { hint: "Есть usually — обычно. Нужна простая форма." }); };
+const usu = z => { const v = z[4].split(" "); return choose("Прочитай книгу зоопарка: что они делают обычно?", `${z[3]} usually ___ ${v.slice(1).join(" ")}.`, [v[0], "are " + ({ swim: "swimming", eat: "eating", climb: "climbing" })[v[0]], v[0] + "s"], view("zoo", [[z[0], 24, z[0] === "z_sleepy" ? 34 : 46]], paper("Zoo book", ["Every day", `${z[3]}: ${z[4]}`], { x: 66, w: 52 })), { hint: "Есть usually — обычно. Нужна простая форма." }); };
 const see = (z, i) => { const o = some(Z.filter(x => x !== z && !(x[1] === z[1] && 0)), 2); return tap("Прочитай и нажми на нужное фото.", `${z[1]} ${z[2]}.`, [z, ...o].map(x => ({ p: "teen/" + x[0], ok: x === z, alt: "Фото" })), { full: `${z[1]} ${z[2]}.`, back: view("zoo"), hint: "Найди действие с -ing." }); };
 const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], m = pick([1, 2, 3, 6, 7, 8, 9]);
 const bl = z => build("Напиши, что происходит сейчас.", `${z[1]} ${z[2]} now.`, an(z[0]), { hint: "Кто, потом is или are, потом слово на -ing." });

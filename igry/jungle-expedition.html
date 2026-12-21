@@ -38,7 +38,7 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script src="stage.js?v=2"></script>
-<script src="teen.js?v=1"></script>
+<script src="teen.js?v=2"></script>
 <script>
 const A = { a_elephant: ["elephant", ["It’s big and grey. It’s got a trunk.", "It carries heavy things. It eats leaves."]], a_tiger: ["tiger", ["It’s got orange fur and black stripes.", "It hunts at night. It eats meat."]], a_parrot: ["parrot", ["It’s got red feathers and a strong beak.", "It flies and climbs trees. It can speak!"]], a_peacock: ["peacock", ["It’s a big blue bird. It’s got a long tail.", "It can’t swim, but it’s very beautiful."]] }, K = shuffle(Object.keys(A)), HT = { a_elephant: 62, a_tiger: 46, a_parrot: 46, a_peacock: 60 };
 const rid = (k, i) => find("Прочитай запись и нажми на животное.", A[k][1][i], "india", row(some(Object.keys(A).filter(x => x !== k), 2).concat(k).sort(() => Math.random() - .5).map(x => [x, { ok: x === k, h: HT[x] * .7 }])), { full: `It’s ${/^[aeiou]/.test(A[k][0]) ? "an" : "a"} ${A[k][0]}. ${A[k][1][i]}`, hint: "Trunk — хобот, beak — клюв, feathers — перья, fur — мех." });
@@ -50,7 +50,7 @@ const RD = pick([["The tiger lives in Asia. It’s orange and black. It hunts at
 mission({ bg: "india", who: [["p_ravi", 22, 82], ["leo_wow", 48, 76], ["a_parrot", 78, 44, { b: 34 }]], name: "Дневник экспедиции", text: "Команда приехала в Индию. Проводник Рави показывает джунгли, а ты ведёшь дневник: кто здесь живёт, что ест и когда охотится.", fin: "Дневник заполнен! Экспедиция удалась.", finWho: [["leo_joy", 20, 76], ["a_elephant", 58, 62], ["zoe_joy", 88, 76]],
 parts: { n: 16, 1: [2, 6, 8, 9, 10, 11, 14], 2: [3, 4, 5, 7, 10, 12, 13, 16], 3: [15, 7, 12, 13, 4, 8, 5] }, words: ["tiger", "elephant", "parrot", "peacock", "trunk", "tusks", "beak", "wings", "do", "does"],
 make: () => [rid(K[0], 0), v(V[0]), rid(K[1], 0), dn(D[0]), sort("Чьё это? Разложи слова.", "Body parts", { "elephant": ["trunk", "tusks"], "parrot": ["beak", "wings", "feathers"], "tiger": ["fur", "paws"] }, "india", { hint: "Tusks — бивни, paws — лапы." }), wr(WR[0]), sq(Q[0]), fill("Прочитай и заполни страницу дневника.", RD[0], "india", "Animal diary", RD[2], RD[3], { who: [[RD[1], 17, 34]], paper: { x: 67, w: 58 }, hint: "Home — где живёт, food — что ест." }), v(V[1]), rid(K[2], 1), sort("Что добавить для he, she, it?", "He, she, it", { "+ s": ["eat", "play", "sleep"], "+ es": ["wash", "watch", "go"], "-ies": ["fly", "carry"] }, "india", { hint: "Fly — flies, wash — washes, но play — plays." }), dn(D[1]), build("Собери вопрос.", "What does a tiger eat?", view("india", [["a_tiger", 50, 50]]), { hint: "What does, потом кто." }), wr(WR[1]), order("Щенок заболел. Восстанови разговор с врачом.", "At the vet’s", ["Good morning! What’s the matter?", "My dog is ill. He doesn’t eat.", "Has he got a toothache?", "Yes, he has.", "OK. I can help him."], view("house", [["p_nurse", 30, 80], ["team_dog", 66, 46]]), { hint: "Врач здоровается первым." }), sq(Q[1])] });
-preload(["teen/bg_india","teen/bg_India","teen/bg_house","teen/a_tiger","teen/a_elephant","teen/a_parrot","teen/a_peacock","teen/p_ravi","teen/leo_wow","teen/leo_joy","teen/zoe_joy","teen/p_nurse","teen/team_dog"]);
+preload(["teen/bg_india","teen/bg_house","teen/a_tiger","teen/a_elephant","teen/a_parrot","teen/a_peacock","teen/p_ravi","teen/leo_wow","teen/leo_joy","teen/zoe_joy","teen/p_nurse","teen/team_dog"]);
 </script>
 </body>
 </html>
