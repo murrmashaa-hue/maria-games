@@ -19,7 +19,7 @@ section.bkGrade{padding:0}
 .bkGames{margin-top:16px;font-size:15px;color:var(--soft)}.bkGames a{display:inline-block;color:var(--ink);font-weight:700;padding:8px 10px 8px 0;text-underline-offset:3px}
 .bkFine{font-size:14px;color:var(--soft);max-width:760px;margin-top:26px}.bkErr{background:#FBE3DC;border-radius:var(--rs);padding:14px 18px;margin-top:18px}
 @media (max-width:860px){.bkCols{grid-template-columns:1fr}.bkMod>summary{grid-template-columns:1fr 24px;padding:16px 18px}.bkMod>summary .no{grid-column:1/-1}.bkMod>.in{padding:4px 18px 10px}.bkMod>summary i{display:block;margin:0}}
-@media (max-width:480px){.bkCols>div:first-child ul{grid-template-columns:1fr}.bkTabs{display:grid;grid-template-columns:repeat(3,1fr)}.bkTab{padding:12px 4px;font-size:16px}}
+@media (max-width:480px){.bkCols>div:first-child ul{grid-template-columns:1fr}.bkTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bkTab{padding:12px 2px;font-size:15px}}
 
 /* ---------- упражнение ---------- */
 body.playing .top,body.playing footer{display:none}body.playing .bk{padding:14px 0 40px}body.playing{background:linear-gradient(var(--sky2),var(--paper) 420px) no-repeat var(--paper)}

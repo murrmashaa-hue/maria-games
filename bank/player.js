@@ -201,7 +201,7 @@
   const grade = g => { $$(".bkTab").forEach(t => t.setAttribute("aria-selected", t.dataset.g === String(g))); $$(".bkGrade").forEach(s => s.hidden = s.dataset.g !== String(g)); };
   const title = document.title;
   async function route() {
-    const h = location.hash.slice(1), m = h.match(/^([234])(?:-(\d+))?(?:-(\d+))?(?:-(\d+))?$/);
+    const h = location.hash.slice(1), m = h.match(/^([2345])(?:-(\d+))?(?:-(\d+))?(?:-(\d+))?$/);
     if (m && m[4]) { try { await load(m[1]); index(m[1]); if (location.hash.slice(1) !== h) return; if (open(h)) return; } catch (e) { $("#bkErr").hidden = false; } }
     hush(); const was = !$("#bkPlay").hidden; $("#bkPlay").hidden = true; $("#bkPlay").innerHTML = ""; $("#bkList").hidden = false; document.body.classList.remove("playing"); document.title = title;
     if (!m) return; grade(m[1]); const t = m[3] ? document.getElementById(h) : m[2] ? document.getElementById(`${m[1]}-${m[2]}`) : null;
