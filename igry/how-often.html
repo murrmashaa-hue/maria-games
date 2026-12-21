@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Often? — игра «Always, usually, never» по английскому, 4 класс</title>
+<meta name="description" content="Задание по английскому для 4 класса: прочитай таблицу недели и скажи, как часто. Always, usually, often, sometimes, never, How often…, half past, quarter.">
+<link rel="canonical" href="https://mariagames.ru/igry/how-often.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="How Often? — игра «Always, usually, never» по английскому, 4 класс"><meta property="og:description" content="Задание по английскому для 4 класса: прочитай таблицу недели и скажи, как часто. Always, usually, often, sometimes, never, How often…, half past, quarter."><meta property="og:url" content="https://mariagames.ru/igry/how-often.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-often.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"How Often?","description":"Задание по английскому для 4 класса: прочитай таблицу недели и скажи, как часто. Always, usually, often, sometimes, never, How often…, half past, quarter.","url":"https://mariagames.ru/igry/how-often.html","image":"https://mariagames.ru/igry/img/card-often.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Распорядок дня","Время","Present Simple","наречия частоты"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"How Often?"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">How Often?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Таблица недели"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Прочитай таблицу недели и скажи, как часто Лео это делает. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">always, usually, often, sometimes, never, half past, quarter</span>.</p>
+<p><b>Грамматика:</b> Present Simple, наречия частоты.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="city-at-work.html">City at Work</a> — профессии, Present Continuous</li><li><a href="whats-the-time.html">What’s the time?</a> — распорядок дня, telling the time</li><li><a href="busy-people.html">Busy People</a> — профессии, Present Simple</li><li><a href="zoo-reporter.html">Zoo Reporter</a> — животные, Present Simple</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=1"></script>
+<script>
+/* сколько дней в неделю: подписи внизу таблицы убирают споры */
+const F = n => n === 7 ? "always" : n >= 5 ? "usually" : n >= 3 ? "often" : n >= 1 ? "sometimes" : "never", D = "MTWTFSS";
+const A = shuffle([["wash the dishes", "washes the dishes", 7], ["ride a bike", "rides a bike", 5], ["play tennis", "plays tennis", 3], ["go shopping", "goes shopping", 1], ["watch TV", "watches TV", 0], ["read books", "reads books", 7], ["play football", "plays football", 4], ["clean the room", "cleans the room", 2], ["sing songs", "sings songs", 0], ["listen to music", "listens to music", 6]]);
+const T = ["always", "usually", "often", "sometimes", "never"], N = { always: 7, usually: 5, often: 3, sometimes: 1, never: 0 };
+const pickF = f => A.find(a => F(a[2]) === f), five = T.map(pickF), days = n => { const s = new Set(shuffle([0, 1, 2, 3, 4, 5, 6]).slice(0, n)); return [0, 1, 2, 3, 4, 5, 6].map(i => s.has(i)); }, M = new Map(five.map(a => [a, days(a[2])]));
+const table = () => paper("Leo’s week", [`<table><tr><th></th>${[...D].map(d => `<th>${d}</th>`).join("")}</tr>${five.map(a => `<tr><td>${a[0]}</td>${M.get(a).map(x => x ? '<td class="on">✓</td>' : "<td></td>").join("")}</tr>`).join("")}</table><p class="key">7 = always · 5–6 = usually · 3–4 = often · 1–2 = sometimes · 0 = never</p>`], innerWidth <= 860 ? { w: 94, x: 50, cls: "sm" } : { w: 74, x: 58 });
+const sc = view("house", [["leo_phone", 11, 72]], table());
+const say = a => choose("Посмотри в таблицу и выбери слово.", `Leo ___ ${a[1]}.`, [F(a[2]), ...some(T.filter(t => t !== F(a[2])), 2)], sc, { hint: "Посчитай галочки и посмотри на подсказку под таблицей." });
+const what = f => choose("Найди в таблице нужное занятие.", f === "never" ? "What does Leo never do?" : `What does Leo ${f} do?`, [pickF(f)[0], ...some(five.filter(a => F(a[2]) !== f).map(a => a[0]), 2)], sc, { full: `Leo ${f} ${pickF(f)[1]}.`, hint: `Найди строчку: ${f} — это ${N[f] === 7 ? "7 дней" : N[f] === 0 ? "ни одной галочки" : "несколько галочек"}.` });
+const bld = a => build("Собери фразу по таблице.", `Leo ${F(a[2])} ${a[1]}.`, sc, { hint: "Слово «как часто» стоит перед действием." });
+const spot = a => choose("Где стоит слово «как часто»? Выбери верную фразу.", "Leo’s week", [`Leo ${F(a[2])} ${a[1]}.`, `Leo ${a[1].replace(" ", " " + F(a[2]) + " ")}.`, `Leo ${F(a[2])} ${a[0]}.`], sc, { hint: "Как часто — перед действием, а у действия есть -s." });
+const TM = shuffle([[7, 30, "half past seven"], [8, 15, "quarter past eight"], [9, 45, "quarter to ten"], [4, 30, "half past four"], [6, 15, "quarter past six"], [2, 45, "quarter to three"]]);
+const clocks = i => { const t = TM[i], o = some(TM.filter(x => x !== t), 2); return tap("Который час? Нажми на нужные часы.", `It’s ${t[2]}.`, [t, ...o].map(x => ({ t: clock(x[0], x[1]), ok: x === t, alt: "Часы" })), { full: `It’s ${t[2]}.`, back: view("house"), hint: "Past — после, to — до." }); };
+const wrT = t => write("Который час? Впиши одно слово: half или quarter.", `It’s ___ ${t[2].split(" ").slice(1).join(" ")}.`, t[2].split(" ")[0], view("house", [], bigClock(t[0], t[1])), { hint: "Половина — half, четверть — quarter." });
+mission({ bg: "house", who: [["leo_phone", 26, 80], ["dog_run", 68, 34]], name: "Неделя Лео", text: "Лео говорит, что помогает дома каждый день. Проверь по таблице, как часто он это делает на самом деле!", fin: "Проверка окончена. Теперь ты точно знаешь, как проходит неделя Лео!", finWho: [["leo_joy", 32, 80], ["dog_happy", 66, 46]],
+words: ["always", "usually", "often", "sometimes", "never", "How often?", "half past", "quarter past", "quarter to"],
+make: () => { const s = shuffle(five); return [say(five[0]), say(five[4]), clocks(0), what("often"), say(five[2]), bld(s[0]), order("Расставь слова: от «каждый день» до «никогда».", "From always to never", T, view("house", [["leo_think", 50, 80]]), { hint: "Always, usually, often, sometimes, never." }), spot(s[1]), wrT(TM[1]), what("never"), build("Собери вопрос «Как часто?»", "How often do you go shopping?", view("house", [["zoe_think", 30, 80], ["leo_wave", 68, 80]]), { hint: "How often, потом do you." }), say(five[1]), bld(s[2]), clocks(2)]; } });
+preload(["teen/bg_house","teen/leo_phone","teen/dog_run","teen/leo_joy","teen/dog_happy","teen/leo_think","teen/zoe_think","teen/leo_wave"]);
+</script>
+</body>
+</html>

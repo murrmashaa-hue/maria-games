@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The School Fair — игра «Покупки: How much? How many?» по английскому, 4 класс</title>
+<meta name="description" content="Задание по английскому для 4 класса: собери покупки на школьной ярмарке. A jar of jam, a bottle of milk, a loaf of bread, How much, How many, pounds.">
+<link rel="canonical" href="https://mariagames.ru/igry/school-fair.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="The School Fair — игра «Покупки: How much? How many?» по английскому, 4 класс"><meta property="og:description" content="Задание по английскому для 4 класса: собери покупки на школьной ярмарке. A jar of jam, a bottle of milk, a loaf of bread, How much, How many, pounds."><meta property="og:url" content="https://mariagames.ru/igry/school-fair.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-fair.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The School Fair","description":"Задание по английскому для 4 класса: собери покупки на школьной ярмарке. A jar of jam, a bottle of milk, a loaf of bread, How much, How many, pounds.","url":"https://mariagames.ru/igry/school-fair.html","image":"https://mariagames.ru/igry/img/card-fair.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Еда","Покупки","much / many","How much is it?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"The School Fair"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">The School Fair</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Прилавок школьной ярмарки"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Собери покупки по списку для школьной ярмарки и посчитай, сколько они стоят. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">jar, bottle, loaf, kilo, packet, jam, bread, olive oil, pounds</span>.</p>
+<p><b>Грамматика:</b> much / many, How much is it?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="party-kitchen.html">Party Kitchen</a> — еда, some / any</li><li><a href="shopping-basket.html">Shopping Basket</a> — еда, plurals</li><li><a href="dragon-cafe.html">Dragon Café</a> — еда, like / likes</li><li><a href="anagrams-food.html">Food anagrams</a> — еда</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=1"></script>
+<script>
+const I = { t_jam: ["jam", "a jar of jam", 3], t_milk: ["milk", "a bottle of milk", 1], t_bread: ["bread", "a loaf of bread", 2], t_apples: ["apples", "a kilo of apples", 2], t_lemons: ["lemons", "a kilo of lemons", 4], t_oil: ["olive oil", "a bottle of olive oil", 6], t_tomatoes: ["tomatoes", "a kilo of tomatoes", 3] }, K = Object.keys(I), NUM = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+const pr = (x, n) => `<div class="price" style="left:${x}%;bottom:5cqh">£${n}</div>`, hh = k => k === "t_bread" ? 28 : 46, solo = (k, tag = 1) => view("shop", [["p_grocer", 17, 78], [k, 60, hh(k), { b: 14 }]], tag ? pr(60, I[k][2]) : "");
+const list = n => { const k = some(K, n + 2), y = k.slice(0, n); return pack("Прочитай список и положи покупки в ящик. Две вещи лишние.", "Shopping list: " + y.map(x => I[x][1]).join(", ") + ".", "shop", "t_crate", k.map(x => [x, I[x][0], y.includes(x)]), "", { full: y.map(x => up(I[x][1])).join(". ") + ".", hint: "Сверься со списком ещё раз." }); };
+const box = k => choose("В чём это продаётся? Выбери слово.", `a ___ of ${I[k][0]}`, [I[k][1].split(" ")[1], ...some(["jar", "bottle", "loaf", "packet", "tin"].filter(x => x !== I[k][1].split(" ")[1] && !(k === "t_apples" && x === "packet")), 2)], solo(k, 0), { hint: "Посмотри на картинку: банка — jar, буханка — loaf." });
+const mm = ([w, m, k]) => choose("Можно посчитать? Выбери слово.", `How ___ ${w} do we need?`, [m, m === "much" ? "many" : "much"], solo(k, 0), { hint: "Many — считаем поштучно, much — не считаем." });
+const price = k => { const many = /s$/.test(I[k][0]); return choose("Сколько стоит? Посмотри на ценник.", many ? "How much are they?" : "How much is it?", [`${many ? "They’re" : "It’s"} ${NUM[I[k][2]]} pound${I[k][2] > 1 ? "s" : ""}.`, `${many ? "They’re" : "It’s"} ${NUM[I[k][2] + 1]} pounds.`, `${many ? "It’s" : "They’re"} ${NUM[I[k][2] + 2]} pounds.`], solo(k), { hint: "Число стоит на ценнике." }); };
+const sum = (a, b) => write("Сложи цены и впиши число словом.", `${up(I[a][1])} and ${I[b][1]}: ___ pounds.`, NUM[I[a][2] + I[b][2]], view("shop", [[a, 30, hh(a), { b: 14 }], [b, 70, hh(b), { b: 14 }]], pr(30, I[a][2]) + pr(70, I[b][2])), { hint: "Посмотри на оба ценника." });
+const isare = k => { const m = /s$/.test(I[k][0]); return choose("Один товар или много? Выбери вопрос.", `___ — ${m ? "They’re" : "It’s"} ${NUM[I[k][2]]} pound${I[k][2] > 1 ? "s" : ""}.`, m ? ["How much are they?", "How much is it?"] : ["How much is it?", "How much are they?"], solo(k), { hint: "It’s — один, they’re — много." }); };
+const c = shuffle(["t_apples", "t_lemons", "t_tomatoes"]), u = shuffle(["t_jam", "t_milk", "t_bread", "t_oil"]);
+mission({ bg: "shop", who: [["leo_basket", 24, 78], ["p_grocer", 74, 78]], name: "Угощение для ярмарки", text: "Команда готовит пикник для школьной ярмарки. Купи всё по списку и посчитай, сколько это стоит!", fin: "Всё куплено! Ярмарка может начинаться.", finWho: [["zoe_joy", 24, 78], ["leo_joy", 50, 74], ["t_crate", 76, 34]],
+parts: { n: 14, 1: [4, 5, 7, 15, 16], 2: [1, 2, 6, 14, 5, 4], 3: [3, 8, 9, 10, 11, 12, 13] }, words: ["a jar", "a bottle", "a loaf", "a kilo", "a packet", "How much?", "How many?", "pounds"],
+make: () => [box(u[0]), list(2), price(u[1]), mm(shuffle([["lemons", "many", "t_lemons"], ["tomatoes", "many", "t_tomatoes"], ["apples", "many", "t_apples"]])[0]), mm(pick([["milk", "much", "t_milk"], ["bread", "much", "t_bread"], ["olive oil", "much", "t_oil"]])), box(u[2]), sort("Можно посчитать или нет? Разложи слова.", "How many…? How much…?", { "How many?": ["eggs", "lemons", "tomatoes"], "How much?": ["butter", "sugar", "milk"] }, "shop", { hint: "Eggs считаем: one egg, two eggs. Sugar не считаем." }), price(c[0]), sum(u[1], c[1]), order("Восстанови разговор в магазине.", "In the shop", ["Good morning! Can I help you?", "May I have a jar of jam, please?", "Here you are. Anything else?", "No, thank you. How much is it?", "It’s three pounds."], view("shop", [["leo_basket", 28, 76], ["p_grocer", 72, 76]]), { hint: "Сначала продавец здоровается, цена — в конце." }), isare(c[2]), build("Попроси вежливо.", "May I have a loaf of bread, please?", solo("t_bread", 0), { hint: "Начни с May I have." }), sum(u[3], u[0]), list(3), choose("Можно посчитать? Выбери слово.", "How ___ sugar do we need?", ["much", "many"], view("shop", [["p_grocer", 50, 80]]), { hint: "Сахар поштучно не считают." }), mm(["milk", "much", "t_milk"])] });
+preload(["teen/bg_shop","teen/t_bread","teen/p_grocer","teen/t_crate","teen/t_apples","teen/t_lemons","teen/t_tomatoes","teen/t_jam","teen/t_milk","teen/t_oil","teen/leo_basket","teen/zoe_joy","teen/leo_joy"]);
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* Общие задания новых игр: выбор, порядок слов, «нажми на картинку», «положи на место» */
 PRAISE.splice(PRAISE.indexOf("Yes!"), 1); // в играх есть вопросы с ответом Yes / No
-const scene = $("#scene"), img = (p, cls = "") => `<img src="img/${p}.webp" alt=""${cls ? ` class="${cls}"` : ""} draggable="false">`, cap = s => s[0].toUpperCase() + s.slice(1), some = (a, n) => shuffle(a).slice(0, n);
+const scene = $("#scene"), img = (p, cls = "") => !p ? "" : `<img src="img/${p}.webp" alt=""${cls ? ` class="${cls}"` : ""} draggable="false">`, cap = s => s[0].toUpperCase() + s.slice(1), some = (a, n) => shuffle(a).slice(0, n);
 const photo = (p, tag) => () => { scene.innerHTML = `<div class="ph">${img(p, /^(town|toys)/.test(p) ? "fit" : "")}${tag ? `<div class="tag${tag === "now" ? " now" : ""}" lang="en">${tag}</div>` : ""}</div>`; };
 const preload = list => list.forEach(p => { new Image().src = `img/${p}.webp`; });
 /* выбрать ответ: первый вариант верный */

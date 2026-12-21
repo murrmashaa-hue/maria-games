@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Party Kitchen — игра «Some / any, much / many» по английскому, 5 класс</title>
+<meta name="description" content="Задание по английскому для 5 класса: приготовь угощение для праздника. Продукты и упаковки, some / any, much / many, Would you like…?">
+<link rel="canonical" href="https://mariagames.ru/igry/party-kitchen.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Party Kitchen — игра «Some / any, much / many» по английскому, 5 класс"><meta property="og:description" content="Задание по английскому для 5 класса: приготовь угощение для праздника. Продукты и упаковки, some / any, much / many, Would you like…?"><meta property="og:url" content="https://mariagames.ru/igry/party-kitchen.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-partykitchen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Party Kitchen","description":"Задание по английскому для 5 класса: приготовь угощение для праздника. Продукты и упаковки, some / any, much / many, Would you like…?","url":"https://mariagames.ru/igry/party-kitchen.html","image":"https://mariagames.ru/igry/img/card-partykitchen.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Еда","Праздники","some / any","much / many","Would you like…?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Party Kitchen"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Party Kitchen</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Кухня и продукты"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Приготовь угощение для праздника: проверь продукты и рецепт. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">carton, bar, packet, jar, fireworks, gifts, decorate, cheese, rice</span>.</p>
+<p><b>Грамматика:</b> some / any, much / many, Would you like…?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="school-fair.html">The School Fair</a> — еда, much / many</li><li><a href="dragon-cafe.html">Dragon Café</a> — еда, like / likes</li><li><a href="shopping-basket.html">Shopping Basket</a> — еда, plurals</li><li><a href="anagrams-food.html">Food anagrams</a> — еда</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=1"></script>
+<script>
+const I = { t_milk: ["milk", 0, 40], t_bread: ["bread", 0, 26], t_tomatoes: ["tomatoes", 1, 34], t_oil: ["olive oil", 0, 40], t_lemons: ["lemons", 1, 32], t_jam: ["jam", 0, 32], t_apples: ["apples", 1, 32], "cafe/cheese": ["cheese", 0, 28], "cafe/potatoes": ["potatoes", 1, 26], "cafe/rice": ["rice", 0, 28] }, K = shuffle(Object.keys(I)), on = shuffle([...K.filter(k => I[k][1]).slice(0, 2), ...K.filter(k => !I[k][1]).slice(0, 2)]), off = K.filter(k => !on.includes(k)), T = () => { view("cabin", on.map((p, i) => [p, 13 + i * 24.6, I[p][2], { b: i % 2 ? 8 : 20, mw: 24 }]))(); };
+const an = k => { const m = I[k][1], y = on.includes(k); return choose("Посмотри на продукты и ответь.", `${m ? "Are" : "Is"} there any ${I[k][0]}?`, y ? [`Yes, there ${m ? "are" : "is"}.`, `No, there ${m ? "aren’t" : "isn’t"}.`] : [`No, there ${m ? "aren’t" : "isn’t"}.`, `Yes, there ${m ? "are" : "is"}.`], T, { hint: "Найди продукт на картинке." }); };
+const so = k => { const m = I[k][1], y = on.includes(k); return choose("Посмотри и выбери слово.", `There ${m ? (y ? "are" : "aren’t") : (y ? "is" : "isn’t")} ___ ${I[k][0]}.`, y ? ["some", "any"] : ["any", "some"], T, { hint: "Есть — some, нет или вопрос — any." }); };
+const mm = k => choose("Можно посчитать? Выбери слово.", `How ___ ${I[k][0]} do we need?`, I[k][1] ? ["many", "much"] : ["much", "many"], view("cabin", [[k, 50, I[k][2] * 1.5, { b: 14 }]]), { hint: "Считаем поштучно — many, не считаем — much." }), cn = K.filter(k => I[k][1]), un = K.filter(k => !I[k][1]);
+const PZ = pack("Прочитай рецепт пиццы и возьми продукты. Две вещи лишние.", "Pizza: some tomatoes, some cheese, some olive oil. No milk, please!", "cabin", "t_crate", [["t_tomatoes", "tomatoes", 1], ["cafe/cheese", "cheese", 1], ["t_oil", "olive oil", 1], ["t_milk", "milk", 0], ["t_jam", "jam", 0]], "", { full: "Tomatoes, cheese and olive oil.", hint: "Возьми только то, что есть в рецепте." });
+const JR = shuffle([["a ___ of milk", "carton", "bar"], ["a ___ of chocolate", "bar", "jar"], ["a ___ of jam", "jar", "bar"], ["a ___ of crisps", "packet", "bottle"], ["a ___ of water", "bottle", "loaf"]]), jr = ([q, a, b]) => choose("Как это продаётся? Выбери слово.", q, [a, b, b === "loaf" ? "bar" : "loaf"], view("shop", [["p_grocer", 50, 82]]), { hint: "Carton — картонный пакет, bar — плитка, packet — пачка." });
+const HL = shuffle([["At New Year people watch ___ in the sky.", ["fireworks", "gifts", "crops"], "london", [["leo_wow", 34, 76], ["zoe_wow", 66, 76]]], ["We ___ the hall with balloons.", ["decorate", "exchange", "watch"], "hall", [["zoe_point", 50, 80]]], ["Friends exchange ___ at New Year.", ["gifts", "bonfires", "parades"], "hall", [["h1", 34, 76], ["h3", 66, 76]]]]), hl = ([q, o, bg, it]) => choose("Как отмечают праздник? Выбери слово.", q, o, view(bg, it), { hint: "Fireworks — салют, gifts — подарки, decorate — украшать." });
+const MENU = [["pizza", 4], ["sandwich", 2], ["orange juice", 1], ["cake", 3]], N = ["", "one", "two", "three", "four", "five", "six", "seven"], pr = shuffle([[0, 2], [1, 3], [0, 3], [1, 2]]), mn = ([a, b]) => write("Посмотри в меню, сложи цены и впиши число.", `${MENU[a][0] === "pizza" ? "Pizza" : "A sandwich"} and ${MENU[b][0]}: ___ pounds.`, N[MENU[a][1] + MENU[b][1]], view("shop", [["p_baker", 20, 80]], paper("Menu", MENU.map(([w, n]) => [w, "£" + n]), { x: 66, w: 52 })), { hint: "Найди обе строчки в меню." });
+mission({ bg: "cabin", who: [["leo_basket", 26, 78], ["t_pizza", 52, 30, { b: 12 }], ["p_baker", 80, 80]], name: "Праздничная кухня", text: "Друзья готовят праздник. Проверь, какие продукты есть, что нужно купить, и помоги повару не перепутать рецепт.", fin: "Стол накрыт. Угощение получилось отличным!", finWho: [["zoe_joy", 20, 78], ["t_pizza", 50, 32, { b: 10 }], ["leo_joy", 80, 78]],
+parts: { n: 16, 1: [11, 17, 18, 19, 20, 21], 2: [1, 2, 3, 4, 5, 6, 7, 8, 9], 3: [10, 12, 15, 16, 13, 11, 14] }, words: ["some", "any", "much", "many", "carton", "packet", "jar", "Would you like…?", "gifts", "fireworks"],
+make: () => [an(on[0]), so(on[1]), an(off[0]), jr(JR[0]), PZ, mm(cn[0]), mm(un[0]), so(off[1]), sort("Можно посчитать или нет? Разложи.", "Much or many?", { "many": ["cherries", "eggs", "sausages"], "much": ["pasta", "garlic", "butter"] }, "cabin", { hint: "Eggs — many, butter — much." }), choose("Предложи гостю напиток.", "___ some tea?", ["Would you like", "Do you like", "Are you like"], view("cabin", [["zoe_wave", 30, 78], ["t_tea", 70, 34, { b: 14, mw: 44 }]]), { hint: "Хотите чаю? — вежливое предложение." }), hl(HL[0]), mn(pr[0]), an(on[2]), jr(JR[1]), build("Собери вопрос.", "Would you like some more cake?", view("hall", [["leo_wave", 30, 78], ["cafe/cake", 68, 36, { b: 16 }]]), { hint: "Начни с Would you like." }), order("Восстанови разговор в кафе.", "In the café", ["Good afternoon! Are you ready to order?", "Yes. I’d like a sandwich, please.", "Would you like anything to drink?", "Yes, some orange juice, please.", "Here you are. Enjoy your meal!"], view("shop", [["p_baker", 28, 80], ["max_wave", 72, 76]]), { hint: "Первым говорит официант." }), hl(HL[1]), hl(HL[2]), build("Собери фразу о празднике.", "We exchange gifts at New Year.", view("hall", [["h1", 34, 76], ["h3", 66, 76]]), { hint: "We, потом что делаем." }), fill("Прочитай и заполни карточку праздника.", "Our festival is in October. We decorate the house. We cook a turkey. In the evening we dance.", "hall", "Our festival", [["When", "October"], ["Food", "turkey"], ["Evening", "dance"]], ["pumpkin"], { who: [["h3", 16, 76]], hint: "When — когда, food — еда." }), choose("Обычно или сейчас? Выбери форму.", "Look! They ___ at the party.", ["are dancing", "dance", "is dancing"], view("hall", [["max_joy", 34, 78], ["zoe_joy", 66, 78]]), { hint: "Look! — это происходит сейчас." })] });
+preload(["teen/bg_cabin","teen/bg_shop","teen/bg_london","teen/bg_hall","teen/t_crate","teen/t_tomatoes","teen/t_oil","teen/t_milk","teen/t_jam","teen/p_grocer","teen/leo_wow","teen/zoe_wow","teen/zoe_point","teen/h1","teen/h3","teen/p_baker","teen/leo_basket","teen/t_pizza","teen/zoe_joy","teen/leo_joy","teen/zoe_wave","teen/t_tea","teen/leo_wave","teen/max_wave","teen/max_joy"]);
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zoo Reporter — игра «Present Simple или Present Continuous» по английскому, 4 класс</title>
+<meta name="description" content="Задание по английскому для 4 класса: что животные делают обычно, а что сейчас? Present Simple и Present Continuous, usually, now, месяцы.">
+<link rel="canonical" href="https://mariagames.ru/igry/zoo-reporter.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Zoo Reporter — игра «Present Simple или Present Continuous» по английскому, 4 класс"><meta property="og:description" content="Задание по английскому для 4 класса: что животные делают обычно, а что сейчас? Present Simple и Present Continuous, usually, now, месяцы."><meta property="og:url" content="https://mariagames.ru/igry/zoo-reporter.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-reporter.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Zoo Reporter","description":"Задание по английскому для 4 класса: что животные делают обычно, а что сейчас? Present Simple и Present Continuous, usually, now, месяцы.","url":"https://mariagames.ru/igry/zoo-reporter.html","image":"https://mariagames.ru/igry/img/card-reporter.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Животные","Зоопарк","Present Simple","Present Continuous"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Zoo Reporter"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Zoo Reporter</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Животные зоопарка"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Сравни, что животные делают обычно и что они делают прямо сейчас. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">hippo, seal, monkey, now, at the moment, every day, months</span>.</p>
+<p><b>Грамматика:</b> Present Simple, Present Continuous.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="zoo-champions.html">Zoo Champions</a> — животные, сравнительная степень</li><li><a href="jungle-expedition.html">Jungle Expedition</a> — животные, Present Simple</li><li><a href="what-to-wear.html">What to Wear?</a> — погода, Present Simple</li><li><a href="pop-the-balloons.html">Pop the Balloons!</a> — повторение, irregular plurals</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=1"></script>
+<script>
+/* картинка, кто, сейчас, обычно, вид глагола */
+const Z = shuffle([["z_sleepy", "The hippo", "is sleeping", "Hippos", "swim in the river", "sleep"], ["z_hippo", "The hippo", "is eating a carrot", "Hippos", "eat grass", "eat"], ["z_monkeys", "The monkeys", "are sitting in the tree", "Monkeys", "climb trees", "sit"], ["z_funny", "The monkey", "is making a funny face", "Monkeys", "eat fruit", "make"], ["z_seals", "The seals", "are playing", "Seals", "eat fish", "play"]]);
+const an = (p, h = 62) => view("zoo", [[p, 50, p === "z_sleepy" ? 40 : p === "z_seals" ? 48 : h]]);
+const now = z => { const v = z[2].split(" "), rest = v.slice(2).join(" "); return choose("Смотри, что происходит сейчас. Выбери слова.", `Look! ${z[1]} ___${rest ? " " + rest : ""} now.`, [v.slice(0, 2).join(" "), z[5] + (v[0] === "is" ? "s" : ""), v[1]], an(z[0]), { hint: "Есть now — нужно is / are и -ing." }); };
+const usu = z => { const v = z[4].split(" "); return choose("Прочитай книгу зоопарка: что они делают обычно?", `${z[3]} usually ___ ${v.slice(1).join(" ")}.`, [v[0], "are " + ({ swim: "swimming", eat: "eating", climb: "climbing" })[v[0]], v[0] + "s"], view("zoo", [[z[0], 24, 46]], paper("Zoo book", ["Every day", `${z[3]}: ${z[4]}`], { x: 66, w: 52 })), { hint: "Есть usually — обычно. Нужна простая форма." }); };
+const see = (z, i) => { const o = some(Z.filter(x => x !== z && !(x[1] === z[1] && 0)), 2); return tap("Прочитай и нажми на нужное фото.", `${z[1]} ${z[2]}.`, [z, ...o].map(x => ({ p: "teen/" + x[0], ok: x === z, alt: "Фото" })), { full: `${z[1]} ${z[2]}.`, back: view("zoo"), hint: "Найди действие с -ing." }); };
+const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], m = pick([1, 2, 3, 6, 7, 8, 9]);
+const bl = z => build("Напиши, что происходит сейчас.", `${z[1]} ${z[2]} now.`, an(z[0]), { hint: "Кто, потом is или are, потом слово на -ing." });
+mission({ bg: "zoo", who: [["p_kate", 22, 80], ["z_giraffe", 78, 82], ["max_photo", 48, 74]], name: "Репортаж из зоопарка", text: "Макс снимает фильм о животных. В книге зоопарка написано, что они делают обычно. А что они делают сейчас? Смотри внимательно!", fin: "Снято! Получился отличный репортаж.", finWho: [["max_joy", 26, 78], ["z_monkeys", 70, 50]],
+words: ["usually", "every day", "now", "at the moment", "is eating", "are playing", "hippo", "seal", "monkey"],
+make: () => [see(Z[0]), now(Z[1]), usu(Z[1]), sort("Обычно или сейчас? Разложи слова.", "Usually or now?", { "usually": ["every day", "always", "every month"], "now": ["at the moment", "Look!", "now"] }, "zoo", { hint: "Look! говорим о том, что видим сейчас." }), now(Z[2]), see(Z[3]), bl(Z[4]), write("Какой месяц пропущен? Впиши.", `${M[m - 1]}, ___, ${M[m + 1]}`, M[m], view("zoo", [["p_kate", 24, 80]], paper("Zoo book", [M[m - 1], "?", M[m + 1]], { x: 64, w: 44 })), { hint: "Вспомни месяцы по порядку." }), usu(Z[2]), choose("Выбери вопрос к ответу.", "___ — He’s eating a carrot.", ["What is he doing?", "What does he do?", "What are they doing?"], view("zoo", [["z_hippo", 50, 62]]), { hint: "Ответ с -ing — спрашиваем тоже с -ing." }), now(Z[4]), bl(Z[1]), choose("Вспомни правила зоопарка.", "You ___ feed the monkeys!", ["mustn’t", "must"], view("zoo", [["p_kate", 30, 80], ["z_monkeys", 70, 50]]), { hint: "Кормить животных в зоопарке нельзя." }), see(Z[2])] });
+preload(["teen/bg_zoo","teen/z_sleepy","teen/z_hippo","teen/z_monkeys","teen/z_funny","teen/z_seals","teen/p_kate","teen/z_giraffe","teen/max_photo","teen/max_joy"]);
+</script>
+</body>
+</html>

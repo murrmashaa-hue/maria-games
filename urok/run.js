@@ -15,6 +15,7 @@
   const cut = x => { const i = x.indexOf("@{"), j = i >= 0 ? i : x.lastIndexOf("@"); return j >= 0 ? [x.slice(0, j), x.slice(j + 1)] : [x, ""]; };
   const L0 = window.UROK_LESSON && UROK_LESSON.build(id, pick.length ? 999 : dur, lvl);
   if (!L0) { box.innerHTML = `<div class="uCard uMsg"><h1>Урок не найден</h1><p>Соберите урок в <a href="konstruktor-urokov.html">конструкторе уроков</a>.</p></div>`; return; }
+  const gUrl = g => g.url + (g.parts ? "?p=" + L.id.split("-")[2] : "");
   const extra = (c, k) => { const g = (window.KU_CATALOG || []).find(x => x.id === c.slice(2)); return g && /^igry\//.test(g.url) ? { code: "g" + k, kind: "gm", title: "Игра", min: 5, game: g } : null; };
   const L = pick.length ? Object.assign({}, L0, { stages: pick.flatMap((c, k) => /^g:/.test(c) ? [extra(c, k)] : L0.stages.some(s => s.code === c) ? [L0.stages.find(s => s.code === c)] : L0.stages.filter(s => s.kind === c)).filter(Boolean) }) : L0;
   if (pick.length) L.homework = L0.stages.filter(s => !pick.includes(s.code) && (s.ex || s.game) && !/^(wu|ls|lp)$/.test(s.kind));
@@ -215,7 +216,7 @@
     },
     gm(s, card) {
       const g = s.game;
-      card.innerHTML = head(s, `<span lang="en">${esc(g.title)}</span>. <span class="uT">Поиграйте около ${s.min} минут. Закончить можно раньше: нажмите «Дальше».</span>`) + teacher(s) + `<div class="uGame"><iframe src="${esc(g.url)}" title="Игра ${esc(g.title)}" allow="autoplay"></iframe></div><p class="uSm"><a href="${esc(g.url)}" target="_blank" rel="noopener">Открыть игру в новой вкладке</a></p>`;
+      card.innerHTML = head(s, `<span lang="en">${esc(g.title)}</span>. <span class="uT">Поиграйте около ${s.min} минут. Закончить можно раньше: нажмите «Дальше».</span>`) + teacher(s) + `<div class="uGame"><iframe src="${esc(gUrl(g))}" title="Игра ${esc(g.title)}" allow="autoplay"></iframe></div><p class="uSm"><a href="${esc(gUrl(g))}" target="_blank" rel="noopener">Открыть игру в новой вкладке</a></p>`;
       const f = $("iframe", card), hide = () => { try { const d = f.contentDocument; if (!d || !d.head || d.getElementById("uHide")) return !!(d && d.getElementById("uHide")); const st = d.createElement("style"); st.id = "uHide"; st.textContent = ".back,.tInfo,footer{display:none!important}"; d.head.append(st); return true; } catch (e) { return true; } };
       f.onload = hide; let tries = 0; const tick = setInterval(() => { if ((f.contentDocument && f.contentDocument.URL !== "about:blank" && hide()) || ++tries > 200) clearInterval(tick); }, 50);
       card.append(nav());
@@ -225,7 +226,7 @@
       const full = got.size === LV.length, guests = (TEEN ? ["leo_joy", "zoe_joy", "max_joy", "dog_happy", "team_zoe"].map(x => `igry/img/teen/${x}.webp`).filter(g => g !== pose("joy")) : ["igry/img/ask/d_point.webp", ...SC.GUESTS]).filter(g => g !== pose("point")).slice(0, 4);
       const FACE = [["yes", "Умею"], ["mid", "Почти"], ["no", "Пока трудно"]], face = k => `<svg class="face ${k}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="e" cx="14" cy="16" r="2.4"/><circle class="e" cx="26" cy="16" r="2.4"/><path d="${k === "yes" ? "M12 24q8 8 16 0" : k === "mid" ? "M12 26h16" : "M12 29q8-8 16 0"}"/></svg>`;
       const hw = [...L.homework, ...S.filter(x => res[x.code] && res[x.code].good < res[x.code].n * .5 && x.ex && !/^(ls|lp|wu)$/.test(x.kind))];
-      const link = x => x.game ? `<a href="${esc(x.game.url)}" target="_blank" rel="noopener">Игра <span lang="en">${esc(x.game.title)}</span></a>` : x.n ? `<a href="bank-zadanij.html#${L.id}-${x.n}" target="_blank" rel="noopener">${x.kind === "rd" ? "Чтение" : x.kind === "wr" ? "Письмо" : "Упражнение"}: <span ${/[а-я]/i.test(x.ex.t) ? "" : 'lang="en"'}>${esc(x.ex.t)}</span></a>` : "";
+      const link = x => x.game ? `<a href="${esc(gUrl(x.game))}" target="_blank" rel="noopener">Игра <span lang="en">${esc(x.game.title)}</span></a>` : x.n ? `<a href="bank-zadanij.html#${L.id}-${x.n}" target="_blank" rel="noopener">${x.kind === "rd" ? "Чтение" : x.kind === "wr" ? "Письмо" : "Упражнение"}: <span ${/[а-я]/i.test(x.ex.t) ? "" : 'lang="en"'}>${esc(x.ex.t)}</span></a>` : "";
       card.innerHTML = head(s, "") + teacher(s) + `<div class="uFinds${full ? " full" : ""}">${full ? `<div class="uConf" aria-hidden="true">${Array.from({ length: 40 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${(i * 53) % 24 / 10}s;--c:${["#E8B04A", "#A7C08F", "#8FB4D1", "#E58F7B", "#fff"][i % 5]}"></i>`).join("")}</div>` : ""}
         <h3 lang="en">${full ? "Mission complete!" : "Your collection"}</h3><p>${full ? esc(fem(Q.fin)) : `Собрано <b>${got.size} из ${LV.length}</b>. Нажми на «?», и вернёмся за находкой!`}</p>
         <ul>${LV.map((x, i) => got.has(x) ? `<li style="animation-delay:${i * 90}ms"><button type="button" class="uFind" data-say="${esc(find(x).en)}" aria-label="${esc(find(x).en)}"><img src="${find(x).img}" alt=""><b lang="en">${esc(find(x).en)}</b></button></li>` : `<li><button type="button" class="uFind no" data-go="${S.indexOf(x)}" aria-label="${lvName(x)}: вернуться">?</button></li>`).join("")}</ul>

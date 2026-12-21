@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What to Wear? — игра «Погода и одежда» по английскому, 5 класс</title>
+<meta name="description" content="Задание по английскому для 5 класса: одень героев по погоде. Времена года, погода, одежда, Present Simple и Present Continuous.">
+<link rel="canonical" href="https://mariagames.ru/igry/what-to-wear.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="What to Wear? — игра «Погода и одежда» по английскому, 5 класс"><meta property="og:description" content="Задание по английскому для 5 класса: одень героев по погоде. Времена года, погода, одежда, Present Simple и Present Continuous."><meta property="og:url" content="https://mariagames.ru/igry/what-to-wear.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-wear.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"What to Wear?","description":"Задание по английскому для 5 класса: одень героев по погоде. Времена года, погода, одежда, Present Simple и Present Continuous.","url":"https://mariagames.ru/igry/what-to-wear.html","image":"https://mariagames.ru/igry/img/card-wear.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Погода","Одежда","Present Simple","Present Continuous"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"What to Wear?"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">What to Wear?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Герои и погода"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Узнай прогноз и одень героев по погоде. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">raining, snowing, sunny, coat, boots, scarf, jumper, loose, tight</span>.</p>
+<p><b>Грамматика:</b> Present Simple, Present Continuous.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="pop-the-balloons.html">Pop the Balloons!</a> — повторение, irregular plurals</li><li><a href="zoo-reporter.html">Zoo Reporter</a> — животные, Present Simple</li><li><a href="whats-the-weather-like.html">What’s the weather like?</a> — погода, I’m wearing</li><li><a href="anagrams-clothes.html">Clothes anagrams</a> — одежда</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=1"></script>
+<script>
+const WT = shuffle([["It’s snowing. It’s very cold in Alaska.", "alaska", "", 0], ["It’s hot and sunny in Spain.", "spain", "", 1]]), WE = shuffle([["It’s ___ in London.", ["raining", "snowing", "sunny"], "london", RAIN], ["It’s ___ in Alaska.", ["cold", "hot", "raining"], "alaska", ""], ["It’s ___ in Spain.", ["sunny", "raining", "snowing"], "spain", ""]]);
+const we = ([q, o, bg, x]) => choose("Посмотри на погоду и выбери слово.", q, o, view(bg, [["zoe_point", 24, 74, { z: 3 }]], x), { hint: "Посмотри на небо и на землю." });
+const CO = [["t_coat", "coat"], ["t_wboots", "boots"], ["t_wgloves", "gloves"]], HO = [["t_shorts", "shorts"], ["t_sunglasses", "sunglasses"], ["trip/swimsuit", "swimsuit"]], bag = ([q, bg, , hot]) => pack("Прочитай прогноз и собери чемодан.", q + " What do you need?", bg, "t_suitcase", [...CO.map(x => [...x, !hot]), ...HO.map(x => [...x, hot])], "", { full: hot ? "Shorts, sunglasses and a swimsuit. Great!" : "A coat, boots and gloves. Great!", hint: "Что надевают в такую погоду?" });
+const DR = shuffle([["p_carmen", "She’s wearing a long red dress."], ["p_fair", "She’s wearing a green dress."], ["p_tall", "She’s wearing a long blue dress."], ["p_nora", "She’s wearing a red jacket and boots."], ["p_yoko", "She’s wearing a white blouse and a skirt."], ["h5", "He’s wearing a green jumper and black trousers."], ["h4", "He’s wearing blue jeans and a red shirt."], ["p_jack", "He’s wearing a brown jacket and a white scarf."]]);
+const wr = d => find("Кто это? Прочитай и нажми.", d[1], "hall", row(shuffle([d, ...some(DR.filter(x => x !== d), 3)]).map(x => [x[0], { ok: x === d }]), 74), { hint: "Посмотри на одежду и её цвет." });
+const US = shuffle([["Zoe usually ___ jeans to school.", "wears", "is wearing", [["zoe_wave", 50, 80]]], ["Look! Carmen ___ a red dress today.", "is wearing", "wears", [["p_carmen", 50, 80]]], ["It ___ a lot in autumn.", "rains", "is raining", [["t_umbrella", 50, 50, { b: 16 }]]], ["Nora ___ boots at the moment.", "is wearing", "wears", [["p_nora", 50, 80]]]]), us = ([q, a, b, it]) => choose("Обычно или сейчас? Выбери форму.", q, [a, b], view("hall", it), { hint: "Usually, a lot — обычно. Look!, at the moment, today — сейчас." });
+const SE = shuffle([["December, January, February: it’s ___.", "winter"], ["June, July, August: it’s ___.", "summer"], ["September, October, November: it’s ___.", "autumn"], ["March, April, May: it’s ___.", "spring"]]), se = ([q, w]) => write("Какое это время года? Впиши.", q, w, view(w === "winter" ? "alaska" : w === "summer" ? "spain" : "garden", [["leo_think", 50, 78]]), { hint: "Winter, spring, summer или autumn?" });
+const SZ = shuffle([["These trousers are too small. They’re very ___.", ["tight", "loose", "light"], "leo_think"], ["This jumper is too big. It’s very ___.", ["loose", "tight", "short"], "zoe_think"]]), sz = ([q, o, p]) => choose("Одежда не подошла. Выбери слово.", q, o, view("hall", [[p, 50, 80]]), { hint: "Tight — тесный, loose — свободный." });
+mission({ bg: "alaska", who: [["p_nora", 24, 80], ["max_wow", 50, 76], ["dog_snowman", 80, 46]], name: "Одеться по погоде", text: "Макс прилетел на Аляску в одном худи! Узнавай прогноз, собирай чемоданы и помогай героям выбрать одежду.", fin: "Теперь никто не замёрзнет и не промокнет!", finWho: [["max_joy", 26, 78], ["p_nora", 52, 80], ["dog_happy", 80, 42]],
+parts: { n: 16, 1: [1, 4, 2, 6, 11, 15], 2: [3, 5, 7, 8, 9, 10, 13, 14, 12], 3: [16, 6, 1, 2, 12, 11, 10] }, words: ["raining", "snowing", "sunny", "coat", "boots", "gloves", "shorts", "loose", "tight", "is wearing", "usually"],
+make: () => [we(WE[0]), bag(WT[0]), wr(DR[0]), se(SE[0]), us(US[0]), fill("Прочитай и заполни прогноз.", "It’s cold in Moscow. It’s raining in London. It’s hot in Madrid. It’s windy in Athens.", "london", "Weather forecast", [["Moscow", "cold"], ["London", "raining"], ["Madrid", "hot"], ["Athens", "windy"]], ["snowing"], { who: [["zoe_point", 14, 74]], hint: "Найди город в тексте и слово о погоде." }), wr(DR[1]), sz(SZ[0]), sort("Когда это носят? Разложи одежду.", "Summer or winter?", { "summer": ["shorts", "swimsuit", "sunglasses"], "winter": ["scarf", "gloves", "coat"] }, "garden", { hint: "Scarf — шарф." }), us(US[1]), we(WE[1]), bag(WT[1]), build("Собери вопрос.", "What are you wearing today?", view("hall", [["zoe_think", 32, 78], ["h1", 68, 76]]), { hint: "What are you, потом wearing." }), wr(DR[2]), se(SE[1]), order("Расставь части открытки по порядку.", "A postcard from Alaska", ["Dear Leo,", "Greetings from Alaska!", "It’s snowing here and I’m wearing my new coat.", "We’re making a snowman.", "See you soon! Max"], view("alaska", [["max_wave", 30, 78], ["dog_snowman", 70, 48]]), { hint: "Начинаем с Dear, подпись — в конце." })] });
+preload(["teen/bg_alaska","teen/bg_spain","teen/bg_london","teen/bg_hall","teen/bg_garden","teen/bg_London","teen/zoe_point","teen/t_coat","teen/t_wboots","teen/t_wgloves","teen/t_shorts","teen/t_sunglasses","teen/t_suitcase","teen/p_carmen","teen/p_fair","teen/p_tall","teen/p_nora","teen/p_yoko","teen/h5","teen/h4","teen/p_jack","teen/zoe_wave","teen/t_umbrella","teen/leo_think","teen/zoe_think","teen/max_wow","teen/dog_snowman","teen/max_joy","teen/dog_happy","teen/h1","teen/max_wave"]);
+</script>
+</body>
+</html>
