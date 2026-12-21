@@ -144,3 +144,28 @@ body.uBody.scn{background:none}
 @media (prefers-reduced-motion:reduce){.uHere,.uProp.nod{animation:none}.uGot div{animation:none}}
 @media (min-width:761px){.scn .uTtl{flex-basis:170px}.scn .uTtl b{font-size:17px}.scn .uMap button{width:36px;height:36px}.scn .uHi h1{margin:0 0 10px;font-size:34px}.scn .uHi .hand{font-size:32px}.scn .k-hi{padding-top:20px;padding-bottom:20px}.scn .k-hi .uNav{margin-top:12px;padding-top:12px}.scn .uCan li{padding-block:7px}.scn .k-hi .uTip{margin:8px 0 0}.scn .k-hi .uSm{margin-top:8px}.scn .uQuest{margin-bottom:10px;padding:12px 18px}}
 @media (max-width:760px){.scn .uTtl{margin-bottom:12px}.scn .uHi>img{display:none}}
+/* дракончик говорит, находка ждёт в тени; текст для учителя — по кнопке */
+body.uBody:not(.tch) .uT,body.uBody:not(.tch) .uTip,body.tch .uK{display:none!important}.uMpf b i{font-style:normal}
+.uTch{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px dashed #E2C27F;background:#FFFBF1;display:inline-grid;place-items:center;cursor:pointer;padding:0;font:700 15px Manrope,sans-serif;color:var(--honeyInk)}
+.uTch svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.uTch[aria-pressed=true]{background:var(--honey);border-color:var(--honey);color:#3b2a06}.uTch.wide{width:auto;height:44px;border-radius:999px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.scn .uHead{padding-right:0;min-height:0}.uCap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.uHead .uCap h2{margin:0;font-size:22px}
+.uTalkie{display:grid;grid-template-columns:112px 1fr 104px;gap:14px;align-items:center;margin-top:8px}
+.scn .uPet{position:static;width:112px;height:118px;object-fit:contain;transform-origin:50% 100%}.uPet.hop{animation:uHop .5s ease 2}.uPet.tilt{animation:uTilt .7s ease}@keyframes uTilt{30%{transform:rotate(-9deg)}65%{transform:rotate(7deg)}}
+.uBub{position:relative;background:var(--sky2);border-radius:22px;padding:16px 22px;min-height:76px;display:flex;align-items:center;transition:background .2s}.uBub::before{content:"";position:absolute;left:-13px;top:50%;margin-top:-11px;border:11px solid transparent;border-left:0;border-right:14px solid var(--sky2)}
+.uHead .uBub p{margin:0;color:var(--ink);font-size:clamp(18px,2.2vw,24px);font-weight:700;line-height:1.3}.uHead .uBub .say{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+.uBub.yes{background:#DDEFD6}.uBub.yes::before{border-right-color:#DDEFD6}.uBub.try{background:var(--honey2)}.uBub.try::before{border-right-color:var(--honey2)}
+.uSil{width:104px;height:104px;border-radius:50%;border:3px dashed var(--honey);background:#FFFBF1;display:grid;place-items:center;padding:16px}.uSil img{width:66px;height:66px;object-fit:contain;filter:brightness(0) opacity(.42)}.uSil.open{border-style:solid;background:#fff}.uSil.open img{filter:none}
+.uHead .uSub:empty,.uHead .uSub:has(>.uT:only-child):not(:has(:not(.uT))){margin:0}
+/* финал */
+.uFinds{position:relative;overflow:hidden;padding-bottom:0}.uFinds ul{position:relative;z-index:1}.uFinds.full .uFind{background:none;border-color:transparent;width:112px;height:104px;padding:4px}.uFinds.full .uFind img{height:78px;filter:drop-shadow(0 6px 6px rgba(45,49,66,.3))}.uFinds.full .uFind b{background:#fff;border-radius:8px;padding:2px 8px}.uFinds.full li{animation:uPop .5s both}
+.uGuests{display:flex;justify-content:center;align-items:flex-end;gap:2%;height:230px;margin-top:8px}.uGuests img{height:78%;width:auto;max-width:19%;object-fit:contain;object-position:bottom;animation:uCome .8s ease both,uBob 1s ease-in-out 1s infinite alternate;filter:drop-shadow(0 8px 8px rgba(45,49,66,.25))}.uGuests .me{height:100%;max-width:24%}.uGuests img:nth-child(even){animation-delay:.3s,1.3s}
+@keyframes uCome{from{opacity:0;transform:translateY(120px)}}
+.uConf{position:absolute;inset:0;pointer-events:none;z-index:2}.uConf i{position:absolute;top:-20px;width:11px;height:18px;border-radius:3px;background:var(--c);animation:uConf 3.4s linear 3 both}@keyframes uConf{to{transform:translateY(780px) rotate(720deg)}}
+.uSelfT{font-size:22px;margin-bottom:10px}
+@media (max-width:760px){.uTalkie{grid-template-columns:70px 1fr;gap:12px}.scn .uPet{width:70px;height:78px;top:0}.uSil{display:none}.uBub{padding:12px 14px;min-height:64px}.uGuests{height:140px}.uFinds.full .uFind{width:88px;height:92px}.uTch{order:0}}
+@media (prefers-reduced-motion:reduce){.uPet.hop,.uPet.tilt,.uFinds.full li,.uGuests img,.uConf i{animation:none}.uConf{display:none}}
+.uPet.hop{animation-name:uHopS}@keyframes uHopS{0%,100%{transform:none}25%{transform:scale(1.05,.93)}55%{transform:translateY(-14px) scale(.98,1.04)}}
+.scn .uTtl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:761px){.scn .uMap button,.scn .uTop .uTch{width:34px;height:34px}.scn .uTop{gap:12px}}
+@media (max-width:760px){.scn .uTtl{flex:1 1 0}}
+@media (max-width:760px){.scn .uMap{flex:1 0 100%}.scn .uTtl{margin-bottom:0}.scn .uTop{row-gap:24px}}
