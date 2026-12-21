@@ -23,12 +23,21 @@
   const DEMO = arg.get("demo") === "1" && !(window.MG && MG.access());
   if (DEMO) { L.stages = L.stages.slice(0, 3).concat([{ code: "demo", kind: "demo", title: "Дальше — по подписке", min: 0 }]); L.homework = []; }
   const S = L.stages, res = {}, can = []; let at = 0;
+  /* урок-игра: фон и герои темы, миссия, за каждый уровень — находка (urok/scene.js) */
+  const SC = window.UROK_SCENE, Q = SC.quest(L.id), LV = S.filter(s => !/^(hi|rf|demo)$/.test(s.kind)), got = new Set();
+  const lvNo = s => LV.indexOf(s) + 1, find = s => Q.items[LV.indexOf(s) % Q.items.length], lvName = s => lvNo(s) ? `Уровень ${lvNo(s)} из ${LV.length}` : s.kind === "hi" ? "Старт" : "Финиш";
+  SC.mount(L.id);
+  function award(s) {
+    if (!lvNo(s) || got.has(s)) return; got.add(s); bar(); SC.cheer(); window.bankBeep && window.bankBeep("end");
+    const f = find(s), o = el("div", "uGot", `<div><b lang="en">Level ${lvNo(s)} complete!</b><img src="${f.img}" alt=""><span lang="en">${esc(f.en)}</span></div>`); o.setAttribute("role", "status");
+    $$(".uGot").forEach(x => x.remove()); document.body.append(o); setTimeout(() => o.remove(), 1900);
+  }
   const place = `${L.grade} класс · ${L.modName} «${L.modEn}»`;
   document.title = `Урок: ${L.title} — ${L.grade} класс`;
 
   /* что подсказать учителю на каждом этапе */
   const TIP = {
-    hi: "Поздоровайтесь, назовите тему и прочитайте цели вслух. В конце урока дети вернутся к ним и оценят себя.",
+    hi: "Поздоровайтесь, назовите тему, прочитайте миссию и цели вслух. Урок идёт как игра: за каждый уровень класс получает находку, пропущенный уровень можно пройти позже. В конце урока дети вернутся к ним и оценят себя.",
     wu: "Быстрое повторение прошлого урока. Можно отвечать всем классом: дети называют ответ хором, один ученик нажимает.",
     nw: "Каждое слово — по циклу MPF. 1) Значение: покажите картинку, дети догадываются, что это; слово ещё не пишем. 2) Звучание: дети слушают, повторяют хором 2 раза, потом 2–3 ученика по одному. 3) Написание: показываем слово, читаем вместе. Сначала слышим, потом видим.",
     ow: "Эти слова дети уже встречали. Ученик называет слово по картинке, потом нажимает на карточку и проверяет себя. Можно хором.",
@@ -46,19 +55,20 @@
   };
 
   /* ---------- каркас ---------- */
+  const FLAG = '<svg viewBox="0 0 24 24"><path d="M6 2v20H4V2zM7 3h13l-4 5 4 5H7z"/></svg>';
   const bar = () => {
     $("#uTop").innerHTML = `<a class="uBack" href="konstruktor-urokov.html" aria-label="К конструктору уроков">←</a><div class="uTtl"><span>${esc(place)}</span><b>${esc(L.title)}</b></div>
-      <ol class="uMap" aria-label="Этапы урока">${S.map((s, i) => `<li class="${i < at ? "done" : i === at ? "now" : ""}"><button type="button" data-go="${i}" title="${esc(s.title)}" aria-label="Этап ${i + 1}: ${esc(s.title)}"${i === at ? ' aria-current="step"' : ""}>${i + 1}</button></li>`).join("")}</ol><div class="uProg" aria-hidden="true"><i style="width:${Math.round(at / Math.max(1, S.length - 1) * 100)}%"></i></div>`;
-    $$("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+      <ol class="uMap" aria-label="Уровни урока">${S.map((s, i) => { const g = got.has(s), n = lvNo(s); return `<li class="${g ? "got" : i < at ? "done" : ""}${i === at ? " now" : ""}"><button type="button" data-go="${i}" title="${esc(s.title)}" aria-label="${lvName(s)}: ${esc(s.title)}${g ? ", находка собрана" : ""}"${i === at ? ' aria-current="step"' : ""}>${g ? `<img src="${find(s).img}" alt="">` : n || (s.kind === "hi" ? FLAG : STAR)}</button>${i === at ? '<img class="uHere" src="igry/img/ask/d_joy.webp" alt="">' : ""}</li>`; }).join("")}</ol><div class="uProg" aria-hidden="true"><i style="width:${Math.round(at / Math.max(1, S.length - 1) * 100)}%"></i></div>`;
+    $$("#uTop [data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
   };
   const nav = (next = "Дальше →", ok = true) => {
     const n = el("div", "uNav"); n.innerHTML = `${at ? '<button type="button" class="btn light" id="uPrev">← Назад</button>' : "<span></span>"}<button type="button" class="btn honey" id="uNext"${ok ? "" : " hidden"}>${next}</button>`;
-    $("#uPrev", n) && ($("#uPrev", n).onclick = () => go(at - 1)); $("#uNext", n).onclick = () => go(at + 1); return n;
+    $("#uPrev", n) && ($("#uPrev", n).onclick = () => go(at - 1)); $("#uNext", n).onclick = () => { const s = S[at]; if (!s.ex || res[s.code]) award(s); go(at + 1); }; return n;
   };
   /* фаза урока: цвет и дракончик в шапке этапа */
   const PH = { hi: "start", wu: "start", ow: "start", nw: "new", ls: "new", gr: "new", rf: "end" }, PHN = { start: "Начало урока", new: "Новое", work: "Тренировка", end: "Итог" };
   const PET = { start: "d_point", new: "d_point", work: "d_joy", end: "d_joy" }, phase = s => PH[s.kind] || "work";
-  const head = (s, sub) => { const f = phase(s); return `<div class="uHead"><img class="uPet" src="igry/img/ask/${s.kind === "gr" ? "d_think" : PET[f]}.webp" alt="" width="96" height="96"><span class="uPh ph-${f}"><b>${PHN[f]}</b> · Этап ${at + 1} из ${S.length} · ≈ ${s.min} мин</span><h2>${esc(s.title)}</h2>${sub ? `<p>${sub}</p>` : ""}</div>`; };
+  const head = (s, sub) => { const f = phase(s); return `<div class="uHead"><img class="uPet" src="igry/img/ask/${s.kind === "gr" ? "d_think" : PET[f]}.webp" alt="" width="96" height="96"><span class="uPh ph-${f}"><b>${PHN[f]}</b> · ${lvName(s)} · ≈ ${s.min} мин</span><h2>${esc(s.title)}</h2>${sub ? `<p>${sub}</p>` : ""}</div>`; };
   const teacher = s => { const t = TIP[s.kind]; return t ? `<details class="uTip"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Подсказка учителю</summary><p>${esc(t)}</p></details>` : ""; };
   function go(i) {
     if (i < 0 || i >= S.length) return; window.bankHush && window.bankHush(); clearInterval(timer); later.splice(0).forEach(clearTimeout); at = i; bar();
@@ -70,9 +80,11 @@
   /* ---------- упражнение банка ---------- */
   function exercise(s, card, intro) {
     card.innerHTML = head(s, intro) + teacher(s); const host = el("div", "uEx"); card.append(host);
+    new MutationObserver(m => { if (m.some(x => [...x.addedNodes].some(n => n.nodeType === 1 && n.matches(".msg.ok")))) SC.cheer("nod"); }).observe(host, { childList: true, subtree: true });
     const run = () => window.bankMount(s.ex, host, r => { res[s.code] = Object.assign(r, { title: s.title, ex: s.ex.t }); result(s, host, r); });
     run(); card.append(nav("Пропустить →"));
     function result(s, host, r) {
+      award(s);
       host.innerHTML = `<div class="uRes">${stars(r)}<h3 lang="en">${r.good === r.n ? "Excellent!" : praise()}</h3><p>С первого раза: <b>${r.good} из ${r.n}</b></p>${r.bad.length ? `<div class="rep"><h4>Повторить</h4><ul lang="en">${r.bad.map(b => `<li>${b}</li>`).join("")}</ul></div>` : ""}<button type="button" class="btn light" id="uAgain">Ещё раз</button></div>`;
       $("#uAgain", host).onclick = () => { host.innerHTML = ""; run(); }; $("#uNext").textContent = "Дальше →"; $("#uNext").focus({ preventScroll: true });
     }
@@ -86,10 +98,11 @@
       card.append(nav("", false));
     },
     hi(s, card) {
-      card.innerHTML = `<div class="uHi"><img src="igry/img/ask/d_joy.webp" alt="" width="220"><div><p class="hand" lang="en">Hello, children!</p><span class="uNo">${esc(place)}</span><h1>${esc(L.title)}</h1>
+      card.innerHTML = SC.hero + `<div class="uHi"><img src="igry/img/ask/d_joy.webp" alt="" width="220"><div><p class="hand" lang="en">Hello, children!</p><span class="uNo">${esc(place)}</span><h1>${esc(L.title)}</h1>
+        <div class="uQuest"><div><span>Твоя миссия</span><b>${esc(Q.title)}</b><p>${esc(Q.text)}</p><small>За каждый уровень — новая находка.</small></div><ul aria-hidden="true">${Q.items.slice(0, 3).map(f => `<li><img src="${f.img}" alt=""></li>`).join("")}<li>?</li></ul></div>
         <h3>Сегодня на уроке ты научишься:</h3><ul class="uCan">${L.can.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
-        <p class="uSm">Этапов: ${S.length}. Около ${S.reduce((n, x) => n + x.min, 0)} минут.<span id="uNoVoice" hidden> <b>На этом устройстве нет английского голоса:</b> слова не озвучиваются, читайте их вслух сами.</span></p></div></div>` + teacher(s);
-      card.append(nav("Начать урок →")); setTimeout(() => { const n = $("#uNoVoice"); if (n && !voice()) n.hidden = false; }, 1500);
+        <p class="uSm">Уровней: ${LV.length}. Около ${S.reduce((n, x) => n + x.min, 0)} минут.<span id="uNoVoice" hidden> <b>На этом устройстве нет английского голоса:</b> слова не озвучиваются, читайте их вслух сами.</span></p></div></div>` + teacher(s);
+      card.append(nav("Начать игру →")); setTimeout(() => { const n = $("#uNoVoice"); if (n && !voice()) n.hidden = false; }, 1500);
     },
     wu: (s, card) => exercise(s, card, `Вспомним прошлый урок «${esc(s.fromName)}».`),
     ex: (s, card) => exercise(s, card, s.kind === "rd" ? "Прочитай текст и ответь на вопросы." : s.kind === "wr" ? "Теперь пишем сами." : s.kind === "ls" || s.kind === "lp" ? "Слушай внимательно." : ""),
@@ -184,13 +197,14 @@
       const FACE = [["yes", "Умею"], ["mid", "Почти"], ["no", "Пока трудно"]], face = k => `<svg class="face ${k}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><circle class="e" cx="14" cy="16" r="2.4"/><circle class="e" cx="26" cy="16" r="2.4"/><path d="${k === "yes" ? "M12 24q8 8 16 0" : k === "mid" ? "M12 26h16" : "M12 29q8-8 16 0"}"/></svg>`;
       const hw = [...L.homework, ...S.filter(x => res[x.code] && res[x.code].good < res[x.code].n * .5 && x.ex && !/^(ls|lp|wu)$/.test(x.kind))];
       const link = x => x.game ? `<a href="${esc(x.game.url)}" target="_blank" rel="noopener">Игра <span lang="en">${esc(x.game.title)}</span></a>` : x.n ? `<a href="bank-zadanij.html#${L.id}-${x.n}" target="_blank" rel="noopener">${x.kind === "rd" ? "Чтение" : x.kind === "wr" ? "Письмо" : "Упражнение"}: <span ${/[а-я]/i.test(x.ex.t) ? "" : 'lang="en"'}>${esc(x.ex.t)}</span></a>` : "";
-      card.innerHTML = head(s, "Оцени себя: что получилось на уроке?") + teacher(s) + `<div class="uRef"><ul class="uSelf">${L.can.map((c, i) => `<li><span>${esc(c)}</span><div role="radiogroup" aria-label="${esc(c)}">${FACE.map(([k, t]) => `<button type="button" role="radio" aria-checked="false" data-i="${i}" data-k="${k}">${face(k)}<span>${t}</span></button>`).join("")}</div></li>`).join("")}</ul>
+      card.innerHTML = head(s, "Оцени себя: что получилось на уроке?") + teacher(s) + `<div class="uFinds"><h3 lang="en">${got.size === LV.length ? "Mission complete!" : "Your collection"}</h3><p>«${esc(Q.title)}»: собрано <b>${got.size} из ${LV.length}</b>. ${got.size < LV.length ? "Нажми на «?», чтобы вернуться на пропущенный уровень." : "Нажми на находку и скажи, как она называется."}</p><ul>${LV.map(x => got.has(x) ? `<li><button type="button" class="uFind" data-say="${esc(find(x).en)}"><img src="${find(x).img}" alt=""><b lang="en">${esc(find(x).en)}</b></button></li>` : `<li><button type="button" class="uFind no" data-go="${S.indexOf(x)}" aria-label="${lvName(x)}: вернуться">?</button></li>`).join("")}</ul></div><div class="uRef"><ul class="uSelf">${L.can.map((c, i) => `<li><span>${esc(c)}</span><div role="radiogroup" aria-label="${esc(c)}">${FACE.map(([k, t]) => `<button type="button" role="radio" aria-checked="false" data-i="${i}" data-k="${k}">${face(k)}<span>${t}</span></button>`).join("")}</div></li>`).join("")}</ul>
         ${all ? `<div class="uSum"><h3>Как прошёл урок</h3><p>Ответов с первого раза: <b>${good} из ${all}</b></p><ul>${S.filter(x => res[x.code]).map(x => `<li><span>${esc(x.title)}</span>${stars(res[x.code])}</li>`).join("")}</ul></div>` : ""}
         ${bad.length ? `<div class="rep"><h4>Повтори эти слова и фразы</h4><ul lang="en">${bad.map(b => `<li>${b}</li>`).join("")}</ul></div>` : ""}
         ${hw.length ? `<div class="uHome"><h3>Домашнее задание</h3><ul>${[...new Map(hw.map(x => [x.code, x])).values()].map(x => `<li>${link(x)}</li>`).join("")}</ul></div>` : ""}
         <div class="uEnd" hidden><img src="igry/img/ask/d_joy.webp" alt="" width="180"><p class="hand" lang="en">Well done! Goodbye!</p></div></div>`;
+      $$(".uFind.no", card).forEach(b => b.onclick = () => go(+b.dataset.go)); $$(".uFind:not(.no)", card).forEach(b => b.onclick = () => b.classList.add("open")); if (LV.length && got.size === LV.length) SC.cheer();
       $$(".uSelf button", card).forEach(b => b.onclick = () => { $$(`.uSelf button[data-i="${b.dataset.i}"]`, card).forEach(x => x.setAttribute("aria-checked", x === b)); can[b.dataset.i] = b.dataset.k; if (L.can.every((_, i) => can[i])) { $(".uEnd", card).hidden = false; } });
-      const n = nav("", false); n.innerHTML += `<a class="btn honey" href="konstruktor-urokov.html">К конструктору</a>`; n.querySelector("#uNext").remove(); const again = el("button", "btn light", "Пройти урок заново"); again.type = "button"; again.onclick = () => { Object.keys(res).forEach(k => delete res[k]); go(0); }; n.append(again); card.append(n);
+      const n = nav("", false); n.innerHTML += `<a class="btn honey" href="konstruktor-urokov.html">К конструктору</a>`; n.querySelector("#uNext").remove(); const again = el("button", "btn light", "Пройти урок заново"); again.type = "button"; again.onclick = () => { Object.keys(res).forEach(k => delete res[k]); got.clear(); can.length = 0; go(0); }; n.append(again); card.append(n);
     }
   };
   ["ls", "vx", "gx", "lp", "rd", "wr"].forEach(k => VIEW[k] = VIEW.ex); VIEW.gm2 = VIEW.gm;

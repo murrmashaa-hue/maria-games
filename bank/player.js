@@ -63,7 +63,7 @@
   const sayRec = (text, done) => { hush(); const r = rec(text); clip = new Audio((window.AUDIO_ROOT || "") + "urok/audio/w/" + r + ".mp3"); if (done) clip.onended = clip.onerror = done; clip.play().catch(() => { clip = null; if (!sayTts(text, done) && done) done(); }); return true; };
   const say = (text, done) => hasRec(text) ? sayRec(text, done) : sayTts(text, done);
   const sayTts = (text, done) => { if (!voice) return false; hush(); const u = new SpeechSynthesisUtterance(text); u.voice = voice; u.lang = voice.lang; u.rate = .8; if (done) u.onend = u.onerror = done; synth.speak(u); return true; };
-  window.bankSay = say; window.bankVoice = () => (voice || findVoice(), voice); window.bankHasRec = t => hasRec(t); window.bankToken = token; window.bankRich = rich; window.bankHush = () => hush();
+  window.bankSay = say; window.bankBeep = beep; window.bankVoice = () => (voice || findVoice(), voice); window.bankHasRec = t => hasRec(t); window.bankToken = token; window.bankRich = rich; window.bankHush = () => hush();
 
   /* ---------- одно упражнение ---------- */
   let cur, list = [], marks, bad, step, miss, over, hook = null;

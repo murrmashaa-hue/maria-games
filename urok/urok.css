@@ -104,3 +104,43 @@ mark{background:var(--honey2);color:inherit;border-radius:6px;padding:0 4px;box-
   .uNav .btn{font-size:16px;padding:12px 18px}.uGame iframe{height:72vh}.uChat .b{max-width:100%}
 }
 @media print{.uNav,.uTop,.uTip{display:none}}
+/* игровой фон по теме урока: scene.js */
+#uScene{position:fixed;inset:0;z-index:-1;background:var(--scene) center bottom/cover no-repeat var(--sky2);pointer-events:none;overflow:hidden}
+body.uBody.scn{background:none}
+.scn .uTop{background:rgba(255,255,255,.94);border-radius:22px;padding:10px 16px 12px;margin-bottom:14px;box-shadow:0 8px 22px rgba(45,49,66,.12)}
+.scn .uCard{border-color:transparent;box-shadow:0 18px 44px rgba(45,49,66,.22)}
+.uProp{position:absolute;object-fit:contain;object-position:bottom;filter:drop-shadow(0 10px 10px rgba(45,49,66,.28));transform-origin:50% 100%;animation:uSway 5s ease-in-out infinite alternate}
+#uScene .uProp{--m:calc((100vw - 1000px)/2);bottom:4vh;width:min(250px,calc(var(--m) - 28px));height:min(46vh,430px)}
+#uScene .l{left:calc(var(--m)/2 - min(250px,calc(var(--m) - 28px))/2)}#uScene .r{right:calc(var(--m)/2 - min(250px,calc(var(--m) - 28px))/2)}.uProp.r{animation-delay:-2.5s}
+@keyframes uSway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.uProp.hop{animation:uHop .55s ease 3}@keyframes uHop{0%,100%{transform:none}25%{transform:scale(1.06,.92)}55%{transform:translateY(-46px) scale(.97,1.05)}}
+.uHero{display:none;position:relative;height:clamp(150px,30vw,260px);margin:-30px -32px 22px;border-radius:28px 28px 0 0;background:var(--scene) center 70%/cover;overflow:hidden}
+.uHero .uProp{bottom:8px;height:80%;width:30%}.uHero .l{left:6%}.uHero .r{right:6%}
+/* слово и зарядка — на фоне той же сцены, картинка и слово на белом */
+.scn .uWord,.scn .uBreak{position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:20px 14px}
+.scn .uWord::before,.scn .uBreak::before{content:"";position:absolute;inset:-14px;z-index:-1;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.3)),var(--scene) center/cover;filter:blur(4px)}
+.scn .uWord>.q,.scn .uWord>.en,.scn .uSay>.en,.scn .uBreak>.act,.scn .uBreak>.en,.scn .uBreak>.hand,.scn .uBreak>p,.scn .uWord details.ru,.scn .uSumW>h3,.scn .uSumW>p{background:#fff;border-radius:18px;padding:8px 22px;width:fit-content;max-width:100%;box-shadow:0 6px 16px rgba(45,49,66,.12)}
+.scn .uSumW>h3,.scn .uSumW>p{margin-inline:auto}
+@media (max-width:1259px){#uScene .uProp{display:none}.uHero{display:block}}
+@media (max-width:700px){.uHero{margin:-20px -16px 18px}}
+@media (prefers-reduced-motion:reduce){.uProp,.uProp.hop{animation:none}}
+@media print{#uScene,.uHero{display:none}}
+/* урок-игра: уровни, миссия, находки */
+.uMap li{position:relative}.scn .uMap button{width:40px;height:40px;font-size:15px;display:grid;place-items:center;padding:0;overflow:hidden}
+.uMap button svg{width:20px;height:20px;fill:currentColor}.scn .uMap .got button{background:#fff;border:2.5px solid var(--honey);padding:4px}.uMap .got img:not(.uHere){width:100%;height:100%;object-fit:contain}
+.scn .uMap .now button{outline:3px solid var(--honey);outline-offset:1px}.uHere{position:absolute;left:50%;top:-26px;height:34px;width:auto;margin-left:-14px;pointer-events:none;animation:uBob .9s ease-in-out infinite alternate}@keyframes uBob{to{transform:translateY(-5px)}}
+.scn .uTop{padding-top:24px}
+.uQuest{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:var(--honey2);border:2px solid var(--honey);border-radius:20px;padding:16px 20px;margin:0 0 18px}
+.uQuest span{display:block;font-size:14px;font-weight:700;color:var(--honeyInk)}.uQuest b{display:block;font-size:26px;font-weight:800;line-height:1.2;margin:2px 0 4px}.uQuest p{font-size:18px;font-weight:600}.uQuest small{display:block;font-size:15px;margin-top:4px}
+.uQuest ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,64px);gap:8px}.uQuest li{width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;padding:8px;font-size:28px;font-weight:800;color:var(--honeyInk)}.uQuest li img{width:100%;height:48px;object-fit:contain}
+.uGot{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none}.uGot div{display:grid;justify-items:center;gap:8px;background:#fff;border:4px solid var(--honey);border-radius:32px;padding:24px 40px;text-align:center;box-shadow:0 24px 60px rgba(45,49,66,.35);animation:uGot 1.9s ease both}
+.uGot b{font-size:28px;font-weight:800}.uGot img{height:170px;width:220px;object-fit:contain}.uGot span{font-size:26px;font-weight:700;color:var(--honeyInk)}
+@keyframes uGot{0%{opacity:0;transform:scale(.4)}14%{opacity:1;transform:scale(1.08)}22%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40vh) scale(.2)}}
+.uProp.nod{animation:uHop .5s ease 1}
+.uFinds{background:var(--scene) center/cover;border-radius:22px;padding:22px;margin-bottom:22px;text-align:center}.uFinds h3{display:inline-block;background:#fff;border-radius:16px;padding:6px 22px;font-size:30px;font-weight:800}.uFinds p{background:#fff;border-radius:14px;padding:8px 16px;width:fit-content;margin:10px auto 16px;font-size:17px}
+.uFinds ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.uFind{width:118px;height:126px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:4px;background:#fff;border:2.5px solid var(--honey);border-radius:20px;padding:10px 6px;cursor:pointer;font:inherit;color:var(--ink)}
+.uFind img{width:88px;height:70px;object-fit:contain}.uFind b{font-size:15px;line-height:1.15;visibility:hidden}.uFind.open b{visibility:visible}.uFind.no{grid-template-rows:1fr;border-style:dashed;font-size:44px;font-weight:800;color:var(--soft)}
+@media (max-width:760px){.scn .uMap button{width:32px;height:32px;font-size:13px}.uHere{height:28px;top:-22px;margin-left:-11px}.uMap{row-gap:18px}.uQuest{padding:14px}.uQuest{grid-template-columns:1fr}.uQuest ul{grid-template-columns:repeat(4,56px);justify-content:center}.uQuest li{width:56px;height:56px}.uFind{width:94px;height:112px}.uFind img{width:70px;height:58px}.uFinds{padding:16px 8px}}
+@media (prefers-reduced-motion:reduce){.uHere,.uProp.nod{animation:none}.uGot div{animation:none}}
+@media (min-width:761px){.scn .uTtl{flex-basis:170px}.scn .uTtl b{font-size:17px}.scn .uMap button{width:36px;height:36px}.scn .uHi h1{margin:0 0 10px;font-size:34px}.scn .uHi .hand{font-size:32px}.scn .k-hi{padding-top:20px;padding-bottom:20px}.scn .k-hi .uNav{margin-top:12px;padding-top:12px}.scn .uCan li{padding-block:7px}.scn .k-hi .uTip{margin:8px 0 0}.scn .k-hi .uSm{margin-top:8px}.scn .uQuest{margin-bottom:10px;padding:12px 18px}}
+@media (max-width:760px){.scn .uTtl{margin-bottom:12px}.scn .uHi>img{display:none}}
