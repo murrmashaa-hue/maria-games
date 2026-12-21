@@ -68,7 +68,7 @@
   /* фаза урока: цвет и дракончик в шапке этапа */
   const PH = { hi: "start", wu: "start", ow: "start", nw: "new", ls: "new", gr: "new", rf: "end" }, PHN = { start: "Начало урока", new: "Новое", work: "Тренировка", end: "Итог" };
   const PET = { start: "d_point", new: "d_point", work: "d_joy", end: "d_joy" }, phase = s => PH[s.kind] || "work";
-  const head = (s, sub) => { const f = phase(s); return `<div class="uHead"><img class="uPet" src="igry/img/ask/${s.kind === "gr" ? "d_think" : PET[f]}.webp" alt="" width="96" height="96"><span class="uPh ph-${f}"><b>${PHN[f]}</b> · ${lvName(s)} · ≈ ${s.min} мин</span><h2>${esc(s.title)}</h2>${sub ? `<p>${sub}</p>` : ""}</div>`; };
+  const head = (s, sub) => { const f = phase(s); return `<div class="uHead"><img class="uPet" src="igry/img/ask/${s.kind === "gr" ? "d_think" : PET[f]}.webp" alt="" width="96" height="96"><span class="uPh ph-${f}"><b>${PHN[f]}</b> · ${lvName(S[at])} · ≈ ${s.min} мин</span><h2>${esc(s.title)}</h2>${sub ? `<p>${sub}</p>` : ""}</div>`; };
   const teacher = s => { const t = TIP[s.kind]; return t ? `<details class="uTip"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>Подсказка учителю</summary><p>${esc(t)}</p></details>` : ""; };
   function go(i) {
     if (i < 0 || i >= S.length) return; window.bankHush && window.bankHush(); clearInterval(timer); later.splice(0).forEach(clearTimeout); at = i; bar();
