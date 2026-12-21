@@ -234,3 +234,4 @@ body.uBody:not(.tch) .uT,body.uBody:not(.tch) .uTip,body.tch .uK{display:none!im
 /* дорожка: фигурка */
 .uTrack .go{height:36px;width:40px}.scn .sk-note .bkBody{padding-left:62px}
 @media (max-width:760px){.sk-basket .groups{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-basket .group{padding:18px 8px 24px;min-width:0}.sk-basket .group>b{font-size:17px;padding:6px 10px;max-width:100%;overflow-wrap:anywhere}}
+.uSpace{margin:18px 0 0;font-size:16px;text-align:center}.uSpace .btn{margin-left:8px}

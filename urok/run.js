@@ -49,10 +49,12 @@
   const tch = () => { document.body.classList.toggle("tch", T); $$(".uTch").forEach(b => b.setAttribute("aria-pressed", T)); };
   document.addEventListener("click", e => { if (!e.target.closest(".uTch")) return; T = !T; try { localStorage.setItem("urokTeacher", T ? "1" : "0"); } catch (x) { } tch(); });
   const BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';  function award(s, quiet) {
-    if (!lvNo(s) || got.has(s)) return; got.add(s); bar(); SC.cheer(); if (!quiet && window.bankBeep) window.bankBeep("end");
+    if (!lvNo(s) || got.has(s)) return; got.add(s); bar(); SC.cheer(); tell("level"); if (!quiet && window.bankBeep) window.bankBeep("end");
     const f = find(s), o = el("div", "uGot", `<div><b lang="en">Level ${lvNo(s)} complete!</b><img src="${f.img}" alt=""><span lang="en">${esc(f.en)}</span></div>`); o.setAttribute("role", "status");
     $$(".uGot").forEach(x => x.remove()); document.body.append(o); setTimeout(() => o.remove(), 1900);
   }
+  /* события для urok/space.js */
+  const tell = d => document.dispatchEvent(new CustomEvent("urok", { detail: d }));
   const place = `${L.grade} класс · ${L.modName} «${L.modEn}»`;
   document.title = `Урок: ${L.title} — ${L.grade} класс`;
 
@@ -233,10 +235,10 @@
         <div class="uEnd" hidden><img src="${pose("joy")}" alt="" width="180"><p class="hand" lang="en">Well done! Goodbye!</p></div></div>`;
       $$(".uFind.no", card).forEach(b => b.onclick = () => go(+b.dataset.go)); $$(".uFind:not(.no)", card).forEach(b => b.onclick = () => b.classList.add("open")); if (full && !finale) { finale = true; SC.cheer(); wait(() => say("Mission complete! Great job!"), 900); }
       $$(".uSelf button", card).forEach(b => b.onclick = () => { $$(`.uSelf button[data-i="${b.dataset.i}"]`, card).forEach(x => x.setAttribute("aria-checked", x === b)); can[b.dataset.i] = b.dataset.k; if (L.can.every((_, i) => can[i])) { $(".uEnd", card).hidden = false; } });
-      const n = nav("", false); n.innerHTML += `<a class="btn honey" href="konstruktor-urokov.html">К конструктору</a>`; n.querySelector("#uNext").remove(); const again = el("button", "btn light", "Пройти урок заново"); again.type = "button"; again.onclick = () => { Object.keys(res).forEach(k => delete res[k]); got.clear(); finale = false; can.length = 0; go(0); }; n.append(again); card.append(n);
+      const n = nav("", false); n.innerHTML += `<a class="btn honey" href="konstruktor-urokov.html">К конструктору</a>`; n.querySelector("#uNext").remove(); const again = el("button", "btn light", "Пройти урок заново"); again.type = "button"; again.onclick = () => { Object.keys(res).forEach(k => delete res[k]); got.clear(); finale = false; can.length = 0; go(0); }; n.append(again); card.append(n); tell("finish");
     }
   };
   ["ls", "vx", "gx", "lp", "rd", "wr"].forEach(k => VIEW[k] = VIEW.ex); VIEW.gm2 = VIEW.gm;
-  window.uLesson = { L, at: () => at, res }; bar(); go(0);
+  window.uLesson = { L, at: () => at, res, sum() { const v = Object.values(res), add = k => v.reduce((n, r) => n + r[k], 0); return { done: got.size, total: LV.length, good: add("good"), n: add("n"), bad: v.flatMap(r => r.bad) }; } }; bar(); go(0);
   addEventListener("keydown", e => { if (e.target.closest("input,textarea")) return; if (e.key === "ArrowRight" && e.altKey) go(at + 1); if (e.key === "ArrowLeft" && e.altKey) go(at - 1); });
 })();
