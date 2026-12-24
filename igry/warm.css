@@ -1,0 +1,9 @@
+/* Вводная и изучение слов в новогодних играх (warm.js) */
+.scene.warm{aspect-ratio:3/2;background:url(img/xmas/snow.webp) center 70%/cover}
+.wi{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:url(img/xmas/hall.webp) 50% 60%/cover}.wi.out{background:url(img/xmas/party.webp) 50% 70%/cover}.wi img{position:absolute;translate:-50% 0;filter:drop-shadow(0 1cqh 1.6cqh #0006)}
+.wi .say{position:absolute;translate:-50% 0;white-space:nowrap;z-index:3}
+.warm .tc>img{height:calc(100% - 9cqh);inset:1.6cqh 1.6cqh auto}.warm button.tc[data-slot]{cursor:pointer}.warm .in{position:static}
+.warm .tc>.cmp{position:absolute;inset:1.6cqh 1.6cqh 9cqh;width:auto;height:auto;display:grid;place-items:center;container-type:size}.warm .tc>.cmp>span{all:unset;display:block;position:relative;width:min(100cqw,100cqh);aspect-ratio:1}.warm .tc .cmp img{position:absolute;min-width:0;width:auto;inset:auto}
+.warm+.task .tray.two .pc{min-height:58px;font-size:19px}.wbtns{display:grid;gap:10px}.wbtns .btn,#wgo{width:100%}
+@media(max-width:860px){.scene.warm{aspect-ratio:1.12}.warm+.task .tray.two .pc{min-height:50px;font-size:17px}}
+.warm .tc.full{border-color:#8DB58A}

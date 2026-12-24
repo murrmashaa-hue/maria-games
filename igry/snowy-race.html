@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#FBFBF8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="warm.css?v=1">
 <style>
 .scene{aspect-ratio:16/9;container-type:size;background:url(img/xmas/map.webp) center/cover}
 .cell{position:absolute;width:4.2cqw;height:4.2cqw;border-radius:50%;translate:-50% -50%;background:#fff;border:.5cqw solid #B98A55;display:grid;place-items:center;font-weight:800;font-size:1.9cqw;color:#7A5730;box-shadow:0 .4cqw .7cqw #5a3a1444}.cell.plus{background:#E8B04A;border-color:#fff;color:#3b2a06;font-size:2.1cqw}.cell.end{width:5cqw;height:5cqw;background:#4C9A4A;border-color:#fff;color:#fff;font-size:2.6cqw}
@@ -45,7 +45,7 @@
 </main>
 <!--TINFO--><aside class="tInfo" lang="ru"><div>
 <h2>Преподавателю: что отрабатывает это задание</h2>
-<p>Бросай кубик, отвечай на вопросы и веди снеговика Флурри к ёлке. Можно играть одному или вдвоём. Занимает 10–15 минут, подходит для 2–3 класса. Открывается в браузере, бесплатно и без регистрации.</p>
+<p>Повтори новогодние слова, а потом бросай кубик, отвечай на вопросы и веди снеговика Флурри к ёлке. Можно играть одному или вдвоём. Занимает 10–15 минут, подходит для 2–3 класса. Открывается в браузере, бесплатно и без регистрации.</p>
 <p><b>Слова:</b> <span lang="en">star, bell, bauble, present, stocking, candy cane, big, small, red, blue, green</span>.</p>
 <p><b>Грамматика:</b> предлоги места, can / can’t.</p>
 <h3>Похожие задания</h3>
@@ -54,6 +54,7 @@
 <script src="common.js?v=5"></script>
 <script src="drag.js?v=1"></script>
 <script src="stage.js?v=1"></script>
+<script src="warm.js?v=1"></script>
 <script>
 const NAME = ["Flurry", "Toby"], IMG = ["img/xmas/flurry-walking.webp", "img/xmas/toby-walking.webp"], N = 24, PLUS = [4, 11, 18], MINUS = [8, 15, 21];
 /* дорога на карте 1600×900; клетки ставятся на неё через равные промежутки */
@@ -115,7 +116,19 @@ class Race extends Quiz {
     if (duo) { $("#final h2").textContent = `${NAME[w]} is the winner!`; $("#final .stars").remove(); $("#final .res").textContent = `С первого раза: Флурри — ${this.star[0]} из ${this.cnt[0]}, Тоби — ${this.star[1]} из ${this.cnt[1]}`; }
   }
 }
-new Race({ words: ["big / small", "red, blue, green", "star", "bell", "bauble", "present", "stocking", "in, on, under"], make: () => [], pic: () => "" });
+const at = (p, x, b, h) => `<img src="img/${p}.webp" alt="" style="left:${x}%;bottom:${b}%;height:${h}%">`, say = (t, x, y) => `<div class="say" lang="en" style="left:${x}%;top:${y}%">${t}</div>`;
+const big = s => s.replace('<div class="cmp">', '<div class="cmp"><span>').replace("</div>", "</span></div>");
+warm({
+  intro: { how: "Флурри и Тоби бегут наперегонки к новогодней ёлке. На каждом ходу их ждёт вопрос. Сначала повторим слова, и гонка начнётся!", q: "Are you ready?", btn: "Начать →", scene: `<div class="wi out">${at("xmas/flurry-walking", 30, 3, 58)}${at("xmas/toby-walking", 70, 3, 66)}${say("Let’s race!", 30, 20)}</div>` },
+  groups: [
+    [["xmas/bell", "bell", "колокольчик"], ["xmas/star", "star", "звезда"], ["xmas/stocking", "stocking", "рождественский чулок"], ["xmas/tree", "tree", "ёлка"]],
+    [["xmas/present-red", "present", "подарок"], ["xmas/bauble-blue", "bauble", "ёлочный шар"], ["xmas/candy-cane", "candy cane", "леденец"], ["xmas/gingerbread", "gingerbread man", "пряничный человечек"]],
+    [["xmas/bauble-red", "red", "красный"], ["xmas/bauble-blue", "blue", "синий"], ["xmas/bauble-green", "green", "зелёный"], ["xmas/bauble-yellow", "yellow", "жёлтый"], ["xmas/bauble-pink", "pink", "розовый"]],
+    [["xmas/star-big", "big", "большой"], ["xmas/star-small", "small", "маленький"], ["xmas/stocking-long", "long", "длинный"], ["xmas/stocking-short", "short", "короткий"]],
+    [[big(BOXON), "on", "на"], [big(IN), "in", "в"], [big(UNDER), "under", "под"]]
+  ],
+  ready: { how: "Слова готовы! Бросай кубик и веди героя к ёлке.", q: "Let’s go!", btn: "На старт →", scene: `<div class="wi out">${at("xmas/flurry-celebrating", 32, 3, 62)}${at("xmas/toby-reacting", 70, 3, 70)}</div>` }
+}, () => new Race({ words: ["big / small", "red, blue, green", "star", "bell", "bauble", "present", "stocking", "in, on, under"], make: () => [], pic: () => "" }));
 </script>
 </body>
 </html>
