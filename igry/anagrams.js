@@ -1,12 +1,14 @@
 /* Анаграммы: картинка → собрать слово из перепутанных букв (нажать или перетащить) */
-const MANY = ["jeans", "shoes", "socks", "shorts"];
+const MANY = "jeans shoes socks shorts boots sunglasses flippers gloves glasses lemons tomatoes potatoes carrots biscuits eyes ears legs".split(" "), MASS = "rice jelly cheese chicken bread milk jam tea".split(" ");
 function anagrams(name) {
-  const set = SETS[name], scene = $("#scene"); scene.classList.add(name);
+  const set = SETS[name], scene = $("#scene"); scene.classList.add(name); if (set.src || set.txt || set.flag || set.body) scene.classList.add("lex");
+  /* слово набора → что собрать из букв и подсказка-фраза */
+  const ANA = (set.ana || set.words.map(w => [w])).map(([w, s, q]) => ({ w, s: s || w, q }));
   if (name === "furniture") document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${ROOM_DEFS}</svg>`);
-  const mix = w => { let m; do m = shuffle([...w]); while (m.join("") === w || m[0] === w[0] && w.length > 3 && Math.random() < .7 || ["palm"].includes(m.join(""))); return m; };
-  const task = w => ({
-    how: "Собери слово из букв.", q: name === "family" ? "Who’s this?" : MANY.includes(w) ? "What are these?" : "What’s this?", full: MANY.includes(w) ? `They’re ${w}.` : name === "family" ? `This is my ${w}.` : `It’s ${/^[aeiou]/.test(w) ? "an" : "a"} ${w}.`,
-    show() { scene.classList.remove("yes"); scene.innerHTML = set.art(w); }, done() { scene.classList.add("yes"); },
+  const mix = w => { let m; do m = shuffle([...w]); while (m.join("").toLowerCase() === w.toLowerCase() || m[0] === w[0] && w.length > 3 && Math.random() < .7 || ["palm"].includes(m.join(""))); return m; };
+  const task = ({ w: pic, s: w, q: hint }) => ({
+    how: "Собери слово из букв.", q: hint || (set.q ? set.q : name === "family" ? "Who’s this?" : MANY.includes(w) ? "What are these?"   : "What’s this?"), full: hint ? hint.replace("___", w).replace(/^./, c => c.toUpperCase()) : set.full ? set.full(w) : MASS.includes(w) ? `It’s ${w}.` : w === "sea" ? "It’s the sea." : MANY.includes(w) ? `They’re ${w}.` : name === "family" ? `This is my ${w}.` : `It’s ${/^[aeiou]/.test(w) ? "an" : "a"} ${w}.`,
+    show() { scene.classList.remove("yes"); scene.innerHTML = set.art(pic); }, done() { scene.classList.add("yes"); },
     custom(quiz) {
       const box = el("div", "wbox"), cells = el("div", "cells"), lets = el("div", "lets"); box.style.setProperty("--n", w.length); let lock = false;
       const C = [...w].map((_, i) => { const c = el("div", "cell"); c.setAttribute("aria-label", `Буква ${i + 1}`); cells.append(c); return c; }), free = () => C.find(c => !c.firstChild);
@@ -34,5 +36,5 @@ function anagrams(name) {
     }
   });
   /* короткие слова идут первыми */
-  new Quiz({ retry: true, words: set.words, pic: () => `<div class="pairs" lang="en">${set.words.map(w => `<div>${set.art(w)}</div>`).join("")}</div>`, make: () => shuffle(set.words).sort((a, b) => a.length - b.length).map(task) });
+  new Quiz({ retry: true, words: ANA.map(a => a.s), pic: () => `<div class="pairs" lang="en">${(set.words.length > 8 ? set.words.slice(0, 8) : set.words).map(w => `<div>${set.art(w)}</div>`).join("")}</div>`, make: () => shuffle(ANA).slice(0, 8).sort((a, b) => a.s.length - b.s.length).map(task) });
 }

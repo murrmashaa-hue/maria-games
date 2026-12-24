@@ -29,7 +29,7 @@ r: R("My family", "Hello! My name is Alex. This is my family. This is my mummy. 
 wr: W("Подпиши картинку", "Посмотри на картинку и впиши слово.", ["{mummy} This is my ___.|mummy|mum", "{daddy} This is my ___.|daddy|dad", "{sister} This is my ___.|sister", "{brother} This is my ___.|brother", "{grandma} This is my ___.|grandma", "{grandpa} This is my ___.|grandpa"]) }] },
 
 { n: "Модуль 1", en: "My Home!", ru: "Мой дом", subs: [
-{ t: "Дом и комнаты", w: "house, home, room, bedroom, kitchen, bathroom, living room", g: "It’s a…", x: "house home room bedroom kitchen bathroom living garden a it look at", games: ["where-is-grandma"],
+{ t: "Дом и комнаты", w: "house, home, room, bedroom, kitchen, bathroom, living room", g: "It’s a…", x: "house home room bedroom kitchen bathroom living garden a it look at", games: ["where-is-grandma", "cards-rooms", "anagrams-rooms"],
 p: [
 C("Что это за комната?", "Посмотри на картинку и выбери фразу.", ["{kitchen}|It’s a kitchen.|It’s a bedroom.|It’s a bathroom.", "{bedroom}|It’s a bedroom.|It’s a living room.|It’s a kitchen.", "{bathroom}|It’s a bathroom.|It’s a kitchen.|It’s a living room.", "{living}|It’s a living room.|It’s a bathroom.|It’s a bedroom.", "{house}|It’s a house.|It’s a kitchen.|It’s a bedroom."]),
 M("Слово и картинка", "Соедини слово с картинкой.", ["kitchen|{kitchen}", "bedroom|{bedroom}", "bathroom|{bathroom}", "living room|{living}", "house|{house}"]),
@@ -57,7 +57,7 @@ r: R("Where’s the cat?", "This is my house. Where’s my cat? Is it in the kit
 wr: W("Где это?", "Посмотри на картинку и впиши предлог или фразу.", ["{apple@on@table} It’s ___ the table.|on", "{cat@under@chair} It’s ___ the chair.|under", "{rabbit@in@box} It’s ___ the box.|in", "{dog@under@table} Where’s the dog? It’s …|It’s under the table|under the table|the dog is under the table", "{radio@on@desk} Where’s the radio? It’s …|It’s on the desk|on the desk|the radio is on the desk"]) }] },
 
 { n: "Модуль 2", en: "My Birthday!", ru: "Мой день рождения", subs: [
-{ t: "Возраст и числа", w: "one–ten, birthday, candle, cake, party, present", g: "How old are you? — I’m…", x: "one two three four five six seven eight nine ten birthday candle cake party present happy old how many today", games: ["birthday-candles", "pop-the-balloons"],
+{ t: "Возраст и числа", w: "one–ten, birthday, candle, cake, party, present", g: "How old are you? — I’m…", x: "one two three four five six seven eight nine ten birthday candle cake party present happy old how many today", games: ["birthday-candles", "pop-the-balloons", "cards-numbers", "anagrams-numbers"],
 p: [
 M("Цифра и слово", "Соедини цифру со словом.", ["3|three", "5|five", "7|seven", "8|eight", "2|two", "10|ten"]),
 C("Сколько тортов?", "Посчитай и выбери число.", ["{4*cake}|four|five|three", "{6*apple}|six|seven|five", "{9*ball}|nine|ten|eight", "{1*cake}|one|two|three", "{7*apple}|seven|six|eight", "{5*ball}|five|four|nine"]),
@@ -75,7 +75,7 @@ O("Собери фразу", "Поставь слова по порядку.", [
 r: R("My party", "It’s my birthday today! I’m eight. I’m happy. This is my party. My friends Sam and Kate are at my party. Mummy is in the kitchen. The cake is on the table. But where’s my brother Ben? He’s in the bedroom. He’s sad. “Ben! Look! This is your present!” Now he’s happy!", ["Ann is ___.|eight|six|ten", "The cake is ___ the table.|on|under|in", "Where’s Ben?|In the bedroom|In the kitchen|At the party", "Ben is sad. Now he’s ___!|happy|eight|fine", "Yes or no? “Mummy is in the kitchen.”|Yes|No"]),
 wr: W("Допиши фразу", "Впиши слово.", ["It’s my birthday! I’m h _ _ _ y.|happy", "Where’s my dog? I’m s _ _.|sad", "___ birthday to you!|happy", "I ___ eight today.|am", "He ___ sad.|is", "Are ___ happy? — Yes, I am.|you"]), x2: "but now his friends s" },
 
-{ t: "Еда и угощения", w: "apple, banana, biscuit, burger, chips, chocolate, sandwich", g: "I like… / I don’t like…, please, thank you", x: "apple banana biscuit burger chips chocolate sandwich orange like don't please favourite food milk for", games: ["shopping-basket", "anagrams-food"],
+{ t: "Еда и угощения", w: "apple, banana, biscuit, burger, chips, chocolate, sandwich", g: "I like… / I don’t like…, please, thank you", x: "apple banana biscuit burger chips chocolate sandwich orange like don't please favourite food milk for", games: ["shopping-basket", "anagrams-food", "cards-food"],
 p: [
 M("Слово и картинка", "Соедини слово с картинкой.", ["apple|{apple}", "banana|{banana}", "biscuit|{biscuit}", "sandwich|{sandwich}", "cake|{cake}", "orange|{orange}"]),
 C("like или don’t like?", "Смайлик показывает, нравится ли еда. Выбери фразу.//Нравится — I like. Не нравится — I don’t like.", ["{apple} {yes}|I like apples.|I don’t like apples.", "{banana} {no}|I don’t like bananas.|I like bananas.", "{cake} {yes}|I like cake.|I don’t like cake.", "{sandwich} {no}|I don’t like sandwiches.|I like sandwiches.", "{biscuit} {yes}|I like biscuits.|I don’t like biscuits.", "{orange} {no}|I don’t like oranges.|I like oranges."]),
@@ -85,7 +85,7 @@ r: R("My favourite food", "Hello! I’m Tim. I’m eight. I like food! I like bu
 wr: W("Напиши про еду", "Посмотри на картинку и допиши фразу.", ["{apple} I like ___.|apples", "{banana} I don’t like ___.|bananas", "{cake} I like ___.|cake|cakes", "{3*orange} three ___|oranges", "{sandwich} {yes} Напиши фразу: I like …|I like sandwiches", "{biscuit} {no} Напиши фразу: I don’t …|I don’t like biscuits"]), x2: "an" }] },
 
 { n: "Модуль 3", en: "My Animals!", ru: "Мои животные", subs: [
-{ t: "Названия животных", w: "cat, dog, bird, fish, rabbit, mouse, horse, frog", g: "It’s a… What’s this?", x: "cat dog bird fish rabbit mouse horse frog animal duck", games: ["guess-the-animal", "is-it-a-cat"],
+{ t: "Названия животных", w: "cat, dog, bird, fish, rabbit, mouse, horse, frog", g: "It’s a… What’s this?", x: "cat dog bird fish rabbit mouse horse frog animal duck", games: ["guess-the-animal", "is-it-a-cat", "cards-animals", "anagrams-animals"],
 p: [
 C("What’s this?", "Посмотри на картинку и ответь.", ["{bird}|It’s a bird.|It’s a fish.|It’s a frog.", "{horse}|It’s a horse.|It’s a mouse.|It’s a dog.", "{mouse}|It’s a mouse.|It’s a rabbit.|It’s a horse.", "{frog}|It’s a frog.|It’s a fish.|It’s a bird.", "{rabbit}|It’s a rabbit.|It’s a cat.|It’s a mouse.", "{fish}|It’s a fish.|It’s a duck.|It’s a frog."]),
 M("Слово и картинка", "Соедини слово с картинкой.", ["cat|{cat}", "dog|{dog}", "bird|{bird}", "frog|{frog}", "horse|{horse}", "mouse|{mouse}"]),
@@ -94,7 +94,7 @@ C("Is it a cat?", "Посмотри на картинку и выбери отв
 r: R("Where are my animals?", "I like animals! This is my dog Max. He’s in the garden. This is my cat. It’s on my bed. And where’s my mouse? It isn’t in the box. It isn’t under the table. Look! It’s in the kitchen. It’s on the cake!", ["Max is a ___.|dog|cat|mouse", "The cat is ___ the bed.|on|under|in", "Where’s the mouse?|On the cake|In the box|Under the table", "Yes or no? “The dog is in the garden.”|Yes|No"]),
 wr: L("Собери слово", "Собери название животного.", ["bird|{bird}", "fish|{fish}", "frog|{frog}", "horse|{horse}", "mouse|{mouse}", "rabbit|{rabbit}"]) },
 
-{ t: "Части тела и описание", w: "eyes, ears, nose, mouth, legs, tail, big, small, long, short", g: "It’s big. My ears are long.", x: "eye ear nose mouth leg tail big small long short and", games: ["guess-the-animal"],
+{ t: "Части тела и описание", w: "eyes, ears, nose, mouth, legs, tail, big, small, long, short", g: "It’s big. My ears are long.", x: "eye ear nose mouth leg tail big small long short and", games: ["guess-the-animal", "cards-body", "anagrams-body"],
 p: [
 C("Big или small?", "Посмотри на картинку и выбери фразу.", ["{elephant}|It’s big.|It’s small.", "{mouse}|It’s small.|It’s big.", "{horse}|It’s a big animal.|It’s a small animal.", "{snake}|It’s long.|It’s short.", "{chick}|It’s a small bird.|It’s a big bird."]),
 C("Кто это?", "Прочитай подсказки и выбери животное.", ["I’m small. My ears are long. My tail is short.|{rabbit}|{horse}|{snake}", "I’m big. My nose is long.|{elephant}|{mouse}|{cat}", "I’m long.|{snake}|{frog}|{chick}", "I’m small. My mouth is big.|{frog}|{horse}|{mouse}", "I’m big. My legs are long.|{horse}|{chick}|{rabbit}"]),
@@ -103,7 +103,7 @@ X("Найди ошибку", "Нажми на неверное слово.//Од
 r: R("Two friends", "Hello! I’m Ella. I’m an elephant. I’m big! My nose is long and my ears are big. My tail is short. My friend is Mike. He’s a mouse. He’s small. Mike: “My nose is short and my tail is long.” We like bananas and biscuits!", ["Ella is ___.|big|small|short", "Ella: “My tail is ___.”|short|long", "Mike is ___.|a mouse|an elephant|a dog", "Mike: “My tail is ___.”|long|short|big", "Yes or no? “I’m Ella. My nose is long.”|Yes|No"]),
 wr: W("Опиши животное", "Посмотри на картинку и впиши слово.", ["{elephant} It’s b _ _.|big", "{mouse} It’s s m _ l l.|small", "{snake} It’s l _ _ g.|long", "{rabbit} My ears ___ long.|are", "{elephant} My nose ___ long.|is", "{horse} Is it big? Yes, it ___.|is"]), x2: "we ella mike elephant snake chick his" },
 
-{ t: "Что умеют животные", w: "run, jump, swim, fly", g: "It can… / It can’t… Can it…? — Yes, it can. / No, it can’t.", x: "can can't run jump swim fly sing dance climb", games: ["can-you-save-the-day"],
+{ t: "Что умеют животные", w: "run, jump, swim, fly", g: "It can… / It can’t… Can it…? — Yes, it can. / No, it can’t.", x: "can can't run jump swim fly sing dance climb", games: ["can-you-save-the-day", "cards-abilities", "anagrams-abilities"],
 p: [
 C("Can it…?", "Посмотри на картинку и ответь.", ["{bird} Can it fly?|Yes, it can.|No, it can’t.", "{horse} Can it fly?|No, it can’t.|Yes, it can.", "{fish} Can it swim?|Yes, it can.|No, it can’t.", "{fish} Can it run?|No, it can’t.|Yes, it can.", "{rabbit} Can it jump?|Yes, it can.|No, it can’t.", "{dog} Can it run?|Yes, it can.|No, it can’t."]),
 C("can или can’t?", "Выбери слово.//can — умеет, can’t — не умеет.", ["A fish ___ swim.|can|can’t", "A cat ___ fly.|can’t|can", "A horse ___ run.|can|can’t", "A frog ___ jump.|can|can’t", "A snake ___ dance and sing.|can’t|can", "A bird ___ fly.|can|can’t"]),
@@ -113,7 +113,7 @@ r: R("The animal show", "Look at my animals! This is Bob. He’s a frog. He can 
 wr: W("Напиши, что умеет", "Посмотри на картинку и допиши.", ["{bird} It can ___.|fly|sing", "{fish} It can ___.|swim", "{horse} It ___ run.|can", "{cat} Can it fly? No, it ___.|can’t|cannot", "{frog} Can it jump? Yes, it ___.|can", "{snake} {no} fly: It …|It can’t fly|It cannot fly"]), x2: "show bob lulu" }] },
 
 { n: "Модуль 4", en: "My Toys!", ru: "Мои игрушки", subs: [
-{ t: "Игрушки", w: "toy, doll, ball, teddy bear, kite, car, train, robot", g: "This is… It’s a…", x: "toy doll ball teddy bear kite car train robot soldier box", games: ["this-or-that"],
+{ t: "Игрушки", w: "toy, doll, ball, teddy bear, kite, car, train, robot", g: "This is… It’s a…", x: "toy doll ball teddy bear kite car train robot soldier box", games: ["this-or-that", "cards-toys", "anagrams-toys"],
 p: [
 M("Слово и картинка", "Соедини слово с картинкой.", ["doll|{doll}", "ball|{ball}", "teddy bear|{teddy}", "train|{train}", "kite|{week/kite}", "toy soldier|{soldier}"]),
 C("What’s this?", "Посмотри на картинку и ответь.", ["{train}|It’s a train.|It’s a car.|It’s a robot.", "{doll}|It’s a doll.|It’s a teddy bear.|It’s a kite.", "{week/kite}|It’s a kite.|It’s a ball.|It’s a train.", "{teddy}|It’s a teddy bear.|It’s a robot.|It’s a doll.", "{soldier}|It’s a toy soldier.|It’s a doll.|It’s a teddy bear."]),
@@ -122,7 +122,7 @@ C("Загадки", "Прочитай и выбери игрушку.", ["It can
 r: R("My toy box", "This is my toy box. Look! This is my ball. And this is my teddy bear Ted. He’s my favourite toy. This is my robot. It can dance! And where’s my train? It isn’t in the toy box. It’s under my bed. I like my toys!", ["Ted is a ___.|teddy bear|robot|doll", "The robot can ___.|dance|fly|swim", "Where’s the train?|Under the bed|In the toy box|On the table", "Yes or no? “The ball is in the toy box.”|Yes|No"]),
 wr: W("Подпиши игрушку", "Посмотри на картинку и допиши фразу.", ["{doll} It’s a ___.|doll", "{ball} It’s a ___.|ball", "{train} It’s a ___.|train", "{week/kite} It’s a ___.|kite", "r _ b _ t|robot", "{teddy} This is my ___ bear.|teddy"]), x2: "play football with ted" },
 
-{ t: "Цвет и внешний вид", w: "colours, big, small, old, new", g: "It’s… It’s a big red ball.", x: "red blue green yellow white black brown pink colour new old", games: ["cards-colours", "guess-who"],
+{ t: "Цвет и внешний вид", w: "colours, big, small, old, new", g: "It’s… It’s a big red ball.", x: "red blue green yellow white black brown pink colour new old", games: ["cards-colours", "guess-who", "anagrams-colours"],
 p: [
 M("Цвет и слово", "Соедини цвет со словом.", ["red|{#D9392F}", "blue|{#2F6FD6}", "green|{#3D9A47}", "yellow|{#F6CE2E}", "black|{#222222}", "brown|{#80502B}", "pink|{#F48FB8}"]),
 C("Какого цвета?", "Посмотри на картинку и выбери фразу.", ["{hat_red}|It’s red.|It’s blue.|It’s green.", "{bird}|It’s blue.|It’s yellow.|It’s red.", "{frog}|It’s green.|It’s brown.|It’s pink.", "{teddy}|It’s brown.|It’s white.|It’s black.", "{chick}|It’s yellow.|It’s green.|It’s blue.", "{rabbit}|It’s white.|It’s black.|It’s brown."]),
@@ -131,7 +131,7 @@ X("Найди ошибку", "Посмотри на картинку и нажм
 r: R("Old and new", "This is my teddy bear Teddy. He’s old. He’s small and brown. I like Teddy! And this is my new robot. It’s big. It’s blue and white. It can run and jump. This is my doll. It’s new and pink. But my favourite toy is Teddy!", ["The teddy bear is ___.|old|new|big", "What colour is the robot?|blue and white|brown|pink", "The robot is ___.|new|old|small", "The doll is ___.|pink|blue|brown", "My favourite toy is ___.|the teddy bear|the robot|the doll"]),
 wr: W("Опиши по картинке", "Впиши цвет или размер.", ["{hat_green} It’s ___.|green", "{hat_yellow} It’s ___.|yellow", "{hat_black} It’s ___.|black", "{elephant} It’s a ___ animal. (big / small)|big", "{hat_blue} Напиши: It’s a … hat.|It’s a blue hat|blue", "{rabbit} Напиши: It’s a … rabbit.|It’s a white rabbit|white|it’s a small white rabbit"]), x2: "hat" },
 
-{ t: "Игрушки в пространстве", w: "in, on, under и игрушки", g: "Where’s…? Where are…? Один и много: a doll — dolls", x: "they these are shelf", games: ["whats-in-the-room"],
+{ t: "Игрушки в пространстве", w: "in, on, under и игрушки", g: "Where’s…? Where are…? Один и много: a doll — dolls", x: "they these are shelf", games: ["whats-in-the-room", "cards-toys", "anagrams-toys"],
 p: [
 C("Где игрушка?", "Посмотри на картинку и ответь.", ["{teddy@on@chair} Where’s the teddy bear?|It’s on the chair.|It’s under the chair.|It’s in the box.", "{ball@under@table} Where’s the ball?|It’s under the table.|It’s on the table.|It’s in the box.", "{doll@in@box} Where’s the doll?|It’s in the box.|It’s on the box.|It’s under the box.", "{train@on@desk} Where’s the train?|It’s on the desk.|It’s under the desk.|It’s in the desk.", "{soldier@under@desk} Where’s the toy soldier?|It’s under the desk.|It’s on the desk.|It’s in the box."]),
 C("It’s или They’re?", "Выбери слово.//Один предмет — it’s, несколько — they’re.", ["{ball} ___ a ball.|It’s|They’re", "{3*ball} ___ balls.|They’re|It’s", "{4*doll} ___ dolls.|They’re|It’s", "{train} ___ a train.|It’s|They’re", "Where are my cars? ___ in the box.|They’re|It’s", "Where’s my kite? ___ on the bed.|It’s|They’re"]),
@@ -141,7 +141,7 @@ r: R("Where are my toys?", "Pam: Mummy, where’s my doll?\nMummy: It’s on you
 wr: W("Напиши ответ", "Посмотри на картинку и напиши ответ: It’s …", ["{ball@on@chair} Where’s the ball?|It’s on the chair|on the chair|the ball is on the chair", "{teddy@in@box} Where’s the teddy bear?|It’s in the box|in the box|the teddy bear is in the box", "{train@under@bed} Where’s the train?|It’s under the bed|under the bed|the train is under the bed", "{doll@on@bed} Where’s the doll?|It’s on the bed|on the bed|the doll is on the bed"]) }] },
 
 { n: "Модуль 5", en: "My Holidays!", ru: "Мои каникулы", subs: [
-{ t: "Погода и времена года", w: "sunny, rainy, windy, cloudy, summer, winter, spring, autumn", g: "What’s the weather like? — It’s…", x: "weather like sunny rainy windy cloudy cold hot summer winter spring autumn season", games: ["four-seasons", "whats-the-weather-like"],
+{ t: "Погода и времена года", w: "sunny, rainy, windy, cloudy, summer, winter, spring, autumn", g: "What’s the weather like? — It’s…", x: "weather like sunny rainy windy cloudy cold hot summer winter spring autumn season", games: ["four-seasons", "whats-the-weather-like", "cards-weather", "anagrams-weather", "cards-seasons", "anagrams-seasons"],
 p: [
 C("Какая погода?", "Посмотри на картинку и ответь.", ["{sunny} What’s the weather like?|It’s sunny.|It’s rainy.|It’s cold.", "{raining} What’s the weather like?|It’s rainy.|It’s sunny.|It’s hot.", "{cold} What’s the weather like?|It’s cold.|It’s hot.|It’s rainy.", "{hot} What’s the weather like?|It’s hot and sunny.|It’s cold.|It’s rainy."]),
 Q("Времена года", "Начни с winter и поставь времена года по порядку.", ["winter", "spring", "summer", "autumn"]),
@@ -150,7 +150,7 @@ O("Собери фразу", "Поставь слова по порядку.", [
 r: R("My favourite season", "Sam: It’s winter. It’s cold today! I’m happy. I like winter.\nSue: I don’t like winter. I like summer! It’s hot and sunny. I can swim.\nBen: My favourite season is autumn. It’s rainy and windy, but I can fly my kite!", ["Sam: “I like ___.”|winter|summer|autumn", "Sue: “I can ___ in summer.”|swim|jump|sing", "Ben: “My favourite season is ___.”|autumn|spring|winter", "Summer is ___.|hot and sunny|cold|rainy and windy", "Yes or no? Sue: “I like winter.”|No|Yes"]),
 wr: W("Напиши о погоде", "Впиши слово.", ["{sunny} It’s s _ n n y.|sunny", "{raining} It’s r _ _ _ y.|rainy", "{windy} It’s w _ _ d y.|windy", "It’s cold. It’s w _ n t _ r.|winter", "It’s hot. It’s s _ m m _ r.|summer", "What’s the ___ like? — It’s cloudy.|weather"]), x2: "day says" },
 
-{ t: "Одежда по погоде", w: "coat, hat, shoes, dress, T-shirt, colours", g: "I’m wearing…", x: "coat hat shoes dress t-shirt jacket shorts jeans skirt socks wearing clothes put", games: ["dress-up-the-monster", "anagrams-clothes"],
+{ t: "Одежда по погоде", w: "coat, hat, shoes, dress, T-shirt, colours", g: "I’m wearing…", x: "coat hat shoes dress t-shirt jacket shorts jeans skirt socks wearing clothes put", games: ["dress-up-the-monster", "anagrams-clothes", "cards-clothes"],
 p: [
 M("Слово и картинка", "Соедини слово с картинкой.", ["coat|{coat}", "hat|{hat}", "shoes|{shoes}", "T-shirt|{tshirt_red}", "shorts|{shorts}", "socks|{socks}", "skirt|{skirt}"]),
 C("Что я надел?", "Посмотри на картинку и выбери фразу.", ["{hat_red}|I’m wearing a red hat.|I’m wearing a blue hat.|I’m wearing a red coat.", "{tshirt_green}|I’m wearing a green T-shirt.|I’m wearing a green skirt.|I’m wearing a white T-shirt.", "{shoes_black}|I’m wearing black shoes.|I’m wearing black socks.|I’m wearing brown shoes.", "{jacket_yellow}|I’m wearing a yellow jacket.|I’m wearing a yellow hat.|I’m wearing a pink jacket.", "{jeans_blue}|I’m wearing blue jeans.|I’m wearing blue shorts.|I’m wearing black jeans."]),
@@ -159,7 +159,7 @@ O("Собери фразу", "Поставь слова по порядку.//Ц
 r: R("What’s the weather like?", "It’s winter. It’s cold and windy. I’m Maya. I’m in the garden. I’m wearing a red coat, a white hat and brown shoes. My brother Max is in the house. He’s wearing shorts and a green T-shirt. “Max! It’s cold! Put on your coat!”", ["What’s the weather like?|It’s cold and windy.|It’s hot.|It’s sunny.", "Maya is wearing a ___ coat.|red|white|brown", "Where’s Max?|In the house|In the garden", "Max is wearing ___.|shorts and a T-shirt|a coat and a hat|a jacket and jeans", "Yes or no? “Max is wearing a green T-shirt.”|Yes|No"]),
 wr: W("Напиши, что на тебе", "Посмотри на картинку и допиши фразу.", ["{hat_white} I’m wearing a white ___.|hat", "{shoes_brown} I’m wearing brown ___.|shoes", "{jacket_red} I’m wearing a red ___.|jacket|coat", "{shorts_blue} I’m wearing ___ shorts.|blue", "{tshirt_yellow} Напиши фразу: I’m wearing a …|I’m wearing a yellow T-shirt|I’m wearing a yellow tshirt|I’m wearing a yellow t shirt", "{skirt_pink} Напиши фразу: I’m wearing a …|I’m wearing a pink skirt"]), x2: "maya" },
 
-{ t: "Каникулы и занятия", w: "holiday, sea, boat, flowers, music, sail, swim", g: "I like… I can…", x: "holiday sea boat flower music sail play bike football", games: ["whats-the-weather-like", "dragon-race"],
+{ t: "Каникулы и занятия", w: "holiday, sea, boat, flowers, music, sail, swim", g: "I like… I can…", x: "holiday sea boat flower music sail play bike football", games: ["whats-the-weather-like", "dragon-race", "cards-holiday", "anagrams-holiday"],
 p: [
 C("Что на картинке?", "Выбери фразу к картинке.", ["{swimming}|I can swim.|I can climb.|I can fly.", "{doing/football}|I like football.|I like music.|I like flowers.", "{music}|I like music.|I like football.|I can swim.", "{doing/kite}|I like my kite.|I like my bike.|I like my boat.", "{doing/bike}|This is my bike.|This is my boat.|This is my kite."]),
 M("Где и что?", "Соедини начало и конец фразы.", ["It’s summer. It’s|hot and sunny.", "I can swim|in the sea.", "I’m wearing|shorts and a hat.", "I like flowers|in the garden.", "I can sail|in a boat."]),

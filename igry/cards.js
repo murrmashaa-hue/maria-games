@@ -9,9 +9,15 @@ const SETS = {
   furniture: { words: ["bed", "chair", "desk", "table", "lamp", "sofa"], art: w => `<span class="art"><svg viewBox="${BOX[w]}" aria-hidden="true">${ART[w]}</svg></span>` }
 };
 function cardGame(name) {
-  const set = SETS[name], W = set.words, n = W.length, g = $("#game"), fin = $("#final"); let run = 0;
+  const set = SETS[name]; let W, n; const g = $("#game"), fin = $("#final"); let run = 0;
   if (name === "furniture") document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${ROOM_DEFS}</svg>`);
-  const wide = () => innerWidth > 860;
+  /* в большой теме каждый раз новые 8 слов */
+  const draw = () => { W = shuffle(set.words).slice(0, set.max || 8); n = W.length; };
+  /* длинное слово уменьшается, чтобы поместиться в карточку */
+  const longest = Math.max(...set.words.flatMap(w => w.split(" ")).map(x => x.length)), fit = w => `<span class="fw" style="--l:${Math.max(...w.split(" ").map(x => x.length))}">${w}</span>`;
+  /* длинные слова и карточки с переводом: на телефоне по три в ряд */
+  const big = longest > 8 || set.kind === "ru", T = !!set.txt;
+  const wide = () => innerWidth > 860, cols = () => n === 4 ? (wide() ? 4 : 2) : n > 6 ? (!wide() && big ? 3 : 4) : 3;
   const frame = (step, tip) => {
     g.innerHTML = `<div class="steps">${["Соедини", "Найди пары", "What’s missing?"].map((s, i) => `<button type="button" aria-pressed="${step === i + 1}"><i>${i + 1}</i>${s}</button>`).join("")}</div>
       <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div><p class="tip" id="tip">${tip}</p><div class="board${n > 6 ? " eight" : ""}" id="board"></div><div class="nextbar" id="nb"></div>`;
@@ -21,8 +27,8 @@ function cardGame(name) {
 
   /* ---------- шаг 1 ---------- */
   function match() {
-    run++; onresize = null; fin.hidden = true; g.hidden = false; frame(1, "Нажми на слово и на картинку к нему."); prog(0);
-    const b = $("#board"), pics = el("div", "pics"), tray = el("div", "tray"); tray.lang = "en"; b.style.setProperty("--c", n > 6 ? 4 : 3); let word = null, pic = null, k = 0, dragged = false;
+    run++; onresize = null; fin.hidden = true; g.hidden = false; frame(1, `Нажми на слово и на ${T ? "карточку" : "картинку"} к нему.`); prog(0);
+    const b = $("#board"), pics = el("div", "pics"), tray = el("div", "tray"); tray.lang = "en"; b.style.setProperty("--c", cols()); let word = null, pic = null, k = 0, dragged = false;
     const mark = (box, v) => box.querySelectorAll("button").forEach(x => { const on = x.dataset.w === v; x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on); });
     const flash = x => { x.classList.remove("bad"); void x.offsetWidth; x.classList.add("bad"); setTimeout(() => x.classList.remove("bad"), 400); };
     const sel = () => { mark(tray, word); mark(pics, pic); };
@@ -30,12 +36,12 @@ function cardGame(name) {
       if (!word || !pic) return sel();
       const w = tray.querySelector(`[data-w="${word}"]`), p = pics.querySelector(`[data-w="${pic}"]`), ok = word === pic, t = word; word = pic = null; sel();
       if (!ok) { Sound.play("no"); flash(w); flash(p); $("#tip").innerHTML = '<b lang="en">Try again!</b>'; return; }
-      k++; Sound.play("ok"); p.classList.add("done"); p.disabled = true; $(".slot", p).textContent = t; p.setAttribute("aria-label", t); w.classList.add("gone"); w.disabled = true; $("#tip").innerHTML = `<b lang="en">${pick(PRAISE)}</b>`; prog(k);
+      k++; Sound.play("ok"); p.classList.add("done"); p.disabled = true; $(".slot", p).innerHTML = fit(t); p.setAttribute("aria-label", t); w.classList.add("gone"); w.disabled = true; $("#tip").innerHTML = `<b lang="en">${pick(PRAISE)}</b>`; prog(k);
       if (k === n) { tray.remove(); $("#nb").innerHTML = '<button class="btn honey" type="button" id="next">Теперь найди пары →</button>'; $("#next").onclick = () => { Sound.play("tap"); memory(); }; $("#next").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     };
     shuffle(W).forEach((w, i) => { const p = el("button", "pic-c", `${set.art(w)}<span class="slot" lang="en"></span>`); p.type = "button"; p.dataset.w = w; p.setAttribute("aria-label", `Картинка ${i + 1}`); p.onclick = () => { Sound.play("tap"); pic = pic === w ? null : w; test(); }; pics.append(p); });
     shuffle(W).forEach(w => {
-      const c = el("button", "w", w); c.type = "button"; c.dataset.w = w;
+      const c = el("button", "w", fit(w)); c.type = "button"; c.dataset.w = w;
       c.onclick = () => { if (dragged) { dragged = false; return; } Sound.play("tap"); word = word === w ? null : w; test(); };
       c.onpointerdown = e => {
         if (e.button > 0 || c.disabled) return; dragged = false; c.setPointerCapture(e.pointerId); const x0 = e.clientX, y0 = e.clientY; let f = null;
@@ -52,11 +58,11 @@ function cardGame(name) {
   function memory() {
     const id = ++run; fin.hidden = true; g.hidden = false; frame(2, "Запомни, где лежат карточки."); prog(0);
     const b = $("#board"), grid = el("div", "mem"), all = shuffle(W.flatMap(w => [[w, 0], [w, 1]])); let a = null, busy = true, k = 0;
-    const size = () => { const c = n > 6 ? 4 : wide() ? 4 : 3, rows = Math.ceil(all.length / c), top = wide() ? 220 : 190; b.style.setProperty("--m", c); b.style.setProperty("--h", Math.min(190, Math.max(84, (innerHeight - top - rows * 10) / rows)) + "px"); };
+    const size = () => { const c = n === 4 ? (wide() ? 4 : 2) : wide() ? 4 : n > 6 && !big ? 4 : 3, rows = Math.ceil(all.length / c), top = wide() ? 220 : 190; b.style.setProperty("--m", c); b.style.setProperty("--h", Math.min(190, Math.max(84, (innerHeight - top - rows * 10) / rows)) + "px"); };
     size(); onresize = size;
     const label = (c, i, w) => c.setAttribute("aria-label", c.classList.contains("open") ? w : `Карточка ${i + 1}, закрыта`);
     const cards = all.map(([w, isWord], i) => {
-      const c = el("button", "mc open", `<span class="in"><span class="b">${STAR}</span><span class="f${isWord ? " wd" : ""}" lang="en">${isWord ? w : set.art(w)}</span></span>`); c.type = "button"; c.dataset.w = w; c.dataset.k = isWord;
+      const c = el("button", "mc open", `<span class="in"><span class="b">${STAR}</span><span class="f${isWord ? " wd" : ""}" lang="en">${isWord ? fit(w) : set.art(w)}</span></span>`); c.type = "button"; c.dataset.w = w; c.dataset.k = isWord;
       const set2 = o => { c.classList.toggle("open", o); label(c, i, w); }; c.flip = set2; label(c, i, w);
       c.onclick = () => {
         if (busy || c.classList.contains("open")) return; Sound.play("tap"); set2(true); if (!a) { a = c; return; }
@@ -67,23 +73,23 @@ function cardGame(name) {
       grid.append(c); return c;
     });
     b.append(grid); scrollTo(0, 0);
-    setTimeout(() => { if (id !== run) return; cards.forEach(c => c.flip(false)); busy = false; $("#tip").textContent = "Открывай по две карточки: найди картинку и слово к ней."; }, 3500);
+    setTimeout(() => { if (id !== run) return; cards.forEach(c => c.flip(false)); busy = false; $("#tip").textContent = "Открывай по две карточки: найди слово и " + (T ? "карточку" : "картинку") + " к нему."; }, 3500);
   }
 
   /* ---------- шаг 3: каждое слово пропадает по одному разу ---------- */
   function missing() {
     const id = ++run, order = shuffle(W), marks = []; let i = 0; onresize = null; fin.hidden = true; g.hidden = false; frame(3, "");
-    const b = $("#board"), grid = el("div", "mm"), ask = el("div", "mmask"); ask.lang = "en"; b.style.setProperty("--c", n > 6 ? 4 : 3); b.append(grid, ask);
+    const b = $("#board"), grid = el("div", "mm"), ask = el("div", "mmask"); ask.lang = "en"; b.style.setProperty("--c", cols()); b.append(grid, ask);
     const bars = () => { $("#num").textContent = i < n ? `Задание ${i + 1} из ${n}` : "Повторим!"; $("#dots").innerHTML = order.map((_, k) => `<i class="${marks[k] || (k === i ? "now" : "")}"></i>`).join(""); };
     const deal = (gone, shut) => { grid.innerHTML = shuffle(W).map(w => `<div class="mmc${shut ? " shut" : ""}${w === gone ? " gone" : ""}" data-w="${w}">${w === gone ? '<span class="art qm">?</span>' : set.art(w)}<span class="cover">${STAR}</span></div>`).join(""); };
     const later = (fn, ms) => setTimeout(() => { if (id === run) fn(); }, ms);
     const round = () => {
-      const t = order[i]; let miss = 0, over = false; bars(); ask.innerHTML = ""; $("#nb").innerHTML = ""; $("#tip").textContent = "Посмотри и запомни картинки."; deal(null);
+      const t = order[i]; let miss = 0, over = false; bars(); ask.innerHTML = ""; $("#nb").innerHTML = ""; $("#tip").textContent = T ? "Посмотри и запомни карточки." : "Посмотри и запомни картинки."; deal(null);
       scrollTo(0, 0);
       later(() => { grid.querySelectorAll(".mmc").forEach(c => c.classList.add("shut")); Sound.play("tap"); }, i ? 2200 : 3200);
       later(() => {
         deal(t, true); later(() => grid.querySelectorAll(".mmc").forEach(c => c.classList.remove("shut")), 60);
-        $("#tip").textContent = "Какой картинки не хватает? Выбери слово.";
+        $("#tip").textContent = `Какой ${T ? "карточки" : "картинки"} не хватает? Выбери слово.`;
         ask.innerHTML = '<p class="q">What’s missing?</p>'; const o = el("div", "opts mmo"); ask.append(o);
         shuffle([t, ...shuffle(W.filter(w => w !== t)).slice(0, 3)]).forEach(w => {
           const x = el("button", "opt", w); x.type = "button"; o.append(x);
@@ -102,9 +108,11 @@ function cardGame(name) {
   }
   function end(good) {
     run++; g.hidden = true; g.innerHTML = ""; fin.hidden = false; Sound.play("end");
-    fin.innerHTML = `<h2 lang="en">Well done!</h2>${stars(good, n)}<p class="res">С первого раза: ${good} из ${n}</p><div class="pairs" lang="en">${W.map(w => `<div>${set.art(w)}${w}</div>`).join("")}</div>
+    fin.innerHTML = `<h2 lang="en">Well done!</h2>${stars(good, n)}<p class="res">С первого раза: ${good} из ${n}</p><div class="pairs" lang="en">${W.map(w => `<div>${set.art(w)}${fit(w)}</div>`).join("")}</div>
       <div class="row"><button class="btn honey" type="button" id="again">Играть ещё раз</button><a class="btn light" href="../besplatnye-materialy.html">Все игры</a></div>`;
-    $("#again").onclick = match; scrollTo(0, 0);
+    $("#again").onclick = () => { draw(); STEP[at](); }; scrollTo(0, 0);
   }
-  match();
+  /* ?s=2 — сразу «Найди пары», ?s=3 — сразу What’s missing? */
+  const STEP = [match, memory, missing], at = Math.max(0, Math.min(2, (+new URLSearchParams(location.search).get("s") || 1) - 1));
+  draw(); STEP[at]();
 }

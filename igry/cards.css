@@ -42,3 +42,11 @@
 @media(max-width:860px){.mm{gap:8px}.mmc{padding:4px;border-radius:15px}.mmc .art{height:clamp(62px,12svh,120px)}.mmask{margin-top:12px;min-height:170px}.mmask .q{margin-bottom:9px}.mmo{grid-template-columns:1fr 1fr}.nextbar{margin-top:12px}.mmw{font-size:15px;bottom:6px;padding:1px 10px}}
 /* портреты: мягкие края вместо ровного среза */
 .art.face img{width:auto;max-width:100%;aspect-ratio:1;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 88%,transparent)}
+
+/* темы из sets.js */
+.art.photo img{object-fit:cover}.art.thing{padding:6px}.art.flag{display:grid;place-items:center}.art.flag svg{width:auto;height:74%;max-width:84%;padding:0;border-radius:6px;box-shadow:0 3px 10px #2d314233}
+.art.num,.art.leaf{container-type:size;display:grid;place-items:center;line-height:1}.art.num b{font-weight:800;font-size:min(62cqh,34cqw);color:#2F6F98}
+.art.leaf b{position:relative;display:grid;place-items:center;width:min(92cqh,84cqw);height:min(78cqh,72cqw);padding-top:min(15cqh,14cqw);box-sizing:border-box;border-radius:min(9cqh,9cqw);background:linear-gradient(#D9564A 0 24%,#fff 24%);box-shadow:0 3px 10px #2d314233;font-weight:800;font-size:min(35cqh,33cqw);color:var(--ink)}
+.art.ring{container-type:size;display:grid;place-items:center;padding:5px}.art.ring span{position:relative;display:block;width:min(100cqw,100cqh*var(--a));aspect-ratio:var(--a)}.art.ring img{width:100%;height:100%;object-fit:contain}.art.ring i{position:absolute;translate:-50% -50%;border:3.5px solid #E0463C;border-radius:50%;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff}
+.w,.slot,.mc .f.wd,.pairs div{container-type:inline-size}.fw{line-height:1.12;text-align:center;font-size:min(1em,calc(94cqw / var(--l) / .64))}
+.art.ru{container-type:size;display:grid;place-items:center;padding:0}.art.ru b{max-width:96cqw;text-align:center;font-weight:800;line-height:1.12;color:#2F6F98;font-size:min(26px,calc(92cqw / var(--l) / .64),calc(90cqh / var(--r) / 1.12))}

@@ -28,3 +28,9 @@
 @media(max-width:860px){.an.family .art{width:auto;height:90%;border-width:6px}}
 .an:not(.family) .art{background:none;border-radius:0;overflow:visible}
 @media(max-width:860px){.an .art,.an.family .art{height:calc(min(34svh,300px)*.88);width:calc(min(34svh,300px)*.88)}}
+
+/* темы из sets.js */
+.an.lex .art{padding:0}.an.lex .art.photo{border-radius:28px;overflow:hidden;border:8px solid #fff;box-shadow:0 12px 30px #2d314226}.an.lex .art.photo img{width:100%;height:100%;object-fit:cover}.an.lex .art.thing{position:relative}.an.lex .art.thing img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 12px #2d31422e)}
+.an.lex .art.flag svg{width:100%;height:auto;max-width:100%;border-radius:14px}.an.lex .art.ring i{border-width:6px}.an.lex .art.num b{font-size:min(60cqh,40cqw)}
+.task .q .gap{min-width:90px}
+.an.lex .art.ru b{font-size:min(60px,calc(92cqw / var(--l) / .64))}
