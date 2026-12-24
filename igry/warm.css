@@ -7,4 +7,8 @@
 .warm+.task .tray.two .pc{min-height:58px;font-size:19px}.wbtns{display:grid;gap:10px}.wbtns .btn,#wgo{width:100%}
 @media(max-width:860px){.scene.warm{aspect-ratio:1.12}.warm+.task .tray.two .pc{min-height:50px;font-size:17px}}
 .warm .tc.full{border-color:#8DB58A}
-.mus{margin-right:-4px}.bar:has(.mus){gap:10px}
+.bar:has(.vol){gap:10px}.vol{position:relative;flex:none;margin-right:-4px}.mus .cut{display:none}.mus.mute .cut{display:block}
+.volbox{position:absolute;z-index:20;top:52px;right:-50px;width:250px;padding:16px 18px;display:grid;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #2b2d4226}.volbox[hidden]{display:none}
+.volbox label{display:grid;gap:4px;font-size:15px;font-weight:700}.volbox input{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:none;cursor:pointer;touch-action:pan-y}
+.volbox input::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,#E8B04A var(--v),#E6E6E0 var(--v))}.volbox input::-moz-range-track{height:8px;border-radius:8px;background:#E6E6E0}.volbox input::-moz-range-progress{height:8px;border-radius:8px;background:#E8B04A}
+.volbox input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid #E8B04A;box-shadow:0 2px 6px #0003}.volbox input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #E8B04A}
