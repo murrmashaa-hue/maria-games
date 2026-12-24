@@ -7,3 +7,4 @@
 .warm+.task .tray.two .pc{min-height:58px;font-size:19px}.wbtns{display:grid;gap:10px}.wbtns .btn,#wgo{width:100%}
 @media(max-width:860px){.scene.warm{aspect-ratio:1.12}.warm+.task .tray.two .pc{min-height:50px;font-size:17px}}
 .warm .tc.full{border-color:#8DB58A}
+.mus{margin-right:-4px}.bar:has(.mus){gap:10px}
