@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tale Detective — игра «Did и didn’t» по английскому, 4 класс</title>
+<meta name="description" content="Задание по английскому для 4 класса: проверь по картинкам, что было в сказке, а чего не было. Did the hare stop? Yes, he did. No, he didn’t.">
+<link rel="canonical" href="https://mariagames.ru/igry/tale-detective.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Tale Detective — игра «Did и didn’t» по английскому, 4 класс"><meta property="og:description" content="Задание по английскому для 4 класса: проверь по картинкам, что было в сказке, а чего не было. Did the hare stop? Yes, he did. No, he didn’t."><meta property="og:url" content="https://mariagames.ru/igry/tale-detective.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-tale.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Tale Detective","description":"Задание по английскому для 4 класса: проверь по картинкам, что было в сказке, а чего не было. Did the hare stop? Yes, he did. No, he didn’t.","url":"https://mariagames.ru/igry/tale-detective.html","image":"https://mariagames.ru/igry/img/card-tale.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Сказка","Прошедшее время","Past Simple","did / didn’t"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Tale Detective"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Tale Detective</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Картинки к сказке"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Лесная газета перепутала сказку. Проверь по картинкам, что было, а чего не было. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">laugh, jump, rest, stop, finish, dance</span>.</p>
+<p><b>Грамматика:</b> Past Simple, did / didn’t.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="hare-and-tortoise.html">The Hare and the Tortoise</a> — сказка, Past Simple: -ed</li><li><a href="night-at-the-museum.html">Night at the Museum</a> — город, Past Simple</li><li><a href="where-were-you.html">Where Were You Yesterday?</a> — чувства, was / were</li><li><a href="look-and-remember.html">Look and Remember</a> — прошедшее время, there was / there were</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=2"></script>
+<script>
+preload(["laugh", "start", "run", "rest", "pass", "jump", "finish", "dance"].map(k => "fable/" + k));
+const F = k => photo("fable/" + k), H = "После did и didn’t глагол без -ed.";
+/* картинка, вопрос, было ли, правда целиком */
+const Q = [["laugh", "Did the hare laugh at the tortoise?", 1, "The hare laughed at the tortoise."], ["pass", "Did the tortoise stop?", 0, "The tortoise didn’t stop."], ["rest", "Did the hare rest under a tree?", 1, "The hare rested under a tree."], ["finish", "Did the hare finish first?", 0, "The hare didn’t finish first."], ["dance", "Did the friends dance?", 1, "The friends danced."], ["pass", "Did the hare help the tortoise?", 0, "The hare didn’t help the tortoise."], ["jump", "Did the hare jump up?", 1, "The hare jumped up."], ["dance", "Did the tortoise cry?", 0, "The tortoise didn’t cry."]];
+const yes = ([k, q, y, f]) => { const s = /friends/.test(q) ? "they" : "he"; return choose("Посмотри на картинку и ответь.", q, y ? [`Yes, ${s} did.`, `No, ${s} didn’t.`] : [`No, ${s} didn’t.`, `Yes, ${s} did.`], F(k), { full: f, cols: "", hint: "Было так на картинке или нет?" }); };
+const form = (k, q, o) => choose("Выбери форму глагола.", q, o, F(k), { hint: H });
+const help = (k, q, o, hint) => choose("Выбери слово.", q, o, F(k), { hint });
+/* газета: одна строка неправда */
+const N = shuffle([["The hare laughed at the tortoise.", "The hare didn’t laugh.", ["The tortoise stopped to rest.", "The tortoise didn’t stop to rest."]], ["The hare rested under a tree.", "The hare didn’t rest.", ["The hare finished first.", "The hare didn’t finish first."]], ["The friends danced after the race.", "The friends didn’t dance.", ["The tortoise cried after the race.", "The tortoise didn’t cry after the race."]]]);
+const news = (i, k) => { const [t, , [bad]] = N[i], o = shuffle([t, bad]); return choose("Одна строка в газете — неправда. Какая?", "Forest News", [bad, t], view("garden", [["zoe_write", 14, 80]], paper("Forest News", [...o, `<img src="img/fable/${k}.webp" alt="" style="height:${innerWidth > 860 ? 46 : 34}cqh;display:block;margin:1cqh auto 0;border-radius:1.4cqh">`], { x: 62, w: 62 })), { cols: "", full: N[i][2][1], hint: "Вспомни сказку: заяц проиграл, потому что отдыхал." }); };
+const fix = (i, k) => build("Исправь газету: напиши, как было.", N[i][2][1], F(k), { hint: "Кто, потом didn’t, потом глагол без -ed." });
+const pic = (q, ok, no, full) => tap("Прочитай и нажми на картинку.", q, [ok, ...no].map((p, i) => ({ p: "fable/" + p, ok: !i, sq: 1 })), { full: full || q, back: view("garden"), hint: "Прочитай глагол и посмотри, что делают герои." });
+const ask = (s, k) => build("Собери вопрос детектива.", s, F(k), { hint: "Вопрос начинается с Did." });
+const wr = (q, a, k, hint) => write("Впиши одно слово: did, didn’t.", q, a, F(k), { hint });
+mission({ bg: "garden", who: [["zoe_write", 24, 80], ["max_wow", 52, 78], ["dog_sniff", 82, 36]], name: "Сказка или выдумка?", text: "Газета Forest News перепутала сказку о зайце и черепахе. Проверь по картинкам, что было на самом деле, а чего не было!", fin: "Все ошибки в газете найдены. Теперь сказку напечатают правильно!", finWho: [["zoe_joy", 30, 80], ["max_joy", 66, 78]],
+words: ["Did he stop?", "Yes, he did.", "No, he didn’t.", "didn’t stop", "laughed", "rested", "finished"],
+make: () => { const y = shuffle(Q.filter(x => x[2])), n = shuffle(Q.filter(x => !x[2])), f = shuffle([["laugh", "Did the hare ___ at the tortoise?", ["laugh", "laughed", "laughs"]], ["pass", "The tortoise didn’t ___.", ["stop", "stopped", "stops"]], ["dance", "Did the friends ___ after the race?", ["dance", "danced", "dancing"]], ["finish", "The hare didn’t ___ first.", ["finish", "finished", "finishes"]]]), K = i => ({ "The tortoise stopped to rest.": "pass", "The hare finished first.": "finish", "The tortoise cried after the race.": "dance" })[N[i][2][0]];
+  return [yes(y[0]), yes(n[0]), form(...f[0]), pic("The hare rested.", "rest", ["dance", "start"], "The hare rested under a tree."), news(0, K(0)), fix(0, K(0)), help("run", "___ the hare run fast?", ["Did", "Was", "Does"], "Вопрос о прошлом: Did."), yes(n[1]), ask("Did the hare rest under a tree?", "rest"), form(...f[1]), wr("Did the tortoise stop? No, he ___.", "didn’t", "pass", "Ответ «нет»: didn’t."), pic("The hare didn’t run.", "rest", ["run", "jump"]), news(1, K(1)), fix(1, K(1)), yes(y[1]), ask("Did the friends dance after the race?", "dance"), wr("Did the hare laugh? Yes, he ___.", "did", "laugh", "Ответ «да»: did."), order("Вспомни сказку: что было раньше?", "The hare and the tortoise", ["The race started.", "The hare rested under a tree.", "The tortoise finished first.", "The friends danced."], view("garden", [["zoe_think", 50, 82]]), { hint: "Сначала начало гонки." })]; } });
+preload(["teen/bg_garden","teen/zoe_write","teen/max_wow","teen/dog_sniff","teen/zoe_joy","teen/max_joy","teen/zoe_think"]);
+</script>
+</body>
+</html>

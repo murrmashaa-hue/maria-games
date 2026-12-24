@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When Is Your Birthday? — игра «Даты и порядковые числительные» по английскому, 4 класс</title>
+<meta name="description" content="Задание по английскому для 4 класса: отметь дни рождения друзей в календаре. First, second, third, twelfth, месяцы, My birthday is on the ninth of May.">
+<link rel="canonical" href="https://mariagames.ru/igry/birthday-calendar.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="When Is Your Birthday? — игра «Даты и порядковые числительные» по английскому, 4 класс"><meta property="og:description" content="Задание по английскому для 4 класса: отметь дни рождения друзей в календаре. First, second, third, twelfth, месяцы, My birthday is on the ninth of May."><meta property="og:url" content="https://mariagames.ru/igry/birthday-calendar.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-dates.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<style>.cal{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(88cqw,122cqh);height:92cqh;background:#FFFDF6;border-radius:3cqh;box-shadow:0 1.6cqh 4cqh #2d31424d;display:grid;grid-template-rows:15cqh 1fr;overflow:hidden;z-index:4}.cal h4{background:#D9534A;color:#fff;font-weight:800;font-size:clamp(17px,4.6cqw,36px);display:grid;place-items:center;margin:0}.cal .g{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr);padding:1.4cqh 1.4cqw;gap:.5cqh .5cqw}.cd{display:grid;place-items:center;font-weight:700;font-size:clamp(14px,3.5cqw,27px);border-radius:1.6cqh;padding:0;background:none;color:var(--ink);line-height:1}button.cd{background:#F3EFE3}@media(hover:hover){button.cd:not(:disabled):hover{background:var(--honey2)}}.cd.on{background:var(--honey);box-shadow:0 0 0 .5cqh #C9862A}.cd.no{animation:shake .35s;opacity:.4}.cd.ok{background:#3F7D4E;color:#fff}.cal.sm{left:66%;width:min(62cqw,100cqh);height:74cqh}@media(max-width:860px){.cal.sm{left:64%;width:68cqw}}</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"When Is Your Birthday?","description":"Задание по английскому для 4 класса: отметь дни рождения друзей в календаре. First, second, third, twelfth, месяцы, My birthday is on the ninth of May.","url":"https://mariagames.ru/igry/birthday-calendar.html","image":"https://mariagames.ru/igry/img/card-dates.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["День рождения","Порядковые числительные","Месяцы","порядковые числительные","When…?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"When Is Your Birthday?"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">When Is Your Birthday?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Календарь дней рождения"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Отметь дни рождения друзей в календаре: порядковые числительные, даты и месяцы. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">first, second, third, fifth, eighth, ninth, twelfth, months</span>.</p>
+<p><b>Грамматика:</b> порядковые числительные, When…?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="look-and-remember.html">Look and Remember</a> — прошедшее время, there was / there were</li><li><a href="birthday-candles.html">Birthday Candles</a> — числа, How old are you?</li><li><a href="old-house.html">The Old House</a> — дом и комнаты, there is / there are</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=2"></script>
+<script>
+const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], D = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const O = ["", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"], C = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const KIDS = shuffle([["leo_wave", "Leo"], ["max_wave", "Max"], ["zoe_wave", "Zoe"], ["p_tom", "Tom"], ["p_anna", "Anna"], ["p_yoko", "Yoko"]]), rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const cal = (m, on, btn, cls = "") => `<div class="cal ${cls}" lang="en"><h4>${M[m]}</h4><div class="g">${Array.from({ length: D[m] }, (_, i) => btn ? `<button type="button" class="cd" data-ok="${i + 1 === on ? 1 : 0}">${i + 1}</button>` : `<div class="cd${i + 1 === on ? " on" : ""}">${i + 1}</div>`).join("")}</div></div>`;
+const say = (m, d) => `My birthday is on the ${O[d]} of ${M[m]}.`, near = d => some([d - 1, d + 1, d + 2, d - 2].filter(x => x > 0 && x < 13), 2);
+const mark = (m, d) => ({ how: "Прочитай и нажми на нужный день в календаре.", q: say(m, d), full: `The ${O[d]} of ${M[m]}.`, hint: "Число названо после слова the.", show() { scene.innerHTML = BG("house") + cal(m, d, 1); }, custom(z) { tapOn(z, [...scene.querySelectorAll(".cd")]); } });
+const when = (i, m, d) => choose("Посмотри в календарь и выбери слово.", `${KIDS[i][1]}’s birthday is on the ___ of ${M[m]}.`, [O[d], C[d], O[near(d)[0]]], view("house", [[KIDS[i][0], 15, 80]], cal(m, d, 0, "sm")), { hint: "В дате говорим «который»: не five, а fifth." });
+const month = n => choose("Который это месяц в году?", `${M[n - 1]} is the ___ month.`, [O[n], ...near(n).map(x => O[x])], view("house", [["zoe_think", 50, 84]]), { hint: "Посчитай месяцы: January, February…" });
+const which = n => choose("Какой это месяц?", `The ${O[n]} month is ___.`, [M[n - 1], ...near(n).map(x => M[x - 1])], view("house", [["leo_think", 50, 84]]), { hint: "Посчитай месяцы: January, February…" });
+const line = i => order("Поставь месяцы по порядку.", "What comes first?", M.slice(i, i + 4), view("house", [["max_head", 50, 84]]), { hint: `Начни с ${M[i]}.` });
+const wr = (d, m) => write("Впиши дату словом.", `${d}.${String(m + 1).padStart(2, "0")} — the ___ of ${M[m]}`, O[d], view("house", [], cal(m, d)), { hint: { 1: "One, но first.", 2: "Two, но second.", 3: "Three, но third.", 5: "Five, но fifth: v меняется на f.", 9: "Nine, но ninth: без e.", 12: "Twelve, но twelfth: v меняется на f." }[d] || "Добавь -th." });
+const book = () => { const l = some([[1, 5], [3, 0], [5, 2], [9, 8], [12, 9], [2, 11], [8, 3]], 3); return fill("Заполни страницу: поставь даты рядом с числами.", "Birthday book", "house", "Birthdays", l.map(([d, m], i) => [`${KIDS[i][1]}: ${d}.${String(m + 1).padStart(2, "0")}`, `the ${O[d]} of ${M[m]}`]), [], { paper: { x: 50, w: 84 }, hint: "Первое число — день, второе — месяц.", full: l.map(([d, m], i) => `${KIDS[i][1]}: the ${O[d]} of ${M[m]}`).join(", ") + "." }); };
+const pairs = l => place("Поставь слово к числу.", "one or first?", BG("house") + paper("Numbers", l.map(n => [n + ".", `<button type="button" class="fld" data-slot="n${n}" aria-label="${n}"></button>`]), { x: 50, w: 54 }), [...l.map(n => ({ cap: O[n], to: "n" + n })), { cap: C[l[0]] }], { tray: "txt", full: l.map(n => O[n]).join(", ") + ".", hint: "Нужны слова «первый, второй, третий…»." });
+const say2 = (s, i, hint) => build("Поставь слова по порядку.", s, view("house", [[KIDS[i][0], 50, 84]]), { hint });
+mission({ bg: "house", who: [["leo_phone", 26, 80], ["t_letter", 58, 40, { b: 18 }], ["dog_happy", 80, 42]], name: "Книга дней рождения", text: "Лео хочет поздравить каждого друга вовремя. Помоги ему отметить все дни рождения в календаре!", fin: "Все даты записаны. Лео точно никого не забудет!", finWho: [["leo_joy", 30, 80], ["zoe_joy", 54, 80], ["max_joy", 79, 78]],
+words: ["first", "second", "third", "fifth", "eighth", "ninth", "twelfth", "When is your birthday?"],
+make: () => { const d = shuffle([1, 2, 3, 5, 8, 9, 12]), m = shuffle([...M.keys()]), n = shuffle([1, 2, 3, 5, 9, 12]), e = shuffle([3, 4, 5, 8, 9, 10]); return [pairs([1, 2, 3]), mark(m[0], d[0]), when(0, m[1], d[1]), month(e[0]), line(rnd(0, 3)), say2("When is your birthday?", 1, "Вопрос начинается с When."), mark(m[2], d[2]), wr(n[0], m[3]), which(e[1]), book(), when(2, m[4], d[3]), pairs([5, 9, 12]), line(rnd(5, 8)), say2(`My birthday is on the ${O[d[4]]} of ${M[m[5]]}.`, 3, "Сначала My birthday is, потом on the."), mark(m[6], 10 + rnd(0, 2)), wr(n[1], m[7]), which(e[2])]; } });
+preload(["teen/bg_house","teen/leo_wave","teen/max_wave","teen/zoe_wave","teen/p_tom","teen/p_anna","teen/p_yoko","teen/zoe_think","teen/leo_think","teen/max_head","teen/leo_phone","teen/t_letter","teen/dog_happy","teen/leo_joy","teen/zoe_joy","teen/max_joy"]);
+</script>
+</body>
+</html>

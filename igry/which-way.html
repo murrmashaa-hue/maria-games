@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Way? — игра «Как пройти» по английскому, 5 класс</title>
+<meta name="description" content="Задание по английскому для 5 класса: проведи Макса по карте города. Turn left, turn right, at the corner, on your left, opposite, next to.">
+<link rel="canonical" href="https://mariagames.ru/igry/which-way.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Which Way? — игра «Как пройти» по английскому, 5 класс"><meta property="og:description" content="Задание по английскому для 5 класса: проведи Макса по карте города. Turn left, turn right, at the corner, on your left, opposite, next to."><meta property="og:url" content="https://mariagames.ru/igry/which-way.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-way.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<style>.mp{position:absolute;inset:0;background:#DDE7D3}.mp svg{position:absolute;inset:0;width:100%;height:100%}.mp .b{position:absolute;translate:-50% -50%;width:23cqw;height:25cqh;display:grid;place-items:center;padding:0;background:none;border-radius:2cqh}.mp .b img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 .8cqh .8cqh #2d314244)}button.b{cursor:pointer}@media(hover:hover){.mp button.b:not(:disabled):hover{transform:scale(1.05)}}.mp .b.ok{outline:.8cqh solid #6BBF59;background:#ffffffa6}.mp .b.no{animation:shake .35s;opacity:.4}.mp .b.goal2{outline:.9cqh solid var(--honey);background:#fff8}
+.go2{position:absolute;width:13cqh;height:13cqh;translate:-50% -50%;transition:left .55s linear,top .55s linear;z-index:5}.go2 i{position:absolute;inset:0;border-radius:50%;background:#fff url(img/teen/max_wave.webp) 50% 0/210%;border:.9cqh solid #D9534A;box-shadow:0 .8cqh 2cqh #2d314266}.go2 u{position:absolute;inset:-5.6cqh;transition:rotate .25s}.go2 u::before{content:"";position:absolute;left:50%;top:0;translate:-50% 0;border:2.7cqh solid transparent;border-bottom:4.6cqh solid #D9534A;border-top:0}.mv{display:grid;gap:10px}.mv button{min-height:58px;border-radius:18px;background:var(--sky2);border:2px solid #C9DDEA;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;gap:12px}.mv b{font-size:24px}</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Which Way?","description":"Задание по английскому для 5 класса: проведи Макса по карте города. Turn left, turn right, at the corner, on your left, opposite, next to.","url":"https://mariagames.ru/igry/which-way.html","image":"https://mariagames.ru/igry/img/card-way.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Город","Turn left. (команды)","предлоги места"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Which Way?"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Which Way?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Карта города"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Проведи Макса по карте города: читай, куда идти, и поворачивай вовремя. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">left, right, corner, street, opposite, between</span>.</p>
+<p><b>Грамматика:</b> Turn left. (команды), предлоги места.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="night-at-the-museum.html">Night at the Museum</a> — город, Past Simple</li><li><a href="our-town.html">Our Town</a> — город, next to / opposite / between</li><li><a href="letters-to-santa.html">Letters to Santa</a> — christmas, to be</li><li><a href="decorate-the-christmas-tree.html">Decorate the Christmas Tree</a> — christmas, предлоги места</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=2"></script>
+<script>
+const X = [32, 68], Y = [32, 70], CX = [15, 50, 85], CY = [14.5, 51, 87], B = { bakery: "b_baker", café: "b_cafe", garage: "b_garage", hospital: "b_hospital", hotel: "b_hotel", museum: "b_museum", park: "b_park", "post office": "b_post", school: "b_school", zoo: "b_zoo" }, NM = Object.keys(B);
+const town = () => some(NM, 9), DIR = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const map = (t, btn, ok, goal) => `<div class="mp" lang="en"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff"><path d="M32 0V100M68 0V100" stroke-width="8.6"/><path d="M0 32H100M0 70H100" stroke-width="13"/></g><g fill="none" stroke="#A9AFB9"><path d="M32 0V100M68 0V100" stroke-width="7"/><path d="M0 32H100M0 70H100" stroke-width="10.6"/></g></svg>${t.map((n, i) => { const g = btn ? "button" : "div"; return `<${g} class="b${n === goal ? " goal2" : ""}" ${btn ? `type="button" data-ok="${n === ok ? 1 : 0}" aria-label="Здание"` : ""} style="left:${CX[i % 3]}%;top:${CY[i / 3 | 0]}%"><img src="img/teen/${B[n]}.webp" alt="" draggable="false"></${g}>`; }).join("")}<div class="go2"><u></u><i></i></div></div>`;
+/* герой: точка на карте и куда смотрит (0 вверх, 1 вправо, 2 вниз, 3 влево) */
+const set = (x, y, h) => { const g = $(".go2", scene); if (g) { g.style.left = x + "%"; g.style.top = y + "%"; g.firstChild.style.rotate = h * 90 + "deg"; } };
+const start = i => [X[i], 93, 0], SP = matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 600;
+const walk = p => p.forEach((q, i) => setTimeout(() => scene.querySelector(".go2") && set(...q), SP * i));
+/* ближайшая середина улицы по направлению h из перекрёстка (i, j) */
+const mid = (i, j, h) => h % 2 ? [h === 1 ? (i ? 85 : 50) : (i ? 50 : 15), Y[j], h] : [X[i], h === 0 ? (j ? 51 : 14.5) : (j ? 87 : 51), h];
+const nextX = (i, j, h) => [i + DIR[h][0], j + DIR[h][1]], inside = (i, j) => i >= 0 && i < 2 && j >= 0 && j < 2;
+/* дом слева и справа от середины улицы */
+const sides = ([x, y, h]) => { const c = v => CX.indexOf(v), r = v => CY.indexOf(v); if (h % 2) { const j = Y.indexOf(y), k = c(x), up = j * 3 + k, dn = up + 3; return h === 1 ? [up, dn] : [dn, up]; } const i = X.indexOf(x), k = r(y), l = k * 3 + i; return h === 0 ? [l, l + 1] : [l + 1, l]; };
+/* маршрут: первый поворот на 1-м или 2-м углу, иногда ещё один */
+const route = two => { for (;;) { const i = pick([0, 1]), j = pick([0, 1]), a = pick([-1, 1]), h = (4 + a) % 4, L = a < 0 ? "left" : "right", p = [start(i), [X[i], Y[1], 0]]; if (!j) p.push([X[i], Y[0], 0]); p.push([X[i], Y[j], h]); let s = `Turn ${L} at the ${j ? "first" : "second"} corner.`, e = mid(i, j, h), turns = [L];
+  if (two) { const [i2, j2] = nextX(i, j, h); if (!inside(i2, j2)) continue; const b = pick([-1, 1]), h2 = (h + b + 4) % 4, L2 = b < 0 ? "left" : "right"; if (h2 === 2 && j2 === 1) continue; p.push([X[i2], Y[j2], h], [X[i2], Y[j2], h2]); s += ` Then turn ${L2}.`; e = mid(i2, j2, h2); turns.push(L2); }
+  p.push(e); const k = pick([0, 1]); return { p, s, e, side: ["left", "right"][k], at: sides(e)[k], turns, i, j }; } };
+const follow = two => { const t = town(), r = route(two), n = t[r.at], s = `${r.s} It’s on your ${r.side}.`; return { how: "Прочитай, как пройти, и нажми на нужное здание.", q: s, full: `It’s the ${n}.`, hint: "Веди пальцем от Макса. Лево и право — для Макса, а не для тебя.", show() { scene.innerHTML = map(t, 1, n); set(...r.p[0]); }, custom(z) { tapOn(z, [...scene.querySelectorAll(".b")]); }, done() { walk(r.p); } }; };
+const turn = two => { const t = town(), r = route(two), k = r.turns.length - 1, w = r.turns[k]; return choose("Макс прошёл по карте. Куда он повернул?", two ? `Turn ${r.turns[0]} at the ${r.j ? "first" : "second"} corner. Then turn ___.` : `Turn ___ at the ${r.j ? "first" : "second"} corner.`, [w, w === "left" ? "right" : "left"], () => { scene.innerHTML = map(t); set(...r.p[0]); setTimeout(() => walk(r.p), SP / 2); }, { keep: 0, hint: "Стрелка показывает, куда Макс смотрит." }); };
+const side = () => { const t = town(), r = route(0), n = t[r.at]; return choose("Макс дошёл. С какой стороны от него здание в рамке?", `The ${n} is on your ___.`, [r.side, r.side === "left" ? "right" : "left"], () => { scene.innerHTML = map(t, 0, 0, n); set(...r.p[0]); setTimeout(() => walk(r.p), SP / 2); }, { hint: "Стрелка показывает, куда Макс смотрит. Встань так же." }); };
+/* веди сам: каждая команда — поворот и дорога до следующей улицы */
+const drive = () => { const t = town(), i = pick([0, 1]), gl = pick(i ? [0, 1, 2, 3, 6] : [0, 1, 2, 5, 8]), n = t[gl]; let st, busy; const lock = v => { busy = v; const w = $(".mv"); w && (w.style.opacity = v ? .45 : 1); };
+  const home = () => { st = { i, j: 1, h: 0 }; lock(false); set(X[i], Y[1] + 7, 0); };
+  const step = (a, z) => { if (z.over || busy) return; Sound.play("tap"); $("#fb").innerHTML = ""; const h = (st.h + a + 4) % 4, e = mid(st.i, st.j, h), path = [[X[st.i], Y[st.j], st.h], [X[st.i], Y[st.j], h], e], near = sides(e); lock(true); walk(path); setTimeout(() => { if (z.over) return; if (near.includes(gl)) { const b = scene.querySelectorAll(".b")[gl]; b && b.classList.add("ok"); return z.right(); } const [a2, b2] = nextX(st.i, st.j, h); if (!inside(a2, b2)) { z.wrong(); setTimeout(home, SP); return; } st = { i: a2, j: b2, h }; set(X[a2] - DIR[h][0] * 5, Y[b2] - DIR[h][1] * 7, h); setTimeout(() => lock(false), SP); }, SP * 3); };
+  /* решение для проверки: поиск в ширину */
+  const solve = () => { const q = [[{ i: st.i, j: st.j, h: st.h }, []]]; while (q.length) { const [s, l] = q.shift(); for (const a of [0, -1, 1]) { const h = (s.h + a + 4) % 4; if (sides(mid(s.i, s.j, h)).includes(gl)) return [...l, a]; const [x, y] = nextX(s.i, s.j, h); if (inside(x, y) && l.length < 5) q.push([{ i: x, j: y, h }, [...l, a]]); } } };
+  return { how: "Веди Макса сам: нажимай команды, пока не дойдёшь до здания в рамке.", q: `Take Max to the ${n}.`, full: `Here’s the ${n}!`, hint: "Макс вышел из города. Попробуй другую дорогу.", show() { scene.innerHTML = map(t, 0, 0, n); home(); }, custom(z) { const w = el("div", "mv", '<button type="button" data-a="0"><b>↑</b>Go down the street</button><button type="button" data-a="-1"><b>↰</b>Turn left</button><button type="button" data-a="1"><b>↱</b>Turn right</button>'); $("#answers").append(w); w.querySelectorAll("button").forEach(b => { b.onclick = () => step(+b.dataset.a, z); }); this.solve = () => solve().map(a => () => w.querySelector(`[data-a="${a}"]`).click()); } }; };
+const st = shuffle(NM), street = (a, b, c) => view("town", row([[B[a]], [B[b]], [B[c]]], 62, { b: 6 }));
+const where = (q, o, a, b, c, hint) => choose("Посмотри на улицу и выбери слова.", q, o, street(a, b, c), { hint });
+const opp = () => { const t = town(), r = pick([0, 1, 2]), c = pick([0, 1]), a = r * 3 + c, b = a + 1; return choose("Два здания в рамках стоят по разные стороны улицы. Выбери слово.", `The ${t[a]} is ___ the ${t[b]}.`, ["opposite", "between", "behind"], () => { scene.innerHTML = map(t, 0, 0, t[a]); scene.querySelectorAll(".b")[b].classList.add("goal2"); $(".go2", scene).remove(); }, { hint: "Через дорогу, напротив: opposite." }); };
+const talkTo = (s, hint) => build("Собери фразу для прохожего.", s, view("town", [["max_point", 26, 80], ["p_postman", 72, 82]]), { hint });
+mission({ bg: "town", who: [["max_head", 30, 82], ["t_map", 60, 50, { b: 16 }], ["dog_sniff", 84, 34]], name: "Макс в новом городе", text: "Макс приехал в незнакомый город и потерял дорогу. Читай подсказки прохожих и веди его по карте!", fin: "Макс обошёл весь город и ни разу не потерялся!", finWho: [["max_joy", 34, 80], ["dog_happy", 68, 46]],
+words: ["turn left", "turn right", "at the corner", "on your left", "on your right", "opposite", "between"],
+make: () => [turn(0), follow(0), side(), follow(0), where(`The ${st[1]} is ___ the ${st[0]} and the ${st[2]}.`, ["between", "opposite", "under"], st[0], st[1], st[2], "Здание стоит посередине."), drive(), talkTo("Can you tell me where the museum is?", "Начни с Can you tell me."), turn(1), follow(1), drive(), write("Впиши одно слово: left или right.", "Look at the arrow. Turn ___ at the corner.", (window.wL = pick(["left", "right"])), view("town", [], `<div class="sig">${window.wL === "left" ? "↰" : "↱"}</div>`), { hint: "Куда смотрит стрелка?" }), where(`The ${st[3]} is ___ the ${st[4]}.`, ["next to", "between", "behind"], st[3], st[4], st[5], "Здания стоят рядом."), order("Поставь разговор на улице по порядку.", "Where is the café?", ["Excuse me, can you tell me where the café is?", "Yes. Turn left at the first corner.", "Is it opposite the park?", "Yes, it is. It’s on your right.", "Thank you!"], view("town", [["max_point", 26, 80], ["p_sister", 72, 82]]), { hint: "Сначала вежливый вопрос." }), opp(), follow(1), drive()] });
+preload(["teen/bg_town","teen/b_baker","teen/b_cafe","teen/b_garage","teen/b_hospital","teen/b_hotel","teen/b_museum","teen/b_park","teen/b_post","teen/b_school","teen/b_zoo","teen/max_point","teen/p_postman","teen/max_head","teen/t_map","teen/dog_sniff","teen/max_joy","teen/dog_happy","teen/p_sister"]);
+</script>
+</body>
+</html>

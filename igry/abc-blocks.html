@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABC Blocks — игра «Английский алфавит», 2 класс</title>
+<meta name="description" content="Игра по английскому для 2 класса: кубики с буквами. Порядок букв, большие и маленькие буквы, первая буква слова, слова по буквам.">
+<link rel="canonical" href="https://mariagames.ru/igry/abc-blocks.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="ABC Blocks — игра «Английский алфавит», 2 класс"><meta property="og:description" content="Игра по английскому для 2 класса: кубики с буквами. Порядок букв, большие и маленькие буквы, первая буква слова, слова по буквам."><meta property="og:url" content="https://mariagames.ru/igry/abc-blocks.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-abc.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.scene{background:url(img/toys/room.webp) 50% 100%/cover}.bl{position:absolute;left:50%;bottom:13cqh;translate:-50% 0;display:flex;gap:1.6cqw;align-items:flex-end}.blk{width:min(17cqw,27cqh);aspect-ratio:1;border-radius:2.6cqh;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:min(10.5cqw,16.5cqh);line-height:1;box-shadow:inset 0 0 0 1.1cqh #ffffff4d,0 1.6cqh 2.6cqh #2d314259;padding:0 0 .08em}
+button.blk{background:#ffffffd9;border:.7cqh dashed #C9A97A;box-shadow:none;color:#8a7350}button.blk.full{border:0;background:#3F7D4E;font-size:min(10.5cqw,16.5cqh);box-shadow:inset 0 0 0 1.1cqh #ffffff4d,0 1.6cqh 2.6cqh #2d314259}button.blk.full u{display:none}.blk u{text-decoration:none}.blk .in{color:#fff;animation:pop .3s}.blk .in img{width:min(14cqw,22cqh);height:min(14cqw,22cqh);object-fit:contain;display:block}.blk.pic.full{background:#fff}
+.two{display:grid;gap:1.6cqh}.bl.up{bottom:7cqh;gap:3cqw}.thing{position:absolute;left:50%;bottom:9cqh;translate:-50% 0;height:62cqh;max-width:70cqw;object-fit:contain;filter:drop-shadow(0 1.4cqh 1.6cqh #2d314244)}.drg{position:absolute;right:3cqw;bottom:3cqh;height:40cqh;filter:drop-shadow(0 1cqh 1.2cqh #2d314244)}.tc b{color:var(--k,#2F7FB8)}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"ABC Blocks","description":"Игра по английскому для 2 класса: кубики с буквами. Порядок букв, большие и маленькие буквы, первая буква слова, слова по буквам.","url":"https://mariagames.ru/igry/abc-blocks.html","image":"https://mariagames.ru/igry/img/card-abc.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Алфавит","Чтение","алфавит"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"ABC Blocks"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">ABC Blocks</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Кубики с буквами"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Собери алфавит из кубиков: порядок букв, большие и маленькие буквы, первая буква слова. Занимает 7–10 минут, подходит для 2 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">Aa, Bb, Dd, Gg, Qq, cat, dog, fish, apple</span>.</p>
+<p><b>Грамматика:</b> алфавит.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="word-wheel-closed-syllable.html">Колесо слов: закрытый слог</a> — чтение</li><li><a href="word-wheel-open-syllable.html">Колесо слов: открытый слог</a> — чтение</li><li><a href="word-wheel-letter-teams.html">Колесо слов: буквосочетания</a> — чтение</li><li><a href="camp-passport.html">Camp Passport</a> — знакомство, How do you spell…?</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const AB = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"], C = ["#D9534A", "#2F7FB8", "#3F8F4F", "#8A5BB0", "#C0701A"];
+const blk = (t, i) => '<div class="blk" style="--c:' + C[i % 5] + '">' + t + "</div>", hole = (n, c = "") => '<button type="button" class="blk ' + c + '" data-slot="' + n + '" aria-label="Пустое место"><u>?</u></button>';
+/* какой буквы не хватает */
+const miss = (from, n, h) => { const l = AB.slice(from, from + n), a = l[h], w = some(AB.filter(x => !l.includes(x)), 2); return place("Какой буквы не хватает? Нажми на неё.", l.map((x, i) => i === h ? "?" : x).join(" "), '<div class="bl" lang="en">' + l.map((x, i) => i === h ? hole("s") : blk(x, i)).join("") + "</div>", [{ cap: a, to: "s" }, ...w.map(x => ({ cap: x }))], { tray: "txt", full: l.join(" "), hint: "Назови буквы по порядку: A, B, C…" }); };
+/* большая и маленькая */
+const pairs = l => place("Поставь маленькую букву под большой: нажми на букву, потом на место.", "Big and small", '<div class="bl up" lang="en">' + l.map((x, i) => '<div class="two">' + blk(x, i) + hole(x) + "</div>").join("") + "</div>", l.map(x => ({ cap: x.toLowerCase(), to: x })), { tray: "txt", full: l.map(x => x + x.toLowerCase()).join(", "), hint: "Посмотри, куда смотрит палочка и где круглая часть." });
+const small = (x, o) => tap("Найди маленькую букву.", x, [x.toLowerCase(), ...o].map((t, i) => ({ t, ok: !i })), { full: x + x.toLowerCase(), back: () => { scene.innerHTML = ""; }, hint: "Напиши эту букву пальцем на столе." });
+/* слово на картинке */
+const W = { cat: ["animals/cat", "cdm"], dog: ["animals/dog", "dbt"], fish: ["animals/fish", "fsb"], frog: ["animals/frog", "fgd"], horse: ["animals/horse", "hnm"], mouse: ["animals/mouse", "mnh"], rabbit: ["animals/rabbit", "rlb"], snake: ["animals/snake", "szn"], elephant: ["animals/elephant", "eot"], apple: ["food/apple", "aub"], bed: ["3d/bed", "bdt"], lamp: ["3d/lamp", "lrn"], box: ["toys/box", "bpx"] }; W.snake[1] = "smh";
+const see = w => () => { scene.innerHTML = '<img class="thing" src="img/' + W[w][0] + '.webp" alt="">'; };
+const first = w => choose("С какой буквы начинается слово?", "___" + w.slice(1), [...W[w][1]], see(w), { full: w, hint: "Скажи слово вслух и послушай первый звук." });
+const spell = w => build("Собери слово из букв.", [...w].join(" "), see(w), { q: "Look and write.", full: w, hint: "Первая буква: " + w[0] + "." });
+const put = l => place("Поставь картинку на первую букву слова.", l.map(w => w[0].toUpperCase()).join(", "), '<div class="bl up" lang="en">' + l.map((w, i) => '<div class="two">' + blk(w[0].toUpperCase(), i) + hole(w, "pic") + "</div>").join("") + "</div>", l.map(w => ({ p: W[w][0], to: w, alt: w })), { full: l.map(w => w[0].toUpperCase() + " — " + w).join(", "), hint: "Скажи слово вслух: с какой буквы оно начинается?" });
+const order = i => build("Поставь буквы по алфавиту.", AB.slice(i, i + 5).join(" "), () => { scene.innerHTML = '<img class="drg" src="img/ask/d_point.webp" alt="" style="right:auto;left:50%;translate:-50% 0;height:78cqh">'; }, { q: "A, B, C…", hint: "Сначала " + AB[i] + "." });
+const next = i => choose("Какая буква идёт следом?", AB[i] + " → ___", [AB[i + 1], ...some([AB[i - 1], AB[(i + 7) % 26], AB[(i + 13) % 26]], 2)], () => { scene.innerHTML = '<div class="bl" lang="en">' + blk(AB[i], i) + '<div class="blk" style="--c:#ffffffd9;color:#8a7350">?</div></div>'; }, { full: AB[i] + ", " + AB[i + 1], hint: "Назови алфавит до этой буквы и продолжи." });
+preload(Object.values(W).map(x => x[0]));
+new Quiz({ words: ["Aa", "Bb", "Dd", "Gg", "Qq", "cat", "dog", "fish", "apple"], pic: () => '<div class="zoo">' + img("animals/cat") + img("ask/d_joy") + img("animals/dog") + "</div>",
+  make() { const w = shuffle(["cat", "dog", "fish", "frog", "horse", "mouse", "rabbit", "snake", "elephant", "apple", "bed", "lamp", "box"]), sp = shuffle(["cat", "dog", "bed", "box", "fish", "frog", "lamp"]), R = n => Math.floor(Math.random() * n), P = shuffle([["B", "D", "P"], ["A", "E", "R"], ["G", "Q", "Y"], ["N", "H", "M"], ["J", "T", "F"]]), S = shuffle([["B", ["d", "p", "h"]], ["D", ["b", "p", "q"]], ["G", ["q", "j", "y"]], ["Q", ["g", "p", "b"]], ["R", ["n", "t", "f"]], ["H", ["n", "b", "k"]]]);
+    const t3 = ["dog", "fish", "rabbit"], t3b = ["mouse", "cat", "apple"];
+    return [miss(0, 4, 2), first(w[0]), pairs(P[0]), next(3 + R(4)), spell(sp[0]), small(...S[0]), miss(5 + R(4), 5, 1 + R(3)), put(R(2) ? t3 : ["horse", "snake", "bed"]), order(R(6)), first(w[1]), pairs(P[1]), next(12 + R(6)), spell(sp[1]), small(...S[1]), miss(17 + R(4), 5, 1 + R(3)), put(t3b), order(10 + R(10))]; } });
+</script>
+</body>
+</html>

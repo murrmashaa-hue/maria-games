@@ -10,7 +10,7 @@ Q("Разговор", "Поставь реплики по порядку: сна
 r: R("Hello!", "Sam: Hello! What’s your name?\nAnn: My name is Ann. What’s your name?\nSam: I’m Sam. How are you, Ann?\nAnn: Fine, thank you!\nSam: Goodbye, Ann!", ["___: “My name is Ann.”|Ann|Sam|Max", "___: “How are you?”|Sam|Ann|Max", "How are you, Ann?|Fine, thank you!|I’m Sam.|Goodbye!", "Yes or no? “I’m Sam.” — “Hello, Max!”|No|Yes"]),
 wr: W("Допиши слово", "Впиши пропущенное слово.", ["My ___ is Tom.|name", "How are ___?|you", "Fine, ___ you.|thank", "What’s ___ name?|your", "H _ l l o !|hello", "G _ _ d b y e !|goodbye"]) },
 
-{ t: "Алфавит и первые звуки", w: "английский алфавит и слова-примеры", g: "связь буквы и звука, sh, ch, th, ph", x: "apple bed cat dog egg fish frog horse lamp mouse rabbit snake tree box ship sheep chick this that photo elephant flag chair", games: ["word-wheel-closed-syllable"],
+{ t: "Алфавит и первые звуки", w: "английский алфавит и слова-примеры", g: "связь буквы и звука, sh, ch, th, ph", x: "apple bed cat dog egg fish frog horse lamp mouse rabbit snake tree box ship sheep chick this that photo elephant flag chair", games: ["abc-blocks", "word-wheel-closed-syllable"],
 p: [
 M("Большие и маленькие", "Найди пару: большая и маленькая буква.", ["A|a", "B|b", "D|d", "G|g", "Q|q", "R|r"]),
 C("Первая буква", "С какой буквы начинается слово?", ["{cat}|c|k|g", "{dog}|d|b|p", "{fish}|f|v|s", "{apple}|a|e|u", "{elephant}|e|a|i", "{rabbit}|r|l|p", "{snake}|s|c|z", "{horse}|h|n|f"]),
@@ -141,7 +141,7 @@ r: R("Where are my toys?", "Pam: Mummy, where’s my doll?\nMummy: It’s on you
 wr: W("Напиши ответ", "Посмотри на картинку и напиши ответ: It’s …", ["{ball@on@chair} Where’s the ball?|It’s on the chair|on the chair|the ball is on the chair", "{teddy@in@box} Where’s the teddy bear?|It’s in the box|in the box|the teddy bear is in the box", "{train@under@bed} Where’s the train?|It’s under the bed|under the bed|the train is under the bed", "{doll@on@bed} Where’s the doll?|It’s on the bed|on the bed|the doll is on the bed"]) }] },
 
 { n: "Модуль 5", en: "My Holidays!", ru: "Мои каникулы", subs: [
-{ t: "Погода и времена года", w: "sunny, rainy, windy, cloudy, summer, winter, spring, autumn", g: "What’s the weather like? — It’s…", x: "weather like sunny rainy windy cloudy cold hot summer winter spring autumn season", games: ["whats-the-weather-like"],
+{ t: "Погода и времена года", w: "sunny, rainy, windy, cloudy, summer, winter, spring, autumn", g: "What’s the weather like? — It’s…", x: "weather like sunny rainy windy cloudy cold hot summer winter spring autumn season", games: ["four-seasons", "whats-the-weather-like"],
 p: [
 C("Какая погода?", "Посмотри на картинку и ответь.", ["{sunny} What’s the weather like?|It’s sunny.|It’s rainy.|It’s cold.", "{raining} What’s the weather like?|It’s rainy.|It’s sunny.|It’s hot.", "{cold} What’s the weather like?|It’s cold.|It’s hot.|It’s rainy.", "{hot} What’s the weather like?|It’s hot and sunny.|It’s cold.|It’s rainy."]),
 Q("Времена года", "Начни с winter и поставь времена года по порядку.", ["winter", "spring", "summer", "autumn"]),
