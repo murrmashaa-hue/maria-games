@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Чемодан — рефлексия в конце урока английского</title>
+<meta name="description" content="Быстрая игра для рефлексии в конце урока английского на любую тему: ребёнок устно отвечает на четыре вопроса и собирает чемодан герою. 2–5 класс.">
+<link rel="canonical" href="https://mariagames.ru/igry/reflection-suitcase.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Чемодан — рефлексия в конце урока английского"><meta property="og:description" content="Быстрая игра для рефлексии в конце урока английского на любую тему: ребёнок устно отвечает на четыре вопроса и собирает чемодан герою. 2–5 класс."><meta property="og:url" content="https://mariagames.ru/igry/reflection-suitcase.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-reflection.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{--ink:#2D3142;--soft:#5E6373;--line:#E3E6E4;--honey:#E8B04A}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);line-height:1.35;-webkit-tap-highlight-color:transparent;background:#DCE9F2}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #2f6f9c;outline-offset:3px}
+.st{min-height:100svh;background-size:cover;background-position:center bottom;display:flex;flex-direction:column;transition:background-image .4s}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 20px}.bar b{font-size:20px;font-weight:800;background:#ffffffe8;border-radius:99px;padding:8px 20px}.dots{display:flex;gap:7px;margin-left:auto;background:#ffffffe8;padding:13px 16px;border-radius:99px}.dots i{width:26px;height:8px;border-radius:9px;background:#c9cfd6}.dots i.on{background:var(--honey)}
+.round{width:46px;height:46px;border-radius:50%;background:#ffffffe8;font-size:21px;font-weight:800}
+#m{flex:1;display:grid;place-items:center;padding:4px 24px 24px;width:100%;max-width:1240px;margin:auto}
+.card{background:#fffffff5;border-radius:30px;box-shadow:0 14px 40px #2d314230;padding:28px 32px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.02em}h2{font-size:clamp(22px,2.7vw,31px);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--soft);font-weight:600;font-size:17px;margin-top:8px}
+label.f{display:block;font-weight:700;font-size:16px;margin-top:18px}label.f small,.hint{font-weight:600;color:var(--soft);font-size:14px}
+input[type=text]{width:100%;min-height:52px;margin-top:6px;border:2px solid var(--line);border-radius:15px;padding:8px 16px;font-size:18px;font-weight:600;background:#fff}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.seg button{border:3px solid var(--line);border-radius:22px;background:#fff;padding:10px;font-weight:800;font-size:17px;display:flex;align-items:center;gap:12px;text-align:left}.seg img{height:84px;width:64px;object-fit:contain}.seg [aria-pressed=true]{border-color:var(--honey);background:#FFF7E4}
+.btn{min-height:58px;border-radius:99px;padding:10px 28px;font-weight:800;font-size:19px;line-height:1.15;transition:transform .12s}.btn:active{transform:scale(.97)}.go{background:var(--honey);color:#33260a}.alt{background:#fff;border:2px solid var(--line)}.btn:disabled{opacity:.45;cursor:default}
+.start{display:grid;grid-template-columns:auto minmax(0,560px);gap:36px;align-items:center}.start>img{height:min(56svh,460px)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.scene{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(0,1.5fr);gap:26px;width:100%;align-items:end}
+.left{display:flex;flex-direction:column;align-items:center;gap:14px;align-self:end}.left>img{height:min(46svh,390px);filter:drop-shadow(0 12px 14px #2d314240)}
+.say{background:#fff;border-radius:24px;padding:14px 20px;font-weight:700;font-size:19px;text-align:center;box-shadow:0 8px 22px #2d314226;position:relative;max-width:330px}.say:after{content:"";position:absolute;left:50%;bottom:-11px;border:12px solid transparent;border-top-color:#fff;border-bottom:0;translate:-50%}.say b{display:block;font-size:23px;font-weight:800}
+.box{position:relative;width:min(100%,calc((100svh - 330px)*.957),400px);min-width:230px;margin:0 auto;aspect-ratio:421/440}.box>img{width:100%;height:100%;display:block;filter:drop-shadow(0 16px 16px #2d314244)}.box .in{position:absolute;width:29%;height:auto;object-fit:contain;filter:drop-shadow(0 4px 4px #2d314255);animation:drop .55s cubic-bezier(.3,1.5,.6,1)}
+@keyframes drop{0%{transform:translateY(-230px) rotate(-22deg) scale(1.5);opacity:0}100%{transform:none;opacity:1}}
+.things{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.th{background:#fffffff2;border-radius:22px;padding:12px 8px;font-weight:800;font-size:17px;line-height:1.15;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 8px 20px #2d314222;transition:transform .15s}.th:hover{transform:translateY(-4px)}.th img{height:78px;max-width:100%;object-fit:contain}.th:disabled{opacity:.5;transform:none;cursor:default}
+.ask{animation:pop .3s}.ask img{height:74px;float:right;margin:0 0 8px 14px}.who{display:inline-block;background:#E4F0E2;border-radius:99px;padding:5px 14px;font-weight:800;font-size:16px;margin-bottom:10px}
+@keyframes pop{0%{transform:scale(.93);opacity:0}100%{transform:none;opacity:1}}
+.opts{clear:both;padding-top:4px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.op{border:3px solid var(--line);background:#fff;border-radius:18px;min-height:60px;padding:8px 16px;font-weight:700;font-size:18px;line-height:1.2;text-align:left}.op[aria-pressed=true]{border-color:#7FB47C;background:#EDF6EB}.op.w{grid-column:1/-1}
+.end{display:grid;grid-template-columns:auto minmax(0,430px);gap:34px;align-items:center}.end canvas{height:min(76svh,680px);width:auto;max-width:100%;border-radius:22px;box-shadow:0 16px 44px #2d314244;animation:pop .4s}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.top{height:168px;display:grid;align-items:center;margin-bottom:14px;position:relative;z-index:2}.top>*{width:100%}.things{margin:0}.top .card{padding:18px 26px}.top .row{margin-top:14px;flex-wrap:nowrap}#ot{font-size:24px;padding:0;width:58px;flex:none}#ok{min-width:190px}.round img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%}.top .opts{grid-template-columns:repeat(3,1fr);margin-top:10px}.top .op{min-height:46px;padding:5px 10px;font-size:16px;text-align:center;border-radius:15px}.top .sub{margin:0}.fin{text-align:center}.fin .row{justify-content:center}.box{width:min(100%,calc((100svh - 300px)*.957),420px)}
+@media(max-width:860px){.bar{padding:9px 12px}.bar b{font-size:16px;padding:8px 14px}.round{width:42px;height:42px}.dots{padding:12px}.dots i{width:18px}#m{padding:4px 14px 18px}.card{padding:20px;border-radius:24px}.start,.end{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}.start>img{display:none}.end canvas{width:min(100%,360px);height:auto}.seg{gap:8px}.seg button{font-size:15px;padding:8px;gap:6px}.seg img{height:62px;width:42px}
+.scene{grid-template-columns:minmax(0,1fr);gap:14px}.left{flex-direction:row;width:100%;gap:16px;align-items:center}.left>img{height:118px;order:-1}.say{font-size:16px;padding:12px 15px;flex:1;max-width:none}.say b{font-size:19px}.say:after{left:-11px;top:50%;bottom:auto;border:11px solid transparent;border-right-color:#fff;border-left:0;translate:0 -50%}.things{gap:8px;grid-template-columns:repeat(2,1fr)}.th{font-size:15px;flex-direction:row;text-align:left;padding:9px 11px;border-radius:18px}.th img{height:46px;width:52px}.box{width:min(66vw,260px)}.opts{gap:8px}.op{font-size:16px;padding:8px 12px;min-height:56px}.row .btn{flex:1 1 100%}}
+@media(max-width:860px){.top{height:auto;min-height:150px}.top .card{padding:16px}.top .row .btn{flex:1}.top .row #ot{flex:none}.top .opts{grid-template-columns:1fr 1fr}.top .ask>img{height:56px}.box{width:min(64vw,calc((100svh - 400px)*.957),300px);min-width:170px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style><!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Чемодан: рефлексия","description":"Быстрая игра для рефлексии в конце урока английского на любую тему: ребёнок устно отвечает на четыре вопроса и собирает чемодан герою. 2–5 класс.","url":"https://mariagames.ru/igry/reflection-suitcase.html","image":"https://mariagames.ru/igry/img/card-reflection.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","teaches":["Рефлексия","Конец урока"],"timeRequired":"PT5M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Чемодан: рефлексия"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head><body><main class="st" id="st"><header class="bar"><a class="round" href="../besplatnye-materialy.html" aria-label="Все игры" title="Все игры" style="display:grid;place-items:center;text-decoration:none;color:inherit">←</a><h1 class="vh">Чемодан: рефлексия в конце урока</h1><button class="round" id="look" type="button"></button><button class="round" id="again" type="button" aria-label="Начать сначала" title="Начать сначала" style="margin-left:auto">↺</button></header><div id="m"></div></main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает эта игра</h2>
+<p>Собери чемодан герою в конце урока: вспомни слова, скажи фразу, объясни новое и задай вопрос. Подходит к любой теме. Занимает 2–5 минут. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Подходит к любой теме, 2–5 класс.</b> Ребёнок отвечает вслух, а учитель слушает и нажимает «Готово». Готовить и вписывать ничего не нужно.</p>
+<h3>Ещё для урока</h3>
+<ul><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script>
+const A={"archie": "../img/trial/a_wave.webp", "archie2": "../img/trial/a_joy.webp", "zoe": "img/teen/zoe_wave.webp", "zoe2": "img/teen/zoe_joy.webp", "suitcase": "img/trip/suitcase.webp", "camera": "img/trip/camera.webp", "sunglasses": "img/trip/sunglasses.webp", "boots": "img/trip/boots.webp", "headphones": "img/week/headphones.webp", "bg_castle": "../img/trial/bg_start.webp", "bg_sweet": "img/race/sweet.webp", "bg_london": "img/teen/bg_london.webp", "bg_spain": "img/teen/bg_spain.webp", "bg_india": "img/teen/bg_india.webp", "bg_alaska": "img/teen/bg_alaska.webp"};
+const $=s=>document.querySelector(s), pick=a=>a[Math.floor(Math.random()*a.length)];
+/* Ответы только устные. Вопросы не зависят от темы. Первый в списке выпадает всегда, остальные: по кнопке ↻. */
+const THINGS=[
+ {id:"words",img:"camera",n:"Слова",at:"left:20%;top:47%",q:["Назови три слова, которые запомнились","Покажи жестом слово с урока. Пусть его угадают","Закрой глаза и вспомни как можно больше слов","Какое слово урока самое нужное?"]},
+ {id:"phrase",img:"headphones",n:"Фраза",at:"left:52%;top:46%",q:["Скажи фразу, которую теперь знаешь","Скажи фразу, которую теперь знаешь, шёпотом и громко","Скажи фразу, которую теперь знаешь, как робот","Скажи фразу, которую теперь знаешь, и поменяй одно слово"]},
+ {id:"new",img:"sunglasses",n:"Новое",at:"left:24%;top:23%",q:["Объясни мне, что нового было на уроке","Дай мне один совет по теме урока","Что сегодня легко перепутать?","Придумай свой пример по теме урока"]},
+ {id:"ask",img:"boots",n:"Вопрос",at:"left:51%;top:20%",q:["Задай мне вопрос по теме урока","Придумай вопрос для друга","Что ещё хочется узнать?","Спроси о том, что осталось непонятным"]}];
+const HARD=[["Слова","Повтори слова завтра"],["Правило","Придумай ещё три примера"],["Чтение","Прочитай ещё раз вслух"],["Понимать на слух","Послушай ещё раз и повтори"],["Говорить","Скажи свою фразу кому-то дома"],["Всё получилось!","Научи этому кого-то дома"]];
+const LOOK={kids:{hero:["archie","archie2"],go:[["bg_castle","в Волшебную долину"],["bg_sweet","в Сладкую страну"],["bg_spain","к морю"],["bg_alaska","в снежные горы"]]},teen:{hero:["zoe","zoe2"],go:[["bg_london","в Лондон"],["bg_spain","в Испанию"],["bg_india","в Индию"],["bg_alaska","на Аляску"]]}};
+const PRAISE=["Great!","Super!","Well done!","Cool!"];
+/* героя можно задать в адресе: ?teen или ?kids; выбор запоминается на этом устройстве */
+const mem={get(){try{return localStorage.getItem("chem")}catch(e){}},set(v){try{localStorage.setItem("chem",v)}catch(e){}}};
+let look=/[?&]teen/.test(location.search)?"teen":/[?&]kids/.test(location.search)?"kids":mem.get()==="teen"?"teen":"kids", to, done, last="";
+function hero(i,b,t){$("#say").innerHTML=(b?`<b lang="en">${b}</b>`:"")+t;$("#hero").src=A[LOOK[look].hero[i]]}
+function game(){to=pick(LOOK[look].go.filter(x=>x[0]!==last));last=to[0];done=[];$("#st").style.backgroundImage=`url(${A[to[0]]})`;
+ const o=look==="kids"?"teen":"kids",lb=o==="teen"?"Герой для 4–5 класса":"Герой для 2–3 класса";$("#look").innerHTML=`<img src="${A[LOOK[o].hero[0]]}" alt="">`;$("#look").title=lb;$("#look").setAttribute("aria-label",lb);
+ $("#m").innerHTML=`<div class="scene"><div class="left"><p class="say" id="say" role="status"></p><img id="hero" alt=""></div><div><div class="top" id="top"></div><div class="box" id="box"><img src="${A.suitcase}" alt=""></div></div></div>`;
+ hero(0,"Hello!",`Я еду ${to[1]}. Помоги собрать чемодан!`);things()}
+function things(){$("#top").innerHTML=`<div class="things">${THINGS.map(t=>`<button class="th" data-i="${t.id}" ${done.includes(t.id)?"disabled":""}><img src="${A[t.img]}" alt="">${t.n}</button>`).join("")}</div>`;
+ document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>ask(THINGS.find(t=>t.id===b.dataset.i),0))}
+function ask(t,k){hero(0,"","Слушаю!");
+ $("#top").innerHTML=`<div class="card ask"><img src="${A[t.img]}" alt=""><h2 id="qq">${t.q[k]}</h2><div class="row"><button class="btn go" id="ok">Готово</button><button class="btn alt" id="ot" aria-label="Другой вопрос" title="Другой вопрос">↻</button></div></div>`;
+ $("#ok").focus({preventScroll:true});$("#ot").onclick=()=>ask(t,(k+1)%t.q.length);
+ $("#ok").onclick=()=>{done.push(t.id);$("#box").insertAdjacentHTML("beforeend",`<img class="in" style="${t.at}" src="${A[t.img]}" alt="">`);if(done.length<THINGS.length){hero(1,pick(PRAISE),"Что положим дальше?");things()}else hard()}}
+function hard(){hero(1,pick(PRAISE),"Чемодан собран!");
+ $("#top").innerHTML=`<div class="card ask"><h2>Что ещё потренируем?</h2><div class="opts">${HARD.map((h,i)=>`<button class="op" data-h="${i}">${h[0]}</button>`).join("")}</div></div>`;
+ document.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const h=HARD[+b.dataset.h];hero(1,"Bye-bye!","Спасибо за помощь!");
+  $("#top").innerHTML=`<div class="card ask fin"><p class="sub">Мой совет</p><h2 id="tip">${h[1]}</h2><div class="row"><button class="btn go" id="nw">Ещё раз</button></div></div>`;$("#nw").onclick=game})}
+$("#look").onclick=()=>{look=look==="kids"?"teen":"kids";mem.set(look);game()};$("#again").onclick=game;game();
+</script></body></html>
