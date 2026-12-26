@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animal Scales — игра «Сравнение животных» по английскому, 4 класс</title>
+<meta name="description" content="Игра по английскому для 4 класса: взвесь животных на весах и сравни их. The hippo is heavier than the monkey. Heavier, bigger, smaller, taller, faster, slower, longer.">
+<link rel="canonical" href="https://mariagames.ru/igry/animal-scales.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Animal Scales — игра «Сравнение животных» по английскому, 4 класс"><meta property="og:description" content="Игра по английскому для 4 класса: взвесь животных на весах и сравни их. The hippo is heavier than the monkey. Heavier, bigger, smaller, taller, faster, slower, longer."><meta property="og:url" content="https://mariagames.ru/igry/animal-scales.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-scales.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:108px}}
+.sca{position:absolute;inset:0}.post{position:absolute;left:50%;bottom:3cqh;translate:-50% 0;width:4cqh;height:66cqh;border-radius:2cqh;background:linear-gradient(90deg,#C98F2C,#F3CB6C,#C98F2C)}.post::after{content:"";position:absolute;left:50%;bottom:-1cqh;translate:-50% 0;width:34cqh;height:6cqh;border-radius:6cqh 6cqh 1.4cqh 1.4cqh;background:linear-gradient(#F3CB6C,#C98F2C)}
+.beam{position:absolute;left:18cqw;right:18cqw;top:30cqh;height:3cqh;border-radius:2cqh;background:linear-gradient(#F3CB6C,#C98F2C);transform:rotate(var(--r,0deg));transition:transform .9s cubic-bezier(.3,1.5,.5,1)}.beam::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:8cqh;height:8cqh;border-radius:50%;background:#E8B04A;border:1cqh solid #fff}
+.pan{position:absolute;top:50%;width:31cqw;height:62cqh;padding:0;translate:-50% 0;transform:rotate(calc(var(--r,0deg)*-1));transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}.pan.a{left:0}.pan.b{left:100%}.pan::before{content:"";position:absolute;left:8%;right:8%;top:0;height:40cqh;background:linear-gradient(to top right,transparent calc(50% - .3cqh),#8a7350 calc(50% - .3cqh) calc(50% + .3cqh),transparent calc(50% + .3cqh)) 0 0/50% 100% no-repeat,linear-gradient(to bottom right,transparent calc(50% - .3cqh),#8a7350 calc(50% - .3cqh) calc(50% + .3cqh),transparent calc(50% + .3cqh)) 100% 0/50% 100% no-repeat}.pan::after{content:"";position:absolute;left:0;right:0;top:40cqh;height:7cqh;border-radius:1cqh 1cqh 7cqh 7cqh;background:linear-gradient(#F3CB6C,#C98F2C)}.pan img{position:absolute;left:50%;bottom:21.5cqh;translate:-50% 0;height:30cqh;max-width:84%;object-fit:contain;object-position:50% 100%;z-index:2;animation:pop .3s}.pan.q::before{filter:none}.pan .qq{position:absolute;left:50%;bottom:25cqh;translate:-50% 0;font-weight:800;font-size:15cqh;line-height:1;color:var(--honeyInk);background:#ffffffd9;border:.6cqh dashed #C9A97A;border-radius:3cqh;padding:.05em .5em;z-index:2}
+.pod{position:absolute;inset:4cqh 3cqw;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw;align-items:end}.pod button{position:relative;padding:0;border-radius:3cqh 3cqh 0 0;background:linear-gradient(#FFFDF6,#F6E7C4);border:.7cqh solid #E0AE48;font-weight:800;font-size:clamp(15px,3.6cqw,30px);display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.pod button b{padding:.5em 0}.pod .in{order:-1;width:88%;height:30cqh;animation:pop .3s}.pod .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.pod .in span{display:none}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Animal Scales","description":"Игра по английскому для 4 класса: взвесь животных на весах и сравни их. The hippo is heavier than the monkey. Heavier, bigger, smaller, taller, faster, slower, longer.","url":"https://mariagames.ru/igry/animal-scales.html","image":"https://mariagames.ru/igry/img/card-scales.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Животные","-er than"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Animal Scales"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/animals/meadow.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Animal Scales</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Большие весы и животные"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Взвесь животных на больших весах и сравни их между собой. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">heavy, big, small, tall, fast, slow, long</span>.</p>
+<p><b>Грамматика:</b> -er than.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="zoo-rules.html">Zoo Rules</a> — животные, must / mustn’t</li><li><a href="big-ears-long-tail.html">Big Ears, Long Tail</a> — животные, It’s a…</li><li><a href="guess-the-animal.html">Guess the Animal</a> — животные, have got</li><li><a href="how-many-animals.html">How Many Animals?</a> — числа, How many…?</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["zoo/monkey","zoo/hippo"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const ok1 = () => scene.querySelector('[data-ok="1"]').click();
+/* вес по порядку: далеко стоящие животные сравниваем без сомнений */
+const W = { mouse: ["animals/mouse", 1], frog: ["animals/frog", 2], rabbit: ["animals/rabbit", 4], cat: ["animals/cat", 5], monkey: ["zoo/monkey", 7], dog: ["animals/dog", 8], dolphin: ["zoo/dolphin", 12], lion: ["zoo/lion", 13], horse: ["animals/horse", 15], hippo: ["zoo/hippo", 18], elephant: ["animals/elephant", 21] }, AN = Object.keys(W), wt = a => W[a][1], P = a => W[a][0]; preload(AN.map(P));
+const far = (a, b) => Math.abs(wt(a) - wt(b)) >= 4, the = a => "the " + a, tilt = (a, b) => Math.sign(b - a) * Math.min(11, 4 + Math.abs(b - a) * .5);
+const back = () => { scene.innerHTML = bk("animals/meadow"); };
+const scale = (a, b) => { back(); scene.insertAdjacentHTML("beforeend", '<div class="sca"><div class="post"></div><div class="beam"><button type="button" class="pan a" data-slot="a" aria-label="Левая чаша"></button><button type="button" class="pan b" data-slot="b" aria-label="Правая чаша"></button></div></div>'); const s = $(".beam", scene), p = [$(".pan.a", scene), $(".pan.b", scene)]; [a, b].forEach((x, i) => { p[i].innerHTML = x ? img(P(x)) : '<span class="qq">?</span>'; if (x) p[i].tabIndex = -1; }); const set = (x, y) => s.style.setProperty("--r", (x && y ? tilt(wt(x), wt(y)) : x ? -9 : y ? 9 : 0) + "deg"); set(a, b); return { p, set }; };
+/* положить животное, чтобы фраза стала правдой */
+const weigh = (heavy) => { const mid = pick(["cat", "monkey", "dog", "lion"]), up = AN.filter(x => wt(x) - wt(mid) >= 4), lo = AN.filter(x => wt(mid) - wt(x) >= 3), good = pick(heavy ? up : lo), l = shuffle([good, ...some(heavy ? lo : up, 2)]), wd = heavy ? "heavier" : pick(["smaller"]); return { how: "Положи на весы животное, чтобы фраза стала правдой.", q: "It’s " + wd + " than " + the(mid) + ".", full: "", hint: heavy ? "Heavier — тяжелее. Чаша с ним опустится." : "Smaller — меньше.", solve: () => [() => $("#answers").querySelector('[data-a="' + good + '"]').click()],
+show() { this.s = scale(mid, null); }, custom(z) { const t = el("div", "tray"), S = this.s; $("#answers").append(t); l.forEach(a => { const b = el("button", "pc", img(P(a)) + "<span>" + a + "</span>"); b.type = "button"; b.dataset.a = a; t.append(b); const put = () => { if (z.over || b.disabled) return; S.p[1].innerHTML = img(P(a)); S.set(mid, a); if (a === good) { t.querySelectorAll(".pc").forEach(x => { x.disabled = true; }); z.t.full = cap(the(a)) + " is " + wd + " than " + the(mid) + "."; z.right(); } else { b.disabled = true; b.style.opacity = .4; z.wrong(); clearTimeout(S.tm); S.tm = setTimeout(() => { if (z.over || z.t !== me) return; S.p[1].innerHTML = '<span class="qq">?</span>'; S.set(mid, null); }, 1300); } }; dragify(b, { targets: () => [S.p[1]], drop: put, tap: put }); }); const me = z.t; } }; };
+const duo = () => { for (;;) { const [a, b] = some(AN, 2); if (far(a, b)) return wt(a) > wt(b) ? [a, b] : [b, a]; } };
+const read = () => { const [h, l] = duo(), f = Math.random() < .5; return choose("Посмотри на весы. Какая фраза верная?", "Look and read!", [cap(the(h)) + " is heavier than " + the(l) + ".", cap(the(l)) + " is heavier than " + the(h) + "."], () => scale(...(f ? [h, l] : [l, h])), { cols: "", hint: "Тяжёлая чаша ниже." }); };
+const yes = y => { const [h, l] = duo(); return choose("Посмотри на весы. Верно?", cap(the(y ? h : l)) + " is heavier than " + the(y ? l : h) + ".", y ? ["Yes", "No"] : ["No", "Yes"], () => scale(l, h), { full: cap(the(h)) + " is heavier than " + the(l) + ".", hint: "Тяжёлая чаша ниже." }); };
+/* сравнения, которые не взвесить */
+const C = [["giraffe", "tall", "taller", "hippo"], ["horse", "fast", "faster", "hippo"], ["tortoise", "slow", "slower", "lion"], ["crocodile", "long", "longer", "rabbit"], ["whale", "big", "bigger", "dolphin"], ["mouse", "small", "smaller", "monkey"]], PZ = a => W[a] ? P(a) : "zoo/" + a;
+const pairS = (a, b) => () => { back(); scene.insertAdjacentHTML("beforeend", '<div class="cards c2" style="--n:2">' + [a, b].map(x => '<div class="tc">' + img(PZ(x)) + "<span>" + x + "</span></div>").join("") + "</div>"); };
+const form = c => choose("Выбери нужную форму слова.", cap(the(c[0])) + " is ___ than " + the(c[3]) + ".", [c[2], c[1]], pairS(c[0], c[3]), { hint: "Перед than слово получает -er." });
+const say = c => build("Сравни животных: составь фразу.", cap(the(c[0])) + " is " + c[2] + " than " + the(c[3]) + ".", pairS(c[0], c[3]), { hint: "Сначала " + cap(the(c[0])) + " is." });
+const order = () => { let l; do l = some(AN, 3).sort((a, b) => wt(b) - wt(a)); while (!far(l[0], l[1]) || !far(l[1], l[2])); const o = [cap(the(l[0])) + " is heavier than " + the(l[1]) + ".", cap(the(l[2])) + " is smaller than " + the(l[1]) + "."]; return place("Прочитай и поставь животных на места: 1 — самое тяжёлое.", shuffle(o).join(" "), '<div class="bk" style="background-image:url(img/animals/meadow.webp)"></div><div class="pod">' + l.map((a, i) => '<button type="button" data-slot="' + a + '" aria-label="Место ' + (i + 1) + '" style="height:' + [78, 64, 50][i] + 'cqh"><b>' + (i + 1) + "</b></button>").join("") + "</div>", l.map(a => ({ p: P(a), cap: a, to: a })), { full: o[0], hint: "Сначала найди самое тяжёлое животное." }); };
+new Quiz({ words: ["heavier than", "smaller than", "bigger than", "taller than", "faster than", "slower than", "longer than"], pic: zoo3(["zoo/monkey", "zoo/hippo", "zoo/giraffe"]),
+make() { const c = shuffle(C); return [weigh(1), read(), form(c[0]), weigh(0), yes(0), say(c[1]), weigh(1), order(), form(c[2]), read(), weigh(0), say(c[3]), yes(1), order(), form(c[4]), weigh(1), say(c[5])]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

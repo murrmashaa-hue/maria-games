@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number Bingo — игра «Числа 20–50» по английскому, 3 класс</title>
+<meta name="description" content="Игра по английскому для 3 класса: слушайте и читайте числа, закрывайте клетки и собирайте линию. Twenty-one, thirty-four, forty-five, fifty. Bingo!">
+<link rel="canonical" href="https://mariagames.ru/igry/number-bingo.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Number Bingo — игра «Числа 20–50» по английскому, 3 класс"><meta property="og:description" content="Игра по английскому для 3 класса: слушайте и читайте числа, закрывайте клетки и собирайте линию. Twenty-one, thirty-four, forty-five, fifty. Bingo!"><meta property="og:url" content="https://mariagames.ru/igry/number-bingo.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-bingo.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:108px}}
+.scene{background:#F3E8D6 url(img/school/class.webp) 50% 100%/cover}.bg3{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(96cqw,120cqh);height:96cqh;background:#fff;border-radius:5cqh;padding:2cqh;display:grid;grid-template-rows:auto repeat(3,minmax(0,1fr));gap:1.6cqh;box-shadow:0 1.6cqh 4cqh #2d314240}.bg3 h3{text-align:center;font-size:7cqh;letter-spacing:.25em;color:#fff;background:#E8876C;border-radius:3cqh;line-height:1.4;padding-left:.25em}.bg3 div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqh}
+.bg3 button{position:relative;background:var(--c,#BFE0F6);border-radius:3cqh;font-weight:800;font-size:clamp(26px,13cqh,80px);line-height:1;padding:0}.bg3.w button{font-size:clamp(14px,min(6.2cqh,3.9cqw),34px)}.bg3 button.no{animation:shake .35s;opacity:.5}.bg3 button.hit::after{content:"★";position:absolute;inset:0;margin:auto;width:22cqh;height:22cqh;max-width:94%;border-radius:50%;display:grid;place-items:center;font-size:13cqh;color:#E0A92F;background:#ffffffe6;box-shadow:0 .6cqh 1.6cqh #2d314233;animation:pop .3s}.bg3 button.win{box-shadow:0 0 0 1cqh #6BAF63}
+.bng{position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:-8deg;background:#6BAF63;color:#fff;font-weight:800;font-size:17cqh;line-height:1;padding:.2em .5em;border-radius:5cqh;border:1.4cqh solid #fff;box-shadow:0 2cqh 5cqh #2d314266;z-index:4;animation:pop .5s;pointer-events:none}
+.call{display:grid;place-items:center;margin:0 auto 12px;width:clamp(150px,30svh,230px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#FFE08F 40%,#E8B04A);font-weight:800;text-align:center;box-shadow:0 10px 24px #2d314240;animation:pop .4s}.call b{background:#fff;border-radius:99px;padding:.25em .6em;font-size:clamp(20px,2vw,28px);line-height:1.15;white-space:nowrap}
+@media(max-width:860px){.call{width:124px}.call b{font-size:20px}}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number Bingo","description":"Игра по английскому для 3 класса: слушайте и читайте числа, закрывайте клетки и собирайте линию. Twenty-one, thirty-four, forty-five, fifty. Bingo!","url":"https://mariagames.ru/igry/number-bingo.html","image":"https://mariagames.ru/igry/img/card-bingo.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Числа","What number is it?"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Number Bingo"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/school/class.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Number Bingo</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Карточка бинго с числами"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Бинго: читай числа на шарах, закрывай клетки и собери линию. Занимает 7–10 минут, подходит для 3 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">twenty, thirty, forty, fifty, twenty-one, thirty-two</span>.</p>
+<p><b>Грамматика:</b> What number is it?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="how-many-animals.html">How Many Animals?</a> — числа, How many…?</li><li><a href="souvenir-shop.html">The Souvenir Shop</a> — числа, How much is it?</li><li><a href="cards-tens.html">Numbers 20–100 cards</a> — числа</li><li><a href="anagrams-tens.html">Numbers 20–100 anagrams</a> — числа</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["ask/d_joy","food/cake"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const ok1 = () => scene.querySelector('[data-ok="1"]').click();
+const U = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"], T = { 2: "twenty", 3: "thirty", 4: "forty", 5: "fifty" }, w = n => T[Math.floor(n / 10)] + (n % 10 ? "-" + U[n % 10] : ""), LN = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]], CC = ["#BFE0F6", "#FFE08F", "#FFC8B8", "#DDCFF8"];
+/* карточка с похожими числами: 24 и 42, 34 и 43 */
+const card = () => { const p = some([[23, 32], [24, 42], [34, 43]], 2).flat(), r = shuffle(Array.from({ length: 31 }, (_, i) => i + 20).filter(n => !p.includes(n))).slice(0, 5), n = shuffle([...p, ...r]), L = pick(LN), rest = some([0, 1, 2, 3, 4, 5, 6, 7, 8].filter(i => !L.includes(i)), 2); /* до пятого хода линии нет */ const o = shuffle([...L.slice(0, 2), ...rest]); return { n, L, calls: [...o, L[2]] }; };
+const good = () => { for (;;) { const c = card(), early = c.calls.slice(0, 4); if (!LN.some(l => l.every(i => early.includes(i)))) return c; } };
+const turn = (C, k, m) => { const i = C.calls[k], n = C.n[i], s = Math.min(n - 20, pick([1, 2, 3, 10, 5])), t = m === 0 ? w(n) : m === 1 ? String(n) : n - s + " + " + s; return { how: ["Прочитай число на шаре и закрой его на карточке.", "Найди на карточке это число словами.", "Реши пример и найди ответ словами."][m], q: "What number is it?", full: "It’s " + w(n) + "." + (k === 4 ? " Bingo!" : ""), hint: m === 0 ? "Первое слово — десятки, второе — единицы." : "Thirty — 30, forty — 40, fifty — 50.", solve: () => [() => scene.querySelectorAll(".bg3 button")[i].click()],
+show() { scene.innerHTML = '<div class="bg3' + (m ? " w" : "") + '" lang="en"><h3>BINGO</h3>' + [0, 1, 2].map(r => "<div>" + [0, 1, 2].map(c => '<button type="button" style="--c:' + CC[(r + c * 2) % 4] + '">' + (m ? w(C.n[r * 3 + c]) : C.n[r * 3 + c]) + "</button>").join("") + "</div>").join("") + "</div>"; const B = scene.querySelectorAll(".bg3 button"); C.calls.slice(0, k).forEach(x => { B[x].classList.add("hit"); B[x].disabled = true; }); },
+custom(z) { const c = el("div", "call", "<b>" + t + "</b>"); c.lang = "en"; $("#answers").append(c); const B = [...scene.querySelectorAll(".bg3 button")]; B.forEach((b, x) => { b.onclick = () => { if (z.over || b.classList.contains("hit")) return; if (x !== i) { redo(b, "no"); return z.wrong(); } b.classList.add("hit"); if (k === 4) { C.L.forEach(y => B[y].classList.add("win")); scene.append(el("div", "bng", "Bingo!")); } z.right(); }; }); } }; };
+new Quiz({ words: ["twenty", "thirty", "forty", "fifty", "twenty-one", "thirty-two", "forty-three"], pic: zoo3(["ask/d_joy", "food/cake"]),
+make() { return [0, 1, 2].flatMap(m => { const C = good(); return [0, 1, 2, 3, 4].map(k => turn(C, k, m)); }); } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

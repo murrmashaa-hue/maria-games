@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toy Factory — игра «This is и These are» по английскому, 3 класс</title>
+<meta name="description" content="Игра по английскому для 3 класса: игрушки едут по ленте, разложи их по коробкам. This is a doll. This is an elephant. These are balls. A, an и множественное число.">
+<link rel="canonical" href="https://mariagames.ru/igry/toy-factory.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Toy Factory — игра «This is и These are» по английскому, 3 класс"><meta property="og:description" content="Игра по английскому для 3 класса: игрушки едут по ленте, разложи их по коробкам. This is a doll. This is an elephant. These are balls. A, an и множественное число."><meta property="og:url" content="https://mariagames.ru/igry/toy-factory.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-toyfactory.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:108px}}
+.scene{background:#F3E0BF url(img/mech/workshop.webp) 50% 100%/cover}.belt{position:absolute;left:0;right:0;top:55cqh;height:9cqh;border-radius:5cqh;background:repeating-linear-gradient(100deg,#5B6070 0 3cqh,#6C7284 3cqh 6cqh);background-size:200% 100%;border:.8cqh solid #3F4352;animation:belt 9s linear infinite;box-shadow:0 1.4cqh 2cqh #2d314244}@keyframes belt{to{background-position:-60cqh 0}}
+.load{position:absolute;bottom:44cqh;left:50%;translate:-50% 0;height:42cqh;display:flex;align-items:flex-end;justify-content:center;animation:ride 9s linear infinite;touch-action:none;cursor:grab;padding:0}.load img{height:38cqh;max-width:40cqw;object-fit:contain;pointer-events:none}.load.many img{height:28cqh;margin:0 -1.6cqh}@keyframes ride{from{left:-14%}to{left:114%}}.fly.load{height:auto}.fly.load img{height:110px}.fly.load.many img{height:80px}
+.crs{position:absolute;inset:68cqh 1cqw 1cqh;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1.6cqw}.crs button{position:relative;border-radius:2.4cqh;background:repeating-linear-gradient(0deg,#D9A867 0 9cqh,#C9955A 9cqh 9.8cqh);border:1cqh solid #B9864B;box-shadow:0 1cqh 2cqh #2d314244;padding:0;display:grid;place-items:center}.crs b{background:#FFFDF6;border-radius:1.6cqh;padding:.25em .5em;font-weight:800;font-size:clamp(14px,min(6.6cqh,3.9cqw),34px);line-height:1.1}.crs .got{animation:pop .35s;border-color:#6BAF63}.crs .no{animation:shake .35s}
+.cnt{display:flex;gap:8px;justify-content:center;margin-bottom:12px}.cnt i{width:44px;height:44px;border-radius:12px;background:var(--line);display:grid;place-items:center;overflow:hidden}.cnt i.on{background:var(--okbg);animation:pop .3s}.cnt i img{height:34px;max-width:38px;object-fit:contain}
+@media(prefers-reduced-motion:reduce){.belt{animation:none}.load{animation:none}}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Toy Factory","description":"Игра по английскому для 3 класса: игрушки едут по ленте, разложи их по коробкам. This is a doll. This is an elephant. These are balls. A, an и множественное число.","url":"https://mariagames.ru/igry/toy-factory.html","image":"https://mariagames.ru/igry/img/card-toyfactory.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Игрушки","This is a / an…","These are…"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Toy Factory"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/mech/workshop.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Toy Factory</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Игрушки едут по конвейеру к коробкам"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Игрушки едут по ленте: успей разложить их по коробкам с фразами. Занимает 7–10 минут, подходит для 3 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">doll, ball, train, robot, toy soldier, umbrella, elephant</span>.</p>
+<p><b>Грамматика:</b> This is a / an…, These are…</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="the-musical-box.html">The Musical Box</a> — игрушки, this / that</li><li><a href="whats-this.html">What’s This?</a> — игрушки, What’s this?</li><li><a href="where-are-my-toys.html">Where Are My Toys?</a> — игрушки, Where’s…? / Where are…?</li><li><a href="this-or-that.html">This or that?</a> — игрушки, this / that / these / those</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["toys/soldier","toys/box"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const ok1 = () => scene.querySelector('[data-ok="1"]').click();
+const ONE = [["doll", "toys/doll"], ["ball", "toys/ball"], ["train", "toys/train"], ["toy soldier", "toys/soldier"], ["car", "toy2/car_blue"], ["robot", "toy2/robot_green"], ["teddy bear", "toys/teddy"], ["kite", "toy2/kite_red"]], AN = [["apple", "food/apple"], ["orange", "food/orange"], ["elephant", "animals/elephant"], ["armchair", "words/armchair"], ["umbrella", "teen/t_umbrella"]]; AN.splice(3, 1); preload([...ONE, ...AN].map(k => k[1]));
+const it = (k, m) => ({ k, m, w: m ? k[0] + "s" : k[0], s: m ? "These are " + k[0] + "s." : "This is " + (AN.includes(k) ? "an " : "a ") + k[0] + ".", to: m ? "These are…" : AN.includes(k) ? "This is an…" : "This is a…" });
+const draw = x => '<button type="button" class="load' + (x.m ? " many" : "") + '" aria-label="Игрушка на ленте">' + img(x.k[1]).repeat(x.m ? 3 : 1) + "</button>";
+/* партия из трёх предметов: каждый — в свою коробку */
+const batch = (l, crates, hint) => ({ how: "Отправь каждый предмет в нужную коробку: нажми на коробку или перетащи.", q: "", full: l[2].s, hint, solve: () => l.map(x => () => [...scene.querySelectorAll(".crs button")].find(b => b.dataset.t === x.to).click()),
+show() { scene.innerHTML = '<div class="belt"></div><div class="crs" lang="en" style="--n:' + crates.length + '">' + crates.map(c => '<button type="button" data-t="' + c + '"><b>' + c + "</b></button>").join("") + "</div>"; },
+custom(z) { const c = el("div", "cnt", "<i></i>".repeat(l.length)); $("#answers").append(c); const C = [...scene.querySelectorAll(".crs button")]; let n = 0; const next = () => { const o = $(".load", scene); o && o.remove(); const x = l[n]; $("#q").textContent = x.m ? "What are these?" : "What’s this?"; scene.insertAdjacentHTML("beforeend", draw(x)); dragify($(".load", scene), { targets: () => C, drop: put, tap: () => { } }); };
+const put = b => { if (z.over) return; const x = l[n]; if (b.dataset.t !== x.to) { redo(b, "no"); return z.wrong(); } redo(b, "got"); const i = c.children[n]; i.innerHTML = img(x.k[1]); i.classList.add("on"); n++; if (n === l.length) { $(".load", scene).remove(); $("#q").textContent = x.s; return z.right(); } Sound.play("wear"); $("#fb").innerHTML = '<div class="msg ok" role="status">' + x.s + "</div>"; next(); };
+C.forEach(b => { b.onclick = () => put(b); }); next(); } });
+const H1 = "Один предмет — This is, несколько — These are.", H2 = "An — перед словом, которое начинается с гласного звука: an apple.";
+const two = () => { const o = some(ONE, 3), f = shuffle([0, 1, pick([0, 1])]); return batch(o.map((k, i) => it(k, f[i])), ["This is a…", "These are…"], H1); };
+const aan = () => batch(shuffle([it(pick(ONE), 0), ...some(AN, 2).map(k => it(k, 0))]), ["This is a…", "This is an…"], H2);
+const all = () => { const o = some(ONE, 2); return batch(shuffle([it(o[0], 0), it(o[1], 1), it(pick(AN), 0)]), ["This is a…", "This is an…", "These are…"], H1 + " " + H2); };
+const still = x => () => { scene.innerHTML = '<div class="belt"></div>' + draw(x); $(".load", scene).style.animation = "none"; };
+const word = m => { const x = it(pick(ONE), m); return choose("Одна игрушка или несколько? Выбери слово.", x.s.replace(/ [\w ]+\.$/, m ? " ___." : " a ___."), m ? [x.w, x.k[0]] : [x.w, x.k[0] + "s"], still(x), { hint: "Несколько — с -s на конце: dolls." }); };
+const say = m => { const x = it(m ? pick(ONE) : pick([...ONE, ...AN]), m); return build("Составь фразу для наклейки на коробку.", x.s, still(x), { hint: H1 }); };
+const ques = m => { const x = it(pick(ONE), m); return choose("Какой вопрос задаст мастер?", x.s, m ? ["What are these?", "What’s this?"] : ["What’s this?", "What are these?"], still(x), { cols: "", full: (m ? "What are these? " : "What’s this? ") + x.s, hint: H1 }); };
+new Quiz({ words: ["This is a…", "This is an…", "These are…", "doll — dolls", "ball — balls", "train — trains"], pic: zoo3(["toys/train", "toys/soldier", "toys/doll"]),
+make() { return [two(), word(1), aan(), say(0), two(), ques(1), all(), word(0), say(1), aan(), ques(0), all(), say(1), all()]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

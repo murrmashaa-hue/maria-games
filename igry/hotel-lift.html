@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Lift — игра «Этажи и порядковые числительные», 5 класс</title>
+<meta name="description" content="Игра по английскому для 5 класса: ты лифтёр в высокой гостинице, развези гостей по этажам. The twelfth floor, please! The pool is on the twentieth floor. First — twentieth.">
+<link rel="canonical" href="https://mariagames.ru/igry/hotel-lift.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Hotel Lift — игра «Этажи и порядковые числительные», 5 класс"><meta property="og:description" content="Игра по английскому для 5 класса: ты лифтёр в высокой гостинице, развези гостей по этажам. The twelfth floor, please! The pool is on the twentieth floor. First — twentieth."><meta property="og:url" content="https://mariagames.ru/igry/hotel-lift.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-hotellift.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:108px}}
+.scene{background:#F7E9CF url(img/mech/hotel.webp) 50% 100%/cover}.lf{position:absolute;left:50%;bottom:2cqh;translate:-50% 0;width:62cqh;height:94cqh;background:linear-gradient(90deg,#B9864B,#E2BE85,#B9864B);border-radius:3cqh 3cqh 0 0;padding:16cqh 4cqh 0}.dsp{position:absolute;left:50%;top:2.4cqh;translate:-50% 0;min-width:22cqh;text-align:center;background:#2D3142;color:#FFD75E;border-radius:2cqh;font-weight:800;font-size:9cqh;line-height:1.25;padding:0 .4em;font-variant-numeric:tabular-nums}.cab{position:relative;height:100%;overflow:hidden;background:linear-gradient(#FFF6DF,#EAD3A5)}.cab>img{position:absolute;left:50%;bottom:0;translate:-50% 0;height:62cqh}.dr{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(90deg,#A9B4C2,#D8DFE7 50%,#A9B4C2);transition:transform .7s}.dr.l{left:0;border-right:.4cqh solid #7E8896}.dr.r{right:0;border-left:.4cqh solid #7E8896}.lf.op .l{transform:translateX(-100%)}.lf.op .r{transform:translateX(100%)}
+.gs{position:absolute;bottom:1cqh;height:74cqh;translate:-50% 0;z-index:2;transition:opacity .4s}.sg{position:absolute;left:2cqw;top:6cqh;width:min(42cqw,66cqh);background:#2D5E52;color:#fff;border:.9cqh solid #E2BE85;border-radius:3cqh;padding:1.6cqh 2.6cqh;font-weight:800;font-size:clamp(13px,5cqh,29px);line-height:1.45;z-index:3}.sg p{display:flex;justify-content:space-between;gap:.6em;white-space:nowrap}.sg p b{color:#FFD75E}.side .lf{left:74%}
+.bub{position:absolute;left:3cqw;top:5cqh;max-width:42cqw;z-index:4;--tail:40%}
+.pnl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;background:#DDE2E8;border-radius:20px;padding:12px}.pnl button{aspect-ratio:1;border-radius:50%;background:#fff;border:3px solid #B9C2CD;font-weight:800;font-size:19px;padding:0;line-height:1}.pnl button.no{animation:shake .35s;opacity:.4}.pnl button.on{background:#FFD75E;border-color:#E0A92F}
+@media(max-width:860px){.pnl{gap:5px;padding:9px}.pnl button{aspect-ratio:auto;min-height:42px;border-radius:14px;font-size:17px}}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Hotel Lift","description":"Игра по английскому для 5 класса: ты лифтёр в высокой гостинице, развези гостей по этажам. The twelfth floor, please! The pool is on the twentieth floor. First — twentieth.","url":"https://mariagames.ru/igry/hotel-lift.html","image":"https://mariagames.ru/igry/img/card-hotellift.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Дом","Числа","on the first floor","порядковые числительные"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Hotel Lift"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/mech/hotel.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Hotel Lift</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Лифт в гостинице и табло с номером этажа"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Ты лифтёр в высокой гостинице: развези гостей по этажам. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">ground floor, first, second, third, fifth, twelfth, twentieth, lift</span>.</p>
+<p><b>Грамматика:</b> on the first floor, порядковые числительные.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="birthday-calendar.html">When Is Your Birthday?</a> — день рождения, порядковые числительные</li><li><a href="how-many-animals.html">How Many Animals?</a> — числа, How many…?</li><li><a href="in-the-dark.html">In the Dark</a> — мебель, What’s this? It’s a…</li><li><a href="go-fishing.html">Go Fishing!</a> — дом, What’s this? — It’s a…</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["teen/t_suitcase","teen/b_hotel"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const ok1 = () => scene.querySelector('[data-ok="1"]').click();
+const O = ["ground", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth"], ALL = Array.from({ length: 20 }, (_, i) => i + 1), GS = ["p_nora", "p_tom", "p_henry", "p_yoko", "p_white", "leo_wave", "h1", "h2", "h6"]; let gi = 0; preload(GS.map(g => "teen/" + g));
+const fl = n => "the " + O[n] + " floor", D = n => n ? String(n) : "G", lift = (n, who, op) => '<div class="lf' + (op ? " op" : "") + '"><div class="dsp">' + D(n) + '</div><div class="cab">' + (who ? img("teen/" + who) : "") + '<i class="dr l"></i><i class="dr r"></i></div></div>', guest = (g, t) => '<div class="say bub" lang="en">' + t + '</div><img class="gs" src="img/teen/' + g + '.webp" alt="" style="left:18cqw;height:60cqh">', stop = () => { const l = $(".lf", scene); l && l.classList.add("op"); };
+const sign = l => '<div class="sg" lang="en">' + l.map(([r, n]) => "<p><span>" + r + "</span><b>" + D(n) + "</b></p>").join("") + "</div>";
+const rooms = () => { const n = some(ALL.slice(1), 3).sort((a, b) => b - a); return [["pool", n[0]], ["dining room", n[1]], ["shop", n[2]], ["hall", 0]]; };
+/* нажать кнопку этажа: лифт едет, двери открываются */
+const press = (n, how, q, show, full, hint) => ({ how, q, full, hint, solve: () => [() => $("#answers").querySelector('[data-n="' + n + '"]').click()], show, custom(z) { const p = el("div", "pnl"); $("#answers").append(p); [...ALL, 0].forEach(i => { const b = btn("", D(i), () => { if (z.over || b.classList.contains("no")) return; if (i !== n) { b.classList.add("no"); return z.wrong(); } b.classList.add("on"); const s = $(".dsp", scene), g = $(".gs", scene); if (g) { const c = $(".cab", scene); c.insertAdjacentHTML("afterbegin", '<img src="' + g.getAttribute("src") + '" alt="">'); g.style.opacity = 0; } let k = z.from || 0; const me = z.t, run = () => { if (z.t !== me || !s.isConnected) return; if (k === n) return stop(); k += Math.sign(n - k); s.textContent = D(k); setTimeout(run, Math.max(35, 700 / 20)); }; run(); z.right(); }); b.dataset.n = i; b.setAttribute("aria-label", i ? "Этаж " + i : "Нижний этаж"); p.append(b); }); } });
+const go = n => { const g = GS[gi++ % GS.length]; return press(n, "Гость называет этаж. Нажми нужную кнопку в лифте.", cap(fl(n)) + ", please!", () => { scene.innerHTML = '<div class="side">' + lift(0) + "</div>" + guest(g, cap(fl(n)) + ", please!"); }, cap(fl(n)) + ".", n ? "Порядковые числительные: fourth — 4-й, fourteenth — 14-й." : "Ground floor — самый нижний, кнопка G."); };
+const near = n => { const s = new Set([n < 11 ? n + 10 : n - 10, n > 1 ? n - 1 : 2, n < 20 ? n + 1 : 18]); s.delete(n); return some([...s].filter(x => x > 0 && x < 21), 2); };
+const read = n => choose("Лифт приехал. Какой это этаж?", "What floor is it?", [n, ...near(n)].map(x => cap(fl(x))), () => { scene.innerHTML = lift(n, GS[gi++ % GS.length], 1); }, { cols: "", full: "It’s " + fl(n) + ".", hint: "Посмотри на число над дверями." });
+const where = k => { const l = rooms(), [r, n] = l[k], w = near(n || 1); return choose("Посмотри на табличку и ответь гостю.", "Where’s the " + r + "?", ["It’s on " + fl(n) + ".", ...(n ? w : [1, 10]).map(x => "It’s on " + fl(x) + ".")], () => { scene.innerHTML = '<div class="side">' + lift(0) + "</div>" + sign(l); }, { cols: "", hint: "Найди слово на табличке: " + r + "." }); };
+const take = k => { const l = rooms(), [r, n] = l[k]; return press(n, "Найди место на табличке и нажми кнопку.", "Where’s the " + r + ", please?", () => { scene.innerHTML = '<div class="side">' + lift(0) + "</div>" + sign(l); }, "It’s on " + fl(n) + ".", "Найди слово на табличке: " + r + "."); };
+const say = () => { const n = pick(ALL.slice(1)); return build("Ответь гостю: где его комната?", "Your room is on " + fl(n) + ".", () => { scene.innerHTML = lift(n, GS[gi++ % GS.length], 1); }, { hint: "Сначала Your room is." }); };
+const next = () => { const n = pick([1, 2, 3, 4, 8, 11, 12, 19]); return choose("Лифт едет вверх. Какой этаж следующий?", O[n] + ", ___", [O[n + 1], O[n + 1 < 11 ? n + 11 : n - 9], O[n > 1 ? n - 1 : 5]], () => { scene.innerHTML = lift(n); }, { cols: "", full: cap(O[n]) + ", " + O[n + 1] + ".", hint: "Считай по порядку: first, second, third…" }); };
+new Quiz({ words: ["first", "second", "third", "fifth", "ninth", "twelfth", "twentieth", "ground floor", "lift"], pic: zoo3(["teen/p_nora", "teen/b_hotel", "teen/p_tom"]),
+make() { const a = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), b = shuffle([11, 12, 13, 14, 15, 16, 17, 18, 19, 20]); return [go(a[0]), go(a[1]), read(a[2]), go(b[0]), where(1), go(0), next(), read(b[1]), take(0), go(b[2]), say(), where(3), go(a[3]), take(2), next(), read(b[3]), go(b[4])]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

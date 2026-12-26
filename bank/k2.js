@@ -38,7 +38,7 @@ L("Собери слово", "Собери слово из букв.", ["house|{
 r: R("My house", "Hello! I’m Kate. Look! This is my house. This is my kitchen. Mummy is in the kitchen. This is my living room. Daddy is in the living room. And this is my bedroom. I’m in my bedroom!", ["My name is ___.|Kate|Ann|Sam", "Mummy is in the ___.|kitchen|bedroom|bathroom", "Daddy is in the ___.|living room|kitchen|bathroom", "Kate is in the ___.|bedroom|living room|kitchen", "Yes or no? “Daddy is in the bathroom.”|No|Yes"]),
 wr: W("Напиши, что это", "Посмотри на картинку и допиши фразу.", ["{kitchen} It’s a ___.|kitchen", "{bedroom} It’s a ___.|bedroom", "{bathroom} It’s a ___.|bathroom", "{house} It’s a ___.|house", "{living} It’s a ___ room.|living"]) , x2: "in the" },
 
-{ t: "Мебель и предметы в комнате", w: "bed, chair, table, desk, window, door", g: "What’s this? — It’s a…", x: "bed chair table desk window door radio", games: ["in-the-dark", "cards-furniture", "anagrams-furniture"],
+{ t: "Мебель и предметы в комнате", w: "bed, chair, table, desk, window, door", g: "What’s this? — It’s a…", x: "bed chair table desk window door radio", games: ["go-fishing", "in-the-dark", "cards-furniture", "anagrams-furniture"],
 p: [
 C("What’s this?", "Посмотри на картинку и ответь.", ["{bed} What’s this?|It’s a bed.|It’s a desk.|It’s a chair.", "{chair} What’s this?|It’s a chair.|It’s a table.|It’s a bed.", "{table} What’s this?|It’s a table.|It’s a chair.|It’s a window.", "{desk} What’s this?|It’s a desk.|It’s a door.|It’s a bed.", "{lamp} Is it a chair?|No, it’s a lamp.|Yes, it’s a chair.|No, it’s a desk."]),
 S("Мебель или комната?", "Разложи слова на две группы.", { "Комнаты": ["kitchen", "bedroom", "bathroom", "living room"], "Мебель": ["bed", "chair", "table", "desk"] }),
@@ -103,7 +103,7 @@ X("Найди ошибку", "Нажми на неверное слово.//Од
 r: R("Two friends", "Hello! I’m Ella. I’m an elephant. I’m big! My nose is long and my ears are big. My tail is short. My friend is Mike. He’s a mouse. He’s small. Mike: “My nose is short and my tail is long.” We like bananas and biscuits!", ["Ella is ___.|big|small|short", "Ella: “My tail is ___.”|short|long", "Mike is ___.|a mouse|an elephant|a dog", "Mike: “My tail is ___.”|long|short|big", "Yes or no? “I’m Ella. My nose is long.”|Yes|No"]),
 wr: W("Опиши животное", "Посмотри на картинку и впиши слово.", ["{elephant} It’s b _ _.|big", "{mouse} It’s s m _ l l.|small", "{snake} It’s l _ _ g.|long", "{rabbit} My ears ___ long.|are", "{elephant} My nose ___ long.|is", "{horse} Is it big? Yes, it ___.|is"]), x2: "we ella mike elephant snake chick his" },
 
-{ t: "Что умеют животные", w: "run, jump, swim, fly", g: "It can… / It can’t… Can it…? — Yes, it can. / No, it can’t.", x: "can can't run jump swim fly sing dance climb", games: ["can-a-fish-fly", "can-you-save-the-day", "cards-abilities", "anagrams-abilities"],
+{ t: "Что умеют животные", w: "run, jump, swim, fly", g: "It can… / It can’t… Can it…? — Yes, it can. / No, it can’t.", x: "can can't run jump swim fly sing dance climb", games: ["frog-jumps", "can-a-fish-fly", "can-you-save-the-day", "cards-abilities", "anagrams-abilities"],
 p: [
 C("Can it…?", "Посмотри на картинку и ответь.", ["{bird} Can it fly?|Yes, it can.|No, it can’t.", "{horse} Can it fly?|No, it can’t.|Yes, it can.", "{fish} Can it swim?|Yes, it can.|No, it can’t.", "{fish} Can it run?|No, it can’t.|Yes, it can.", "{rabbit} Can it jump?|Yes, it can.|No, it can’t.", "{dog} Can it run?|Yes, it can.|No, it can’t."]),
 C("can или can’t?", "Выбери слово.//can — умеет, can’t — не умеет.", ["A fish ___ swim.|can|can’t", "A cat ___ fly.|can’t|can", "A horse ___ run.|can|can’t", "A frog ___ jump.|can|can’t", "A snake ___ dance and sing.|can’t|can", "A bird ___ fly.|can|can’t"]),
@@ -113,7 +113,7 @@ r: R("The animal show", "Look at my animals! This is Bob. He’s a frog. He can 
 wr: W("Напиши, что умеет", "Посмотри на картинку и допиши.", ["{bird} It can ___.|fly|sing", "{fish} It can ___.|swim", "{horse} It ___ run.|can", "{cat} Can it fly? No, it ___.|can’t|cannot", "{frog} Can it jump? Yes, it ___.|can", "{snake} {no} fly: It …|It can’t fly|It cannot fly"]), x2: "show bob lulu" }] },
 
 { n: "Модуль 4", en: "My Toys!", ru: "Мои игрушки", subs: [
-{ t: "Игрушки", w: "toy, doll, ball, teddy bear, kite, car, train, robot", g: "This is… It’s a…", x: "toy doll ball teddy bear kite car train robot soldier box", games: ["this-or-that", "big-red-robot", "cards-toys", "anagrams-toys"],
+{ t: "Игрушки", w: "toy, doll, ball, teddy bear, kite, car, train, robot", g: "This is… It’s a…", x: "toy doll ball teddy bear kite car train robot soldier box", games: ["whats-this", "this-or-that", "big-red-robot", "cards-toys", "anagrams-toys"],
 p: [
 M("Слово и картинка", "Соедини слово с картинкой.", ["doll|{doll}", "ball|{ball}", "teddy bear|{teddy}", "train|{train}", "kite|{week/kite}", "toy soldier|{soldier}"]),
 C("What’s this?", "Посмотри на картинку и ответь.", ["{train}|It’s a train.|It’s a car.|It’s a robot.", "{doll}|It’s a doll.|It’s a teddy bear.|It’s a kite.", "{week/kite}|It’s a kite.|It’s a ball.|It’s a train.", "{teddy}|It’s a teddy bear.|It’s a robot.|It’s a doll.", "{soldier}|It’s a toy soldier.|It’s a doll.|It’s a teddy bear."]),
@@ -122,7 +122,7 @@ C("Загадки", "Прочитай и выбери игрушку.", ["It can
 r: R("My toy box", "This is my toy box. Look! This is my ball. And this is my teddy bear Ted. He’s my favourite toy. This is my robot. It can dance! And where’s my train? It isn’t in the toy box. It’s under my bed. I like my toys!", ["Ted is a ___.|teddy bear|robot|doll", "The robot can ___.|dance|fly|swim", "Where’s the train?|Under the bed|In the toy box|On the table", "Yes or no? “The ball is in the toy box.”|Yes|No"]),
 wr: W("Подпиши игрушку", "Посмотри на картинку и допиши фразу.", ["{doll} It’s a ___.|doll", "{ball} It’s a ___.|ball", "{train} It’s a ___.|train", "{week/kite} It’s a ___.|kite", "r _ b _ t|robot", "{teddy} This is my ___ bear.|teddy"]), x2: "play football with ted" },
 
-{ t: "Цвет и внешний вид", w: "colours, big, small, old, new", g: "It’s… It’s a big red ball.", x: "red blue green yellow white black brown pink colour new old", games: ["big-red-robot", "cards-colours", "guess-who", "anagrams-colours"],
+{ t: "Цвет и внешний вид", w: "colours, big, small, old, new", g: "It’s… It’s a big red ball.", x: "red blue green yellow white black brown pink colour new old", games: ["find-the-pair", "big-red-robot", "cards-colours", "guess-who", "anagrams-colours"],
 p: [
 M("Цвет и слово", "Соедини цвет со словом.", ["red|{#D9392F}", "blue|{#2F6FD6}", "green|{#3D9A47}", "yellow|{#F6CE2E}", "black|{#222222}", "brown|{#80502B}", "pink|{#F48FB8}"]),
 C("Какого цвета?", "Посмотри на картинку и выбери фразу.", ["{hat_red}|It’s red.|It’s blue.|It’s green.", "{bird}|It’s blue.|It’s yellow.|It’s red.", "{frog}|It’s green.|It’s brown.|It’s pink.", "{teddy}|It’s brown.|It’s white.|It’s black.", "{chick}|It’s yellow.|It’s green.|It’s blue.", "{rabbit}|It’s white.|It’s black.|It’s brown."]),

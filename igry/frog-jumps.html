@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frog Jumps — игра «Can и can’t» по английскому, 2 класс</title>
+<meta name="description" content="Игра по английскому для 2 класса: прыгай по кувшинкам и составляй фразы о животных. A fish can swim. Can it fly? No, it can’t. Глаголы run, jump, swim, fly, climb.">
+<link rel="canonical" href="https://mariagames.ru/igry/frog-jumps.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Frog Jumps — игра «Can и can’t» по английскому, 2 класс"><meta property="og:description" content="Игра по английскому для 2 класса: прыгай по кувшинкам и составляй фразы о животных. A fish can swim. Can it fly? No, it can’t. Глаголы run, jump, swim, fly, climb."><meta property="og:url" content="https://mariagames.ru/igry/frog-jumps.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-frogjumps.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:108px}}
+.scene{background:radial-gradient(circle at 20% 24%,#ffffff55 0 3%,transparent 3.4%),radial-gradient(circle at 78% 66%,#ffffff44 0 4%,transparent 4.4%),linear-gradient(170deg,#9FDDE6,#6FBFD6);border:1cqh solid #ffffffb0}#scene.scene.open{background:radial-gradient(circle at 20% 24%,#ffffff55 0 3%,transparent 3.4%),radial-gradient(circle at 78% 66%,#ffffff44 0 4%,transparent 4.4%),linear-gradient(170deg,#9FDDE6,#6FBFD6)!important;border-radius:5cqh}
+.pond{position:absolute;inset:3cqh 1.5cqw 3cqh 23cqw;display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,minmax(0,1fr));grid-auto-columns:minmax(0,1fr);gap:1cqh .6cqw;place-items:center}
+.pad{position:relative;width:min(29cqh,100%);aspect-ratio:1.06;padding:0;font-weight:800;font-size:clamp(14px,min(5.8cqh,3.9cqw),32px);color:#173f22;line-height:1;opacity:.6;transition:opacity .3s;white-space:nowrap}.pad::before{content:"";position:absolute;inset:0;background:conic-gradient(from 24deg at 50% 50%,#7DC46D 0 312deg,transparent 312deg);border-radius:50%;box-shadow:inset 0 0 0 .8cqh #5FA553}.pad span{display:inline-block;white-space:normal;max-width:94%;text-align:center;position:relative;background:#ffffffd9;border-radius:2.6cqh;padding:.2em .45em}.pad.on{opacity:1}.pad.on::before{filter:brightness(1.12)}.pad.was{opacity:1}.pad.was span{background:#F6E7C4}.pad.sink{animation:sink .6s}.pad.sink span{text-decoration:line-through}@keyframes sink{40%{transform:scale(.7);opacity:.2}}
+.home{position:absolute;left:1cqw;top:50%;translate:0 -50%;width:20cqw;height:44cqh;border-radius:5cqh;background:#A9D88F;border:.8cqh solid #86BF6B}.frog{position:absolute;width:20cqh;height:20cqh;translate:-50% -68%;object-fit:contain;z-index:3;pointer-events:none;transition:left .4s,top .4s;filter:drop-shadow(0 .8cqh .8cqh #2d314255)}.frog.j{animation:wayhop .4s}
+.line2{min-height:56px;border-radius:18px;background:var(--okbg);padding:12px 18px;font-weight:800;font-size:22px}
+@keyframes wayhop{50%{transform:translateY(-9cqh) scale(1.1)}}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Frog Jumps","description":"Игра по английскому для 2 класса: прыгай по кувшинкам и составляй фразы о животных. A fish can swim. Can it fly? No, it can’t. Глаголы run, jump, swim, fly, climb.","url":"https://mariagames.ru/igry/frog-jumps.html","image":"https://mariagames.ru/igry/img/card-frogjumps.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Животные","Действия","It can… / It can’t…","Can it…?"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Frog Jumps"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/animals/meadow.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Frog Jumps</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Лягушка прыгает по кувшинкам со словами"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Прыгай с лягушкой по кувшинкам и составляй правдивые фразы о животных. Занимает 7–10 минут, подходит для 2 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">run, jump, swim, fly, climb, sing</span>.</p>
+<p><b>Грамматика:</b> It can… / It can’t…, Can it…?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="can-a-fish-fly.html">Can a Fish Fly?</a> — животные, It can… / It can’t…</li><li><a href="can-you-save-the-day.html">Can You Save the Day?</a> — животные, can / can’t</li><li><a href="zoo-rules.html">Zoo Rules</a> — животные, must / mustn’t</li><li><a href="cards-abilities.html">Ability cards</a> — умения</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["animals/frog","sea/flowers"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const ok1 = () => scene.querySelector('[data-ok="1"]').click();
+/* что животное точно умеет и точно не умеет */
+const A = { fish: [["swim"], ["fly", "run", "climb"]], bird: [["fly", "sing"], ["climb"]], frog: [["jump", "swim"], ["fly"]], horse: [["run", "jump"], ["fly", "climb"]], rabbit: [["run", "jump"], ["fly"]], cat: [["run", "jump", "climb"], ["fly"]], dog: [["run", "jump", "swim"], ["fly"]], snake: [["swim"], ["fly", "run", "jump"]], duck: [["swim", "fly"], ["climb"]], elephant: [["swim"], ["fly", "jump", "climb"]] }, AN = Object.keys(A); preload(AN.map(a => "animals/" + a));
+const an = a => (a === "elephant" ? "An " : "A ") + a;
+/* cols — слова по столбикам, good(путь) — верна ли фраза, way — пример верного пути */
+const hop = (how, q, pic, cols, way, o = {}) => { const good = o.good || (p => p.join() === way.join()); return { how, q, full: "", ...o, solve: () => way.map((w, i) => () => [...scene.querySelectorAll('.pad[data-c="' + i + '"]')].find(b => b.textContent === w).click()),
+show() { scene.innerHTML = '<div class="home"></div><div class="pond" lang="en"></div>' + '<img class="frog" src="img/animals/frog.webp" alt="" style="left:11cqw;top:56cqh">'; const P = $(".pond", scene); cols.forEach((c, i) => shuffle(c).forEach((w, r) => { const b = el("button", "pad" + (i ? "" : " on"), "<span" + (w.length > 9 ? ' style="font-size:.84em"' : "") + ">" + w + "</span>"); b.type = "button"; b.dataset.c = i; b.style.gridColumn = i + 1; b.style.gridRow = c.length < 3 ? r * 2 + 1 : r + 1; P.append(b); })); },
+custom(z) { clue(pic); const L = el("div", "line2", "…"); L.lang = "en"; $("#answers").append(L); const F = $(".frog", scene), all = [...scene.querySelectorAll(".pad")]; let path = [];
+const go = b => { const s = scene.getBoundingClientRect(), r = b && b.getBoundingClientRect(); F.style.left = b ? (r.left + r.width / 2 - s.left) + "px" : "11cqw"; F.style.top = b ? (r.top + r.height * .42 - s.top) + "px" : "56cqh"; redo(F, "j"); }, open = () => all.forEach(x => x.classList.toggle("on", +x.dataset.c === path.length));
+all.forEach(b => { b.onclick = () => { if (z.over || +b.dataset.c !== path.length) return; path.push(b.textContent); b.classList.add("was"); go(b); L.textContent = path.join(" "); open(); if (path.length < cols.length) { Sound.play("tap"); if (!o.good && b.textContent !== way[path.length - 1]) fail(b); return; } if (good(path)) { z.t.full = path.join(" ").replace(/^./, c => c.toUpperCase()); z.right(); } else fail(b); }; });
+const fail = b => { redo(b, "sink"); z.wrong(); path = []; setTimeout(() => { if (z.over || path.length) return; all.forEach(x => x.classList.remove("was", "sink")); L.textContent = "…"; go(null); open(); }, 700); }; } }; };
+const truth = (a, vs) => p => A[a][p[p.length - 2] === "can" ? 0 : 1].includes(p[p.length - 1].replace(".", ""));
+const say = a => { const [y, n] = A[a], c = pick(y), d = pick(n), e = pick([...y, ...n].filter(v => v !== c && v !== d)); const vs = [...new Set([c, d, e])]; return hop("Прыгай по кувшинкам и скажи правду о животном.", an(a) + "…", "animals/" + a, [[an(a), ...some(AN.filter(x => x !== a), 2).map(an)], ["can", "can’t"], vs.map(v => v + ".")], [an(a), "can", c + "."], { good: p => p[0] === an(a) && truth(a)(p), hint: "Посмотри на картинку: что это животное умеет, а что нет?" }); };
+const ans = (a, y) => { const v = pick(A[a][y ? 0 : 1]); return hop("Прыгай по кувшинкам и ответь на вопрос.", "Can " + an(a).toLowerCase() + " " + v + "?", "animals/" + a, [["Yes,", "No,"], ["it", "he", "is"], ["can.", "can’t."]], y ? ["Yes,", "it", "can."] : ["No,", "it", "can’t."], { hint: "Yes, it can. / No, it can’t." }); };
+const V = ["run", "jump", "swim", "fly", "climb"], VP = { run: "words/run", jump: "words/jump", swim: "doing/swimming", fly: "words/fly", climb: "doing/tree" };
+const ask = v => hop("Спроси о том, что на картинке. Прыгай по порядку.", "Make a question.", VP[v], [["Can", "It", "Is"], ["it", "can", "a"], [v, ...some(V.filter(x => x !== v), 2)].map(x => x + "?")], ["Can", "it", v + "?"], { hint: "Вопрос начинается с Can." });
+const ican = v => hop("Что умеет ребёнок на картинке? Он говорит о себе.", "I…", VP[v], [["I", "It", "Is"], ["can", "am", "is"], [v, ...some(V.filter(x => x !== v), 2)].map(x => x + ".")], ["I", "can", v + "."], { hint: "Я умею — I can." });
+new Quiz({ words: ["can", "can’t", ...V], pic: zoo3(["animals/fish", "animals/frog", "animals/bird"]),
+make() { const a = shuffle(AN), b = shuffle(AN), v = shuffle(V), h = shuffle(["run", "jump", "swim", "climb"]); return [say(a[0]), say(a[1]), ans(b[0], 1), ask(v[0]), say(a[2]), ans(b[1], 0), ican(h[0]), say(a[3]), ask(v[1]), ans(b[2], 0), say(a[4]), ican(h[1]), ans(b[3], 1), ask(v[2]), say(a[5])]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

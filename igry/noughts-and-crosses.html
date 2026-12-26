@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noughts and Crosses — игра «Have got и has got» по английскому, 3 класс</title>
+<meta name="description" content="Игра по английскому для 3 класса: крестики-нолики с дракончиком. Ответь на вопрос о животном и займи клетку. A rabbit has got long ears. Has a fish got legs? No, it hasn’t.">
+<link rel="canonical" href="https://mariagames.ru/igry/noughts-and-crosses.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Noughts and Crosses — игра «Have got и has got» по английскому, 3 класс"><meta property="og:description" content="Игра по английскому для 3 класса: крестики-нолики с дракончиком. Ответь на вопрос о животном и займи клетку. A rabbit has got long ears. Has a fish got legs? No, it hasn’t."><meta property="og:url" content="https://mariagames.ru/igry/noughts-and-crosses.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-noughts.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:108px}}
+.scene{background:#DCEFD8 url(img/doing/park.webp) 50% 100%/cover}.xo{position:absolute;left:3cqw;top:50%;translate:0 -50%;width:min(94cqh,68cqw);aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1.4cqh}.xo button{position:relative;background:#fffffff0;border-radius:3.4cqh;padding:1.4cqh;box-shadow:0 .8cqh 2cqh #2d314230;border:.8cqh solid #fff;min-width:0;min-height:0}.xo button img{width:100%;height:100%;object-fit:contain;display:block}.xo .sel{border-color:var(--honey);box-shadow:0 0 0 .8cqh #E8B04A66}.xo .X img,.xo .O img{opacity:.28}.xo .X{background:#E1EFDC}.xo .O{background:#FFE1D8}.xo .X::after,.xo .O::after{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:22cqh;line-height:1;animation:pop .35s}.xo .X::after{content:"✕";color:#3F8A3A}.xo .O::after{content:"○";color:#D8593F;font-size:25cqh}.xo .win{border-color:#6BAF63}.xo .lose{border-color:#D8593F}
+.vs{position:absolute;right:2cqw;bottom:3cqh;width:25cqw;text-align:center}.vs img{width:100%;max-height:56cqh;object-fit:contain;display:block}.vs .say{margin-bottom:2.4cqh;font-size:clamp(13px,3cqw,26px);padding:.4em .3em}
+.pickme{background:var(--honey2);border-radius:18px;padding:18px;font-weight:700;font-size:18px;text-align:center}
+@media(max-width:860px){.pickme{padding:12px;font-size:16px}}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Noughts and Crosses","description":"Игра по английскому для 3 класса: крестики-нолики с дракончиком. Ответь на вопрос о животном и займи клетку. A rabbit has got long ears. Has a fish got legs? No, it hasn’t.","url":"https://mariagames.ru/igry/noughts-and-crosses.html","image":"https://mariagames.ru/igry/img/card-noughts.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Животные","Внешность","have got / has got","haven’t / hasn’t got"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Noughts and Crosses"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/doing/park.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Noughts and Crosses</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Поле для крестиков-ноликов с животными"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Крестики-нолики с дракончиком: ответь на вопрос о животном и займи клетку. Занимает 7–10 минут, подходит для 3 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">head, body, legs, tail, ears, mouth</span>.</p>
+<p><b>Грамматика:</b> have got / has got, haven’t / hasn’t got.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="big-ears-long-tail.html">Big Ears, Long Tail</a> — животные, It’s a…</li><li><a href="guess-the-animal.html">Guess the Animal</a> — животные, have got</li><li><a href="how-many-animals.html">How Many Animals?</a> — числа, How many…?</li><li><a href="frog-jumps.html">Frog Jumps</a> — животные, It can… / It can’t…</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["ask/d_think","animals/elephant"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const ok1 = () => scene.querySelector('[data-ok="1"]').click();
+/* верные факты: [да, нет] */
+const A = { cat: [["a long tail", "four legs"], []], bird: [["two legs", "a tail"], ["big ears", "four legs"]], fish: [["a tail", "a mouth"], ["legs", "big ears"]], frog: [["a big mouth", "four legs"], ["a tail", "long ears"]], horse: [["long legs", "a long tail"], ["a short tail"]], rabbit: [["long ears", "a short tail"], ["a long tail"]], elephant: [["big ears", "four legs"], ["a small body"]], mouse: [["a long tail", "small eyes"], ["long legs"]], snake: [["a long body", "a mouth"], ["legs", "big ears"]], duck: [["two legs", "a short tail"], ["big ears", "four legs"]] }; A.cat[1].push("a short tail"); A.mouse[0][1] = "big ears"; const AN = Object.keys(A), PL = { mouse: "Mice", fish: "Fish" }; preload(AN.map(a => "animals/" + a)); preload(["ask/d_joy", "ask/d_think", "ask/d_point"]);
+const an = a => (a === "elephant" ? "an " : "a ") + a, F = [
+a => { const f = pick(A[a][0]); return ["Выбери have или has.", cap(an(a)) + " ___ got " + f + ".", ["has", "have"], "Про одно животное говорим has got."]; },
+a => { const f = pick(A[a][0]); return ["Выбери ответ.", "Has " + an(a) + " got " + f + "?", ["Yes, it has.", "No, it hasn’t."], "Посмотри на картинку."]; },
+a => { const f = pick(A[a][1]); return ["Выбери ответ.", "Has " + an(a) + " got " + f + "?", ["No, it hasn’t.", "Yes, it has."], "Посмотри на картинку."]; },
+a => { const f = pick(A[a][1]); return ["Выбери слово, чтобы фраза стала верной.", cap(an(a)) + " ___ got " + f + ".", ["hasn’t", "has"], "Hasn’t got — нет, has got — есть."]; },
+a => { const f = pick(A[a][0]).replace(/^a (.*)$/, "$1s"); return ["Говорим о многих. Выбери have или has.", (PL[a] || cap(a) + "s") + " ___ got " + f + ".", ["have", "has"], "Про многих говорим have got."]; },
+a => { const f = pick(A[a][0]); return ["Животное рассказывает о себе. Выбери слово.", "I’m " + an(a) + ". I ___ got " + f + ".", ["have", "has"], "Говорю о себе — I have got."]; }];
+const LN = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]; let G3, bag = [];
+const fresh = () => { G3 = { a: some(AN, 9), m: Array(9).fill("") }; }, line = s => LN.find(l => l.every(i => G3.m[i] === s)), free = () => G3.m.map((x, i) => x ? -1 : i).filter(i => i >= 0), near = s => { for (const l of LN) { const e = l.filter(i => !G3.m[i]); if (e.length === 1 && l.filter(i => G3.m[i] === s).length === 2) return e[0]; } return -1; };
+const draw = (d, t) => { const w = line("X"), o = line("O"); scene.innerHTML = '<div class="xo">' + G3.a.map((a, i) => '<button type="button" aria-label="Клетка ' + (i + 1) + '" class="' + G3.m[i] + (w && w.includes(i) ? " win" : "") + (o && o.includes(i) ? " lose" : "") + '"' + (G3.m[i] ? " disabled" : "") + ">" + img("animals/" + a) + "</button>").join("") + '</div><div class="vs" lang="ru">' + (t ? '<div class="say">' + t + "</div>" : "") + img("ask/" + d) + "</div>"; };
+/* ход: выбрать клетку, ответить; дракончик отвечает своим ходом */
+const turn = first => ({ how: "Твой ход: выбери клетку с животным.", q: "What is it?", full: "", solve: () => [() => scene.querySelector(".xo button:not([disabled])").click(), () => [...$("#answers").querySelectorAll(".opt")].find(b => b.textContent === quizT.ans).click()],
+show(z) { quizT = z.t; if (first || !G3 || G3.end) fresh(); draw("d_point"); },
+custom(z) { const t = z.t, box = $("#answers"), tip = el("div", "pickme", "Нажми на любую свободную клетку. Собери три ✕ в ряд!"); tip.lang = "ru"; box.append(tip); scene.querySelectorAll(".xo button").forEach((b, i) => { b.onclick = () => { if (z.over || t.cell != null || G3.m[i]) return; Sound.play("tap"); t.cell = i; b.classList.add("sel"); if (!bag.length) bag = shuffle([0, 1, 2, 3, 4, 5]); const [how, q, opts, hint] = F[bag.pop()](G3.a[i]); t.ans = opts[0]; t.hint = hint; t.full = q.includes("___") ? q.replace("___", opts[0]) : opts[0]; $("#how").textContent = how; $("#q").innerHTML = q.replace("___", '<span class="gap">&nbsp;</span>'); box.innerHTML = ""; z.options(box, { opts, ans: opts[0], cols: opts[0].length < 8 ? "two" : "" }); }; }); },
+done() { const t = quizT; G3.m[t.cell] = "X"; t.cell = null; let d = "d_think", s = ""; if (line("X")) { G3.end = 1; d = "d_joy"; s = "Твоя победа!"; } else if (!free().length) { G3.end = 1; s = "Ничья!"; } else { let i = near("O"); if (i < 0 || Math.random() < .5) { const b = near("X"); i = b >= 0 && Math.random() < .55 ? b : pick(free()); } G3.m[i] = "O"; if (line("O")) { G3.end = 1; d = "d_joy"; s = "Я выиграл!"; } else if (!free().length) { G3.end = 1; s = "Ничья!"; } } draw(d, s); scene.querySelectorAll(".xo button").forEach(b => { b.disabled = true; }); } });
+let quizT; fresh();
+new Quiz({ words: ["have got", "has got", "haven’t got", "hasn’t got", "ears", "legs", "tail", "mouth", "body"], pic: zoo3(["animals/rabbit", "ask/d_joy", "animals/elephant"]),
+make() { return Array.from({ length: 14 }, (_, i) => turn(!i)); } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>
