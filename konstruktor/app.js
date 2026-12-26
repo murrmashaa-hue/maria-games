@@ -66,30 +66,34 @@
   const save = () => { if (!cur) return; P.sync(cur.plan); store.set("ku.plan", cur); };
 
   /* ---------- проходной урок из банка заданий (urok/lesson.js) ---------- */
-  const KIND = { hi: "warmup", wu: "warmup", nw: "intro", nt: "intro", ow: "warmup", ls: "intro", gr: "intro", vx: "practice", gx: "practice", lp: "practice", br: "practice", tk: "practice", gm: "consolidation", rd: "consolidation", wr: "consolidation", rp: "consolidation", rf: "wrapup" };
+  const KIND = { hi: "warmup", wu: "warmup", nw: "intro", nt: "intro", li: "practice", sp: "practice", ck: "wrapup", ow: "warmup", ls: "intro", gr: "intro", vx: "practice", gx: "practice", lp: "practice", br: "practice", tk: "practice", gm: "consolidation", rd: "consolidation", wr: "consolidation", rp: "consolidation", rf: "wrapup" };
   const FORM = { C: "выбор ответа", M: "найди пару", O: "порядок слов", S: "разложи по группам", W: "впиши ответ", L: "слово из букв", R: "текст и вопросы", G: "слова в тексте", Q: "по порядку", X: "найди ошибку", A: "аудирование" };
   const many = e => e.k === "S" ? Object.values(e.groups).flat().length : e.k === "G" ? (e.text.match(/\[/g) || []).length : e.items.length;
   const end = s => /[.?!…]$/.test(s) ? s : s + ".";
+  const tasks = e => { const n = many(e), a = n % 10, b = n % 100; return n + (a === 1 && b !== 11 ? " задание" : a > 1 && a < 5 && (b < 12 || b > 14) ? " задания" : " заданий"); };
   function describe(s, L) {
-    const ex = s.ex ? "«" + s.ex.t.replace(/^Вспомним прошлый урок: /, "") + "» (" + FORM[s.ex.k] + ", " + many(s.ex) + " заданий)" : "";
+    const ex = s.ex ? "«" + s.ex.t.replace(/^Вспомним прошлый урок: /, "") + "» (" + FORM[s.ex.k] + ", " + tasks(s.ex) + ")" : "";
     return (({
       hi: () => "Приветствие. Цели для детей: " + end(L.can.join("; ")),
-      wu: () => "Повторяем прошлую подтему «" + s.fromName + "»: " + ex + ".",
+      wu: () => "Вспоминаем слова прошлых уроков: «" + s.from.join("», «") + "». Ученик называет слово по картинке и проверяет себя.",
       nw: () => "Новые слова: " + (s.part || L.words.map((_, k) => k)).map(k => L.words[k].en).join(", ") + ". Каждое слово по циклу MPF: значение по картинке → звучание (хором и по одному) → написание.",
       nt: () => "Запиши новые слова в тетрадь: " + s.part.map(k => L.words[k].en).join(", ") + ". Одно слово — одна строчка.",
       ow: () => "Вспоминаем знакомые слова: " + s.part.map(k => L.words[k].en).join(", ") + ". Ученик называет слово по картинке и проверяет себя.",
-      ls: () => "Аудирование: слушаем только что введённые слова и выбираем картинку или написание.",
+      ls: () => "Аудирование: слушаем новые слова и выбираем картинку.",
       vx: () => "Тренируем слова: " + ex + ".",
       br: () => "Физкультминутка: дети повторяют слова урока и двигаются.",
       gr: () => (s.rev ? "Повторяем правило: " : "Новая грамматика: ") + s.cards.map(c => UROK_GRAM[c].t).join("; ") + ". Сначала примеры и вопрос «Что ты заметил?», потом правило и схема.",
       gx: () => "Тренируем грамматику: " + ex + ".",
       lp: () => "Аудирование: слушаем фразу и выбираем её из трёх.",
       rp: () => "Повторяем подтему «" + s.fromName + "»: " + ex + ".",
+      li: () => "Аудирование: короткая история «" + s.story.t + "» и " + s.ex.items.length + " вопроса. Текст закрыт, его можно открыть после ответов.",
+      sp: () => "Каждый ребёнок говорит 5–6 своих фраз по образцу: " + (s.ask ? s.ask + " — " : "") + s.say.replace(/___\.?/, "…") + " Картинки: " + s.cards.join(", ") + ".",
+      ck: () => "Возвращаемся к заданиям, где были ошибки. Потом " + s.test.length + " задания по целям урока без подсказок: " + s.test.map(t => t.goal.toLowerCase()).join("; ") + ".",
       tk: () => "Говорим в парах. " + (L.talk[0] || "") + " Образец: " + L.talk.slice(1).join(" — "),
       gm: () => "Интерактивная игра на 5–8 минут.",
       rd: () => "Чтение: " + ex + ".",
       wr: () => "Письмо: " + ex + ".",
-      rf: () => "Рефлексия в игре: дети выбирают предмет и устно отвечают, какое слово, фразу или правило запомнили. Затем итоги урока." + (L.homework.length ? " Домашнее задание: " + L.homework.map(x => x.game ? "игра «" + x.game.title + "»" : "«" + x.ex.t.replace(/^Вспомним прошлый урок: /, "") + "»").join(", ") + "." : "")
+      rf: () => "Рефлексия в игре: дети выбирают предмет и устно отвечают, какое слово, фразу или правило запомнили. Затем итоги урока." + (h => { const t = a => a.map(x => x.game ? "игра «" + x.game.title + "»" : "«" + x.ex.t + "»").join(", "); return (h.must.length ? " Домашнее задание: " + t(h.must) + "." : "") + (h.more.length ? " По желанию: " + t(h.more) + "." : ""); })(UROK_LESSON.split(L.homework))
     })[s.kind] || (() => ""))();
   }
   function lessonPlan(req, topic) {
@@ -131,14 +135,14 @@
         h("button.del", { type: "button", "aria-label": "Удалить этап «" + name + "»", onclick: () => { const back = snapshot(); list.splice(i, 1); save(); render(); toast("Этап удалён", back); } }, "Удалить")));
   }
   /* готовый урок карточками: что дети будут делать на каждом этапе */
-  const KN = { hi: ["👋", "Начало"], wu: ["🔁", "Повторение"], ow: ["🔁", "Повторение"], rp: ["🔁", "Повторение"], nw: ["🆕", "Новые слова"], nt: ["📝", "Тетрадь"], ls: ["🎧", "Аудирование"], lp: ["🎧", "Аудирование"], gr: ["📘", "Правило"], vx: ["✏️", "Слова"], gx: ["✏️", "Грамматика"], br: ["🤸", "Физкультминутка"], tk: ["💬", "Говорим"], gm: ["🎮", "Игра"], rd: ["📖", "Чтение"], wr: ["✍️", "Письмо"], rf: ["⭐", "Итог"] };
+  const KN = { hi: ["👋", "Начало"], wu: ["🔁", "Повторение"], ow: ["🔁", "Повторение"], rp: ["🔁", "Повторение"], nw: ["🆕", "Новые слова"], nt: ["📝", "Тетрадь"], ls: ["🎧", "Аудирование"], li: ["🎧", "Аудирование"], sp: ["🗣️", "Своя речь"], ck: ["✅", "Проверка"], lp: ["🎧", "Аудирование"], gr: ["📘", "Правило"], vx: ["✏️", "Слова"], gx: ["✏️", "Грамматика"], br: ["🤸", "Физкультминутка"], tk: ["💬", "Говорим"], gm: ["🎮", "Игра"], rd: ["📖", "Чтение"], wr: ["✍️", "Письмо"], rf: ["⭐", "Итог"] };
   const DEMO = 3;
   function lessonCards(p) {
     let L; try { L = UROK_LESSON.build(p.lesson, p.durationMinutes, p.level || "mixed"); } catch (e) { return null; }
     const by = Object.fromEntries(L.stages.map(s => [s.code, s])), acc = window.MG && MG.access(), pic = id => (window.KU_PICS || {})[id];
     const card = (st, i) => {
       const s = by[st.run] || {}, [ic, kind] = KN[s.kind] || ["📝", "Свой этап"], games = st.exercises.map(e => byId(e.id)).filter(Boolean), g = s.game || games[0], im = g && pic(g.id);
-      const what = s.ex ? FORM[s.ex.k] + " · " + many(s.ex) + " заданий" : /^n[wt]$/.test(s.kind) ? (s.part || L.words.map((_, k) => k)).map(k => L.words[k].en).join(", ") : s.kind === "gr" ? s.cards.map(c => UROK_GRAM[c].t).join("; ") : s.kind === "hi" ? "Цели урока" : s.kind === "rf" ? "Игра: дети устно подводят итог урока" : g ? g.title : (st.text || "").split(/(?<=\.)\s/)[0].slice(0, 90);
+      const what = s.kind === "wu" ? "Слова прошлых уроков" : s.kind === "li" ? s.story.t : s.kind === "sp" ? s.say.replace(/___\.?/, "…") : s.kind === "ck" ? s.test.map(t => t.goal).join("; ") : s.ex ? FORM[s.ex.k] + " · " + tasks(s.ex) : /^n[wt]$/.test(s.kind) ? (s.part || L.words.map((_, k) => k)).map(k => L.words[k].en).join(", ") : s.kind === "gr" ? s.cards.map(c => UROK_GRAM[c].t).join("; ") : s.kind === "hi" ? "Цели урока" : s.kind === "rf" ? "Игра: дети устно подводят итог урока" : g ? g.title : (st.text || "").split(/(?<=\.)\s/)[0].slice(0, 90);
       return h("li.kuCard", { "data-kind": s.kind || "own" }, im ? h("img", { src: im, alt: "", loading: "lazy" }) : h("span.ic", { "aria-hidden": "true" }, ic),
         h("div", {}, h("span.k", {}, (i + 1) + " · " + kind + " · " + st.minutes + " мин", !acc && i < DEMO ? h("span.demo", {}, "в демо") : null), h("b", { lang: g && !s.ex && s.kind === "gm" ? "en" : null }, st.title || kind), what && h("p", {}, what)));
     };

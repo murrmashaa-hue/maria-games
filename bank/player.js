@@ -27,6 +27,7 @@
     return `<svg class="clk" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/>${s}<line class="h" x1="50" y1="50" x2="50" y2="29" transform="rotate(${(h % 12) * 30 + m / 2} 50 50)"/><line class="m" x1="50" y1="50" x2="50" y2="19" transform="rotate(${m * 6} 50 50)"/><circle class="c" cx="50" cy="50" r="3"/></svg>`;
   }
   function token(t) {
+    if (/^art:/.test(t)) { const [, id, en] = t.match(/^art:([^/]+)\/(.+)$/); return window.UROK_ART && UROK_ART(id, en) || ""; }
     if (t === "yes" || t === "no") return face(t === "yes"); if (t === "near" || t === "far") return `<span class="pill" lang="ru">${t === "near" ? "близко" : "далеко"}</span>`;
     if (t[0] === "#") return `<span class="sw" style="background:${t}"></span>`; if (/^clock/.test(t)) return clock(...t.split(":").slice(1));
     let m = t.match(/^(\d)\*(.+)/); if (m) return `<span class="many n${m[1]}">${img(m[2]).repeat(+m[1])}</span>`;
@@ -67,7 +68,7 @@
   window.bankSay = say; window.bankBeep = beep; window.bankVoice = () => (voice || findVoice(), voice); window.bankHasRec = t => hasRec(t); window.bankToken = token; window.bankRich = rich; window.bankHush = () => hush();
 
   /* ---------- одно упражнение ---------- */
-  let cur, list = [], marks, bad, step, miss, over, hook = null;
+  let cur, list = [], marks, raw = [], bad, step, miss, over, hook = null;
   const stage = () => $("#bkStage"), fb = () => $("#bkFb");
   const total = e => e.k === "S" ? Object.values(e.groups).flat().length : e.k === "G" ? (e.text.match(/\[/g) || []).length : e.items.length;
   const board = e => "MSQG".includes(e.k);
@@ -76,9 +77,9 @@
   function wrong(extra) { miss++; beep("no"); fb().innerHTML = `<div class="msg no" role="status"><b lang="en">Try again!</b>${extra || (hint() ? ` <span>${esc(hint())}</span>` : "")}</div>`; }
   function next(label, fn) { const b = el("button", "btn honey", label); b.type = "button"; b.id = "bkNext"; b.onclick = () => { hush(); fn(); }; fb().append(b); b.focus({ preventScroll: true }); if (b.getBoundingClientRect().bottom > innerHeight) b.scrollIntoView({ block: "end", behavior: "smooth" }); }
   function right(answer, good = !miss, told) {
-    if (over) return; over = true; marks[step] = good; if (!good) bad.push(answer); dots(); if (!told) beep("ok");
+    if (over) return; over = true; marks[step] = good; if (!good) { bad.push(answer); if (cur.ex.k !== "R") raw.push({ k: cur.ex.k, t: cur.ex.t, how: cur.ex.how, it: cur.ex.items[step], html: answer }); } dots(); if (!told) beep("ok");
     fb().innerHTML = `<div class="msg ${told ? "told" : "ok"}" role="status"><b lang="en">${told ? "Look!" : PRAISE[Math.random() * PRAISE.length | 0]}</b> <span lang="en">${answer}</span></div>`;
-    next(step + 1 < cur.ex.items.length ? "Дальше →" : "Итог →", () => { step++; step < cur.ex.items.length ? show() : end(); });
+    next(step + 1 < cur.ex.items.length ? "Дальше →" : cur.ex.go || "Итог →", () => { step++; step < cur.ex.items.length ? show() : end(); });
   }
   function boardEnd(okCount) { beep("ok"); fb().innerHTML = `<div class="msg ok" role="status"><b lang="en">${PRAISE[Math.random() * PRAISE.length | 0]}</b></div>`; next("Итог →", () => end(okCount)); }
 
@@ -89,13 +90,13 @@
       stage().innerHTML = pics + (txt ? `<p class="q" lang="en">${esc(txt).replace("___", '<span class="gap">&nbsp;</span>')}</p>` : "");
       const box = el("div", "opts" + (allPic ? " pic" : o.every(x => x.length < 13) ? " short" : "") + (o.filter(isCol).length > 1 ? " calm" : "")); box.lang = "en";
       mix(o).forEach(x => { const b = el("button", "opt", rich(x)); b.type = "button"; b.dataset.v = x; if (isPic(x)) b.setAttribute("aria-label", "вариант " + (box.children.length + 1));
-        b.onclick = () => { if (over) return; if (x === o[0]) { b.classList.add("ok"); $$("button", box).forEach(y => y.disabled = true); const g = $(".gap", stage()); if (g) { g.textContent = x; g.classList.add("ok"); } right(allPic ? esc(txt) : txt.includes("___") ? esc(txt.replace("___", x)) : (txt ? esc(txt) + " — " : "") + `<b>${esc(x)}</b>`); } else { b.classList.add("no"); b.disabled = true; wrong(); } }; box.append(b); });
+        b.onclick = () => { if (over) return; if (x === o[0]) { b.classList.add("ok"); $$("button", box).forEach(y => y.disabled = true); const g = $(".gap", stage()); if (g) { g.textContent = x; g.classList.add("ok"); } right(allPic ? esc(txt) : txt.includes("___") ? esc(txt.replace("___", x)) : (txt ? esc(txt) + " — " : "") + `<b>${esc(x)}</b>`); } else if (cur.ex.test) { b.classList.add("no"); beep("no"); $$("button", box).forEach(y => { y.disabled = true; if (y.dataset.v === o[0]) y.classList.add("ok"); }); right(txt.includes("___") ? esc(txt.replace("___", o[0])) : `<b>${rich(o[0])}</b>`, false, true); } else { b.classList.add("no"); b.disabled = true; wrong(); } }; box.append(b); });
       stage().append(box);
     },
     O(it) {
       const words = it.split(" "), slots = el("div", "slots"), tiles = el("div", "tiles"); slots.lang = tiles.lang = "en";
       mixed(words).forEach((w, k) => { const b = el("button", "tile k" + k % 4, esc(w)); b.type = "button"; b.onclick = () => { if (over || slots.classList.contains("no")) return; beep("tap"); (b.parentNode === tiles ? slots : tiles).append(b); if (slots.children.length < words.length) return;
-        if ($$("button", slots).map(x => x.textContent).join(" ") === it) { slots.classList.add("ok"); right(esc(it)); } else { slots.classList.add("no"); wrong(); setTimeout(() => { slots.classList.remove("no"); const a = $$("button", slots), k = a.findIndex((x, i) => x.textContent !== words[i]); a.slice(k).forEach(x => tiles.append(x)); }, 900); } }; tiles.append(b); });
+        if ($$("button", slots).map(x => x.textContent).join(" ") === it) { slots.classList.add("ok"); right(esc(it)); } else if (cur.ex.test) { slots.classList.add("no"); beep("no"); right(esc(it), false, true); } else { slots.classList.add("no"); wrong(); setTimeout(() => { slots.classList.remove("no"); const a = $$("button", slots), k = a.findIndex((x, i) => x.textContent !== words[i]); a.slice(k).forEach(x => tiles.append(x)); }, 900); } }; tiles.append(b); });
       stage().innerHTML = auto(it); stage().append(slots, tiles);
     },
     L(it) {
@@ -127,14 +128,14 @@
       const box = el("div", "match" + (pairs.every(p => isPic(p[1])) ? " pic" : pairs.every(p => p[0].length < 14 && p[1].length < 14) ? " short" : "")); if (pairs.filter(p => p.some(isCol)).length > 1) box.classList.add("calm"); box.lang = "en"; const cols = [L1, R1].map((col, side) => { const c = el("div", "col"); col.forEach(([i, t]) => { const b = el("button", "opt", rich(t)); b.type = "button"; b.dataset.i = i; b.dataset.s = side; if (isPic(t)) b.setAttribute("aria-label", "картинка " + (c.children.length + 1)); c.append(b); }); return c; });
       box.append(...cols); stage().replaceChildren(box);
       box.onclick = ev => { const b = ev.target.closest("button"); if (!b || b.disabled) return; if (!sel || sel.dataset.s === b.dataset.s) { sel && sel.classList.remove("sel"); sel = sel === b ? null : b; sel && sel.classList.add("sel"); beep("tap"); return; }
-        const a = sel; sel = null; a.classList.remove("sel"); if (a.dataset.i === b.dataset.i) { done++; [a, b].forEach(x => { x.disabled = true; x.classList.add("ok"); x.insertAdjacentHTML("beforeend", `<em aria-hidden="true">${done}</em>`); }); fb().innerHTML = ""; if (done === pairs.length) { miss.forEach(i => bad.push(pairs[i].map(rich).join(" — "))); boardEnd(pairs.length - miss.size); } else beep("ok"); }
+        const a = sel; sel = null; a.classList.remove("sel"); if (a.dataset.i === b.dataset.i) { done++; [a, b].forEach(x => { x.disabled = true; x.classList.add("ok"); x.insertAdjacentHTML("beforeend", `<em aria-hidden="true">${done}</em>`); }); fb().innerHTML = ""; if (done === pairs.length) { miss.forEach(i => { const h = pairs[i].map(rich).join(" — "), o = [...new Set(pairs.map(p => p[1]))].filter(x => x !== pairs[i][1]); bad.push(h); if (o.length) raw.push({ k: "C", t: e.t, how: "Найди пару.", it: [...pairs[i], ...mix(o).slice(0, 2)].join("|"), html: h }); }); boardEnd(pairs.length - miss.size); } else beep("ok"); }
         else { const k = a.dataset.s === "0" ? a : b; miss.add(+k.dataset.i); [a, b].forEach(x => { x.classList.add("no"); setTimeout(() => x.classList.remove("no"), 600); }); wrong(); } };
     },
     S(e) {
       const names = Object.keys(e.groups), all = mix(names.flatMap(n => e.groups[n].map(w => [w, n]))); let i = 0, err = 0, m = 0;
       stage().innerHTML = `<div class="card" lang="en" aria-live="polite"></div><div class="groups g${names.length}"></div>`; const card = $(".card", stage()), box = $(".groups", stage());
       const put = () => { m = 0; card.innerHTML = i < all.length ? (isPic(all[i][0]) || !stem(all[i][0]) || all[i][0].includes(" ") ? "" : auto(all[i][0], [], 1, " in")) + rich(all[i][0]) : ""; card.hidden = i >= all.length; $("#bkNum").textContent = `${Math.min(i + 1, all.length)} из ${all.length}`; };
-      names.forEach(n => { const b = el("button", "group", `<b ${/[а-я]/i.test(n) ? "" : 'lang="en"'}>${rich(n)}</b><span lang="en"></span>`); b.type = "button"; b.dataset.g = n; b.onclick = () => { if (i >= all.length) return; const [w, g] = all[i]; if (g === n) { $("span", b).append(el("i", "", rich(w))); if (m) { err++; bad.push(`${rich(w)} — ${rich(n)}`); } i++; fb().innerHTML = ""; if (i === all.length) { put(); boardEnd(all.length - err); } else { beep("ok"); put(); } } else { m++; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 600); wrong(); } }; box.append(b); });
+      names.forEach(n => { const b = el("button", "group", `<b ${/[а-я]/i.test(n) ? "" : 'lang="en"'}>${rich(n)}</b><span lang="en"></span>`); b.type = "button"; b.dataset.g = n; b.onclick = () => { if (i >= all.length) return; const [w, g] = all[i]; if (g === n) { $("span", b).append(el("i", "", rich(w))); if (m) { const h = `${rich(w)} — ${rich(n)}`; err++; bad.push(h); raw.push({ k: "C", t: e.t, how: "Куда это подходит?", it: [w, n, ...names.filter(x => x !== n)].join("|"), html: h }); } i++; fb().innerHTML = ""; if (i === all.length) { put(); boardEnd(all.length - err); } else { beep("ok"); put(); } } else { m++; b.classList.add("no"); setTimeout(() => b.classList.remove("no"), 600); wrong(); } }; box.append(b); });
       put();
     },
     Q(e) {
@@ -179,7 +180,7 @@
   }
   /* упражнение внутри урока: urok.html */
   window.bankMount = (e, v, done) => {
-    cur = { ex: e, i: -1 }; marks = []; bad = []; step = 0; hush(); hook = done;
+    cur = { ex: e, i: -1 }; marks = []; bad = []; raw = []; step = 0; hush(); hook = done;
     const how = e.how.split("//")[0], rd = e.k === "R";
     v.innerHTML = `<div class="bkProg"><p>${esc(how)}</p><span id="bkNum"></span></div><div class="bkDots" id="bkDots" aria-hidden="true"></div><div class="bkBody${rd ? " rd" : ""}">${rd ? `<article class="txt">${auto(e.text.replace(/^([A-Z][\w ]{1,15}):/gm, ""), [], 3, " strip")}<h2 lang="en">${esc(e.t)}</h2>${e.text.split("\n").filter(Boolean).map(p => `<p lang="en">${esc(p).replace(/^([A-Z][\w ]{1,15}):/, "<b>$1:</b>")}</p>`).join("")}${voice ? '<button type="button" class="btn light" id="bkSay">Послушать текст</button>' : ""}</article>` : ""}<div><div id="bkStage"></div><div id="bkFb" class="fb"></div></div></div>`;
     const sb = $("#bkSay"); if (sb) sb.onclick = () => { if (synth.speaking) { hush(); sb.textContent = "Послушать текст"; return; } sb.textContent = "Остановить"; say(e.text.replace(/^([A-Z][\w ]{1,15}):/gm, "").replace(/\n/g, " "), () => sb.textContent = "Послушать текст"); };
@@ -187,7 +188,7 @@
   };
   function end(okc) {
     hush(); const e = cur.ex, n = total(e), good = okc === undefined ? marks.filter(Boolean).length : okc;
-    if (hook) { const f = hook; hook = null; return f({ good, n, bad: [...bad] }); }
+    if (hook) { const f = hook; hook = null; return f({ good, n, bad: [...bad], raw: [...raw] }); }
     const s = good >= n * .85 ? 3 : good >= n * .5 ? 2 : 1, nx = list[cur.i + 1], same = nx && nx.sub === cur.sub; beep("end");
     $("#bkNum").textContent = ""; $("#bkDots").innerHTML = "";
     $(".bkBody").className = "bkBody"; $(".bkBody").innerHTML = `<div class="final"><div class="stars" role="img" aria-label="${s} из 3">${[0, 1, 2].map(i => `<svg class="${i < s ? "on" : ""}" viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg>`).join("")}</div><h2 lang="en">Well done!</h2><p>С первого раза: <b>${good} из ${n}</b></p>${bad.length ? `<div class="rep"><h3>Повторить</h3><ul lang="en">${bad.map(b => `<li>${b}</li>`).join("")}</ul></div>` : ""}
