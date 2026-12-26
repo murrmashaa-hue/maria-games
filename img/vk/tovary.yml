@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="2026-12-26 23:30">
+<shop>
+<name>Игры для уроков английского</name>
+<company>Игры для уроков английского</company>
+<url>https://mariagames.ru/</url>
+<currencies><currency id="RUR" rate="1"/></currencies>
+<categories><category id="1">Обучающие игры</category></categories>
+<offers>
+<offer id="1" available="true">
+<name>Frostholm, новогодний урок-игра</name>
+<url>https://mariagames.ru/frostholm.html</url>
+<price>790</price>
+<oldprice>970</oldprice>
+<currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://mariagames.ru/img/vk/frostholm.jpg</picture>
+<description>В снежном королевстве пропал волшебный колокольчик. Ребёнок вместе со снеговиком Флурри проходит пять мест и возвращает праздник.
+
+Слова: Christmas tree, star, bauble, present, stocking, bell, gingerbread, candy cane.
+Грамматика: There is / There are, in, on, under, next to.
+Время: около 40 минут.
+
+После оплаты ссылка на игру и методические рекомендации приходят на почту. Игра остаётся у вас: проводите её со своими учениками сколько угодно раз.</description>
+</offer>
+<offer id="2" available="true">
+<name>Food Adventure, игра про еду</name>
+<url>https://mariagames.ru/food-adventure.html</url>
+<price>970</price>
+<currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://mariagames.ru/img/vk/food.jpg</picture>
+<description>Кто-то в шляпе унёс волшебную книгу рецептов. Ребёнок вместе с поваром Оливером собирает улики и узнаёт, кто это сделал.
+
+15 слов о еде, I like / I don’t like, Do you like…?, I’d like…, please.
+Уровень A1, 20 заданий.
+
+После оплаты ссылка на игру и методические рекомендации приходят на почту. Игра остаётся у вас: проводите её со своими учениками сколько угодно раз.</description>
+</offer>
+<offer id="3" available="true">
+<name>The Monster’s First Day at School</name>
+<url>https://mariagames.ru/monster.html</url>
+<price>970</price>
+<currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://mariagames.ru/img/vk/monster.jpg</picture>
+<description>Монстрик Мило впервые идёт в школу. Ребёнок помогает ему найти вещи, одеться и успеть к звонку.
+
+Одежда и цвета, Put on / Take off, I’m wearing…
+2–3 класс, около 30 минут.
+
+После оплаты ссылка на игру и методические рекомендации приходят на почту. Игра остаётся у вас: проводите её со своими учениками сколько угодно раз.</description>
+</offer>
+<offer id="4" available="true">
+<name>Пробный урок, 2–3 класс</name>
+<url>https://mariagames.ru/probnyj-urok-2-3-klass.html</url>
+<price>1490</price>
+<currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://mariagames.ru/img/vk/trial.jpg</picture>
+<description>Дракончик Арчи потерял цвета радуги. Ребёнок помогает их вернуть, а вы узнаёте, что он уже знает. Темы Spotlight, 15–20 минут.
+
+После прохождения учитель скачивает отчёт в PDF: темы, ошибки и рекомендации.
+
+После оплаты ссылка на игру и методические рекомендации приходят на почту. Игра остаётся у вас: проводите её со своими учениками сколько угодно раз.</description>
+</offer>
+<offer id="5" available="true">
+<name>Пробный урок, 4 класс</name>
+<url>https://mariagames.ru/probnyj-urok-4-klass.html</url>
+<price>800</price>
+<currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://mariagames.ru/img/vk/cup.jpg</picture>
+<description>Из школы пропал кубок. Ребёнок вместе с командой собирает улики и расспрашивает свидетелей, а вы узнаёте, что он уже знает. Темы Spotlight, на одно занятие.
+
+После прохождения учитель скачивает отчёт в PDF: темы, ошибки и рекомендации.
+
+После оплаты ссылка на игру и методические рекомендации приходят на почту. Игра остаётся у вас: проводите её со своими учениками сколько угодно раз.</description>
+</offer>
+<offer id="6" available="true">
+<name>Пробный урок, 5 класс</name>
+<url>https://mariagames.ru/probnyj-urok-5-klass.html</url>
+<price>800</price>
+<currencyId>RUR</currencyId>
+<categoryId>1</categoryId>
+<picture>https://mariagames.ru/img/vk/map.jpg</picture>
+<description>В старом сундуке нашлась часть карты. Ребёнок летит с командой в Лондон, Индию, на Аляску и в Испанию, а вы узнаёте, что он уже знает. Темы Spotlight, на одно занятие.
+
+После прохождения учитель скачивает отчёт в PDF: темы, ошибки и рекомендации.
+
+После оплаты ссылка на игру и методические рекомендации приходят на почту. Игра остаётся у вас: проводите её со своими учениками сколько угодно раз.</description>
+</offer>
+</offers>
+</shop>
+</yml_catalog>
