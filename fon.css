@@ -72,14 +72,15 @@
 @media(max-width:560px){.sp .plGrid{gap:14px 12px}.sp .plGrid a{border-radius:18px;padding-bottom:12px}.sp .plGrid b,.sp .plGrid span{padding-inline:11px;overflow-wrap:anywhere}.sp .spNav a{padding:9px 13px;font-size:14px}.sp .spPlan{font-size:14.500px;padding:11px 15px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.sp .plGrid a{transition:none}.sp .plGrid a:hover{transform:none}}
 /* ---------- весь сайт: цветной фон с фигурами (класс cv у body; n — узкие страницы) ---------- */
-.cv{--dl:634px;--dr:620px;--dl2:915px;--dr2:905px;background:var(--fL) calc(50% - var(--dl)) 90px/300px 1500px repeat-y,var(--fR) calc(50% + var(--dr)) 60px/300px 1500px repeat-y,var(--fO) calc(50% - var(--dl2)) -320px/300px 1500px repeat-y,var(--fO) calc(50% + var(--dr2)) 90px/300px 1500px repeat-y,repeating-linear-gradient(#D2E9F8 0 700px,#E7DFF9 1400px 1900px,#FFE0D8 2600px 3100px,#FFECC2 3800px 4300px,#DCEDD4 5000px 5500px,#D2E9F8 6200px)}
+.cv,body.playing.cv{--dl:634px;--dr:620px;--dl2:915px;--dr2:905px;background:var(--fL) calc(50% - var(--dl)) 90px/300px 1500px repeat-y,var(--fR) calc(50% + var(--dr)) 60px/300px 1500px repeat-y,var(--fO) calc(50% - var(--dl2)) -320px/300px 1500px repeat-y,var(--fO) calc(50% + var(--dr2)) 90px/300px 1500px repeat-y,repeating-linear-gradient(#D2E9F8 0 700px,#E7DFF9 1400px 1900px,#FFE0D8 2600px 3100px,#FFECC2 3800px 4300px,#DCEDD4 5000px 5500px,#D2E9F8 6200px)}
 .cv.n{--dl:520px;--dr:510px;--dl2:800px;--dr2:795px}
 .cv .crumbs,.cv footer,.cv .bk>.wrap>.lead,.cv .ku .lead,.cv .bkFine{color:#454a5c}
 .cv .doc{background:none;padding:18px 0 80px}
 .cv .doc>.wrap{max-width:900px;width:calc(100% - 32px);background:#fff;border-radius:32px;padding:30px 48px 46px;box-shadow:0 14px 40px #2d31421f}
 .cv.n .crumbs{max-width:900px}
+body.playing .bkProg span,body.playing .bkTtl span{color:#454a5c}
 .cv .bkMod,.cv .kuForm,.cv .kuPlan,.cv .kuEmpty,.cv .kuState{border-color:transparent;box-shadow:0 10px 30px #2d314221}
-@media(max-width:1000px){.cv,.cv.n{background:var(--fML) -42px 70px/90px 980px repeat-y,var(--fMR) calc(100% + 42px) 70px/90px 980px repeat-y,repeating-linear-gradient(#D2E9F8 0 700px,#E7DFF9 1400px 1900px,#FFE0D8 2600px 3100px,#FFECC2 3800px 4300px,#DCEDD4 5000px 5500px,#D2E9F8 6200px)}}
+@media(max-width:1000px){.cv,.cv.n,body.playing.cv{background:var(--fML) -42px 70px/90px 980px repeat-y,var(--fMR) calc(100% + 42px) 70px/90px 980px repeat-y,repeating-linear-gradient(#D2E9F8 0 700px,#E7DFF9 1400px 1900px,#FFE0D8 2600px 3100px,#FFECC2 3800px 4300px,#DCEDD4 5000px 5500px,#D2E9F8 6200px)}}
 @media(max-width:800px){.cv .sub{width:calc(100% - 28px)}}
 @media(max-width:640px){.cv .doc>.wrap{width:calc(100% - 20px);border-radius:24px;padding:20px 18px 30px}}
 
