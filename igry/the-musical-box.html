@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Musical Box — игра «This и that» по английскому, 3 класс</title>
+<meta name="description" content="Игра по английскому для 3 класса: разбери старые игрушки и найди музыкальную шкатулку. This is a tea set. That is a plane. What’s that? Let’s play!">
+<link rel="canonical" href="https://mariagames.ru/igry/the-musical-box.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="The Musical Box — игра «This и that» по английскому, 3 класс"><meta property="og:description" content="Игра по английскому для 3 класса: разбери старые игрушки и найди музыкальную шкатулку. This is a tea set. That is a plane. What’s that? Let’s play!"><meta property="og:url" content="https://mariagames.ru/igry/the-musical-box.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-musicbox.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.nw{white-space:nowrap}.dlg{position:absolute;inset:3cqh 4cqw;display:flex;flex-direction:column;justify-content:space-evenly}.dlg .kid:nth-child(2){flex-direction:row-reverse}.dlg .kid>img{height:38cqh}.dlg .say{max-width:58cqw}.dlg .say::after{left:0;top:50%;translate:-100% -50%;border:1.8cqh solid transparent;border-right-color:#fff;border-left:0}.dlg .kid:nth-child(2) .say::after{left:100%;translate:0 -50%;border:1.8cqh solid transparent;border-left-color:#fff;border-right:0}
+.dlg button.say{min-width:44cqw;min-height:16cqh;border:.6cqh dashed #C9A97A;background:#FFFDF6}.dlg button.say.full{border-style:solid;border-color:#8DB58A;background:#E4F0E2;color:#2c5f39}.dlg button.say::after{display:none}
+.trio{position:absolute;inset:4cqh 3cqw;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:2.4cqw}.trio>div{display:flex;flex-direction:column;align-items:center;gap:2cqh;min-height:0;min-width:0}.trio>div>img{width:100%;flex:1 1 0;height:0;min-height:0;object-fit:cover;border-radius:3.4cqh;border:.8cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d31422b;box-sizing:border-box}.trio>div>img.fit{object-fit:contain;background:#ffffffd9;padding:1.4cqh}
+.trio p{background:#fff;border-radius:2.4cqh;padding:.4em .5em;font-weight:800;font-size:clamp(13px,2.9cqw,24px);line-height:1.15;text-align:center;box-shadow:0 1cqh 2cqh #2d31422b}
+.lab{flex:none;width:100%;min-height:15cqh;background:#FFFDF6!important;border:.6cqh dashed #C9A97A!important;border-radius:3cqh;display:grid;place-items:center;font-weight:800;font-size:clamp(13px,3.1cqw,25px);line-height:1.1}.lab.full{border-style:solid!important;border-color:#8DB58A!important;background:#E4F0E2!important;color:#2c5f39}
+.two2{position:absolute;inset:4cqh 3cqw;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}.two2>button{background:#FFFDF6f0!important;border:.8cqh solid #C9A97A!important;border-radius:4cqh;display:flex;flex-direction:column;align-items:center;gap:1.4cqh;overflow:hidden}.two2>button>b{font-weight:800;font-size:clamp(17px,4.4cqw,34px);background:var(--honey);color:#3b2a06;align-self:stretch;padding:.2em 0;text-align:center}.two2 .bx{display:contents}.two2 .in{width:62%;height:21cqh;animation:pop .3s}.two2 .in img{width:100%;height:100%;object-fit:contain}.two2 .in span{display:none}.two2>button{flex-wrap:nowrap}
+.pp{position:absolute;left:50%;top:50%;translate:-50% -50%;width:74cqw;background:#FFFDF6;border-radius:3cqh;padding:3cqh 4cqw;box-shadow:0 1.6cqh 4cqh #2d314233;font-weight:800;font-size:clamp(15px,3.6cqw,29px);line-height:1.35}.pp h4{color:var(--honeyInk);font-size:1.1em;margin:0 0 .4em;border-bottom:.4cqh solid var(--honey2);padding-bottom:.25em}.pp p{padding:.18em 0}
+
+.nf>.kidf{position:absolute;left:12%;bottom:3cqh;height:34cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;translate:-50% 0;box-shadow:0 1cqh 2.4cqh #2d314233}.nf .shl{position:absolute;right:3%;width:27%;top:39cqh;height:2.4cqh;background:#9A6B3F;border-radius:1cqh;box-shadow:0 1cqh 1.4cqh #2d314233}.nf button.nb,.nf button.fb2{position:absolute;padding:0;background:none;translate:-50% 0}.nf button img{height:100%;width:100%;object-fit:contain;object-position:50% 100%}.nf button.ok img{filter:drop-shadow(0 0 1cqh #6BBF59) drop-shadow(0 0 1cqh #6BBF59)}.nf button.no{animation:shake .35s;opacity:.45}
+.nf button[data-slot]{position:absolute;translate:-50% 0;background:#ffffff99!important;border:.6cqh dashed #C9A97A!important;border-radius:3cqh}.nf button.full{background:none!important;border-color:transparent!important}.nf .in{width:100%;height:100%}.nf .in span{display:none}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The Musical Box","description":"Игра по английскому для 3 класса: разбери старые игрушки и найди музыкальную шкатулку. This is a tea set. That is a plane. What’s that? Let’s play!","url":"https://mariagames.ru/igry/the-musical-box.html","image":"https://mariagames.ru/igry/img/card-musicbox.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Игрушки","this / that","a / an"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"The Musical Box"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/toys/room.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">The Musical Box</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Старые игрушки в комнате"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Кейт разбирает старые игрушки: что рядом, а что на дальней полке? Занимает 7–10 минут, подходит для 3 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">musical box, tea set, toy soldier, doll, ball, train, plane, elephant</span>.</p>
+<p><b>Грамматика:</b> this / that, a / an.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="this-or-that.html">This or that?</a> — игрушки, this / that / these / those</li><li><a href="cards-toys.html">Toy cards</a> — игрушки</li><li><a href="anagrams-toys.html">Toy anagrams</a> — игрушки</li><li><a href="whose-is-it.html">Whose Is It?</a> — игрушки, Whose…?</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["who/kate","things/musicalbox"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const kidP = (w, t, slot) => '<div class="kid">' + img("who/" + w) + (slot ? '<button type="button" class="say" data-slot="' + slot + '" aria-label="Реплика"></button>' : '<div class="say">' + t + "</div>") + "</div>", dlg = (...k) => sc('<div class="dlg" lang="en">' + k.join("") + "</div>");
+const trio = (l, f) => '<div class="trio" lang="en" style="--n:' + l.length + '">' + l.map((x, i) => "<div>" + f(x, i) + "</div>").join("") + "</div>", lab = n => '<button type="button" class="lab" data-slot="' + n + '" aria-label="Подпись"></button>';
+const two2 = (a, b) => '<div class="two2" lang="en"><button type="button" data-slot="a" data-multi aria-label="' + a + '"><b>' + a + '</b></button><button type="button" data-slot="b" data-multi aria-label="' + b + '"><b>' + b + "</b></button></div>";
+const yn = (q, y, show, o) => choose("Верно? Посмотри и ответь.", q, y ? ["Yes", "No"] : ["No", "Yes"], show, o);
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const T = { doll: ["toys/doll", "a doll"], ball: ["toy2/ball_red", "a ball"], "teddy bear": ["toys/teddy", "a teddy bear"], "toy soldier": ["toys/soldier", "a toy soldier"], train: ["toys/train", "a train"], plane: ["things/plane", "a plane"], "tea set": ["things/teaset", "a tea set"], elephant: ["animals/elephant", "an elephant"], "musical box": ["things/musicalbox", "a musical box"] }, K = Object.keys(T), RU = { doll: "кукла", ball: "мяч", "teddy bear": "мишка", "toy soldier": "солдатик", train: "поезд", plane: "самолёт", "tea set": "чайный набор", elephant: "слон", "musical box": "музыкальная шкатулка" }, TH = "This — рядом с нами, that — далеко."; preload([...K.map(k => T[k][0]), "toys/room", "who/kate"]);
+const not = (k, n) => some(K.filter(x => !k.includes(x)), n), base = '<img class="kidf" src="img/who/kate.webp" alt=""><i class="shl"></i>', NEAR = "left:42%;bottom:5cqh;width:34cqw;height:44cqh", FAR = "left:83.500%;bottom:61cqh;width:24cqw;height:23cqh";
+const nearI = k => '<button type="button" class="nb" disabled tabindex="-1" aria-hidden="true" style="' + NEAR + '">' + img(T[k][0]) + "</button>", farI = k => '<button type="button" class="fb2" disabled tabindex="-1" aria-hidden="true" style="' + FAR + '">' + img(T[k][0]) + "</button>", nf = (a, b) => sc(bk("toys/room") + '<div class="nf">' + base + (a ? nearI(a) : "") + (b ? farI(b) : "") + "</div>");
+const tt = (k, near, both) => choose("Игрушка рядом с Кейт или далеко на полке?", "___ is " + T[k][1] + ".", near ? ["This", "That"] : ["That", "This"], near ? nf(k, both) : nf(both, k), { hint: TH });
+const what = (near) => { const [a, b] = some(K, 2), k = near ? a : b; return choose("Ответь: что это?", "What’s " + (near ? "this" : "that") + "?", [near ? a : b, near ? b : a, not([a, b], 1)[0]].map(x => "It’s " + T[x][1] + "."), nf(a, b), { cols: "", full: (near ? "This" : "That") + " is " + T[k][1] + ".", hint: TH }); };
+const press = near => { const [a, b] = some(K, 2), k = near ? a : b; return { how: "Прочитай и нажми на игрушку.", q: "Look at " + (near ? "this" : "that") + " toy!", full: (near ? "This" : "That") + " is " + T[k][1] + ".", hint: TH, show() { scene.innerHTML = bk("toys/room") + '<div class="nf">' + base + [[a, NEAR, near], [b, FAR, !near]].map(([x, s, ok]) => '<button type="button" class="nb" data-ok="' + (ok ? 1 : 0) + '" aria-label="Игрушка" style="' + s + '">' + img(T[x][0]) + "</button>").join("") + "</div>"; }, custom(q) { tapOn(q, [...scene.querySelectorAll("[data-ok]")]); } }; };
+const put = () => { const [a, b, c] = some(K, 3); return place("Расставь игрушки: что рядом с Кейт, а что на полке?", "This is " + T[a][1] + ". That is " + T[b][1] + ".", bk("toys/room") + '<div class="nf">' + base + '<button type="button" data-slot="n" aria-label="Рядом" style="' + NEAR + '"></button><button type="button" data-slot="f" aria-label="На полке" style="' + FAR + '"></button></div>', [{ p: T[a][0], to: "n", alt: "Игрушка" }, { p: T[b][0], to: "f", alt: "Игрушка" }, { p: T[c][0], alt: "Игрушка" }], { hint: TH, full: "Well done! Let’s play!" }); };
+const name = k => choose("Что нашла Кейт?", "This is ___.", [T[k][1], ...not([k], 2).map(x => T[x][1])], nf(k), { cols: "", hint: "Это " + RU[k] + "." });
+const seek = k => tap("Найди игрушку.", "Let’s play with the " + k + "!", [k, ...not([k], 3)].map((x, i) => ({ p: T[x][0], ok: !i, alt: "Игрушка" })), { full: "This is " + T[k][1] + ".", back: sc(""), hint: "Нужен предмет: " + RU[k] + "." });
+const an = k => choose("Выбери: a или an?", "This is ___ " + k + ".", k === "elephant" ? ["an", "a"] : ["a", "an"], nf(k), { hint: "An — перед гласным звуком." });
+const labs = () => { const l = some(K, 3); return place("Подпиши игрушки.", "Look at the toys!", trio(l, k => img(T[k][0], "fit") + lab("k" + K.indexOf(k))), l.map(k => ({ cap: T[k][1], to: "k" + K.indexOf(k) })), { tray: "txt", full: l.map(k => T[k][1]).join(", ") + ".", hint: "Прочитай слово вслух и найди картинку." }); };
+const tr = (near, y) => { const [a, b] = some(K, 2), k = near ? a : b, o = near ? b : a; return yn((near ? "This" : "That") + " is " + T[y ? k : o][1] + ".", y, nf(a, b), { full: (near ? "This" : "That") + " is " + T[k][1] + ".", hint: TH }); };
+const say = (s, a, b, h) => build(s.endsWith("?") ? "Собери вопрос." : "Поставь слова по порядку.", s, nf(a, b), { hint: h });
+new Quiz({ words: ["this", "that", ...K], pic: zoo3(["things/teaset", "things/musicalbox", "things/plane"]),
+make() { const k = shuffle(K.filter(x => x !== "musical box")), a = shuffle(K); return [name("plane"), name("tea set"), tt(k[0], 1), tt(k[1], 0), press(1), seek(k[2]), put(), an("elephant"), press(0), what(1), labs(), tt(k[3], 0, k[4]), tr(0, 0), say("What’s that?", k[5], k[6], "Сначала What’s."), what(0), put(), an(k[7] === "elephant" ? "train" : k[7]), tt(k[0], 1, k[5]), say("Let’s play with this train!", "train", "doll", "Сначала Let’s play."), { ...name("musical box"), how: "Кейт открыла последнюю коробку! Что там?" }]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

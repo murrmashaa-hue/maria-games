@@ -1,0 +1,14 @@
+/* Герой идёт по дорожке к цели (вместо простой полоски прогресса) */
+.way{position:relative;flex:1;min-width:0;padding:0 62px 0 26px}
+.way .dots i{height:11px}
+.prog:has(.way){margin-top:30px;overflow:visible}
+.wayH,.wayG{position:absolute;bottom:-7px;height:60px;width:60px;object-fit:contain;object-position:50% 100%;pointer-events:none}
+.wayG{right:-8px;bottom:-14px;height:66px;width:66px}
+.wayH{left:calc(26px + (100% - 88px) * var(--p, 0));translate:-50% 0;transition:left .7s cubic-bezier(.3,.8,.4,1);z-index:2;filter:drop-shadow(0 3px 4px #2d314240)}
+.wayH.rd,.wayG.rd{object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px #2d314240;box-sizing:border-box}
+.wayH.hop{animation:wayhop .7s}.wayH.sad{animation:waysad .5s}.wayG.got{animation:waygot .8s}
+@keyframes wayhop{0%,50%,100%{transform:none}25%,75%{transform:translateY(-15px) rotate(5deg)}}
+@keyframes waysad{0%,100%{transform:none}25%{transform:rotate(-13deg)}70%{transform:rotate(11deg)}}
+@keyframes waygot{0%,100%{transform:none}40%{transform:scale(1.35) rotate(-6deg)}}
+@media(max-width:860px){.way{padding:0 38px 0 12px}.way .dots{gap:3px}.way .dots i{height:8px}.wayH,.wayG{height:40px;width:40px;bottom:-5px}.wayG{height:44px;width:44px;bottom:-9px;right:-8px}.wayH{left:calc(12px + (100% - 50px) * var(--p, 0))}.prog:has(.way){margin-top:22px;gap:14px}}
+@media(prefers-reduced-motion:reduce){.wayH{transition:none}.wayH,.wayG{animation:none!important}}

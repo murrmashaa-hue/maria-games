@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-keep>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -42,6 +42,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"What’s the weather like?","description":"Игра по английскому для 2–3 класса: погода It’s sunny, It’s raining и одежда I’m wearing a red hat.","url":"https://mariagames.ru/igry/whats-the-weather-like.html","image":"https://mariagames.ru/igry/img/card-weather.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2–3 класс","teaches":["Погода","I’m wearing"],"timeRequired":"PT7M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"What’s the weather like?"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/doing/park.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -119,5 +120,6 @@ new Quiz({
   make() { KEYS.forEach(k => { new Image().src = `img/weather/${k}.webp`; }); const [a, b] = shuffle(["sunny", "windy"]), [c, d, e] = shuffle(["raining", "cold", "hot"]); return [read(a), dress(a), read(c), dress(c), tell(b), dress(b), tell(d), dress(d), tell(e), dress(e)]; }
 });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

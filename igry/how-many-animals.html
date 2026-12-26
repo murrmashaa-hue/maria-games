@@ -21,6 +21,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"How Many Animals?","description":"Игра по английскому для 3 класса: посчитай животных десятками. Числа 20–50, How many…?, mouse — mice, child — children, man — men.","url":"https://mariagames.ru/igry/how-many-animals.html","image":"https://mariagames.ru/igry/img/card-howmany.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Числа","Животные","How many…?","множественное число"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"How Many Animals?"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/animals/meadow.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -63,5 +64,6 @@ const look = () => { const x = pick([["mice", "mouse", "animals/mouse"], ["child
 new Quiz({ words: ["twenty", "thirty", "forty", "fifty", "thirty-two", "mouse — mice", "child — children", "man — men", "How many?"], pic: () => '<div class="zoo">' + ["duck", "rabbit", "mouse"].map(a => img("animals/" + a)).join("") + "</div>",
   make() { const a = shuffle(Object.keys(A)), r = t => t * 10 + 1 + Math.floor(Math.random() * 9), m = shuffle(M), t = shuffle([2, 3, 4]); return [count(a[0], 20), count(a[1], r(2)), many(m[0]), digit(r(t[0])), tens(), look(), count(a[2], r(3)), many(m[1]), word(r(t[1])), sum(20, 10), plain(["frog", "frogs", "animals/frog", 4]), digit(r(t[2])), count(a[3], r(4)), many(m[2]), sum(30, 5), build("Поставь слова по порядку.", "How many mice can you see?", herd("animals/mouse", 4), { hint: "Вопрос начинается с How many." }), look(), count(a[4], 50)]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

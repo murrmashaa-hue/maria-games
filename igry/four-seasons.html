@@ -22,6 +22,7 @@ button.four>*{cursor:pointer}.four .no{animation:shake .35s;opacity:.45}.four .o
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Four Seasons","description":"Игра по английскому для 2 класса: один парк зимой, весной, летом и осенью. Winter, spring, summer, autumn, It’s cold in winter, I like spring.","url":"https://mariagames.ru/igry/four-seasons.html","image":"https://mariagames.ru/igry/img/card-seasons.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Времена года","Погода","It’s…","I like…"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Four Seasons"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/season/spring.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -39,7 +40,7 @@ button.four>*{cursor:pointer}.four .no{animation:shake .35s;opacity:.45}.four .o
 <p><b>Слова:</b> <span lang="en">winter, spring, summer, autumn, cold, hot</span>.</p>
 <p><b>Грамматика:</b> It’s…, I like…</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="cards-seasons.html">Season cards</a> — времена года</li><li><a href="anagrams-seasons.html">Season anagrams</a> — времена года</li><li><a href="whats-the-weather-like.html">What’s the weather like?</a> — погода, I’m wearing</li><li><a href="cards-weather.html">Weather cards</a> — погода</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="the-weather-forecast.html">The Weather Forecast</a> — погода, What’s the weather like?</li><li><a href="cards-seasons.html">Season cards</a> — времена года</li><li><a href="anagrams-seasons.html">Season anagrams</a> — времена года</li><li><a href="whats-the-weather-like.html">What’s the weather like?</a> — погода, I’m wearing</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -59,5 +60,6 @@ const say = (s, w, x) => build("Поставь слова по порядку.",
 new Quiz({ words: ["winter", "spring", "summer", "autumn", "It’s cold.", "It’s hot.", "I like spring."], pic: () => '<div class="zoo">' + ["xmas/flurry-happy", "ask/d_joy", "animals/duck"].map(p => img(p)).join("") + "</div>",
   make() { const s = shuffle(S), t = shuffle(S), i = Math.floor(Math.random() * 4); return [find(s[0], "It’s " + s[0] + "."), which(s[1]), label(), ph("ask/s4_01", "What’s the weather like?", ["It’s rainy.", "It’s sunny.", "It’s hot."], "Посмотри на небо."), choose("Когда холодно?", "It’s cold in ___.", ["winter", "summer"], park("winter", "xmas/flurry-happy"), { hint: "Снег бывает зимой." }), find(s[2], "I like " + s[2] + "!"), year(i), say("summer", "It’s hot in summer.", "ask/d_joy"), which(s[3]), ph("ask/s4_02", "What’s the weather like?", ["It’s sunny.", "It’s rainy.", "It’s cold."], "Посмотри на небо."), put(), after((i + 1) % 4), choose("Когда жарко?", "It’s hot in ___.", ["summer", "winter"], park("summer", "ask/d_joy"), { hint: "Летом светит солнце, и жарко." }), say("spring", "I like spring.", "ask/d_joy"), find(t[0], "It’s " + t[0] + ". I’m happy!"), after((i + 2) % 4), say("winter", "It’s cold in winter.", "xmas/flurry-happy")]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What’s Your Name? — игра «Знакомство» по английскому, 2 класс</title>
+<meta name="description" content="Игра по английскому для 2 класса: познакомься с новыми друзьями и раздай таблички с именами. Hello! What’s your name? My name is… How are you? I’m fine, thank you.">
+<link rel="canonical" href="https://mariagames.ru/igry/whats-your-name.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="What’s Your Name? — игра «Знакомство» по английскому, 2 класс"><meta property="og:description" content="Игра по английскому для 2 класса: познакомься с новыми друзьями и раздай таблички с именами. Hello! What’s your name? My name is… How are you? I’m fine, thank you."><meta property="og:url" content="https://mariagames.ru/igry/whats-your-name.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-myname.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.nw{white-space:nowrap}.dlg{position:absolute;inset:3cqh 4cqw;display:flex;flex-direction:column;justify-content:space-evenly}.dlg .kid:nth-child(2){flex-direction:row-reverse}.dlg .kid>img{height:38cqh}.dlg .say{max-width:58cqw}.dlg .say::after{left:0;top:50%;translate:-100% -50%;border:1.8cqh solid transparent;border-right-color:#fff;border-left:0}.dlg .kid:nth-child(2) .say::after{left:100%;translate:0 -50%;border:1.8cqh solid transparent;border-left-color:#fff;border-right:0}
+.dlg button.say{min-width:44cqw;min-height:16cqh;border:.6cqh dashed #C9A97A;background:#FFFDF6}.dlg button.say.full{border-style:solid;border-color:#8DB58A;background:#E4F0E2;color:#2c5f39}.dlg button.say::after{display:none}
+.trio{position:absolute;inset:4cqh 3cqw;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:2.4cqw}.trio>div{display:flex;flex-direction:column;align-items:center;gap:2cqh;min-height:0;min-width:0}.trio>div>img{width:100%;flex:1 1 0;height:0;min-height:0;object-fit:cover;border-radius:3.4cqh;border:.8cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d31422b;box-sizing:border-box}.trio>div>img.fit{object-fit:contain;background:#ffffffd9;padding:1.4cqh}
+.trio p{background:#fff;border-radius:2.4cqh;padding:.4em .5em;font-weight:800;font-size:clamp(13px,2.9cqw,24px);line-height:1.15;text-align:center;box-shadow:0 1cqh 2cqh #2d31422b}
+.lab{flex:none;width:100%;min-height:15cqh;background:#FFFDF6!important;border:.6cqh dashed #C9A97A!important;border-radius:3cqh;display:grid;place-items:center;font-weight:800;font-size:clamp(13px,3.1cqw,25px);line-height:1.1}.lab.full{border-style:solid!important;border-color:#8DB58A!important;background:#E4F0E2!important;color:#2c5f39}
+.two2{position:absolute;inset:4cqh 3cqw;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}.two2>button{background:#FFFDF6f0!important;border:.8cqh solid #C9A97A!important;border-radius:4cqh;display:flex;flex-direction:column;align-items:center;gap:1.4cqh;overflow:hidden}.two2>button>b{font-weight:800;font-size:clamp(17px,4.4cqw,34px);background:var(--honey);color:#3b2a06;align-self:stretch;padding:.2em 0;text-align:center}.two2 .bx{display:contents}.two2 .in{width:62%;height:21cqh;animation:pop .3s}.two2 .in img{width:100%;height:100%;object-fit:contain}.two2 .in span{display:none}.two2>button{flex-wrap:nowrap}
+.pp{position:absolute;left:50%;top:50%;translate:-50% -50%;width:74cqw;background:#FFFDF6;border-radius:3cqh;padding:3cqh 4cqw;box-shadow:0 1.6cqh 4cqh #2d314233;font-weight:800;font-size:clamp(15px,3.6cqw,29px);line-height:1.35}.pp h4{color:var(--honeyInk);font-size:1.1em;margin:0 0 .4em;border-bottom:.4cqh solid var(--honey2);padding-bottom:.25em}.pp p{padding:.18em 0}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"What’s Your Name?","description":"Игра по английскому для 2 класса: познакомься с новыми друзьями и раздай таблички с именами. Hello! What’s your name? My name is… How are you? I’m fine, thank you.","url":"https://mariagames.ru/igry/whats-your-name.html","image":"https://mariagames.ru/igry/img/card-myname.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Знакомство","Приветствия","I’m…","My name is…","What’s your name?","How are you?"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"What’s Your Name?"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/season/spring.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">What’s Your Name?</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Новые друзья знакомятся"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Познакомься с ребятами: раздай таблички с именами и ответь на вопросы. Занимает 7–10 минут, подходит для 2 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">hello, goodbye, name, fine, thank you</span>.</p>
+<p><b>Грамматика:</b> I’m…, My name is…, What’s your name?, How are you?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="hello-friends.html">Hello, Friends!</a> — знакомство, What’s your name?</li><li><a href="camp-passport.html">Camp Passport</a> — знакомство, How do you spell…?</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["who/sam","season/spring"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const kidP = (w, t, slot) => '<div class="kid">' + img("who/" + w) + (slot ? '<button type="button" class="say" data-slot="' + slot + '" aria-label="Реплика"></button>' : '<div class="say">' + t + "</div>") + "</div>", dlg = (...k) => sc('<div class="dlg" lang="en">' + k.join("") + "</div>");
+const trio = (l, f) => '<div class="trio" lang="en" style="--n:' + l.length + '">' + l.map((x, i) => "<div>" + f(x, i) + "</div>").join("") + "</div>", lab = n => '<button type="button" class="lab" data-slot="' + n + '" aria-label="Подпись"></button>';
+const two2 = (a, b) => '<div class="two2" lang="en"><button type="button" data-slot="a" data-multi aria-label="' + a + '"><b>' + a + '</b></button><button type="button" data-slot="b" data-multi aria-label="' + b + '"><b>' + b + "</b></button></div>";
+const yn = (q, y, show, o) => choose("Верно? Посмотри и ответь.", q, y ? ["Yes", "No"] : ["No", "Yes"], show, o);
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const K = ["ann", "ben", "bill", "jill", "kate", "max", "pam", "sam", "sue", "tim", "tom"], nm = k => cap(k); preload(K.map(k => "who/" + k));
+const oth = (k, n) => some(K.filter(x => x !== k), n), SIM = [["pam", "sam"], ["jill", "bill"], ["tim", "tom"]];
+const intro = k => ["I’m " + nm(k) + ".", "My name is " + nm(k) + ".", "Hello! I’m " + nm(k) + "."];
+const badge = () => { const l = some(K, 3), x = oth(l[0], 10).find(y => !l.includes(y)); return place("Раздай детям таблички с именами.", "What’s your name?", trio(l, (k, i) => "<p>" + intro(k)[i] + "</p>" + img("who/" + k) + lab("n" + i)), [...l.map((k, i) => ({ cap: nm(k), to: "n" + i })), { cap: nm(x) }], { tray: "txt", full: l.map(k => "I’m " + nm(k) + ".").join(" "), hint: "Прочитай, что говорит ребёнок." }); };
+const card = ([a, b]) => { const [k, z] = shuffle([a, b]), r = oth(k, 10).filter(x => x !== z).slice(0, 2); return tap("Найди табличку с именем.", "My name is " + nm(k) + ".", [k, z, ...r].map((x, i) => ({ t: nm(x), ok: !i })), { full: "Hello, " + nm(k) + "!", back: sc(""), hint: "Имена похожи: проверь первую букву." }); };
+const be = (k, t, o, h) => choose("Выбери слово.", t.replace("*", nm(k)), o, dlg(kidP(k, "…")), { hint: h });
+const reply = (a, b, q, o, h) => choose("Что ответить? Выбери ответ.", q, o, dlg(kidP(a, q), kidP(b, "…?")), { cols: "", hint: h });
+const ask = (a, b, o, r, h) => choose("О чём спросили? Выбери вопрос.", "___ — " + r, o, dlg(kidP(a, "…?"), kidP(b, r)), { cols: "", hint: h });
+const are = (k, y) => { const x = y ? k : oth(k, 1)[0], w = oth(k, 10).find(z => z !== x); return choose("Посмотри на имя и ответь.", "Are you " + nm(x) + "?", y ? ["Yes, I’m " + nm(k) + ".", "No, I’m " + nm(w) + "."] : ["No, I’m " + nm(k) + ".", "Yes, I’m " + nm(x) + "."], photo("who/" + k, nm(k)), { cols: "", hint: "Прочитай имя на табличке." }); };
+const talk2 = (a, b) => place("Верни реплики на места.", "Hello!", '<div class="dlg" lang="en">' + kidP(a, "", "q") + kidP(b, "", "r") + "</div>", shuffle([0, 1])[0] ? [{ cap: "What’s your name?", to: "q" }, { cap: "I’m " + nm(b) + ".", to: "r" }] : [{ cap: "How are you?", to: "q" }, { cap: "I’m fine, thank you.", to: "r" }], { tray: "txt", hint: "Сначала вопрос (сверху), потом ответ.", full: "Hello, " + nm(b) + "!" });
+const say = (s, a, b, t, h) => build("Поставь слова по порядку.", s, t ? dlg(kidP(a, "…"), kidP(b, t)) : dlg(kidP(a, "…")), { hint: h });
+new Quiz({ words: ["Hello!", "What’s your name?", "My name is…", "I’m…", "How are you?", "I’m fine, thank you.", "Goodbye!"], pic: zoo3(["who/ann", "who/sam", "who/maya"], "sq"),
+make() { const k = shuffle(K), p = shuffle(SIM); return [be(k[0], "I ___ *.", ["am", "is", "are"], "После I ставим am."), badge(), reply(k[1], k[2], "What’s your name?", ["I’m " + nm(k[2]) + ".", "I’m fine, thank you.", "Goodbye!"], "Name — имя."), card(p[0]), are(k[3], 0), say("My name is " + nm(k[4]) + ".", k[4], "", "", "Сначала My name."), reply(k[5], k[6], "How are you?", ["I’m fine, thank you.", "I’m " + nm(k[6]) + ".", "Yes."], "How are you? — «Как дела?»"), be(k[7], "My name ___ *.", ["is", "am", "are"], "My name is…"), talk2(k[8], k[9]), card(p[1]), ask(k[0], k[1], ["What’s your name?", "How are you?", "Goodbye!"], "My name is " + nm(k[1]) + ".", "В ответе назвали имя."), are(k[2], 1), badge(), say("What’s your name?", k[3], k[5], "I’m " + nm(k[5]) + ".", "Сначала What’s."), card(p[2]), ask(k[6], k[7], ["How are you?", "What’s your name?", "Hello!"], "I’m fine, thank you.", "Fine — «хорошо», значит спросили про дела."), say("I’m fine, thank you.", k[8], k[9], "How are you?", "Сначала I’m fine.")]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

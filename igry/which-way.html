@@ -18,6 +18,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Which Way?","description":"Задание по английскому для 5 класса: проведи Макса по карте города. Turn left, turn right, at the corner, on your left, opposite, next to.","url":"https://mariagames.ru/igry/which-way.html","image":"https://mariagames.ru/igry/img/card-way.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Город","Turn left. (команды)","предлоги места"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Which Way?"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -35,7 +36,7 @@
 <p><b>Слова:</b> <span lang="en">left, right, corner, street, opposite, between</span>.</p>
 <p><b>Грамматика:</b> Turn left. (команды), предлоги места.</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="night-at-the-museum.html">Night at the Museum</a> — город, Past Simple</li><li><a href="our-town.html">Our Town</a> — город, next to / opposite / between</li><li><a href="cards-town.html">Town cards</a> — город</li><li><a href="anagrams-town.html">Town anagrams</a> — город</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="night-at-the-museum.html">Night at the Museum</a> — город, Past Simple</li><li><a href="our-town.html">Our Town</a> — город, next to / opposite / between</li><li><a href="wheres-the-post-office.html">Where’s the Post Office?</a> — город, next to / between / opposite</li><li><a href="cards-town.html">Town cards</a> — город</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -77,5 +78,6 @@ words: ["turn left", "turn right", "at the corner", "on your left", "on your rig
 make: () => [turn(0), follow(0), side(), follow(0), where(`The ${st[1]} is ___ the ${st[0]} and the ${st[2]}.`, ["between", "opposite", "under"], st[0], st[1], st[2], "Здание стоит посередине."), drive(), talkTo("Can you tell me where the museum is?", "Начни с Can you tell me."), turn(1), follow(1), drive(), write("Впиши одно слово: left или right.", "Look at the arrow. Turn ___ at the corner.", (window.wL = pick(["left", "right"])), view("town", [], `<div class="sig">${window.wL === "left" ? "↰" : "↱"}</div>`), { hint: "Куда смотрит стрелка?" }), where(`The ${st[3]} is ___ the ${st[4]}.`, ["next to", "between", "behind"], st[3], st[4], st[5], "Здания стоят рядом."), order("Поставь разговор на улице по порядку.", "Where is the café?", ["Excuse me, can you tell me where the café is?", "Yes. Turn left at the first corner.", "Is it opposite the park?", "Yes, it is. It’s on your right.", "Thank you!"], view("town", [["max_point", 26, 80], ["p_sister", 72, 82]]), { hint: "Сначала вежливый вопрос." }), opp(), follow(1), drive()] });
 preload(["teen/bg_town","teen/b_baker","teen/b_cafe","teen/b_garage","teen/b_hospital","teen/b_hotel","teen/b_museum","teen/b_park","teen/b_post","teen/b_school","teen/b_zoo","teen/max_point","teen/p_postman","teen/max_head","teen/t_map","teen/dog_sniff","teen/max_joy","teen/dog_happy","teen/p_sister"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

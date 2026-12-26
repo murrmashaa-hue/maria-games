@@ -17,6 +17,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"When Is Your Birthday?","description":"Задание по английскому для 4 класса: отметь дни рождения друзей в календаре. First, second, third, twelfth, месяцы, My birthday is on the ninth of May.","url":"https://mariagames.ru/igry/birthday-calendar.html","image":"https://mariagames.ru/igry/img/card-dates.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["День рождения","Порядковые числительные","Месяцы","порядковые числительные","When…?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"When Is Your Birthday?"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -60,5 +61,6 @@ words: ["first", "second", "third", "fifth", "eighth", "ninth", "twelfth", "When
 make: () => { const d = shuffle([1, 2, 3, 5, 8, 9, 12]), m = shuffle([...M.keys()]), n = shuffle([1, 2, 3, 5, 9, 12]), e = shuffle([3, 4, 5, 8, 9, 10]); return [pairs([1, 2, 3]), mark(m[0], d[0]), when(0, m[1], d[1]), month(e[0]), line(rnd(0, 3)), say2("When is your birthday?", 1, "Вопрос начинается с When."), mark(m[2], d[2]), wr(n[0], m[3]), which(e[1]), book(), when(2, m[4], d[3]), pairs([5, 9, 12]), line(rnd(5, 8)), say2(`My birthday is on the ${O[d[4]]} of ${M[m[5]]}.`, 3, "Сначала My birthday is, потом on the."), mark(m[6], 10 + rnd(0, 2)), wr(n[1], m[7]), which(e[2])]; } });
 preload(["teen/bg_house","teen/leo_wave","teen/max_wave","teen/zoe_wave","teen/p_tom","teen/p_anna","teen/p_yoko","teen/zoe_think","teen/leo_think","teen/max_head","teen/leo_phone","teen/t_letter","teen/dog_happy","teen/leo_joy","teen/zoe_joy","teen/max_joy"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

@@ -26,6 +26,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"In the Dark","description":"Игра по английскому для 2 класса: в комнате темно, угадай предмет по тени и включи свет. What’s this? It’s a chair. Bed, table, desk, window, door.","url":"https://mariagames.ru/igry/in-the-dark.html","image":"https://mariagames.ru/igry/img/card-dark.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Мебель","Дом","What’s this? It’s a…","Is it a…?"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"In the Dark"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/toys/room.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -65,5 +66,6 @@ const say = (s, k, hint) => build("Поставь слова по порядку
 new Quiz({ words: K, pic: () => '<div class="zoo">' + ["3d/bed", "3d/lamp", "3d/chair"].map(p => img(p)).join("") + "</div>",
   make() { const a = shuffle(K), b = shuffle(K), c = shuffle(K); return [what(a[0], dark, "В комнате темно. Угадай предмет по тени."), what(a[1], dark, "Угадай предмет по тени."), yes(a[2], 1), find(a[3]), three(a.slice(4, 7)), yes(a[7], 0), say("It’s a " + b[0] + ".", b[0], "Сначала It’s."), what(b[1], torch, "Фонарик светит только на кусочек. Что это?"), find(b[2]), yes(b[3], 0), what(b[4], torch, "Фонарик светит только на кусочек. Что это?"), say("Is it a " + b[5] + "?", b[5], "Вопрос начинается с Is."), three(c.slice(0, 3)), yes(c[3], 1), what(c[4], torch, "Фонарик светит только на кусочек. Что это?"), find(c[5])]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

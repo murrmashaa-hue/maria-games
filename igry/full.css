@@ -1,0 +1,43 @@
+/* Упражнение на весь экран: фон-картинка по теме, герои стоят прямо на ней. Фон задаёт --bg (gen/full-map.js), сцены меняет full.js */
+body{background:#DCE9F2}
+.app{max-width:none;min-height:100svh;display:flex;flex-direction:column;padding:12px max(26px,calc((100vw - 1720px)/2)) 22px;background:#DCE9F2 var(--bg) 50% 100%/cover no-repeat}
+.app>*{flex:none}
+.bar{min-height:52px;position:relative;z-index:6}
+.back,.bar h1,.snd,.prog{background:#fffffff2;border:0;box-shadow:0 4px 16px #2d314224}
+.back{border-radius:99px;padding:0 20px;min-height:46px;color:var(--ink)}
+.bar h1{flex:0 1 auto;margin:0 auto;border-radius:99px;padding:8px 28px;font-size:clamp(18px,2vw,26px)}
+.snd{width:46px;height:46px}
+.prog{border-radius:99px;padding:9px 22px;margin:8px 0 12px;color:var(--ink);position:relative;z-index:6}.dots i{background:#D9DDE2}
+#game:not([hidden],.look){flex:1;display:flex;flex-direction:column}
+.app>.mis{flex:1}
+.mmask .q{background:#fffffff2;border-radius:99px;padding:4px 26px;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;box-shadow:0 4px 16px #2d314224}.mmo{grid-auto-columns:minmax(0,1fr)}.mmo .opt{min-width:0}
+@media(max-width:380px){.mmo .opt{font-size:16px;padding-left:48px;padding-right:6px}}
+.board{width:100%;margin-left:auto;margin-right:auto}
+.tip{align-self:center;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;background:#fffffff2;border-radius:99px;padding:6px 20px;color:var(--ink);box-shadow:0 4px 16px #2d314224}
+.steps{background:#fffffff2;box-shadow:0 4px 16px #2d314224}.steps [aria-pressed=true]{background:var(--honey2)}
+.final{width:min(760px,100%);margin:auto;background:#fffffff5;border:0;box-shadow:0 18px 50px #2d314238}
+.task{background:#fffffff7;border:0;box-shadow:0 14px 40px #2d314230}
+@media(min-width:861px){
+ .play{flex:1;grid-template-columns:minmax(0,1fr) clamp(340px,31vw,520px);gap:26px;align-items:center}
+ .scene{width:min(100%,max(420px,calc((100svh - 172px)*var(--ar,1.5))));justify-self:center;align-self:end;box-shadow:0 14px 40px #2d314238}
+ .scene.open{background:none!important;box-shadow:none;overflow:visible;border-radius:0}
+ .scene.open>.bgi,.scene.open>.bk{display:none}
+ .task{align-self:center;min-height:min(400px,62svh)}
+ .art{height:clamp(66px,13.5svh,150px)}.mem{--h:clamp(84px,calc((100svh - 290px)/4),200px)!important}.tray{margin-top:14px}.pics{gap:12px}
+ .final .pic{height:min(33svh,300px)}.final{padding:22px 22px 26px}.final .pic:has(.misS){width:min(420px,52svh)}
+ .mis{flex:1;grid-template-columns:minmax(0,1fr) clamp(340px,34vw,520px);align-items:center;margin-top:0}
+ .misS:not(.fin){width:min(100%,calc((100svh - 100px)*1.5));justify-self:center;align-self:end;box-shadow:none;border-radius:0;overflow:visible;background:none!important}
+ .misT{border:0;background:#fffffff7;box-shadow:0 14px 40px #2d314230}
+}
+@media(max-width:860px){
+ .mmo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .app{padding:8px 12px 18px}.bar{min-height:46px}.back{padding:0;min-height:44px;height:44px;box-sizing:border-box;border:0}.snd{width:44px;height:44px}.bar h1{padding:7px 16px;font-size:17px;min-width:0}
+ .prog{padding:7px 14px;margin:6px 0 9px}.tip{border-radius:18px;padding:6px 14px}
+ .misT{background:#fffffff7;border:0}
+}
+@media(min-width:1500px) and (min-height:820px){
+ .play{grid-template-columns:minmax(0,1fr) clamp(520px,33vw,680px)}.mis{grid-template-columns:minmax(0,1fr) clamp(520px,33vw,640px)}
+ .task{padding:32px;border-radius:32px}.how{font-size:19px}.q{font-size:38px;margin:10px 0 24px}.opts{gap:14px}.opt{font-size:26px;min-height:72px}.tile{font-size:26px;min-height:60px;padding:9px 21px}.msg{font-size:21px;padding:14px 20px}.btn{font-size:22px;min-height:66px}
+ .tray .pc{font-size:18px}.tray .pc img{height:96px}.tray.txt .pc{font-size:24px;min-height:58px}.wr input{font-size:27px}.ord .opt{font-size:22px}.prog{font-size:17px}.misT{padding:40px}.misT p{font-size:22px}.misT small{font-size:18px}
+ .board{max-width:1280px}.art{height:clamp(66px,15svh,210px)}.w,.slot{font-size:26px}.w{min-height:64px}.tip{font-size:19px}
+}

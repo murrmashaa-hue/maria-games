@@ -16,6 +16,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"How Do You Feel?","description":"Задание по английскому для 4 класса: пойми, что чувствует герой и почему, и помоги ему. Hungry, thirsty, tired, bored, scared, angry, How do you feel?","url":"https://mariagames.ru/igry/how-do-you-feel.html","image":"https://mariagames.ru/igry/img/card-feelwhy.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Чувства","He looks sad.","How do you feel?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"How Do You Feel?"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -33,7 +34,7 @@
 <p><b>Слова:</b> <span lang="en">hungry, thirsty, tired, bored, scared, angry, happy, sad</span>.</p>
 <p><b>Грамматика:</b> He looks sad., How do you feel?</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="where-were-you.html">Where Were You Yesterday?</a> — чувства, was / were</li><li><a href="cards-feelings.html">Feelings cards</a> — чувства</li><li><a href="anagrams-feelings.html">Feelings anagrams</a> — чувства</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="where-were-you.html">Where Were You Yesterday?</a> — чувства, was / were</li><li><a href="cards-feelings.html">Feelings cards</a> — чувства</li><li><a href="anagrams-feelings.html">Feelings anagrams</a> — чувства</li><li><a href="happy-or-sad.html">Happy or Sad?</a> — чувства, He’s… / She’s…</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -57,5 +58,6 @@ words: ["hungry", "thirsty", "tired", "bored", "scared", "angry", "He looks sad"
 make: () => { const k = shuffle(K); return [face(k[0]), face(k[1]), says(0, 0), pic(k[2]), help([HELP[0], HELP[1], HELP[2]]), why("I’m angry. ___", ["My sister has got my pencils again!", "I’ve got a new bike!", "It’s my birthday!"], "angry"), says(1, 1), build("Собери вопрос.", "How do you feel today?", view("house", [["zoe_point", 50, 82]]), { hint: "Вопрос начинается с How." }), wr("I want some water. I’m ___.", "thirsty", "thirsty"), tip("I’m tired.", ["Go to bed early!", "Eat a sandwich!", "Clean your room!"], "leo_think"), sort("Разложи чувства: хорошее или плохое настроение.", "How do they feel?", { "Good": ["happy", "great"], "Not good": ["sad", "angry", "bored", "scared"] }, "garden", { hint: "Good — хорошо, not good — плохо." }), pic(k[3]), says(2, 2), build("Собери фразу.", "She looks bored today.", photo(P("bored")), { hint: "Сначала She looks — «она выглядит»." }), help([HELP[3], HELP[2], HELP[1]]), why("I’m scared. ___", ["There’s a big spider in my room!", "I like my school!", "My friend is funny!"], "scared"), wr("I want a big sandwich. I’m ___.", "hungry", "hungry"), tip("I’m bored.", ["Let’s play a game!", "Drink some water!", "Go to bed!"], "max_head")]; } });
 preload(["teen/bg_house","teen/bg_garden","teen/leo_wow","teen/zoe_wow","teen/max_head","teen/leo_think","teen/zoe_think","teen/t_umbrella","teen/leo_joy","teen/zoe_joy","teen/max_joy","teen/zoe_point"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

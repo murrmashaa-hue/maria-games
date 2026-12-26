@@ -16,6 +16,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Zoo Reporter","description":"Задание по английскому для 4 класса: что животные делают обычно, а что сейчас? Present Simple и Present Continuous, usually, now, месяцы.","url":"https://mariagames.ru/igry/zoo-reporter.html","image":"https://mariagames.ru/igry/img/card-reporter.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Животные","Зоопарк","Present Simple","Present Continuous"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Zoo Reporter"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -53,5 +54,6 @@ words: ["usually", "every day", "now", "at the moment", "is eating", "are playin
 make: () => [see(Z[0]), now(Z[1]), usu(Z[1]), sort("Обычно или сейчас? Разложи слова.", "Usually or now?", { "usually": ["every day", "always", "every month"], "now": ["at the moment", "Look!", "now"] }, "zoo", { hint: "Look! говорим о том, что видим сейчас." }), now(Z[2]), see(Z[3]), bl(Z[4]), write("Какой месяц пропущен? Впиши.", `${M[m - 1]}, ___, ${M[m + 1]}`, M[m], view("zoo", [["p_kate", 24, 80]], paper("Zoo book", [M[m - 1], "?", M[m + 1]], { x: 64, w: 44 })), { hint: "Вспомни месяцы по порядку." }), usu(Z[2]), choose("Выбери вопрос к ответу.", "___ — He’s eating a carrot.", ["What is he doing?", "What does he do?", "What are they doing?"], view("zoo", [["z_hippo", 50, 62]]), { hint: "Ответ с -ing — спрашиваем тоже с -ing." }), now(Z[4]), bl(Z[1]), choose("Вспомни правила зоопарка.", "You ___ feed the monkeys!", ["mustn’t", "must"], view("zoo", [["p_kate", 30, 80], ["z_monkeys", 70, 50]]), { hint: "Кормить животных в зоопарке нельзя." }), see(Z[2])] });
 preload(["teen/bg_zoo","teen/z_sleepy","teen/z_hippo","teen/z_monkeys","teen/z_funny","teen/z_seals","teen/p_kate","teen/z_giraffe","teen/max_photo","teen/max_joy"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rainbow Sums — игра «Числа и цвета» по английскому, 5 класс</title>
+<meta name="description" content="Игра по английскому для 5 класса: реши примеры, разгадай цветной код и открой сундук. Five plus three equals eight. What colour are they? They’re grey.">
+<link rel="canonical" href="https://mariagames.ru/igry/rainbow-sums.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Rainbow Sums — игра «Числа и цвета» по английскому, 5 класс"><meta property="og:description" content="Игра по английскому для 5 класса: реши примеры, разгадай цветной код и открой сундук. Five plus three equals eight. What colour are they? They’re grey."><meta property="og:url" content="https://mariagames.ru/igry/rainbow-sums.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-sums.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=2"><link rel="stylesheet" href="way.css?v=1">
+<style>.code{position:absolute;left:50%;bottom:7cqh;translate:-50% 0;display:flex;gap:1.6cqw}.code>*{width:19cqw;height:26cqh;border-radius:2.4cqh;background:#FFFDF6;border:.7cqh solid #8a6a3c;display:grid;place-items:center;font-weight:800;font-size:clamp(28px,11cqh,72px);padding:0;box-shadow:0 1cqh 2.4cqh #2d314233}.code button{border-style:dashed}.code .in span{font-size:clamp(24px,9cqh,60px)}.key3{position:absolute;left:50%;top:5cqh;translate:-50% 0;display:grid;grid-template-columns:repeat(3,auto);gap:1.6cqh 3cqw;background:#FFFDF6;border-radius:3cqh;padding:2.6cqh 3cqw;box-shadow:0 1.4cqh 3cqh #2d314233}.key3 p{display:flex;align-items:center;gap:1.4cqw;font-weight:800;font-size:clamp(16px,5cqh,34px)}.key3 i{width:8cqh;height:8cqh;border-radius:50%;border:.5cqh solid #fff;box-shadow:0 0 0 .3cqh #2d314233}.dt{position:absolute;inset:8cqh 5cqw 8cqh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqw;background:#FFFDF6ee;border-radius:4cqh;padding:3cqh 2cqw}.dt b{font-size:clamp(34px,16cqh,100px)}.dt div{display:flex;flex-wrap:wrap;gap:1.4cqw;justify-content:center}.dt img{width:9.5cqw;height:12cqh;object-fit:contain}</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Rainbow Sums","description":"Игра по английскому для 5 класса: реши примеры, разгадай цветной код и открой сундук. Five plus three equals eight. What colour are they? They’re grey.","url":"https://mariagames.ru/igry/rainbow-sums.html","image":"https://mariagames.ru/igry/img/card-sums.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Числа","Цвета","What colour is it?","What colour are they?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Rainbow Sums"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_house.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Rainbow Sums</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Сундук с цветным кодом"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Реши примеры, смешай краски и открой старый сундук по цветному коду. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">plus, minus, equals, grey, purple, orange, one – ten</span>.</p>
+<p><b>Грамматика:</b> What colour is it?, What colour are they?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="how-many-animals.html">How Many Animals?</a> — числа, How many…?</li><li><a href="big-red-robot.html">The Big Red Robot</a> — игрушки, It’s a big red…</li><li><a href="im-wearing-a-hat.html">I’m Wearing a Hat!</a> — одежда, I’m wearing…</li><li><a href="birthday-candles.html">Birthday Candles</a> — числа, How old are you?</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=2"></script>
+<script>window.WAY = ["teen/zoe_point","teen/t_chest"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const N = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], C = ["red", "blue", "green", "yellow", "black", "white", "brown", "pink"], HX = { red: "#D8432F", blue: "#2F6FCB", green: "#3E9A45", yellow: "#F2C531", purple: "#8349B4", orange: "#EE8427", grey: "#8E949E", pink: "#F08BB4", brown: "#7E4F2C" }, RU = { red: "красный", blue: "синий", green: "зелёный", yellow: "жёлтый", purple: "фиолетовый", orange: "оранжевый", grey: "серый", pink: "розовый", brown: "коричневый", black: "чёрный", white: "белый" };
+const O = { hat: ["hat", 0], jacket: ["jacket", 0], jeans: ["jeans", 1], shoes: ["shoes", 1], shorts: ["shorts", 1], skirt: ["skirt", 0] }, OK = Object.keys(O), P = (o, c) => "items/" + O[o][0] + "_" + c;
+const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), nn = (x, n) => some([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter(i => i !== x), n), things = (a, b, op) => { const c = some(["red", "blue", "green", "yellow"], 2); return BG("house") + `<div class="dt"><div>${img("toy2/ball_" + c[0]).repeat(a)}</div><b>${op}</b><div>${img("toy2/ball_" + c[1]).repeat(b)}</div></div>`; };
+const plus = () => { const a = r(1, 5), b = r(1, 5); return choose("Посчитай мячи и реши пример.", `${up(N[a])} plus ${N[b]} equals ___.`, [N[a + b], ...nn(a + b, 2).map(x => N[x])], () => { scene.innerHTML = things(a, b, "+"); }, { hint: "Plus — плюс, equals — равно." }); };
+const minus = () => { const a = r(5, 10), b = r(1, 4); return choose("Реши пример.", `${up(N[a])} minus ${N[b]} equals ___.`, [N[a - b], ...nn(a - b, 2).map(x => N[x])], view("house", [["zoe_think", 18, 74]], `<div class="sig" style="left:62%;font-size:clamp(34px,13cqw,100px)">${a} − ${b}</div>`), { hint: "Minus — минус." }); };
+const sign = p => { const a = r(4, 6), b = r(1, 3); return choose("Какой знак пропал: plus или minus?", `${up(N[a])} ___ ${N[b]} equals ${N[p ? a + b : a - b]}.`, p ? ["plus", "minus"] : ["minus", "plus"], view("house", [["max_head", 18, 74]], `<div class="sig" style="left:62%;font-size:clamp(28px,10cqw,80px)">${a} ? ${b} = ${p ? a + b : a - b}</div>`), { hint: "Стало больше — plus, стало меньше — minus." }); };
+const one = () => { const o = some(OK, 1)[0], c = some(C, 3); return choose("Какого цвета вещь?", O[o][1] ? `What colour are the ${o}? They’re ___.` : `What colour is the ${o}? It’s ___.`, c, view("house", [[P(o, c[0]), 50, 58, { b: 16 }]]), { full: O[o][1] ? `They’re ${c[0]}.` : `It’s ${c[0]}.`, hint: `Это ${RU[c[0]]} цвет.` }); };
+const isare = m => { const o = some(OK.filter(x => O[x][1] === m), 1)[0], c = some(C, 1)[0]; return choose("Один предмет или пара? Выбери вопрос.", `___ — ${m ? "They’re" : "It’s"} ${c}.`, m ? ["What colour are they?", "What colour is it?"] : ["What colour is it?", "What colour are they?"], view("house", [[P(o, c), 50, 58, { b: 16 }]]), { cols: "", full: `${m ? "What colour are they? They’re" : "What colour is it? It’s"} ${c}.`, hint: "It — один предмет, they — много или пара." }); };
+const mix = (a, b, c, w) => choose("Смешай краски.", `${up(a)} plus ${b} equals ___.`, [c, ...w], view("house", [], `<div class="dt"><div><i style="width:26cqh;height:26cqh;border-radius:50%;background:${HX[a]}"></i></div><b>+</b><div><i style="width:26cqh;height:26cqh;border-radius:50%;background:${HX[b]}"></i></div></div>`), { hint: `Получится ${RU[c]}.` });
+const code = () => { const k = some(Object.keys(HX), 6), d = some([1, 2, 3, 4, 5, 6, 7, 8, 9], 6), a = some([0, 1, 2, 3, 4, 5], 3), x = [0, 1, 2, 3, 4, 5].filter(i => !a.includes(i)).slice(0, 1); return place("Подбери код: у каждого цвета своя цифра.", a.map(i => k[i]).join(", "), BG("house") + `<div class="key3" lang="en">${k.map((c, i) => `<p><i style="background:${HX[c]}"></i>${d[i]}</p>`).join("")}</div><div class="code">${a.map((_, i) => `<button type="button" data-slot="c${i}" aria-label="Цифра ${i + 1}"></button>`).join("")}</div>`, [...a.map((i, j) => ({ cap: "" + d[i], to: "c" + j })), ...x.map(i => ({ cap: "" + d[i] }))], { tray: "txt", full: a.map(i => up(N[d[i]])).join(", ").replace(/, (\w)/g, (m, l) => ", " + l.toLowerCase()) + "!", hint: "Прочитай первый цвет и найди его цифру вверху." }); };
+const num = () => { const a = some([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 4); return tap("Найди число.", up(N[a[0]]), a.map((x, i) => ({ t: x, ok: !i })), { full: `It’s ${N[a[0]]}.`, back: view("house"), hint: "Прочитай слово и найди цифру." }); };
+const wr = () => { const a = r(1, 4), b = r(1, 5); return write("Впиши ответ словом.", `${up(N[a])} plus ${N[b]} equals ___.`, N[a + b], () => { scene.innerHTML = things(a, b, "+"); }, { hint: "Посчитай мячи." }); };
+const say = (s, h, ex) => build(s.endsWith("?") ? "Собери вопрос." : "Собери пример.", s, ex, { hint: h });
+mission({ bg: "house", who: [["zoe_think", 24, 80], ["t_chest", 58, 46], ["leo_think", 86, 76]], name: "Цветной код", text: "На чердаке нашёлся старый сундук с хитрым замком: он открывается только тем, кто знает английские числа и цвета. Реши все примеры!", fin: "Щёлк! Сундук открыт, а внутри целая стопка старых писем.", finWho: [["zoe_joy", 24, 82], ["t_chestopen", 60, 50]],
+words: ["plus", "minus", "equals", "What colour is it?", "What colour are they?", "grey", "purple", "orange"],
+make: () => { const m = shuffle([["Red", "yellow", "orange", ["green", "grey"]], ["Blue", "yellow", "green", ["orange", "purple"]], ["Red", "blue", "purple", ["orange", "brown"]]].map(x => [x[0].toLowerCase(), ...x.slice(1)])); return [num(), plus(), one(), minus(), mix(...m[0]), code(), isare(1), plus(), sign(1), one(), mix(...m[1]), say("Six plus three equals nine.", "Сначала Six plus.", view("house", [["leo_think", 18, 74]], `<div class="sig" style="left:62%;font-size:clamp(28px,10cqw,80px)">6 + 3 = 9</div>`)), code(), isare(0), minus(), wr(), sign(0), mix(...m[2]), say("What colour are your shoes?", "Сначала What colour.", view("house", [["items/shoes_blue", 50, 44, { b: 20 }]])), code()]; } });
+preload(["teen/bg_house","teen/zoe_think","teen/max_head","teen/t_chest","teen/leo_think","teen/zoe_joy","teen/t_chestopen"]);
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

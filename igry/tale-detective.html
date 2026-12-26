@@ -16,6 +16,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Tale Detective","description":"Задание по английскому для 4 класса: проверь по картинкам, что было в сказке, а чего не было. Did the hare stop? Yes, he did. No, he didn’t.","url":"https://mariagames.ru/igry/tale-detective.html","image":"https://mariagames.ru/igry/img/card-tale.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Сказка","Прошедшее время","Past Simple","did / didn’t"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Tale Detective"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -60,5 +61,6 @@ make: () => { const y = shuffle(Q.filter(x => x[2])), n = shuffle(Q.filter(x => 
   return [yes(y[0]), yes(n[0]), form(...f[0]), pic("The hare rested.", "rest", ["dance", "start"], "The hare rested under a tree."), news(0, K(0)), fix(0, K(0)), help("run", "___ the hare run fast?", ["Did", "Was", "Does"], "Вопрос о прошлом: Did."), yes(n[1]), ask("Did the hare rest under a tree?", "rest"), form(...f[1]), wr("Did the tortoise stop? No, he ___.", "didn’t", "pass", "Ответ «нет»: didn’t."), pic("The hare didn’t run.", "rest", ["run", "jump"]), news(1, K(1)), fix(1, K(1)), yes(y[1]), ask("Did the friends dance after the race?", "dance"), wr("Did the hare laugh? Yes, he ___.", "did", "laugh", "Ответ «да»: did."), order("Вспомни сказку: что было раньше?", "The hare and the tortoise", ["The race started.", "The hare rested under a tree.", "The tortoise finished first.", "The friends danced."], view("garden", [["zoe_think", 50, 82]]), { hint: "Сначала начало гонки." })]; } });
 preload(["teen/bg_garden","teen/zoe_write","teen/max_wow","teen/dog_sniff","teen/zoe_joy","teen/max_joy","teen/zoe_think"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

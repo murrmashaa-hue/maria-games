@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-keep>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -22,6 +22,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"My School Day","description":"Игра по английскому для 3 класса: заполни расписание на доске. Maths, Art, PE, Music, Science, числа 11–20, We have / don’t have.","url":"https://mariagames.ru/igry/my-school-day.html","image":"https://mariagames.ru/igry/img/card-schoolday.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Школьные предметы","Школа","have / don’t have","числа 11–20"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"My School Day"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_hall.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -39,7 +40,7 @@
 <p><b>Слова:</b> <span lang="en">English, Maths, Geography, PE, History, Science, Art, Music, lesson, library, break</span>.</p>
 <p><b>Грамматика:</b> have / don’t have, числа 11–20.</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="new-school.html">New School</a> — школьные предметы, to be</li><li><a href="cards-subjects.html">School subject cards</a> — школьные предметы</li><li><a href="anagrams-subjects.html">School subject anagrams</a> — школьные предметы</li><li><a href="cards-schoollife.html">School life cards</a> — школа</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="favourite-subject.html">What’s Your Favourite Subject?</a> — школа, What’s your favourite subject?</li><li><a href="new-school.html">New School</a> — школьные предметы, to be</li><li><a href="cards-subjects.html">School subject cards</a> — школьные предметы</li><li><a href="two-schools.html">Two Schools</a> — школа, to be</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -60,5 +61,6 @@ new Quiz({
     return [fill(2, 2), what(w[0]), today(y[0]), num(...n[0]), fill(3, 2), life("The books are in the ___.", ["library", "break", "uniform"], "school/book", "Library — комната с книгами."), what(w[1]), today(y[1]), ord("What’s your favourite subject?", "Вопрос начинается с What’s.", "ask/d_think"), num(...n[1]), fill(3, 3), life("It’s ___ time! We can play!", ["break", "lesson", "uniform"], "toys/ball", "Break — перемена."), today(y[2]), what(w[2]), num(...s[0]), ord("We have four lessons today.", "Сначала We have.", "school/bag"), fill(4, 2)]; }
 });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

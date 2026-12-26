@@ -22,6 +22,7 @@ button.blk{background:#ffffffd9;border:.7cqh dashed #C9A97A;box-shadow:none;colo
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"ABC Blocks","description":"Игра по английскому для 2 класса: кубики с буквами. Порядок букв, большие и маленькие буквы, первая буква слова, слова по буквам.","url":"https://mariagames.ru/igry/abc-blocks.html","image":"https://mariagames.ru/igry/img/card-abc.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Алфавит","Чтение","алфавит"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"ABC Blocks"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/toys/room.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -67,5 +68,6 @@ new Quiz({ words: ["Aa", "Bb", "Dd", "Gg", "Qq", "cat", "dog", "fish", "apple"],
     const t3 = ["dog", "fish", "rabbit"], t3b = ["mouse", "cat", "apple"];
     return [miss(0, 4, 2), first(w[0]), pairs(P[0]), next(3 + R(4)), spell(sp[0]), small(...S[0]), miss(5 + R(4), 5, 1 + R(3)), put(R(2) ? t3 : ["horse", "snake", "bed"]), order(R(6)), first(w[1]), pairs(P[1]), next(12 + R(6)), spell(sp[1]), small(...S[1]), miss(17 + R(4), 5, 1 + R(3)), put(t3b), order(10 + R(10))]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

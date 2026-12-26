@@ -25,6 +25,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Big Ears, Long Tail","description":"Игра по английскому для 2 класса: рассмотри животное через лупу и угадай, кто это. Big ears, a long tail, short legs, small eyes, nose, mouth.","url":"https://mariagames.ru/igry/big-ears-long-tail.html","image":"https://mariagames.ru/igry/img/card-bigears.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Животные","Части тела","It’s a…"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Big Ears, Long Tail"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/animals/meadow.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -67,5 +68,6 @@ const say = (s, k) => build("Поставь слова по порядку.", s,
 new Quiz({ words: ["big", "small", "long", "short", "ears", "eyes", "nose", "mouth", "legs", "tail"], pic: () => '<div class="zoo">' + ["mouse", "elephant", "rabbit"].map(k => img(P(k))).join("") + "</div>",
   make() { const s = shuffle(S), l = shuffle(Object.keys(LB)), r = shuffle(R); return [guess("rabbit", 0, ["cat", "dog"]), part("elephant", 1), size(s[0]), bs("dog", 1), guess("horse", 0, ["rabbit", "frog"]), who(r[0]), label(l[0]), part("duck", 0), size(s[1]), guess("mouse", 0, ["horse", "duck"]), say("Look at the big ears.", "elephant"), who(r[1]), bs("cat", 0), part("frog", 0), label(l[1]), size(s[2]), guess("cat", 1, ["horse", "chick"]), who(r[2])]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

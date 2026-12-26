@@ -22,6 +22,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"My Family Tree","description":"Игра по английскому для 3 класса: семейное дерево Тома. Aunt, uncle, cousin, grandma, grandpa, his, her, their.","url":"https://mariagames.ru/igry/my-family-tree.html","image":"https://mariagames.ru/igry/img/card-famtree.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Семья","his / her / their","This is my…"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"My Family Tree"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/rooms/garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -64,5 +65,6 @@ const say = (s, k, hint) => build("Поставь слова по порядку
 new Quiz({ words: ["grandma", "grandpa", "aunt", "uncle", "cousin", "his", "her", "their"], pic: () => '<div class="zoo">' + ["grandma", "me", "uncle"].map(k => img("teen/" + P[k][0])).join("") + "</div>",
   make() { const a = shuffle(["aunt", "uncle", "cousin"]), b = shuffle(["grandma", "grandpa", "mummy", "daddy", "sister"]); return [find(b[0]), tag(["aunt", "uncle", "cousin"]), find(a[0]), who(a[1]), his("aunt", "name is Kate"), riddle[0], say("This is my cousin Bill.", "cousin", "Сначала This is my."), find(a[2]), their, tag(["grandma", "grandpa", ...some(["mummy", "daddy", "sister"], 1), a[0]]), his("uncle", "name is Bob"), who(b[1]), riddle[1], name(a[0]), say("Her name is Kate.", "aunt", "Сначала Her name."), riddle[2], say("My uncle is very tall.", "uncle", "Сначала My uncle.")]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

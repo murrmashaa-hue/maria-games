@@ -23,6 +23,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Our New Kitchen","description":"Игра по английскому для 3 класса: расставь мебель в новой кухне и найди кота. Cupboard, fridge, cooker, sink, mirror, behind, next to, There are three cups.","url":"https://mariagames.ru/igry/our-new-kitchen.html","image":"https://mariagames.ru/igry/img/card-newkitchen.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Мебель","Предлоги","behind / next to","There is / There are"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Our New Kitchen"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/home/room.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -40,7 +41,7 @@
 <p><b>Слова:</b> <span lang="en">cupboard, fridge, mirror, cooker, sink, cup, glass, dish</span>.</p>
 <p><b>Грамматика:</b> behind / next to, There is / There are.</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="old-house.html">The Old House</a> — дом и комнаты, there is / there are</li><li><a href="in-the-dark.html">In the Dark</a> — мебель, What’s this? It’s a…</li><li><a href="magic-island.html">Magic Island</a> — каникулы, I can…</li><li><a href="whats-in-the-room.html">What’s in the room?</a> — мебель, there is / there are</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="old-house.html">The Old House</a> — дом и комнаты, there is / there are</li><li><a href="in-the-dark.html">In the Dark</a> — мебель, What’s this? It’s a…</li><li><a href="magic-island.html">Magic Island</a> — каникулы, I can…</li><li><a href="where-are-my-toys.html">Where Are My Toys?</a> — игрушки, Where’s…? / Where are…?</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -67,5 +68,6 @@ const say = (s, h, hint) => build("Поставь слова по порядку
 new Quiz({ words: ["cupboard", "fridge", "mirror", "cooker", "sink", "behind", "next to", "cup", "glass", "dish"], pic: () => '<div class="zoo">' + ["home/fridge", "animals/cat", "home/cooker"].map(p => img(p)).join("") + "</div>",
   make() { const k = shuffle(["cupboard", "fridge", "mirror", "cooker", "sink"]), b = shuffle(BIG), d = shuffle(BIG); return [name(k[0]), name(k[1]), find(k[2]), where("behind", b[0], b[1]), move("sink", "chair", "fridge", "cooker", "mirror"), many("cup", "cups", 3), where("next to", b[1], b[2]), at3("behind", b[2], b[3]), isr(2, "glass", "glasses"), table(), say("The cat is behind the " + d[0] + ".", cat("behind", d[0], d[1]), "Сначала The cat is."), name(k[3]), where("under", "table", d[1]), isr(1, "cup", "cups"), move("cooker", "sink", "cupboard", "fridge", "table"), at3("on", "table", d[2]), many("glass", "glasses", 5), say("There are two cups on the table.", o("table", 50, 7, 46) + o("cup", 40, 51, 15) + o("cup", 60, 51, 15), "Сначала There are.")]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

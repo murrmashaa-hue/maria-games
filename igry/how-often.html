@@ -16,6 +16,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"How Often?","description":"Задание по английскому для 4 класса: прочитай таблицу недели и скажи, как часто. Always, usually, often, sometimes, never, How often…, half past, quarter.","url":"https://mariagames.ru/igry/how-often.html","image":"https://mariagames.ru/igry/img/card-often.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Распорядок дня","Время","Present Simple","наречия частоты"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"How Often?"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -33,7 +34,7 @@
 <p><b>Слова:</b> <span lang="en">always, usually, often, sometimes, never, half past, quarter</span>.</p>
 <p><b>Грамматика:</b> Present Simple, наречия частоты.</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="city-at-work.html">City at Work</a> — профессии, Present Continuous</li><li><a href="whats-the-time.html">What’s the time?</a> — распорядок дня, telling the time</li><li><a href="cards-day.html">My day cards</a> — распорядок дня</li><li><a href="anagrams-day.html">My day anagrams</a> — распорядок дня</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="city-at-work.html">City at Work</a> — профессии, Present Continuous</li><li><a href="whats-the-time.html">What’s the time?</a> — распорядок дня, telling the time</li><li><a href="set-the-clock.html">Set the Clock</a> — время, What time is it?</li><li><a href="cards-day.html">My day cards</a> — распорядок дня</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -59,5 +60,6 @@ words: ["always", "usually", "often", "sometimes", "never", "How often?", "half 
 make: () => { const s = shuffle(five); return [say(five[0]), say(five[4]), clocks(0), what("often"), say(five[2]), bld(s[0]), order("Расставь слова: от «каждый день» до «никогда».", "From always to never", T, view("house", [["leo_think", 50, 80]]), { hint: "Always, usually, often, sometimes, never." }), spot(s[1]), wrT(TM[1]), what("never"), build("Собери вопрос «Как часто?»", "How often do you go shopping?", view("house", [["zoe_think", 30, 80], ["leo_wave", 68, 80]]), { hint: "How often, потом do you." }), say(five[1]), bld(s[2]), clocks(2)]; } });
 preload(["teen/bg_house","teen/leo_phone","teen/dog_run","teen/leo_joy","teen/dog_happy","teen/leo_think","teen/zoe_think","teen/leo_wave"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

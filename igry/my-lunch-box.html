@@ -22,6 +22,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"My Lunch Box","description":"Игра по английскому для 3 класса: собери ланчбокс и расскажи, что в нём есть. Some, any, I’ve got, I haven’t got, Have you got any milk?","url":"https://mariagames.ru/igry/my-lunch-box.html","image":"https://mariagames.ru/igry/img/card-lunchbox.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Еда","some / any","have got","a / an"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"My Lunch Box"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/rooms/kitchen.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -62,5 +63,6 @@ new Quiz({ words: ["some cheese", "any milk", "an apple", "I’ve got some…", 
   make() { const k = shuffle(K), box = () => { const m = shuffle(MANY); return [[some(ONE, 1)[0], m[0], m[1]], m[0], m[2]]; }, B = Array.from({ length: 9 }, box);
     return [pack(k[0], 1), sa(B[0][1], 1, k[1], B[0][0]), sa(B[1][2], 0, k[2], B[1][0]), yes(B[2][1], k[3], B[2][0]), sort(), quest(B[3][1], k[4], B[3][0]), which(), say("Have you got any milk?", k[5], ["apple", "milk", "biscuits"], "Вопрос начинается с Have."), pack(k[6], 2), right(B[4][2], k[7], B[4][0]), yes(B[5][2], k[0], B[5][0]), say("I haven’t got any cheese.", k[1], ["banana", "rice", "carrots"], "Сначала I haven’t got."), which(), sa(B[6][2], 0, k[2], B[6][0]), right(B[7][1], k[3], B[7][0]), say("I’ve got some biscuits.", k[4], ["orange", "biscuits", "chicken"], "Сначала I’ve got.")]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

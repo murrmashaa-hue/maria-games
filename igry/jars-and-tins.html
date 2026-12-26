@@ -16,6 +16,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Jars and Tins","description":"Задание по английскому для 4 класса: разбери продукты на складе. A packet of biscuits, a bar of chocolate, a loaf of bread, a tin of beans, much и many.","url":"https://mariagames.ru/igry/jars-and-tins.html","image":"https://mariagames.ru/igry/img/card-jars.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Продукты","Упаковки","a jar of…","much / many"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Jars and Tins"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -55,5 +56,6 @@ words: K.map(F),
 make: () => { const k = shuffle(K), a = shuffle(K), b = shuffle(K); return [box(k[0]), box(k[1]), seek(k.slice(2, 6)), box(k[6]), crate(a.slice(0, 5)), much("How ___ milk do we need?", ["much", "many"], "milk", "Молоко не считаем штуками — much."), much("How ___ apples do we need?", ["many", "much"], "apples", "Яблоки считаем: одно, два… — many."), wr(k[7]), lost(b.slice(0, 5)), build("Вежливо попроси хлеб.", "Can I have a loaf of bread, please?", view("shop", [["zoe_point", 26, 80], ["p_grocer", 74, 80, { flip: 1 }]]), { hint: "Вопрос начинается с Can I have." }), right(k[2]), sort("Разложи слова: how much или how many?", "How much or how many?", { "How much…?": ["milk", "bread", "jam"], "How many…?": ["apples", "biscuits", "lemons"] }, "shop", { hint: "Можно посчитать по одному — how many. Нельзя — how much." }), wr(k[3]), crate(a.slice(3, 8)), box(k[4]), build("Собери фразу.", "We need two bottles of lemonade.", one("lemonade"), { hint: "Сначала We need." }), lost(shuffle(K).slice(0, 5))]; } });
 preload(["teen/bg_shop","teen/t_apples","teen/t_bread","teen/t_jam","teen/t_crate","teen/p_grocer","teen/leo_basket","teen/leo_joy","teen/zoe_point"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

@@ -26,6 +26,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"I Like Chocolate!","description":"Игра по английскому для 2 класса: узнай, что дети любят и чего не любят есть. I like apples, I don’t like cake, my favourite food, please, thank you.","url":"https://mariagames.ru/igry/i-like-chocolate.html","image":"https://mariagames.ru/igry/img/card-ilike.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Еда","I like…","I don’t like…"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"I Like Chocolate!"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/rooms/party.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -67,5 +68,6 @@ const say = (c, s, l, hint) => build("Поставь слова по поряд�
 new Quiz({ words: ["I like…", "I don’t like…", "my favourite food", "please", "thank you", "apples", "chips", "sandwiches"], pic: () => '<div class="zoo">' + ["food/apple", "pack/burger", "pack/chocolate"].map(p => img(p)).join("") + "</div>",
   make() { const c = shuffle(C), k = shuffle(K); return [like(c[0], 1), like(c[1], 0), give(c[2]), thanks(c[2], k[0], 0), food(c[3]), who(), say(c[4], "I like " + F[k[1]][1] + ".", [[k[1], 1], [k[2], 0]], "Сначала I like."), sort(c[5]), like(c[6], 0), thanks(c[7], k[3], 1), fav(c[8]), who(), say(c[9], "I don’t like " + F[k[4]][1] + ".", [[k[5], 1], [k[4], 0]], "Сначала I don’t like."), food(c[10]), sort(c[0]), give(c[1])]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

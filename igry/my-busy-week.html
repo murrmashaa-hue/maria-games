@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-keep>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -32,6 +32,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"My Busy Week","description":"Игра по английскому для 3 класса: дни недели и фразы On Monday he plays football. Составь неделю монстрика Мило.","url":"https://mariagames.ru/igry/my-busy-week.html","image":"https://mariagames.ru/igry/img/card-week.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Дни недели","Present Simple"],"timeRequired":"PT8M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"My Busy Week"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/rooms/bedroom.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -106,5 +107,6 @@ new Quiz({
   make() { plan = shuffle(K); tray = shuffle(K); named = 0; put = {}; const s = shuffle([0, 1, 2, 3, 4, 5, 6]), t = shuffle([0, 1, 2, 3, 4, 5, 6]); return [order(), ...s.map(place), day(t[0]), day(t[1]), verb(t[2]), verb(t[3]), build(t[4])]; }
 });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

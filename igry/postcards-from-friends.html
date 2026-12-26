@@ -16,6 +16,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Postcards from Friends","description":"Задание по английскому для 5 класса: узнай страну по открытке и назови национальность. Italy — Italian, Japan — Japanese, Britain — British, Where are you from?","url":"https://mariagames.ru/igry/postcards-from-friends.html","image":"https://mariagames.ru/igry/img/card-postcards.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Страны","Национальности","Where are you from?","I’m from…"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Postcards from Friends"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -33,7 +34,7 @@
 <p><b>Слова:</b> <span lang="en">American, British, Russian, Italian, French, Japanese, Canadian</span>.</p>
 <p><b>Грамматика:</b> Where are you from?, I’m from…</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="cards-nations.html">Nationality cards</a> — страны и национальности</li><li><a href="anagrams-nations.html">Nationality anagrams</a> — страны и национальности</li><li><a href="cards-countries.html">Country cards</a> — страны</li><li><a href="anagrams-countries.html">Country anagrams</a> — страны</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="cards-nations.html">Nationality cards</a> — страны и национальности</li><li><a href="anagrams-nations.html">Nationality anagrams</a> — страны и национальности</li><li><a href="two-schools.html">Two Schools</a> — школа, to be</li><li><a href="cards-countries.html">Country cards</a> — страны</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -54,5 +55,6 @@ words: K.map(k => `${C[k][0]} — ${C[k][1]}`),
 make: () => { const k = shuffle(K), a = shuffle(K), c = shuffle(["usa", "uk", "russia", "italy", "france", "japan"]); return [where(k[0]), where(k[1]), nat(k[2]), card(k[3]), give(a.slice(0, 3)), nat(k[4]), sort("Разложи национальности по окончаниям.", "Look at the words.", { "-an": ["American", "Italian", "Russian"], "-ish": ["British", "Spanish", "Polish"], "-ese": ["Japanese"] }, "museum", { hint: "Посмотри на последние буквы." }), yes(c[0], 1), build("Собери вопрос.", "Where are you from?", view("garden", [["zoe_think", 32, 80], ["h5", 68, 76]]), { hint: "Вопрос начинается с Where." }), wr(k[5]), form(k[6]), where(k[2]), card(k[0]), yes(c[1], 0), wr(k[1]), give(a.slice(3, 6)), build("Собери ответ.", `I’m from ${C[k[3]][0]}.`, photo(L(k[3])), { hint: "Сначала I’m from." }), nat(k[6])]; } });
 preload(["teen/bg_garden","teen/bg_house","teen/bg_hall","teen/bg_london","teen/bg_museum","teen/h1","teen/h4","teen/p_anna","teen/h2","teen/zoe_wave","teen/h5","teen/max_wave","teen/zoe_wow","teen/leo_wave","teen/zoe_joy","teen/leo_joy","teen/zoe_think"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

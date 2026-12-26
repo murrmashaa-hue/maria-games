@@ -22,6 +22,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Whose Is It?","description":"Игра по английскому для 3 класса: пройди по ниточке и узнай, чья это игрушка. Whose ball is this? — It’s Tom’s.","url":"https://mariagames.ru/igry/whose-is-it.html","image":"https://mariagames.ru/igry/img/card-whose.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Игрушки","Личные вещи","Whose…?","притяжательный падеж ’s"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Whose Is It?"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/doing/park.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -39,7 +40,7 @@
 <p><b>Слова:</b> <span lang="en">ball, doll, teddy bear, train, kite, hat, school bag</span>.</p>
 <p><b>Грамматика:</b> Whose…?, притяжательный падеж ’s.</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="cards-toys.html">Toy cards</a> — игрушки</li><li><a href="anagrams-toys.html">Toy anagrams</a> — игрушки</li><li><a href="letters-to-santa.html">Letters to Santa</a> — christmas, to be</li><li><a href="this-or-that.html">This or that?</a> — игрушки, this / that / these / those</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="where-are-my-toys.html">Where Are My Toys?</a> — игрушки, Where’s…? / Where are…?</li><li><a href="cards-toys.html">Toy cards</a> — игрушки</li><li><a href="anagrams-toys.html">Toy anagrams</a> — игрушки</li><li><a href="letters-to-santa.html">Letters to Santa</a> — christmas, to be</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -63,5 +64,6 @@ const say = (s, k, t, hint) => build("Поставь слова по поряд�
 new Quiz({ words: ["Whose ball is this?", "It’s Tom’s.", "It’s Ann’s doll.", "This is Tom."], pic: () => '<div class="zoo">' + some(K, 3).map(n => img("who/" + n, "sq")).join("") + "</div>",
   make() { const k = shuffle(K), t = shuffle(Object.keys(T)), s = shuffle(["ball", "doll", "train", "kite", "book", "bike"]), r = () => Math.floor(Math.random() * 3); return [whose(r()), find(r()), form(k[0], t[0]), tags(), say("Whose " + s[0] + " is this?", k[1], s[0], "Вопрос начинается с Whose."), whose(r()), who(k[2]), find(r()), ask(k[3], t[1]), say("It’s " + cap(k[4]) + "’s " + s[1] + ".", k[4], s[1], "Сначала It’s, потом чья вещь."), tags(), form(k[5], t[2]), whose(r()), ask(k[6], t[3]), say("This is " + cap(k[7]) + "’s " + s[2] + ".", k[7], s[2], "Сначала This is."), find(r())]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

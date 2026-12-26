@@ -35,6 +35,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 </style><!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Колесо слов: закрытый слог","description":"Игра для чтения по-английски: крути колесо и читай слова с закрытым слогом — cat, pen, pig, dog, sun. 107 слов.","url":"https://mariagames.ru/igry/word-wheel-closed-syllable.html","image":"https://mariagames.ru/igry/img/card-wheel-closed.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","teaches":["Чтение","Закрытый слог"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Колесо слов: закрытый слог"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/race/sweet.webp)}</style><!--/FULL-->
 </head><body><main class="app">
 <header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1>Колесо слов: закрытый слог</h1><button class="snd" id="snd" type="button" aria-label="Звук колеса" aria-pressed="true">🔊</button></header>
 <div class="tabs" id="tabs" lang="ru" role="group" aria-label="Гласные"></div>
@@ -108,4 +109,5 @@ $("tabs").classList.toggle("many", KEYS.length > 8); $("tabs").innerHTML = KEYS.
 /* можно включить сразу несколько букв или сочетаний */
 $("tabs").onclick = e => { const t = e.target.closest(".tab"); if (!t) return; const k = t.dataset.k; if (!k) on = new Set(on.size === KEYS.length ? [KEYS[0]] : KEYS); else if (on.size === KEYS.length) on = new Set([k]); else if (on.has(k)) { if (on.size > 1) on.delete(k); } else on.add(k); start(); };
 $("wheel").onclick = () => { if (wheel.length) spin(); }; $("go").onclick = spin; $("ok").onclick = () => answer(true); $("more").onclick = () => answer(false); start();
-</script></body></html>
+</script><!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body></html>

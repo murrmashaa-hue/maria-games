@@ -18,6 +18,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The Souvenir Shop","description":"Задание по английскому для 5 класса: числа 20–100 и цены в магазине сувениров. How much is it? How much are they? I want to buy a souvenir.","url":"https://mariagames.ru/igry/souvenir-shop.html","image":"https://mariagames.ru/igry/img/card-souvenir.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Числа","Покупки","How much is it?","is / are"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"The Souvenir Shop"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -63,5 +64,6 @@ words: ["twenty", "thirty", "forty", "fifty", "eighty", "a hundred", "How much i
 make: () => { const s = shuffle([30, 40, 50, 80, 90]); return [price(I[0], two()), teen(), spotP(), isAre(P[0], 1), tags(), pay(I[1]), order("Считай десятками.", "Count by ten", [50, 60, 70, 80, 90, 100].map(W), view("shop", [["zoe_think", 50, 82]]), { hint: "Начни с fifty." }), it(P[1], 1, two()), wr(s[0]), say("How much are these gloves?", "Вопрос начинается с How much."), spotP(), teen(), isAre(I[2], 0), pay(I[3]), order("Поставь разговор по порядку.", "In the souvenir shop", ["Good afternoon. How can I help you?", "I want to buy a souvenir for my friend.", "How about this umbrella?", "That’s a good idea. How much is it?", "It’s thirty pounds."], view("shop", [["zoe_point", 24, 80], ["p_grocer", 78, 82]]), { hint: "Первым говорит продавец." }), tags(), wr(s[1]), it(I[4], 0, two())]; } });
 preload(["teen/bg_shop","teen/t_umbrella","teen/t_map","teen/t_bag","teen/t_painting","teen/t_notebook","teen/t_atlas","teen/t_cup","teen/t_bus","teen/t_redgloves","teen/t_sunglasses","teen/t_glasses","teen/t_wboots","teen/zoe_think","teen/zoe_point","teen/p_grocer","teen/zoe_wave","teen/zoe_joy","teen/dog_happy"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

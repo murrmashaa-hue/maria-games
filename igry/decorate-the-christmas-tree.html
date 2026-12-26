@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-keep>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,6 +24,7 @@
 </style>
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Decorate the Christmas Tree","description":"Наряди ёлку на английском: прочитай задание и повесь нужную игрушку. Цвета, big и small, long и short, числа, on и under. Для 2–3 класса.","url":"https://mariagames.ru/igry/decorate-the-christmas-tree.html","image":"https://mariagames.ru/igry/img/card-tree.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2–3 класс","teaches":["Christmas","Новый год и Рождество","Цвета","предлоги места","прилагательное перед существительным"],"timeRequired":"PT15M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Decorate the Christmas Tree"}]}]}</script><!--/TLD-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/xmas/party.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -118,5 +119,6 @@ warm({
   ready: { how: "Слова готовы! Читай задание и вешай нужную игрушку.", q: "Now decorate the tree!", btn: "Наряжать ёлку →", scene: `<div class="wi">${at("xmas/santa", 24, 2, 80)}${at("xmas/flurry-happy", 80, 3, 46)}${say("Thank you!", 80, 27)}</div>` }
 }, () => { game = new Tree({ words: ["big / small", "long / short", "red", "blue", "green", "yellow", "pink", "bauble", "star", "stocking", "present", "on / under"], make, pic: () => '<div class="mini">' + hall(tree) + "</div>", other: ["Нарядить свою ёлку", () => free()] }); });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The Big Red Robot","description":"Игра по английскому для 2 класса: найди игрушку по описанию. A big red robot, a small blue car, green kite, yellow ball: цвета, размер и игрушки.","url":"https://mariagames.ru/igry/big-red-robot.html","image":"https://mariagames.ru/igry/img/card-robot.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Игрушки","Цвета","It’s a big red…","It’s not…"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"The Big Red Robot"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/toys/room.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -41,7 +42,7 @@
 <p><b>Слова:</b> <span lang="en">ball, car, kite, robot, red, blue, green, yellow, big, small</span>.</p>
 <p><b>Грамматика:</b> It’s a big red…, It’s not…</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="decorate-the-christmas-tree.html">Decorate the Christmas Tree</a> — christmas, предлоги места</li><li><a href="letters-to-santa.html">Letters to Santa</a> — christmas, to be</li><li><a href="dress-up-the-monster.html">Dress up the monster!</a> — clothes &amp; colours</li><li><a href="cards-colours.html">Colour cards</a> — цвета</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="decorate-the-christmas-tree.html">Decorate the Christmas Tree</a> — christmas, предлоги места</li><li><a href="letters-to-santa.html">Letters to Santa</a> — christmas, to be</li><li><a href="where-are-my-toys.html">Where Are My Toys?</a> — игрушки, Where’s…? / Where are…?</li><li><a href="dress-up-the-monster.html">Dress up the monster!</a> — clothes &amp; colours</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -65,5 +66,6 @@ const say = b => { const t = some(T, 1)[0], [c, c2] = some(C, 2); return build("
 new Quiz({ words: ["big", "small", ...C, "a ball", "a car", "a kite", "a robot"], pic: () => '<div class="zoo">' + [P("car", "blue"), P("robot", "red"), P("ball", "yellow")].map(p => img(p)).join("") + "</div>",
   make: () => [col("ball"), name(), two(), what(), shelf(), all(1), bigs(1), say(1), all(0), col("robot"), not(1), what(), say(0), shelf(), bigs(0), all(0), not(0)] });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

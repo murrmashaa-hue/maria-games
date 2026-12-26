@@ -19,6 +19,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Where Were You Yesterday?","description":"Игра по английскому для 4 класса: рассмотри фото «вчера» и «сейчас». Чувства: happy, sad, angry, scared, tired, hungry, bored и was / were.","url":"https://mariagames.ru/igry/where-were-you.html","image":"https://mariagames.ru/igry/img/card-yesterday.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Чувства","Прошедшее время","was / were"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Where Were You Yesterday?"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_town.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -57,5 +58,6 @@ new Quiz({
     return [feel(a[0], "now"), feel(a[1], "yesterday"), face(a[2]), tense(b[0], false), tense(b[1], true), was("funfair", them[0]), was(w[0], "last week"), face(a[3]), yes("funfair", "funfair"), yes(w[1], x(w[1])), ord("Where were you yesterday?", "memo/funfair", "yesterday", "Вопрос начинается с Where were."), tense(b[2], false), was(w[2], "last Sunday"), feel(a[4], "yesterday"), yes(w[0], w[0]), ord(WH[w[1]][0] + " was " + WH[w[1]][1] + " yesterday.", "memo/" + w[1], "yesterday", "Сначала кто, потом was и место."), ord("They weren’t at school yesterday.", "memo/funfair", "yesterday", "Сначала They, потом weren’t.")]; }
 });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

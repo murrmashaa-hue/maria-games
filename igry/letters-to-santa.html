@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-keep>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,6 +21,7 @@
 </style>
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Letters to Santa","description":"Помоги Санте: прочитай письма детей на английском, выбери подарок и положи его в нужную коробку. Чтение, игрушки, цвета, big и small для 2–3 класса.","url":"https://mariagames.ru/igry/letters-to-santa.html","image":"https://mariagames.ru/igry/img/card-letters.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2–3 класс","teaches":["Christmas","Новый год и Рождество","Игрушки","to be","предлоги места"],"timeRequired":"PT15M","isAccessibleForFree":true,"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Letters to Santa"}]}]}</script><!--/TLD-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/xmas/party.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -79,5 +80,6 @@ warm({
   ready: { how: "Слова готовы, Санта! Теперь читай письма: выбери подарок и упакуй его в нужную коробку.", q: "Let’s read the letters!", btn: "Открыть первое письмо →", scene: `<div class="wi">${at("xmas/santa", 40, 2, 86)}${at("xmas/toby-smiling", 80, 3, 56)}${say("Let’s go, Santa!", 77, 20)}</div>` }
 }, () => new Quiz({ words: ["ball", "book", "doll", "train", "teddy bear", "soldier", "coat", "big / small", "in the box"], make, pic: () => '<div class="zoo">' + img("xmas/present-red") + img("xmas/santa") + img("xmas/flurry-celebrating") + "</div>" }));
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

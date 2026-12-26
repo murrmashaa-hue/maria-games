@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-keep>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,6 +21,7 @@ button.lot[data-ok]{cursor:pointer}@media(hover:hover){button.lot[data-ok]:hover
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Our Town","description":"Игра по английскому для 4 класса: построй улицу по описанию. Café, hospital, cinema, post office, next to, opposite, between, Where’s the…?","url":"https://mariagames.ru/igry/our-town.html","image":"https://mariagames.ru/igry/img/card-town.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Город","next to / opposite / between","Where’s the…?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Our Town"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_town.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -38,7 +39,7 @@ button.lot[data-ok]{cursor:pointer}@media(hover:hover){button.lot[data-ok]:hover
 <p><b>Слова:</b> <span lang="en">hospital, café, cinema, baker’s, greengrocer’s, post office, station, school</span>.</p>
 <p><b>Грамматика:</b> next to / opposite / between, Where’s the…?</p>
 <h3>Похожие задания</h3>
-<ul><li><a href="cards-town.html">Town cards</a> — город</li><li><a href="anagrams-town.html">Town anagrams</a> — город</li><li><a href="cards-city.html">City cards</a> — город</li><li><a href="anagrams-city.html">City anagrams</a> — город</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+<ul><li><a href="cards-town.html">Town cards</a> — город</li><li><a href="wheres-the-post-office.html">Where’s the Post Office?</a> — город, next to / between / opposite</li><li><a href="anagrams-town.html">Town anagrams</a> — город</li><li><a href="cards-city.html">City cards</a> — город</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
 <script src="common.js?v=6"></script>
 <script src="drag.js?v=1"></script>
@@ -67,5 +68,6 @@ new Quiz({
   make() { const c = shuffle(Object.keys(CLUE)); return [clue(c[0]), one("next"), one("opposite"), clue(c[1]), one("between"), where("opposite"), what(true), where("between"), two(0), ord("Excuse me, where’s the café?", "Сначала Excuse me, потом where’s."), where("next"), clue(c[2]), one(pick(["between", "opposite"])), what(false), two(1), ord("The cinema is next to the station.", "Сначала место, потом is next to.")]; }
 });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

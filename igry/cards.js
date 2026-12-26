@@ -17,8 +17,8 @@ function cardGame(name) {
   const draw = () => { W = shuffle(set.words).slice(0, set.max || 8); n = W.length; };
   /* длинное слово уменьшается, чтобы поместиться в карточку */
   const longest = Math.max(...set.words.flatMap(w => w.split(" ")).map(x => x.length)), fit = w => `<span class="fw" style="--l:${Math.max(...w.split(" ").map(x => x.length))}">${w}</span>`;
-  /* длинные слова и карточки с переводом: на телефоне по три в ряд */
-  const big = longest > 8 || set.kind === "ru", T = !!set.txt;
+  /* длинные слова: на телефоне по три в ряд */
+  const big = longest > 8, T = !!set.txt;
   const wide = () => innerWidth > 860, cols = () => n === 4 ? (wide() ? 4 : 2) : n > 6 ? (!wide() && big ? 3 : 4) : 3;
   const frame = (step, tip) => {
     g.innerHTML = `<div class="steps">${["Соедини", "Найди пары", "What’s missing?"].map((s, i) => `<button type="button" aria-pressed="${step === i + 1}"><i>${i + 1}</i>${s}</button>`).join("")}</div>

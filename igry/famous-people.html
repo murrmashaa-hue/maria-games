@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Famous People — игра «Рассказ о человеке» по английскому, 5 класс</title>
+<meta name="description" content="Игра по английскому для 5 класса: возьми интервью у знаменитостей и заполни анкеты. Full name, place of birth, hobbies, What is she like? She’s a famous singer.">
+<link rel="canonical" href="https://mariagames.ru/igry/famous-people.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Famous People — игра «Рассказ о человеке» по английскому, 5 класс"><meta property="og:description" content="Игра по английскому для 5 класса: возьми интервью у знаменитостей и заполни анкеты. Full name, place of birth, hobbies, What is she like? She’s a famous singer."><meta property="og:url" content="https://mariagames.ru/igry/famous-people.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-famous.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=2"><link rel="stylesheet" href="way.css?v=1">
+<style>.pf{position:absolute;left:3cqw;right:3cqw;top:50%;translate:0 -50%;background:#FFFDF6;border-radius:3cqh;box-shadow:0 1.6cqh 4cqh #2d314244;padding:3.4cqh 3cqw;display:grid;grid-template-columns:36% minmax(0,1fr);gap:3cqw;align-items:center;font-size:clamp(12px,2.8cqw,24px);font-weight:700;animation:pop .3s}.pf>img{width:100%;aspect-ratio:.86;object-fit:cover;border-radius:2.4cqh}.pf h4{color:var(--honeyInk);font-weight:800;font-size:1.2em;margin:0 0 .3em}.pf p{display:flex;justify-content:space-between;align-items:center;gap:1em;border-bottom:1px dashed #DDD3B8;padding:.38em 0}.pf p b{text-align:right}.pf .fld{min-width:22cqw}</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Famous People","description":"Игра по английскому для 5 класса: возьми интервью у знаменитостей и заполни анкеты. Full name, place of birth, hobbies, What is she like? She’s a famous singer.","url":"https://mariagames.ru/igry/famous-people.html","image":"https://mariagames.ru/igry/img/card-famous.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Знаменитые люди","Хобби","What is she like?","Where is he from?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Famous People"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_museum.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Famous People</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Знаменитые люди"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Возьми интервью для музейной выставки и заполни анкеты знаменитостей. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">famous, singer, actor, football player, comic, jazz, voice, full name</span>.</p>
+<p><b>Грамматика:</b> What is she like?, Where is he from?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="cards-famous.html">Famous people cards</a> — знаменитые люди</li><li><a href="anagrams-famous.html">Famous people anagrams</a> — знаменитые люди</li><li><a href="hobby-club.html">The Hobby Club</a> — хобби, I’m + -ing</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=2"></script>
+<script>window.WAY = ["teen/zoe_write","star/singer"];</script>
+<script src="way.js?v=1"></script>
+<script>
+/* вымышленные люди: картинка, местоимение, имя, кто, место, хобби, характер */
+const S = { singer: ["she", "Rose Hill", "singer", "Ireland", "painting", "caring", "певица"], actor: ["he", "Leo Marks", "actor", "Italy", "swimming", "clever", "актёр"], footballer: ["he", "Sam Green", "football player", "Turkey", "music", "strong", "футболист"], painter: ["she", "Anna Bell", "artist", "France", "swimming", "kind", "художница"], tennis: ["she", "Kate Brown", "tennis player", "Canada", "football", "funny", "теннисистка"], pilot: ["she", "Emma White", "pilot", "the USA", "jazz", "brave", "лётчица"] }, K = ["singer", "actor", "footballer", "pilot", "tennis"], P = k => "star/" + k; S.pilot[5] = "cool"; preload([...K, "sax", "comic"].map(P));
+const not = (k, n) => some(K.filter(x => x !== k), n), He = k => up(S[k][0]), his = k => S[k][0] === "he" ? "his" : "her", a = w => (/^[aeiou]/.test(w) ? "an " : "a ") + w, pg = k => () => { scene.innerHTML = BG("museum") + `<div class="pf" lang="en"><img src="img/${P(k)}.webp" alt=""><div><h4>Profile</h4>${[["Full name", S[k][1]], ["Job", S[k][2]], ["Place of birth", S[k][3]], ["Hobby", S[k][4]], ["Character", S[k][5]]].map(([l, v]) => `<p><span>${l}</span><b>${v}</b></p>`).join("")}</div></div>`; };
+const who = k => choose("Чем знаменит этот человек?", `${He(k)}’s a famous ___.`, [S[k][2], ...not(k, 2).map(x => S[x][2])], photo(P(k)), { cols: "", hint: `Это ${S[k][6]}.` });
+const seek = k => tap("Прочитай и узнай знаменитость.", { singer: "She’s got a lovely voice.", actor: "He is in a show. He’s a famous actor.", footballer: "He plays football.", pilot: "She can fly a plane.", tennis: "She plays tennis.", }[k], [k, ...not(k, 3)].map((x, i) => ({ p: P(x), sq: 1, ok: !i, alt: "Человек" })), { full: `${He(k)}’s ${a(S[k][2])}.`, back: view("museum"), hint: `Это ${S[k][6]}.` });
+const ask = (k, q, i, h) => { const o = not(k, 2); return choose("Прочитай анкету и ответь.", q, [S[k][i], ...o.map(x => S[x][i])], pg(k), { cols: "", hint: h, full: { 1: `${up(his(k))} full name is ${S[k][1]}.`, 3: `${He(k)} is from ${S[k][3]}.`, 4: `${up(his(k))} hobby is ${S[k][4]}.`, 5: `${He(k)} is ${S[k][5]}.` }[i] }); };
+const like = k => ask(k, `What is ${S[k][0]} like?`, 5, "What is … like? — «Какой он человек?» Смотри Character.");
+const form = k => { const x = not(k, 1)[0]; return place("Заполни анкету по рассказу.", `This is ${S[k][1]}. ${He(k)} is from ${S[k][3]}. ${He(k)} is a famous ${S[k][2]}. ${up(his(k))} hobby is ${S[k][4]}.`, BG("museum") + `<div class="pf" lang="en"><img src="img/${P(k)}.webp" alt=""><div><h4>${S[k][1]}</h4>${["Job", "Place of birth", "Hobby"].map((l, i) => `<p><span>${l}</span><button type="button" class="fld" data-slot="f${i}" aria-label="${l}"></button></p>`).join("")}</div></div>`, [{ cap: S[k][2], to: "f0" }, { cap: S[k][3], to: "f1" }, { cap: S[k][4], to: "f2" }, { cap: S[x][3] }], { tray: "txt", hint: "Place of birth — место рождения.", full: `${S[k][1]} is famous!` }); };
+const inter = (q, r, o, h) => choose("Журналист забыл вопрос. Выбери его по ответу.", `___ — ${r}`, [q, ...o], view("museum", [["zoe_write", 28, 80], ["p_jack", 72, 80]], talk("…?", 34, 5, 40, 40)), { cols: "", full: `${q} — ${r}`, hint: h });
+const pron = k => choose("Выбери: his или her?", `${S[k][1]} is ${a(S[k][2])}. ___ hobby is ${S[k][4]}.`, S[k][0] === "he" ? ["His", "Her"] : ["Her", "His"], photo(P(k)), { hint: "His — его, her — её." });
+const jazz = () => choose("Кто это? Вставь слово.", "He plays the saxophone. His music is ___.", ["jazz", "comic", "voice"], photo(P("sax")), { hint: "Саксофон — главный инструмент в этой музыке." });
+const comic = () => choose("Что это за книга? Вставь слово.", "Look at the pictures! It’s a ___ book.", ["comic", "jazz", "voice"], photo(P("comic")), { hint: "Книга с рисунками и смешными историями." });
+const say = (s, k, h) => build(s.endsWith("?") ? "Собери вопрос." : "Собери рассказ.", s, photo(P(k)), { hint: h });
+mission({ bg: "museum", who: [["zoe_write", 26, 80], ["p_carmen", 54, 78], ["p_jack", 80, 80]], name: "Интервью со звездой", text: "В музее открывается выставка о знаменитых людях, а все анкеты перепутались. Зои ведёт интервью. Помоги ей узнать каждого и заполнить анкеты!", fin: "Все анкеты на местах, выставка открыта. Интервью попало на первую полосу!", finWho: [["zoe_joy", 24, 82], ["p_carmen", 52, 78], ["p_jack", 78, 80]],
+words: ["a famous singer", "an actor", "a comic book", "jazz", "a voice", "full name", "place of birth", "hobbies", "What is she like?"],
+make: () => { const k = shuffle(K), f = shuffle(K), s = shuffle(K); return [who(k[0]), who(k[1]), seek(s[0]), ask(k[2], `What is ${his(k[2])} full name?`, 1, "Full name — полное имя."), form(f[0]), pron(k[3]), like(k[4]), ask(k[0], `Where is ${S[k[0]][0]} from?`, 3, "Смотри Place of birth."), jazz(), comic(), seek(s[1]), inter("What’s your full name?", "My full name is Tom Brown.", ["What’s your hobby?", "Where are you from?"], "В ответе — имя."), form(f[1]), say("What is she like?", "singer", "Сначала What is."), like(k[1]), inter("Where are you from?", "I’m from Canada.", ["What are you like?", "What’s your full name?"], "В ответе — страна."), write("Впиши одно слово.", "She sings. She’s a famous ___.", "singer", photo(P("singer")), { hint: "Sing → …er." }), ask(k[3], `What is ${his(k[3])} hobby?`, 4, "Hobby — увлечение."), order("Собери рассказ о певице.", "Rose Hill", ["This is Rose Hill.", "She’s a famous singer.", "She’s from Ireland.", "I like her voice!"], photo(P("singer")), { hint: "Сначала представляем человека, в конце — своё мнение." }), say("Her hobby is playing football.", "tennis", "Сначала Her hobby is.")]; } });
+preload(["teen/bg_museum","teen/zoe_write","teen/p_jack","teen/p_carmen","teen/zoe_joy"]);
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

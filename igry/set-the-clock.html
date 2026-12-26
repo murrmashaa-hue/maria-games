@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set the Clock — игра «Который час?» по английскому, 3 класс</title>
+<meta name="description" content="Игра по английскому для 3 класса: ставь стрелки на часах и узнай, что делать утром, днём, вечером и ночью. What time is it? It’s seven o’clock in the morning.">
+<link rel="canonical" href="https://mariagames.ru/igry/set-the-clock.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Set the Clock — игра «Который час?» по английскому, 3 класс"><meta property="og:description" content="Игра по английскому для 3 класса: ставь стрелки на часах и узнай, что делать утром, днём, вечером и ночью. What time is it? It’s seven o’clock in the morning."><meta property="og:url" content="https://mariagames.ru/igry/set-the-clock.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-setclock.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.nw{white-space:nowrap}.dlg{position:absolute;inset:3cqh 4cqw;display:flex;flex-direction:column;justify-content:space-evenly}.dlg .kid:nth-child(2){flex-direction:row-reverse}.dlg .kid>img{height:38cqh}.dlg .say{max-width:58cqw}.dlg .say::after{left:0;top:50%;translate:-100% -50%;border:1.8cqh solid transparent;border-right-color:#fff;border-left:0}.dlg .kid:nth-child(2) .say::after{left:100%;translate:0 -50%;border:1.8cqh solid transparent;border-left-color:#fff;border-right:0}
+.dlg button.say{min-width:44cqw;min-height:16cqh;border:.6cqh dashed #C9A97A;background:#FFFDF6}.dlg button.say.full{border-style:solid;border-color:#8DB58A;background:#E4F0E2;color:#2c5f39}.dlg button.say::after{display:none}
+.trio{position:absolute;inset:4cqh 3cqw;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:2.4cqw}.trio>div{display:flex;flex-direction:column;align-items:center;gap:2cqh;min-height:0;min-width:0}.trio>div>img{width:100%;flex:1 1 0;height:0;min-height:0;object-fit:cover;border-radius:3.4cqh;border:.8cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d31422b;box-sizing:border-box}.trio>div>img.fit{object-fit:contain;background:#ffffffd9;padding:1.4cqh}
+.trio p{background:#fff;border-radius:2.4cqh;padding:.4em .5em;font-weight:800;font-size:clamp(13px,2.9cqw,24px);line-height:1.15;text-align:center;box-shadow:0 1cqh 2cqh #2d31422b}
+.lab{flex:none;width:100%;min-height:15cqh;background:#FFFDF6!important;border:.6cqh dashed #C9A97A!important;border-radius:3cqh;display:grid;place-items:center;font-weight:800;font-size:clamp(13px,3.1cqw,25px);line-height:1.1}.lab.full{border-style:solid!important;border-color:#8DB58A!important;background:#E4F0E2!important;color:#2c5f39}
+.two2{position:absolute;inset:4cqh 3cqw;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}.two2>button{background:#FFFDF6f0!important;border:.8cqh solid #C9A97A!important;border-radius:4cqh;display:flex;flex-direction:column;align-items:center;gap:1.4cqh;overflow:hidden}.two2>button>b{font-weight:800;font-size:clamp(17px,4.4cqw,34px);background:var(--honey);color:#3b2a06;align-self:stretch;padding:.2em 0;text-align:center}.two2 .bx{display:contents}.two2 .in{width:62%;height:21cqh;animation:pop .3s}.two2 .in img{width:100%;height:100%;object-fit:contain}.two2 .in span{display:none}.two2>button{flex-wrap:nowrap}
+.pp{position:absolute;left:50%;top:50%;translate:-50% -50%;width:74cqw;background:#FFFDF6;border-radius:3cqh;padding:3cqh 4cqw;box-shadow:0 1.6cqh 4cqh #2d314233;font-weight:800;font-size:clamp(15px,3.6cqw,29px);line-height:1.35}.pp h4{color:var(--honeyInk);font-size:1.1em;margin:0 0 .4em;border-bottom:.4cqh solid var(--honey2);padding-bottom:.25em}.pp p{padding:.18em 0}
+
+.ck{position:absolute;left:50%;top:50%;translate:-50% -50%;height:92cqh;aspect-ratio:1;border-radius:50%;background:#fff;border:2.4cqh solid #E9B949;box-shadow:0 1.6cqh 4cqh #2d314233}.ck.s{height:54cqh;left:74%}.ck>button,.ck>b{position:absolute;translate:-50% -50%;width:15.5%;height:15.5%;border-radius:50%;background:#EAF2F8;font-weight:800;font-size:clamp(14px,6.2cqh,40px);display:grid;place-items:center;padding:0;border:0}.ck>b{background:none}.ck.s>b{font-size:clamp(9px,3.9cqh,24px)}.ck i{position:absolute;left:50%;bottom:50%;width:3%;translate:-50% 0;border-radius:99px;transform-origin:50% 100%;background:#2D3142;transition:transform .5s}.ck .h{height:23%;width:4.6%}.ck .m{height:31%;background:#C4572E}.ck::after{content:"";position:absolute;left:50%;top:50%;width:7%;height:7%;border-radius:50%;translate:-50% -50%;background:#2D3142}.ck>button.no{animation:none;background:#F4D9C8}.ck>button.ok{background:#8DB58A;color:#fff}
+.cd{position:absolute;left:3cqw;top:50%;translate:0 -50%;height:74cqh;max-width:46cqw;aspect-ratio:1;object-fit:cover;border-radius:4cqh;border:1.2cqh solid #fff;box-shadow:0 1.4cqh 3cqh #2d314233;box-sizing:border-box}
+.tc b:has(.ck){position:absolute;inset:0}.tc .ck{height:min(36cqh,34cqw);border-width:1.2cqh;box-shadow:none}.tc .ck>b{font-size:clamp(8px,2.7cqh,16px)}
+.trio .cw{position:relative;width:100%;flex:1 1 0;height:0;min-height:0}.trio .ck{height:min(48cqh,28cqw);border-width:1.4cqh}.trio .ck>b{font-size:clamp(8px,3.2cqh,20px)}
+.trio>div>.lab.pho{flex:1 1 0;min-height:0;position:relative;overflow:hidden}.lab.pho .in{position:absolute;inset:0}.lab.pho .in img{width:100%;height:100%;object-fit:cover}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Set the Clock","description":"Игра по английскому для 3 класса: ставь стрелки на часах и узнай, что делать утром, днём, вечером и ночью. What time is it? It’s seven o’clock in the morning.","url":"https://mariagames.ru/igry/set-the-clock.html","image":"https://mariagames.ru/igry/img/card-setclock.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Время","Режим дня","What time is it?","at / in"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Set the Clock"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/rooms/bedroom.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Set the Clock</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Часы и дела дня"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Поставь стрелки на нужный час и проживи с героиней целый день. Занимает 7–10 минут, подходит для 3 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">o’clock, morning, afternoon, evening, night, get up, go to bed</span>.</p>
+<p><b>Грамматика:</b> What time is it?, at / in.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="how-often.html">How Often?</a> — распорядок дня, Present Simple</li><li><a href="city-at-work.html">City at Work</a> — профессии, Present Continuous</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["day/getup","day/bed"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const kidP = (w, t, slot) => '<div class="kid">' + img("who/" + w) + (slot ? '<button type="button" class="say" data-slot="' + slot + '" aria-label="Реплика"></button>' : '<div class="say">' + t + "</div>") + "</div>", dlg = (...k) => sc('<div class="dlg" lang="en">' + k.join("") + "</div>");
+const trio = (l, f) => '<div class="trio" lang="en" style="--n:' + l.length + '">' + l.map((x, i) => "<div>" + f(x, i) + "</div>").join("") + "</div>", lab = n => '<button type="button" class="lab" data-slot="' + n + '" aria-label="Подпись"></button>';
+const two2 = (a, b) => '<div class="two2" lang="en"><button type="button" data-slot="a" data-multi aria-label="' + a + '"><b>' + a + '</b></button><button type="button" data-slot="b" data-multi aria-label="' + b + '"><b>' + b + "</b></button></div>";
+const yn = (q, y, show, o) => choose("Верно? Посмотри и ответь.", q, y ? ["Yes", "No"] : ["No", "Yes"], show, o);
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const N = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"], H = Array.from({ length: 12 }, (_, i) => i + 1);
+const ck = (h, cls = "", btn) => '<div class="ck ' + cls + '">' + H.map(i => { const a = i * Math.PI / 6, t = btn ? "button" : "b"; return "<" + t + (btn ? ' type="button" data-ok="' + (i === btn ? 1 : 0) + '" aria-label="' + i + '"' : "") + ' style="left:' + (50 + 39 * Math.sin(a)).toFixed(1) + "%;top:" + (50 - 39 * Math.cos(a)).toFixed(1) + '%">' + i + "</" + t + ">"; }).join("") + '<i class="h" style="transform:rotate(' + h * 30 + 'deg)"></i><i class="m"></i></div>';
+const not = (h, n) => some(H.filter(x => x !== h), n), o = h => N[h] + " o’clock";
+/* картинка дня: файл, час, часть дня, фраза */
+const D = [["getup", 7, "in the morning", "I get up"], ["breakfast", 8, "in the morning", "I have breakfast"], ["school", 9, "in the morning", "I go to school"], ["lunch", 1, "in the afternoon", "I have lunch"], ["home", 3, "in the afternoon", "I go home"], ["tv", 6, "in the evening", "I watch TV"], ["supper", 7, "in the evening", "I have supper"], ["bed", 10, "at night", "I go to bed"]], PT = ["in the morning", "in the afternoon", "in the evening", "at night"], RU = { "in the morning": "утром", "in the afternoon": "днём", "in the evening": "вечером", "at night": "ночью" }; preload(D.map(d => "day/" + d[0]));
+const set = (h, d) => ({ how: "Поставь часы: нажми на нужное число.", q: d ? d[3] + " at " + o(h) + "." : "It’s " + o(h) + ".", full: "It’s " + o(h) + ".", hint: "Короткая стрелка показывает час.", solve() { return [() => scene.querySelector('[data-ok="1"]').click()]; }, show() { scene.innerHTML = ck(12, "", h); }, custom(q) { const l = [...scene.querySelectorAll(".ck button")], hand = scene.querySelector(".h"); l.forEach((b, i) => { b.onclick = () => { if (q.over || b.classList.contains("no")) return; hand.style.transform = "rotate(" + (i + 1) * 30 + "deg)"; if (b.dataset.ok === "1") { b.classList.add("ok"); q.right(); } else { b.classList.add("no"); q.wrong(); } }; }); } });
+const read = h => { const [a, b] = not(h, 2); return choose("Который час?", "What time is it?", [h, a, b].map(x => "It’s " + o(x) + "."), sc(ck(h)), { cols: "", hint: "Посмотри на короткую стрелку." }); };
+const seek = h => tap("Найди часы.", "It’s " + o(h) + ".", [h, ...not(h, 3)].map((x, i) => ({ t: ck(x), ok: !i, alt: "Часы" })), { full: "It’s " + o(h) + ".", back: sc(""), hint: "Короткая стрелка должна показывать на " + h + "." });
+const card = d => sc('<img class="cd" src="img/day/' + d[0] + '.webp" alt="">' + ck(d[1], "s"));
+const part = d => { const w = d[2] === "at night" ? ["in the morning", "in the afternoon"] : d[2] === "in the evening" ? ["in the morning", "in the afternoon"] : d[2] === "in the morning" ? ["in the evening", "at night"] : ["in the morning", "at night"]; return choose("Утро, день, вечер или ночь?", d[3] + " at " + o(d[1]) + " ___.", [d[2], ...w], card(d), { cols: "", hint: "Это бывает " + RU[d[2]] + "." }); };
+const prep = (d, k) => k ? choose("Выбери маленькое слово.", d[3] + " ___ " + o(d[1]) + ".", ["at", "in", "on"], card(d), { hint: "С часами говорим at." }) : choose("Выбери маленькое слово.", d[3] + " ___ " + d[2].split(" ").slice(1).join(" ") + ".", d[2] === "at night" ? ["at", "in", "on"] : ["in", "at", "on"], card(d), { hint: "In the morning, in the afternoon, in the evening, но at night." });
+const match = () => { const l = some([0, 1, 2, 3, 4, 5, 7], 3).map(i => D[i]); return place("Подпиши часы.", "What time is it?", trio(l, d => '<div class="cw">' + ck(d[1]) + "</div>" + lab("h" + d[1])), l.map(d => ({ cap: o(d[1]), to: "h" + d[1] })), { tray: "txt", hint: "Посмотри на короткую стрелку.", full: l.map(d => o(d[1])).join(", ") + "." }); };
+const day = () => { const l = [D[some([0, 1, 2], 1)[0]], D[some([3, 4], 1)[0]], D[7]]; return place("Разложи картинки по времени дня.", "Morning, afternoon, night", trio(l, d => "<p>" + d[2] + '</p><button type="button" class="lab pho" data-slot="' + d[0] + '" aria-label="' + d[2] + '"></button>'), l.map(d => ({ p: "day/" + d[0], sq: 1, to: d[0], alt: "Дело" })), { hint: "Morning — утро, afternoon — день, night — ночь.", full: "Good morning! Good afternoon! Good night!" }); };
+const hi = (d, t, w) => choose("Что скажем в это время?", "It’s " + o(d[1]) + " " + d[2] + ".", [t, ...w], card(d), { cols: "", hint: "Сейчас " + RU[d[2]].replace("утром", "утро").replace("днём", "день").replace("вечером", "вечер").replace("ночью", "ночь") + "." });
+const say = (s, show, h) => build(s.endsWith("?") ? "Собери вопрос." : "Поставь слова по порядку.", s, show, { hint: h });
+new Quiz({ words: ["What time is it?", "o’clock", "in the morning", "in the afternoon", "in the evening", "at night"], pic: zoo3(["day/getup", "day/lunch", "day/bed"], "sq"),
+make() { const h = shuffle(H), d = shuffle(D); return [read(h[0]), set(h[1]), seek(h[2]), part(D[0]), set(h[3]), match(), prep(d[0], 1), part(D[some([3, 4], 1)[0]]), day(), read(h[4]), say("What time is it?", sc(ck(h[5])), "Сначала What time."), set(d[1][1], d[1]), prep(D[some([5, 6, 7], 1)[0]], 0), part(D[7]), hi(D[0], "Good morning!", ["Good night!", "Goodbye!"]), seek(h[6]), set(d[2][1], d[2]), say("I go to bed at night.", photo("day/bed"), "Сначала I go to bed."), hi(D[7], "Good night!", ["Good morning!", "Good afternoon!"])]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

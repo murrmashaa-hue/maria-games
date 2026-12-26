@@ -16,6 +16,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Jungle Expedition","description":"Задание по английскому для 5 класса: веди дневник экспедиции. Животные Индии, части тела, Present Simple с he / she / it, do и does.","url":"https://mariagames.ru/igry/jungle-expedition.html","image":"https://mariagames.ru/igry/img/card-jungle.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Животные","Present Simple","do / does"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Jungle Expedition"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -52,5 +53,6 @@ parts: { n: 16, 1: [2, 6, 8, 9, 10, 11, 14], 2: [3, 4, 5, 7, 10, 12, 13, 16], 3:
 make: () => [rid(K[0], 0), v(V[0]), rid(K[1], 0), dn(D[0]), sort("Чьё это? Разложи слова.", "Body parts", { "elephant": ["trunk", "tusks"], "parrot": ["beak", "wings", "feathers"], "tiger": ["fur", "paws"] }, "india", { hint: "Tusks — бивни, paws — лапы." }), wr(WR[0]), sq(Q[0]), fill("Прочитай и заполни страницу дневника.", RD[0], "india", "Animal diary", RD[2], RD[3], { who: [[RD[1], 17, 34]], paper: { x: 67, w: 58 }, hint: "Home — где живёт, food — что ест." }), v(V[1]), rid(K[2], 1), sort("Что добавить для he, she, it?", "He, she, it", { "+ s": ["eat", "play", "sleep"], "+ es": ["wash", "watch", "go"], "-ies": ["fly", "carry"] }, "india", { hint: "Fly — flies, wash — washes, но play — plays." }), dn(D[1]), build("Собери вопрос.", "What does a tiger eat?", view("india", [["a_tiger", 50, 50]]), { hint: "What does, потом кто." }), wr(WR[1]), order("Щенок заболел. Восстанови разговор с врачом.", "At the vet’s", ["Good morning! What’s the matter?", "My dog is ill. He doesn’t eat.", "Has he got a toothache?", "Yes, he has.", "OK. I can help him."], view("house", [["p_nurse", 30, 80], ["team_dog", 66, 46]]), { hint: "Врач здоровается первым." }), sq(Q[1])] });
 preload(["teen/bg_india","teen/bg_house","teen/a_tiger","teen/a_elephant","teen/a_parrot","teen/a_peacock","teen/p_ravi","teen/leo_wow","teen/leo_joy","teen/zoe_joy","teen/p_nurse","teen/team_dog"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

@@ -24,6 +24,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Does She Like It?","description":"Игра по английскому для 3 класса: прочитай таблицу и узнай, кто что любит. Does she like cheese? Yes, she does. He likes pizza, he doesn’t like rice.","url":"https://mariagames.ru/igry/does-she-like-it.html","image":"https://mariagames.ru/igry/img/card-doeslike.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Еда","likes / doesn’t like","Does she like…?"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Does She Like It?"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/rooms/kitchen.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -67,5 +68,6 @@ new Quiz({ words: ["He likes…", "She doesn’t like…", "Does he like…?", "
     return { does, verb, what, kid, say, ask, word, dinner, g, b }; }, A = table(), B = table();
     return [A.verb(0, 1), A.does(0, 0), A.does(1, 1), A.what(2), A.dinner(), A.verb(1, 0), A.kid(2), A.say(0, 1), A.word("___ she like cheese?", ["Does", "Do", "Is"], A.g[2], "She — вопрос с Does."), B.does(2, 1), B.ask(1), B.verb(0, 0), A.word("___ you like jelly?", ["Do", "Does", "Are"], A.b[2], "You — вопрос с Do."), B.kid(0), B.say(2, 0), B.dinner(), B.does(1, 0)]; } });
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>

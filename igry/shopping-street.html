@@ -16,6 +16,7 @@
 <!--TLD--><link rel="stylesheet" href="info.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Shopping Street","description":"Задание по английскому для 5 класса: узнай магазины и найди, где купить нужную вещь. Chemist’s, florist’s, newsagent’s, jeweller’s, bakery, cheap и expensive.","url":"https://mariagames.ru/igry/shopping-street.html","image":"https://mariagames.ru/igry/img/card-shopstreet.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Магазины","Покупки","Where can I buy…?","was / bought"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Shopping Street"}]}]}</script><!--/TLD-->
 <!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
 </head>
 <body>
 <main class="app">
@@ -56,5 +57,6 @@ words: K.map(k => S[k][1]).concat("cheap", "expensive"),
 make: () => { const k = shuffle(K), a = shuffle(K); return [name(k[0]), name(k[1]), where(k[2]), name(k[3]), match(a.slice(0, 3)), story(T[0]), price("The gold ring is ___.", ["expensive", "cheap"], "pack/ring", "pack/flowers", "£300", "£4"), wr("florist"), mid(), where(k[4]), build("Собери вопрос.", "Where can I buy a newspaper?", view("town", [["zoe_think", 50, 82]]), { hint: "Вопрос начинается с Where can I." }), story(T[1]), match(a.slice(3, 6)), sort("Где это купить? Разложи покупки.", "Where can you buy it?", { "bakery": ["bread", "cakes"], "newsagent’s": ["a magazine", "a newspaper"], "greengrocer’s": ["apples", "lemons"] }, "town", { hint: "Bakery — выпечка, newsagent’s — пресса, greengrocer’s — овощи и фрукты." }), price("The newspaper is ___.", ["cheap", "expensive"], "pack/newspaper", "pack/ring", "£1", "£300"), wr("bakery"), where(k[5]), build("Собери ответ.", "You can buy tulips at the florist’s.", view("town", [["shop/florist", 50, 88, { b: 3 }]]), { hint: "Сначала You can buy." }), story(T[2])]; } });
 preload(["teen/bg_town","teen/bg_shop","teen/t_boots","teen/b_baker","teen/t_bread","teen/b_grocer","teen/t_apples","teen/t_atlas","teen/zoe_wave","teen/max_wave","teen/leo_wave","teen/zoe_point","teen/leo_basket","teen/zoe_joy","teen/leo_joy","teen/zoe_think"]);
 </script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
 </body>
 </html>
