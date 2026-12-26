@@ -235,3 +235,45 @@ body.uBody:not(.tch) .uT,body.uBody:not(.tch) .uTip,body.tch .uK{display:none!im
 .uTrack .go{height:36px;width:40px}.scn .sk-note .bkBody{padding-left:62px}
 @media (max-width:760px){.sk-basket .groups{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-basket .group{padding:18px 8px 24px;min-width:0}.sk-basket .group>b{font-size:17px;padding:6px 10px;max-width:100%;overflow-wrap:anywhere}}
 .uSpace{margin:18px 0 0;font-size:16px;text-align:center}.uSpace .btn{margin-left:8px}
+/* без общего белого листа: герой, слова и задания стоят прямо на фоне сцены, белое — только под текстом */
+.scn{--pl:#fff;--ps:0 6px 18px rgba(45,49,66,.16)}
+.scn .uCard{background:none;box-shadow:none;border:0;padding-left:0;padding-right:0}
+.scn .uCap{width:fit-content;max-width:100%;background:var(--pl);border-radius:26px;padding:7px 20px 7px 8px;box-shadow:var(--ps)}
+.scn .uPet{filter:drop-shadow(0 8px 8px rgba(45,49,66,.3))}.scn .uBub{background:var(--pl);box-shadow:var(--ps)}.scn .uBub::before{border-right-color:var(--pl)}
+.scn .uBub.yes{background:#DDEFD6}.scn .uBub.yes::before{border-right-color:#DDEFD6}.scn .uBub.try{background:var(--honey2)}.scn .uBub.try::before{border-right-color:var(--honey2)}
+.scn .uSil{box-shadow:var(--ps)}.scn .uTip{box-shadow:var(--ps)}
+.scn .uNav{border-top:0;padding-top:0}.scn .uNav .btn,.scn .uArrows .btn{box-shadow:var(--ps)}
+.scn .uMpf button{border-color:transparent;box-shadow:var(--ps)}.scn .uMpf .now button{border-color:var(--ink)}
+.scn .uWord,.scn .uBreak{overflow:visible}.scn .uWord::before,.scn .uBreak::before{content:none}
+.scn .uFlip{border-color:transparent;box-shadow:var(--ps)}.scn .uFlip.open{border-color:var(--sage)}
+.scn .uSumW ul{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.scn .uSumW li{width:178px}
+.scn .uWord>.uSm,.scn .uWord>p:not(.en,.q),.scn .uSm{background:var(--pl);border-radius:16px;padding:8px 18px;width:fit-content;max-width:100%;box-shadow:var(--ps)}
+.scn .uRep li{border-color:transparent;box-shadow:var(--ps)}.scn .uSay .uEar{background:var(--pl);box-shadow:var(--ps)}
+.scn .uDots{width:fit-content;margin-inline:auto;background:var(--pl);border-radius:99px;padding:7px 14px;box-shadow:var(--ps)}.scn .uArrows span{background:var(--pl);border-radius:99px;padding:8px 14px;box-shadow:var(--ps)}
+/* приветствие */
+.scn .uHi>div:not(.uWho),.scn .uWho p{background:var(--pl);box-shadow:var(--ps)}.scn .uHi>div:not(.uWho){border-radius:28px;padding:20px 24px}.scn .uWho p{border-radius:99px;padding:6px 18px}.scn .uWho #uHero{filter:drop-shadow(0 10px 10px rgba(45,49,66,.3))}
+.scn .uWho button{box-shadow:var(--ps)}.scn .uHi .uSm{box-shadow:none;padding:0;background:none}
+/* упражнения */
+.scn .uEx .bkBody:not(.rd){background:none;border:0;box-shadow:none;padding-left:0!important;padding-right:0!important}
+.scn .uEx .bkProg{background:var(--pl);border-radius:99px;padding:8px 20px;box-shadow:var(--ps)}
+.scn .uEx .bkBody:not(.rd) .q{background:var(--pl);border-radius:22px;padding:12px 26px;width:fit-content;box-shadow:var(--ps)}
+.scn .uEx .pics>img,.scn .uEx .pics>.many,.scn .uEx .pics>.clk{background:var(--pl);border-radius:20px;padding:10px;box-shadow:var(--ps)}.scn .uEx .pics>.place{box-shadow:var(--ps)}
+.scn .uEx .msg{box-shadow:var(--ps)}.scn .uEx .opt,.scn .uEx .wd,.scn .uEx .tiles .tile{filter:drop-shadow(0 5px 7px rgba(45,49,66,.2))}
+.scn .uTrack>i{box-shadow:0 0 0 4px #fff,var(--ps)}.scn .uTrack .go{filter:drop-shadow(0 4px 4px rgba(45,49,66,.3))}
+.scn .sk-chalk .bkBody:not(.rd){background:linear-gradient(rgba(255,255,255,.05),transparent),#3F6B57;border:12px solid #C08A55;padding:18px 22px!important;box-shadow:var(--ps)}.scn .sk-chalk .bkBody:not(.rd) .q{background:none;box-shadow:none;width:auto}
+.scn .sk-note .bkBody:not(.rd){background:linear-gradient(90deg,transparent 44px,#F2B5A9 44px 46px,transparent 46px),repeating-linear-gradient(#fff 0 42px,#DCE8F1 42px 44px);border-radius:20px;box-shadow:var(--ps);padding:18px 22px 18px 62px!important}
+.scn .uRes{background:var(--pl);border-radius:28px;padding:24px;max-width:680px;margin:0 auto;box-shadow:var(--ps)}
+/* правило, разговор, игра, итог */
+.scn .uGram{border:0;background:var(--pl);border-radius:28px;padding:22px 26px;box-shadow:var(--ps)}.scn .uGram:first-of-type{padding:22px 26px}
+.scn .uTalk{background:var(--pl);border-radius:28px;padding:22px 26px;box-shadow:var(--ps)}
+.scn .uGame{border:6px solid #fff;border-radius:24px;box-shadow:var(--ps)}
+.scn .uFinds{background:none;padding-inline:0}.scn .uFinds h3,.scn .uFinds p{box-shadow:var(--ps)}
+.scn .uSelfT,.scn .uSum,.scn .uHome{box-shadow:var(--ps)}.scn .uSelfT{background:var(--pl);border-radius:18px;padding:8px 20px;width:fit-content}.scn .uSelf li{background:var(--pl);box-shadow:var(--ps)}.scn .uSum{background:var(--pl);border-radius:22px;padding:18px 22px}
+.scn .uHero{background:none;margin:0 0 6px;border-radius:0;height:clamp(110px,22vw,200px)}
+@media (max-width:760px){.scn .uCap{border-radius:20px;padding:6px 14px 6px 6px}.scn .uSumW li{width:calc(50% - 7px)}.scn .uEx .bkProg{border-radius:18px;padding:8px 14px}.scn .uGram,.scn .uGram:first-of-type,.scn .uTalk{padding:16px 14px;border-radius:22px}.scn .uHi>div:not(.uWho){padding:16px}.scn .sk-note .bkBody:not(.rd){padding:14px 12px 14px 54px!important}.scn .sk-chalk .bkBody:not(.rd){border-width:8px;padding:14px 10px!important}.scn .uEx .bkBody:not(.rd) .q{padding:10px 16px}}
+.scn .uWord{background:none;padding:6px 0;min-height:0}.scn .uBreak{padding:6px 0}
+.spell i{white-space:pre}
+.scn .uHead .uSub:not(:empty){background:var(--pl);border-radius:16px;padding:7px 18px;margin-top:10px;width:fit-content;max-width:100%;box-shadow:var(--ps)}.scn .uHead .uSub:has(>.uT:only-child){background:none;box-shadow:none;padding:0}.tch.scn .uHead .uSub:has(>.uT:only-child){background:var(--pl);box-shadow:var(--ps);padding:7px 18px}
+.scn .uTalk>.btn{background:var(--sky2)}
+.scn .uWord .pic{overflow:visible}.scn .uWord .pic>img,.scn .uWord .pic>.place,.scn .uBreak .pic>img{border:7px solid #fff;border-radius:22px;box-shadow:var(--ps)}
+.uMpf button{height:100%}.sk-sign .opts.short{grid-template-columns:1fr;max-width:460px}
