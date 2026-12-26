@@ -58,7 +58,7 @@
         h("div.kTop", {}, backOk && h("a.btn.light", { href: back }, "← Вернуться к заданию"), h("button.kLink", { type: "button", onclick: () => { MG.logout(); LS.removeItem("mgKab"); loginView("Вы вышли из кабинета."); } }, "Выйти"))),
       offline && h("p.kWarn", {}, "Нет связи с сервером: показана копия из этого браузера, изменения пока не сохраняются."),
       !offline && !D.active && h("p.kWarn", {}, "Оплаченный период закончился: кабинет можно посмотреть, но изменения не сохраняются. ", h("a", { href: "podpiska.html" }, "Продлить подписку")),
-      h("div.kQuick", {}, [["besplatnye-materialy.html", "🎮", "Игры-задания", "192 игр по Spotlight 2–5"], ["konstruktor-urokov.html", "▶", "Готовые уроки", "98 уроков на экране"], ["bank-zadanij.html", "📚", "Банк заданий", "594 упражнения"], ["#igry", "🧩", "Конструктор игр", "свои игры по 8 механикам"]].map(([u, i, t, s]) =>
+      h("div.kQuick", {}, [["besplatnye-materialy.html", "🎮", "Игры-задания", "207 игр по Spotlight 2–5"], ["konstruktor-urokov.html", "▶", "Готовые уроки", "98 уроков на экране"], ["bank-zadanij.html", "📚", "Банк заданий", "594 упражнения"], ["#igry", "🧩", "Конструктор игр", "свои игры по 8 механикам"]].map(([u, i, t, s]) =>
         h("a", { href: u, onclick: u[0] === "#" ? e => { e.preventDefault(); go("igry"); } : null }, h("span.ic", { "aria-hidden": "true" }, i), h("b", {}, t), h("span", {}, s)))),
       h("div.kTabs", { role: "tablist" }, tabs.map(([id, t]) => h("button", { type: "button", role: "tab", "aria-selected": String(tab === id), onclick: () => go(id) }, t)), saving),
       h("div.kPane", { id: "kPane" })].filter(Boolean));

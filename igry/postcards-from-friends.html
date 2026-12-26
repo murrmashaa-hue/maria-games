@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Postcards from Friends — игра «Страны и национальности» по английскому, 5 класс</title>
+<meta name="description" content="Задание по английскому для 5 класса: узнай страну по открытке и назови национальность. Italy — Italian, Japan — Japanese, Britain — British, Where are you from?">
+<link rel="canonical" href="https://mariagames.ru/igry/postcards-from-friends.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Postcards from Friends — игра «Страны и национальности» по английскому, 5 класс"><meta property="og:description" content="Задание по английскому для 5 класса: узнай страну по открытке и назови национальность. Italy — Italian, Japan — Japanese, Britain — British, Where are you from?"><meta property="og:url" content="https://mariagames.ru/igry/postcards-from-friends.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-postcards.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Postcards from Friends","description":"Задание по английскому для 5 класса: узнай страну по открытке и назови национальность. Italy — Italian, Japan — Japanese, Britain — British, Where are you from?","url":"https://mariagames.ru/igry/postcards-from-friends.html","image":"https://mariagames.ru/igry/img/card-postcards.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Страны","Национальности","Where are you from?","I’m from…"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Postcards from Friends"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Postcards from Friends</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Открытки из разных стран"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Узнай страну по открытке и верни её хозяину. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">American, British, Russian, Italian, French, Japanese, Canadian</span>.</p>
+<p><b>Грамматика:</b> Where are you from?, I’m from…</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="cards-nations.html">Nationality cards</a> — страны и национальности</li><li><a href="anagrams-nations.html">Nationality anagrams</a> — страны и национальности</li><li><a href="cards-countries.html">Country cards</a> — страны</li><li><a href="anagrams-countries.html">Country anagrams</a> — страны</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=2"></script>
+<script>
+const C = { usa: ["the USA", "American"], uk: ["Britain", "British"], russia: ["Russia", "Russian"], italy: ["Italy", "Italian"], france: ["France", "French"], japan: ["Japan", "Japanese"], canada: ["Canada", "Canadian"] }, K = Object.keys(C), L = k => "land/" + k, W = { usa: "Emma", uk: "Harry", russia: "Olga", italy: "Rosa", france: "Sophie", japan: "Kenji", canada: "Nick" }, P = { usa: "h1", uk: "h4", russia: "p_anna", italy: "h2", france: "zoe_wave", japan: "h5", canada: "max_wave" }, he = k => ["uk", "japan", "canada"].includes(k), RU = { usa: "США", uk: "Великобритания", russia: "Россия", italy: "Италия", france: "Франция", japan: "Япония", canada: "Канада" }; preload(K.map(L));
+const not = (k, n) => some(K.filter(x => x !== k), n), end = "Вспомни окончания: -an, -ian, -ish, -ese. French — особое слово.";
+const where = k => choose("Рассмотри открытку. Из какой она страны?", "This postcard is from ___.", [C[k][0], ...not(k, 2).map(x => C[x][0])], photo(L(k)), { hint: `Это ${RU[k]}.` });
+const nat = k => choose("Выбери национальность.", `I’m from ${C[k][0]}. I’m ___.`, [C[k][1], C[k][0] === "the USA" ? "Britain" : C[k][0], C[not(k, 1)[0]][1]], view("garden", [[P[k], 50, 74]], talk(`Hi! I’m ${W[k]}.`, 50, 6)), { hint: "Нужна не страна, а национальность. " + end });
+const card = k => tap("Найди открытку друга.", `${W[k]} is ${C[k][1]}. Find ${he(k) ? "his" : "her"} postcard.`, [k, ...not(k, 3)].map((x, i) => ({ p: L(x), ok: !i })), { full: `${W[k]} is from ${C[k][0]}.`, back: view("house"), hint: `${C[k][1]}: ${RU[k]}.` });
+const give = l => owners("Отдай каждому его открытку.", "Where are they from?", "garden", l.map(k => [P[k], `I’m ${C[k][1]}.`, L(k), C[k][0]]), [], { hint: "Прочитай национальность и вспомни страну." });
+const form = k => fill("Заполни карточку друга.", `This is ${W[k]}.`, "hall", "Student card", [["Name", W[k]], ["Country", C[k][0]], ["Nationality", C[k][1]]], [C[not(k, 1)[0]][1]], { who: [[P[k], 16, 74]], full: `${W[k]} is from ${C[k][0]}. ${he(k) ? "He" : "She"}’s ${C[k][1]}.`, hint: "Country — страна, nationality — национальность." });
+const wr = k => write("Впиши национальность.", `${W[k]} is from ${C[k][0]}. ${he(k) ? "He" : "She"} is ___.`, C[k][1], photo(L(k)), { hint: end });
+const yes = (k, y) => { const x = y ? k : not(k, 1)[0]; return tf("Посмотри на открытку. Верно или нет?", `This is a ${C[x][1]} postcard.`.replace("a American", "an American").replace("a Italian", "an Italian"), y, photo(L(k)), { full: `This postcard is from ${C[k][0]}.`, hint: "Сначала узнай страну, потом вспомни национальность." }); };
+mission({ bg: "london", who: [["zoe_wow", 26, 80], ["leo_wave", 60, 78]], name: "Чья это открытка?", text: "Друзьям пришли открытки из разных стран, но имена стёрлись под дождём. Узнай страны и верни каждую открытку её хозяину!", fin: "Все открытки у своих хозяев. У тебя теперь друзья по всему миру!", finWho: [["zoe_joy", 30, 80], ["leo_joy", 64, 78]],
+words: K.map(k => `${C[k][0]} — ${C[k][1]}`),
+make: () => { const k = shuffle(K), a = shuffle(K), c = shuffle(["usa", "uk", "russia", "italy", "france", "japan"]); return [where(k[0]), where(k[1]), nat(k[2]), card(k[3]), give(a.slice(0, 3)), nat(k[4]), sort("Разложи национальности по окончаниям.", "Look at the words.", { "-an": ["American", "Italian", "Russian"], "-ish": ["British", "Spanish", "Polish"], "-ese": ["Japanese"] }, "museum", { hint: "Посмотри на последние буквы." }), yes(c[0], 1), build("Собери вопрос.", "Where are you from?", view("garden", [["zoe_think", 32, 80], ["h5", 68, 76]]), { hint: "Вопрос начинается с Where." }), wr(k[5]), form(k[6]), where(k[2]), card(k[0]), yes(c[1], 0), wr(k[1]), give(a.slice(3, 6)), build("Собери ответ.", `I’m from ${C[k[3]][0]}.`, photo(L(k[3])), { hint: "Сначала I’m from." }), nat(k[6])]; } });
+preload(["teen/bg_garden","teen/bg_house","teen/bg_hall","teen/bg_london","teen/bg_museum","teen/h1","teen/h4","teen/p_anna","teen/h2","teen/zoe_wave","teen/h5","teen/max_wave","teen/zoe_wow","teen/leo_wave","teen/zoe_joy","teen/leo_joy","teen/zoe_think"]);
+</script>
+</body>
+</html>

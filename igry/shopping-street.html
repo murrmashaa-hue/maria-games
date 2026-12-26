@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopping Street — игра «Магазины» по английскому, 5 класс</title>
+<meta name="description" content="Задание по английскому для 5 класса: узнай магазины и найди, где купить нужную вещь. Chemist’s, florist’s, newsagent’s, jeweller’s, bakery, cheap и expensive.">
+<link rel="canonical" href="https://mariagames.ru/igry/shopping-street.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Shopping Street — игра «Магазины» по английскому, 5 класс"><meta property="og:description" content="Задание по английскому для 5 класса: узнай магазины и найди, где купить нужную вещь. Chemist’s, florist’s, newsagent’s, jeweller’s, bakery, cheap и expensive."><meta property="og:url" content="https://mariagames.ru/igry/shopping-street.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-shopstreet.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Shopping Street","description":"Задание по английскому для 5 класса: узнай магазины и найди, где купить нужную вещь. Chemist’s, florist’s, newsagent’s, jeweller’s, bakery, cheap и expensive.","url":"https://mariagames.ru/igry/shopping-street.html","image":"https://mariagames.ru/igry/img/card-shopstreet.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Магазины","Покупки","Where can I buy…?","was / bought"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Shopping Street"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Shopping Street</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Улица с магазинами"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Разберись, где что продаётся, и угадай, в каком магазине был герой. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">chemist’s, florist’s, newsagent’s, jeweller’s, bakery, shoe shop, cheap, expensive</span>.</p>
+<p><b>Грамматика:</b> Where can I buy…?, was / bought.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="souvenir-shop.html">The Souvenir Shop</a> — числа, How much is it?</li><li><a href="school-fair.html">The School Fair</a> — еда, much / many</li><li><a href="cards-products.html">Shopping cards</a> — покупки</li><li><a href="anagrams-products.html">Shopping anagrams</a> — покупки</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=2"></script>
+<script>
+const S = { chemist: ["shop/chemist", "chemist’s", "pack/medicine", "aspirin", "лекарства"], florist: ["shop/florist", "florist’s", "pack/flowers", "flowers", "цветы"], newsagent: ["shop/newsagent", "newsagent’s", "pack/newspaper", "a newspaper", "газеты и журналы"], jeweller: ["shop/jeweller", "jeweller’s", "pack/ring", "a ring", "кольца и украшения"], shoes: ["shop/shoes", "shoe shop", "t_boots", "boots", "обувь"], toys: ["shop/toys", "toy shop", "toys/teddy", "a teddy bear", "игрушки"], bakery: ["b_baker", "bakery", "t_bread", "bread", "хлеб"], grocer: ["b_grocer", "greengrocer’s", "t_apples", "apples", "овощи и фрукты"], books: ["shop/books", "bookshop", "t_atlas", "an atlas", "книги"] }, K = Object.keys(S); preload(K.flatMap(k => [TP(S[k][0]), TP(S[k][2])]));
+const not = (k, n) => some(K.filter(x => x !== k), n), RUS = k => `Здесь продают ${S[k][4]}.`;
+const name = k => choose("Что это за магазин? Посмотри на вывеску.", "This is the ___.", [S[k][1], ...not(k, 2).map(x => S[x][1])], view("town", [[S[k][0], 50, 88, { b: 3 }]]), { hint: RUS(k) });
+const where = k => tap("Где это купить? Нажми на магазин.", `Where can I buy ${S[k][3]}?`, [k, ...not(k, 3)].map((x, i) => ({ p: TP(S[x][0]), ok: !i, alt: "Магазин" })), { full: `At the ${S[k][1]}.`, back: view("town"), hint: `Нужен магазин, где продают ${S[k][4]}.` });
+const match = l => place("Разнеси покупки по магазинам.", "What can you buy here?", BG("town") + `<div class="own bl" lang="en" style="--n:3">${l.map((k, i) => `<div><p class="t">${S[k][1]}</p><img class="m" src="img/${TP(S[k][0])}.webp" alt=""><button type="button" data-slot="s${i}" aria-label="Сюда"></button></div>`).join("")}</div>`, l.map((k, i) => ({ p: TP(S[k][2]), cap: S[k][3], to: "s" + i })), { full: l.map(k => up(S[k][3])).join(", ") + ".", hint: "Прочитай название магазина и посмотри на витрину." });
+const T = shuffle([["Zoe bought a magazine and a newspaper.", "she", "zoe_wave", "newsagent"], ["Max bought tulips for his mum.", "he", "max_wave", "florist"], ["Leo bought bread and a cake.", "he", "leo_wave", "bakery"], ["Zoe bought lemons and carrots.", "she", "zoe_wave", "grocer"], ["Max bought new trainers.", "he", "max_wave", "shoes"]]);
+const story = ([t, p, f, k]) => choose("Прочитай и догадайся, где был герой.", `${t} Where was ${p}?`, [k, ...not(k, 2)].map(x => `At the ${S[x][1]}`), view("town", [[f, 50, 80]]), { cols: "", full: `${up(p)} was at the ${S[k][1]}.`, hint: RUS(k) });
+const wr = k => write("Впиши название магазина.", `You can buy ${S[k][3]} at the ___.`, [S[k][1], S[k][1].replace("’", "")], view("town", [[S[k][0], 50, 88, { b: 3 }]]), { full: `You can buy ${S[k][3]} at the ${S[k][1]}.`, hint: RUS(k) });
+const tagP = (t, x) => `<div class="price" lang="en" style="left:${x}%;bottom:6cqh">${t}</div>`;
+const price = (q, o, a, b, pa, pb) => choose("Сравни цены и выбери слово.", q, o, view("shop", [[a, 28, 50, { b: 18, mw: 40 }], [b, 74, 50, { b: 18, mw: 40 }]], tagP(pa, 28) + tagP(pb, 74)), { hint: "Cheap — дешёвый, expensive — дорогой." });
+const mid = () => { const [a, b, c] = some(K, 3); return choose("Прочитай и посмотри на улицу. Какой магазин в середине?", `The ___ is between the ${S[a][1]} and the ${S[c][1]}.`, [S[b][1], S[a][1], S[c][1]], view("town", [a, b, c].map((k, i) => [S[k][0], 17 + i * 33, 60, { b: 6, mw: 31 }])), { hint: "Between — между." }); };
+mission({ bg: "town", who: [["shop/florist", 20, 62], ["zoe_point", 52, 80], ["leo_basket", 80, 78]], name: "День покупок", text: "Друзья идут за подарками, но на этой улице столько магазинов! Помоги им разобраться, где что продаётся.", fin: "Все покупки сделаны, никто не заблудился. Отличный день на улице магазинов!", finWho: [["zoe_joy", 30, 80], ["leo_joy", 64, 78]],
+words: K.map(k => S[k][1]).concat("cheap", "expensive"),
+make: () => { const k = shuffle(K), a = shuffle(K); return [name(k[0]), name(k[1]), where(k[2]), name(k[3]), match(a.slice(0, 3)), story(T[0]), price("The gold ring is ___.", ["expensive", "cheap"], "pack/ring", "pack/flowers", "£300", "£4"), wr("florist"), mid(), where(k[4]), build("Собери вопрос.", "Where can I buy a newspaper?", view("town", [["zoe_think", 50, 82]]), { hint: "Вопрос начинается с Where can I." }), story(T[1]), match(a.slice(3, 6)), sort("Где это купить? Разложи покупки.", "Where can you buy it?", { "bakery": ["bread", "cakes"], "newsagent’s": ["a magazine", "a newspaper"], "greengrocer’s": ["apples", "lemons"] }, "town", { hint: "Bakery — выпечка, newsagent’s — пресса, greengrocer’s — овощи и фрукты." }), price("The newspaper is ___.", ["cheap", "expensive"], "pack/newspaper", "pack/ring", "£1", "£300"), wr("bakery"), where(k[5]), build("Собери ответ.", "You can buy tulips at the florist’s.", view("town", [["shop/florist", 50, 88, { b: 3 }]]), { hint: "Сначала You can buy." }), story(T[2])]; } });
+preload(["teen/bg_town","teen/bg_shop","teen/t_boots","teen/b_baker","teen/t_bread","teen/b_grocer","teen/t_apples","teen/t_atlas","teen/zoe_wave","teen/max_wave","teen/leo_wave","teen/zoe_point","teen/leo_basket","teen/zoe_joy","teen/leo_joy","teen/zoe_think"]);
+</script>
+</body>
+</html>

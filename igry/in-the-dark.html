@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>In the Dark — игра «What’s this?» по английскому, 2 класс</title>
+<meta name="description" content="Игра по английскому для 2 класса: в комнате темно, угадай предмет по тени и включи свет. What’s this? It’s a chair. Bed, table, desk, window, door.">
+<link rel="canonical" href="https://mariagames.ru/igry/in-the-dark.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="In the Dark — игра «What’s this?» по английскому, 2 класс"><meta property="og:description" content="Игра по английскому для 2 класса: в комнате темно, угадай предмет по тени и включи свет. What’s this? It’s a chair. Bed, table, desk, window, door."><meta property="og:url" content="https://mariagames.ru/igry/in-the-dark.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-dark.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+
+.rm{position:absolute;inset:0}.rm .bk,.rm .at{transition:filter .6s}.rm.dk .bk{filter:brightness(.42) saturate(.6) hue-rotate(20deg)}.rm.dk .at{filter:brightness(0)}.rm:not(.dk) .at{filter:drop-shadow(0 1cqh 1cqh #2d314233)}
+.rm.tor{background:#161B2B}.rm.tor .bk,.rm.tor .at{transition:none}.rm.tor .lt{position:absolute;inset:0;-webkit-mask:radial-gradient(circle 21cqh at var(--x) var(--y),#000 92%,transparent);mask:radial-gradient(circle 21cqh at var(--x) var(--y),#000 92%,transparent)}.rm:not(.tor) .lt{position:absolute;inset:0}
+.scene:has(.dkm) .cards .tc{background:#2A3250;border-color:#47527A}.scene:has(.dkm) .tc img{filter:brightness(0) drop-shadow(0 0 .5cqh #FFE9A8) drop-shadow(0 0 .3cqh #FFE9A8);transition:filter .4s}.scene:has(.dkm) .tc.ok{background:#fff}.scene:has(.dkm) .tc.ok img{filter:none}.dkm{display:none}
+.trio{position:absolute;inset:4cqh 3cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw}.trio button{position:relative;background:#2A3250!important;border:.6cqh solid #47527A;border-radius:3.4cqh;overflow:hidden}.trio button>img{position:absolute;left:8%;top:8cqh;width:84%;height:58cqh;object-fit:contain;filter:brightness(0) drop-shadow(0 0 .5cqh #FFE9A8);transition:filter .4s}.trio .full{background:#fff!important;border-color:#8DB58A}.trio .full>img{filter:none}.trio u{position:absolute;left:8%;right:8%;bottom:3cqh;height:13cqh;border:.4cqh dashed #C9A97A;border-radius:99px}.trio .full u{display:none}.trio .in{position:absolute;left:4%;right:4%;bottom:3cqh;text-align:center;background:#E4F0E2;color:#2c5f39;border-radius:99px;font-weight:800;font-size:clamp(15px,3.8cqw,28px);padding:.25em 0;animation:pop .3s}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"In the Dark","description":"Игра по английскому для 2 класса: в комнате темно, угадай предмет по тени и включи свет. What’s this? It’s a chair. Bed, table, desk, window, door.","url":"https://mariagames.ru/igry/in-the-dark.html","image":"https://mariagames.ru/igry/img/card-dark.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Мебель","Дом","What’s this? It’s a…","Is it a…?"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"In the Dark"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">In the Dark</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Тёмная комната"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>В комнате темно: угадай предмет по тени или по кусочку в луче фонарика. Занимает 7–10 минут, подходит для 2 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">bed, chair, table, desk, lamp, window, door, radio</span>.</p>
+<p><b>Грамматика:</b> What’s this? It’s a…, Is it a…?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="whats-in-the-room.html">What’s in the room?</a> — мебель, there is / there are</li><li><a href="cards-furniture.html">Furniture cards</a> — мебель</li><li><a href="anagrams-furniture.html">Furniture anagrams</a> — мебель</li><li><a href="our-new-kitchen.html">Our New Kitchen</a> — мебель, behind / next to</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+/* предмет: картинка, x, низ, высота в комнате, x/y фонарика в % */
+const T = { bed: ["3d/bed", 50, 7, 52, 38, 62], chair: ["3d/chair", 50, 7, 58, 50, 45], table: ["3d/table", 50, 7, 52, 50, 50], desk: ["3d/desk", 50, 7, 54, 62, 62], lamp: ["3d/lamp", 50, 7, 56, 50, 48], window: ["home/window", 50, 28, 60, 50, 42], door: ["home/door", 50, 9, 76, 44, 52], radio: ["toys/radio", 50, 9, 50, 50, 66] }, K = Object.keys(T); preload([...Object.values(T).map(t => t[0]), "toys/room"]);
+const RU = { bed: "Здесь спят.", chair: "На нём сидят.", table: "За ним обедают.", desk: "За ним делают уроки, у него есть ящики.", lamp: "Она светит.", window: "Через него видно улицу.", door: "Через неё входят.", radio: "Из него звучит музыка." };
+const pic = k => at(...T[k].slice(0, 4)), dark = k => sc('<div class="rm dk">' + bk("toys/room") + pic(k) + "</div>"), on = () => scene.querySelector(".rm").classList.remove("dk", "tor");
+const torch = k => sc('<div class="rm tor" style="--x:' + T[k][4] + "%;--y:" + T[k][5] + '%"><div class="lt">' + bk("toys/room") + pic(k) + "</div></div>");
+const not = (k, n) => some(K.filter(x => x !== k), n);
+const what = (k, show, how) => choose(how, "What’s this? It’s a ___.", [k, ...not(k, 2)], show(k), { full: "It’s a " + k + ".", hint: RU[k], done: on });
+const yes = (k, y) => { const x = y ? k : not(k, 1)[0]; return choose("Посмотри на тень и ответь.", "Is it a " + x + "?", y ? ["Yes", "No"] : ["No", "Yes"], dark(k), { full: (y ? "Yes. " : "No. ") + "It’s a " + k + ".", hint: "Вспомни, что значит " + x + ".", done: on }); };
+const find = k => tap("Найди тень и нажми на неё.", "Look at the " + k + ".", [k, ...not(k, 3)].map((x, i) => ({ p: T[x][0], ok: !i, alt: "Тень" })), { full: "It’s a " + k + ".", back: sc('<i class="dkm"></i>'), hint: RU[k] });
+const three = l => place("Подпиши тени: положи слово под каждую.", "What’s this?", '<div class="trio" lang="en">' + l.map(k => '<button type="button" data-slot="' + k + '" aria-label="Тень">' + img(T[k][0]) + "<u></u></button>").join("") + "</div>", l.map(k => ({ cap: k, to: k })), { tray: "txt", full: l.map(k => "It’s a " + k + ".").join(" "), hint: "Прочитай слово и поищи его тень." });
+const say = (s, k, hint) => build("Поставь слова по порядку.", s, dark(k), { hint, done: on });
+new Quiz({ words: K, pic: () => '<div class="zoo">' + ["3d/bed", "3d/lamp", "3d/chair"].map(p => img(p)).join("") + "</div>",
+  make() { const a = shuffle(K), b = shuffle(K), c = shuffle(K); return [what(a[0], dark, "В комнате темно. Угадай предмет по тени."), what(a[1], dark, "Угадай предмет по тени."), yes(a[2], 1), find(a[3]), three(a.slice(4, 7)), yes(a[7], 0), say("It’s a " + b[0] + ".", b[0], "Сначала It’s."), what(b[1], torch, "Фонарик светит только на кусочек. Что это?"), find(b[2]), yes(b[3], 0), what(b[4], torch, "Фонарик светит только на кусочек. Что это?"), say("Is it a " + b[5] + "?", b[5], "Вопрос начинается с Is."), three(c.slice(0, 3)), yes(c[3], 1), what(c[4], torch, "Фонарик светит только на кусочек. Что это?"), find(c[5])]; } });
+</script>
+</body>
+</html>

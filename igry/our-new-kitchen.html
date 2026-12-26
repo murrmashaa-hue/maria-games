@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our New Kitchen — игра «Мебель и предлоги» по английскому, 3 класс</title>
+<meta name="description" content="Игра по английскому для 3 класса: расставь мебель в новой кухне и найди кота. Cupboard, fridge, cooker, sink, mirror, behind, next to, There are three cups.">
+<link rel="canonical" href="https://mariagames.ru/igry/our-new-kitchen.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Our New Kitchen — игра «Мебель и предлоги» по английскому, 3 класс"><meta property="og:description" content="Игра по английскому для 3 класса: расставь мебель в новой кухне и найди кота. Cupboard, fridge, cooker, sink, mirror, behind, next to, There are three cups."><meta property="og:url" content="https://mariagames.ru/igry/our-new-kitchen.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-newkitchen.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+
+.scene{background:url(img/home/room.webp) 50% 100%/cover}.tc b:has(.mini){position:absolute;inset:0}.mini{position:absolute;inset:0;container-type:size;overflow:hidden}.tc .mini img{inset:auto;width:auto;left:var(--l)}.sh{position:absolute;left:8%;right:8%;height:3cqh;background:#A9703F;border-radius:1cqh;box-shadow:0 1cqh 1.400cqh #2d314244}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Our New Kitchen","description":"Игра по английскому для 3 класса: расставь мебель в новой кухне и найди кота. Cupboard, fridge, cooker, sink, mirror, behind, next to, There are three cups.","url":"https://mariagames.ru/igry/our-new-kitchen.html","image":"https://mariagames.ru/igry/img/card-newkitchen.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Мебель","Предлоги","behind / next to","There is / There are"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Our New Kitchen"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Our New Kitchen</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Кухня с новой мебелью"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Расставь мебель на новой кухне и найди кота. Занимает 7–10 минут, подходит для 3 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">cupboard, fridge, mirror, cooker, sink, cup, glass, dish</span>.</p>
+<p><b>Грамматика:</b> behind / next to, There is / There are.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="old-house.html">The Old House</a> — дом и комнаты, there is / there are</li><li><a href="in-the-dark.html">In the Dark</a> — мебель, What’s this? It’s a…</li><li><a href="magic-island.html">Magic Island</a> — каникулы, I can…</li><li><a href="whats-in-the-room.html">What’s in the room?</a> — мебель, there is / there are</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const I = { fridge: ["home/fridge", 60], cupboard: ["home/cupboard", 58], cooker: ["home/cooker", 44], sink: ["home/sink", 46], table: ["3d/table", 38], chair: ["3d/chair", 44], mirror: ["home/mirror", 34], cat: ["animals/cat", 26], cup: ["sea/cup", 13], glass: ["sea/water", 15], dish: ["sea/dish", 9] }, BIG = ["fridge", "cupboard", "cooker", "sink"], RU = { fridge: "холодильник", cupboard: "шкаф", cooker: "плита", sink: "раковина", mirror: "зеркало", chair: "стул", table: "стол" }; preload([...Object.values(I).map(i => i[0]), "home/room"]);
+const o = (k, x, b = 7, h = I[k][1]) => at(I[k][0], x, b, h), room = (h, m) => bk("home/room") + h, sc2 = h => sc(room(h));
+/* где кот: предлог + предмет; второй предмет стоит далеко */
+const cat = (p, k, k2) => p === "behind" ? o("cat", 35, 10, 34) + o(k, 24) + o(k2, 80) : p === "next to" ? o(k, 20) + o("cat", 43) + o(k2, 83) : p === "on" ? o("table", 32) + o("cat", 32, 41, 26) + o(k2, 82) : o("table", 32, 7, 46) + o("cat", 32, 6, 25) + o(k2, 82);
+const PR = ["behind", "next to", "on", "under"], PH = "Behind — за, next to — рядом, on — на, under — под.";
+const where = (p, k, k2) => choose("Найди кота и скажи, где он.", "The cat is ___ the " + k + ".", [p, ...some(PR.filter(x => x !== p), 2)], sc2(cat(p, k, k2)), { hint: PH });
+const at3 = (p, k, k2) => { const m = h => '<div class="mini">' + room(h) + "</div>", l = k === "table" ? [cat(p, k, k2), cat(p === "on" ? "under" : "on", k, k2), cat("next to", k, k2), cat("next to", k2, k)] : [cat(p, k, k2), cat(p, k2, k), cat("next to", k, k2), cat("next to", k2, k)]; return tap("Прочитай и найди такую же кухню.", "The cat is " + p + " the " + k + ".", l.map((h, i) => ({ t: m(h), ok: !i, alt: "Кухня" })), { full: "The cat is " + p + " the " + k + ".", back: sc(""), hint: PH }); };
+const name = k => choose("Привезли новую мебель. Что это?", "This is a new ___.", [k, ...some(Object.keys(RU).filter(x => x !== k), 2)], sc2(o(k, 50, k === "mirror" ? 34 : 7, k === "mirror" ? 50 : 72)), { hint: "Это " + RU[k] + "." });
+const find = k => tap("Прочитай и нажми.", "Look at the " + k + ".", [k, ...some(Object.keys(RU).filter(x => x !== k), 3)].map((x, i) => ({ p: I[x][0], ok: !i, alt: "Мебель" })), { full: "This is a " + k + ".", back: sc(""), hint: cap(k) + " — " + RU[k] + "." });
+/* поставить мебель рядом с нужным предметом */
+const move = (a, b, x, y, z) => { const s = "The " + a + " is next to the " + x + ". The " + b + " is next to the " + y + "."; return place("Прочитай и поставь мебель на места.", s, room(o(x, 13, 7, I[x][1] * .82) + o(y, 87, 7, I[y][1] * .82) + sp("a", 37.500, 7, 28, 44) + sp("b", 62.500, 7, 28, 44)), [{ p: I[a][0], cap: a, to: "a" }, { p: I[b][0], cap: b, to: "b" }, { p: I[z][0], cap: z }], { full: s, hint: "Next to — рядом: ищи место возле этого предмета." }); };
+const table = () => { const s = "The cup is on the table. The cat is under the table. The chair is next to the table."; return place("Прочитай и расставь всё по местам.", s, room(o("table", 36, 7, 46) + sp("on", 36, 53, 18, 18) + sp("un", 36, 6, 28, 26) + sp("nx", 80, 7, 30, 46)), [{ p: I.cup[0], cap: "cup", to: "on" }, { p: I.cat[0], cap: "cat", to: "un" }, { p: I.chair[0], cap: "chair", to: "nx" }], { full: s, hint: "On — на, under — под, next to — рядом." }); };
+const NM = ["", "one", "two", "three", "four", "five", "six"], sh = (k, n) => '<div class="sh" style="bottom:36cqh"></div>' + Array.from({ length: n }, (_, i) => o(k, (i + 1) * 100 / (n + 1), 39, I[k][1] * 1.300)).join("");
+const many = (k, p, n) => choose("Посчитай посуду на полке.", "How many " + p + " are there?", ["There are " + NM[n] + ".", "There is " + NM[n] + ".", "There are " + NM[n === 5 ? 4 : n + 1] + "."], sc2(sh(k, n)), { full: "There are " + NM[n] + " " + p + ".", hint: "Много предметов — There are." });
+const isr = (n, k, p) => choose("Выбери слово.", "There ___ " + (n > 1 ? NM[n] + " " + p : "a " + k) + " on the table.", n > 1 ? ["are", "is"] : ["is", "are"], sc2(o("table", 50, 7, 46) + Array.from({ length: n }, (_, i) => o(k, 50 + (i - (n - 1) / 2) * 15, 51, 15)).join("")), { hint: "Один предмет — is, много — are." });
+const say = (s, h, hint) => build("Поставь слова по порядку.", s, sc2(h), { hint });
+new Quiz({ words: ["cupboard", "fridge", "mirror", "cooker", "sink", "behind", "next to", "cup", "glass", "dish"], pic: () => '<div class="zoo">' + ["home/fridge", "animals/cat", "home/cooker"].map(p => img(p)).join("") + "</div>",
+  make() { const k = shuffle(["cupboard", "fridge", "mirror", "cooker", "sink"]), b = shuffle(BIG), d = shuffle(BIG); return [name(k[0]), name(k[1]), find(k[2]), where("behind", b[0], b[1]), move("sink", "chair", "fridge", "cooker", "mirror"), many("cup", "cups", 3), where("next to", b[1], b[2]), at3("behind", b[2], b[3]), isr(2, "glass", "glasses"), table(), say("The cat is behind the " + d[0] + ".", cat("behind", d[0], d[1]), "Сначала The cat is."), name(k[3]), where("under", "table", d[1]), isr(1, "cup", "cups"), move("cooker", "sink", "cupboard", "fridge", "table"), at3("on", "table", d[2]), many("glass", "glasses", 5), say("There are two cups on the table.", o("table", 50, 7, 46) + o("cup", 40, 51, 15) + o("cup", 60, 51, 15), "Сначала There are.")]; } });
+</script>
+</body>
+</html>

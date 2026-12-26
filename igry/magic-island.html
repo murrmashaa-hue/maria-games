@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magic Island — игра «Каникулы у моря» по английскому, 2 класс</title>
+<meta name="description" content="Игра по английскому для 2 класса: каникулы на волшебном острове. Sea, boat, flowers, music, swim, sail, I can swim, The boat is on the sea.">
+<link rel="canonical" href="https://mariagames.ru/igry/magic-island.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Magic Island — игра «Каникулы у моря» по английскому, 2 класс"><meta property="og:description" content="Игра по английскому для 2 класса: каникулы на волшебном острове. Sea, boat, flowers, music, swim, sail, I can swim, The boat is on the sea."><meta property="og:url" content="https://mariagames.ru/igry/magic-island.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-island.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+
+.scene{background:url(img/sea/beach.webp) 50% 100%/cover}
+.wt{position:absolute;left:50%;top:5cqh;translate:-50% 0;z-index:3}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Magic Island","description":"Игра по английскому для 2 класса: каникулы на волшебном острове. Sea, boat, flowers, music, swim, sail, I can swim, The boat is on the sea.","url":"https://mariagames.ru/igry/magic-island.html","image":"https://mariagames.ru/igry/img/card-island.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Каникулы","Предлоги","I can…","in / on / under"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Magic Island"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Magic Island</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Пляж на острове"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Каникулы на волшебном острове: расставь всё по местам и расскажи, что ты умеешь. Занимает 7–10 минут, подходит для 2 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">holiday, sea, boat, flowers, music, sail, swim, island</span>.</p>
+<p><b>Грамматика:</b> I can…, in / on / under.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="cards-holiday.html">Holiday cards</a> — каникулы</li><li><a href="anagrams-holiday.html">Holiday anagrams</a> — каникулы</li><li><a href="my-holiday-album.html">My Holiday Album</a> — каникулы, Past Simple: неправильные глаголы</li><li><a href="our-new-kitchen.html">Our New Kitchen</a> — мебель, behind / next to</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const I = { boat: "sea/boat", flowers: "sea/flowers", guitar: "sea/guitar", ball: "sea/beachball", bird: "animals/bird", fish: "animals/fish", frog: "animals/frog", "teddy bear": "toys/teddy", bike: "week/bike", football: "toys/ball", kite: "toy2/kite_red" }; preload([...Object.values(I), "sea/beach", "sea/palm", "toys/box", "doing/swimming", "doing/bike", "doing/football", "doing/music", "doing/dancing", "memo/sea"]);
+/* места на острове: x, низ, ширина, высота, фраза */
+const L = { sea: [46, 40, 27, 27, "on the sea"], tree: [76, 3, 24, 21, "under the tree"], top: [76, 72, 19, 19, "in the tree"], box: [27, 21, 21, 21, "in the box"] };
+const isl = x => bk("sea/beach") + at("sea/palm", 76, 8, 74) + x + at("toys/box", 27, 2, 27), put = (k, l) => at(I[k], L[l][0], L[l][1], L[l][3]);
+const IS = k => k === "flowers" ? " are " : " is ";
+const lay = (l, x = []) => { const s = l.map(([k, p]) => "The " + k + IS(k) + (k === "fish" ? "in the sea" : L[p][4]) + ".").join(" "); return place("Прочитай и поставь всё на места.", s, isl(l.map(([, p]) => sp(p, ...L[p])).join("")), [...l.map(([k, p]) => ({ p: I[k], cap: k, to: p })), ...x.map(k => ({ p: I[k], cap: k }))], { full: s, hint: "In — в, on — на, under — под." }); };
+const where = (k, p) => choose("Посмотри на остров. Где это?", "Where" + IS(k) + "the " + k + "?", [cap(L[p][4]), ...some(Object.keys(L).filter(x => x !== p), 2).map(x => cap(L[x][4]))], sc(isl(put(k, p))), { full: "The " + k + IS(k) + L[p][4] + ".", hint: "In — в, on — на, under — под." });
+const yes = (k, p, q) => choose("Посмотри и ответь.", "The " + k + IS(k) + L[q][4] + ".", p === q ? ["Yes", "No"] : ["No", "Yes"], sc(isl(put(k, p))), { full: "The " + k + IS(k) + L[p][4] + ".", hint: "Найди на картинке: где это?" });
+const need = (s, k, n) => tap("Что нужно для этого занятия? Нажми.", s, [k, ...n].map((x, i) => ({ p: I[x], cap: x, ok: !i })), { full: s + " Look at my " + k + "!", back: sc(""), hint: "Прочитай, что ребёнок умеет делать." });
+const act = (s, p, n) => tap("Прочитай и найди картинку.", s, [p, ...n].map((x, i) => ({ p: x, ok: !i, sq: 1, alt: "Картинка" })), { full: s, back: sc(""), hint: "Прочитай последнее слово." });
+const can = (q, o, p) => choose("Посмотри и выбери слово.", q, o, photo(p), { hint: "Что делает ребёнок на картинке?" });
+const post = (q, o, h, hint) => choose("Допиши открытку с острова.", q, o, sc(h), { hint });
+const say = (s, h, hint) => build("Поставь слова по порядку.", s, typeof h === "function" ? h : sc(h), { hint });
+new Quiz({ words: ["holiday", "sea", "boat", "flowers", "music", "sail", "swim", "island"], pic: () => '<div class="zoo">' + ["sea/boat", "sea/palm", "sea/beachball"].map(p => img(p)).join("") + "</div>",
+  make() { const w = shuffle([["ball", "box"], ["bird", "top"], ["boat", "sea"], ["frog", "tree"], ["teddy bear", "box"]]); return [lay([["boat", "sea"], ["flowers", "tree"]]), can("I can ___.", ["swim", "sail", "fly"], "memo/sea"), where(...w[0]), need("I can sail.", "boat", ["bike", "guitar", "football"]), post("I like my holiday. The ___ is blue.", ["sea", "flower", "music"], bk("sea/beach") + at(I.boat, 40, 42, 30), "Что здесь синее?"), yes("bird", "top", "top"), act("I can play football.", "doing/football", ["doing/swimming", "doing/music"]), lay([["ball", "box"], ["bird", "top"], ["boat", "sea"]], ["guitar"]), say("The boat is on the sea.", isl(put("boat", "sea")), "Сначала The boat."), need("I like music.", "guitar", ["boat", "ball", "flowers"]), where(...w[1]), can("I like ___.", ["music", "flowers", "football"], "doing/music"), yes("flowers", "tree", "box"), act("I can swim.", "doing/swimming", ["doing/dancing", "doing/bike"]), say("I can swim in the sea.", photo("memo/sea"), "Сначала I can."), post("It’s sunny and ___ on Magic Island.", ["hot", "cold", "sad"], isl(put("flowers", "tree")), "Светит солнце, все купаются."), lay([["fish", "sea"], ["frog", "tree"], ["teddy bear", "box"]], ["kite"])]; } });
+</script>
+</body>
+</html>

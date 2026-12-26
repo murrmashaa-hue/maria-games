@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Record Book — игра «Самый-самый» по английскому, 4 класс</title>
+<meta name="description" content="Задание по английскому для 4 класса: заполни книгу рекордов. The tallest, the fastest, the best, the worst — превосходная степень прилагательных.">
+<link rel="canonical" href="https://mariagames.ru/igry/the-record-book.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="The Record Book — игра «Самый-самый» по английскому, 4 класс"><meta property="og:description" content="Задание по английскому для 4 класса: заполни книгу рекордов. The tallest, the fastest, the best, the worst — превосходная степень прилагательных."><meta property="og:url" content="https://mariagames.ru/igry/the-record-book.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-records.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=4"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="teen.css?v=1">
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The Record Book","description":"Задание по английскому для 4 класса: заполни книгу рекордов. The tallest, the fastest, the best, the worst — превосходная степень прилагательных.","url":"https://mariagames.ru/igry/the-record-book.html","image":"https://mariagames.ru/igry/img/card-records.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Рекорды","Описание","превосходная степень"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"The Record Book"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">The Record Book</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Книга рекордов"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Собери школьную книгу рекордов: кто самый быстрый, самый высокий, самый старший. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">the tallest, the fastest, the oldest, the heaviest, the best, the worst</span>.</p>
+<p><b>Грамматика:</b> превосходная степень.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="my-holiday-album.html">My Holiday Album</a> — каникулы, Past Simple: неправильные глаголы</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=5"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=2"></script>
+<script src="teen.js?v=2"></script>
+<script>
+const Z = ["zoo/giraffe", "teen/a_elephant", "zoo/lion", "zoo/tortoise", "animals/mouse", "zoo/monkey", "zoo/hippo"]; preload(Z);
+const zoo = (q, l, full, hint) => tap("Книга рекордов животных: прочитай и нажми.", q, l.map((p, i) => ({ p, ok: !i })), { full, back: view("zoo"), hint });
+const form = (q, o, hint, s) => choose("Выбери форму слова.", q, o, s, { hint });
+const wr = (q, a, s, hint) => write("Впиши одно слово.", q, a, s, { hint });
+mission({ bg: "hall", who: [["zoe_write", 22, 80], ["max_joy", 52, 78], ["leo_joy", 80, 78]], name: "Книга рекордов", text: "В школе решили собрать книгу рекордов. Проверь результаты: кто самый быстрый, кто самый высокий и у кого самый длинный прыжок!", fin: "Книга рекордов готова. Самый внимательный помощник — это ты!", finWho: [["max_joy", 26, 80], ["t_cup", 52, 46], ["zoe_joy", 78, 80]],
+words: ["the tallest", "the fastest", "the oldest", "the funniest", "the heaviest", "the best", "the worst"],
+make: () => { const N = ["Leo", "Zoe", "Max", "Tom"], yr = shuffle([9, 10, 11, 12]), run = shuffle([14, 16, 17, 19]), jump = shuffle([2, 3, 4, 5]), by = (a, f) => N[a.indexOf(f(...a))], mx = Math.max, mn = Math.min, HT = "Сравни числа в столбике.";
+  const tb = view("hall", [], grid("School Records", ["", "Years", "100 m", "Long jump"], N.map((n, i) => [n, yr[i], `${run[i]} s`, `${jump[i]} m`]), { x: 50, w: 82 }));
+  const who = (q, n, hint = HT) => choose("Посмотри в таблицу. Кто это?", q, [n, ...some(N.filter(x => x !== n), 2)], tb, { hint });
+  /* рост: четыре человека в ряд */
+  const H = shuffle([["max_wave", 84, "Max"], ["zoe_wave", 70, "Zoe"], ["p_tom", 56, "Ben"], ["p_son", 42, "Ken"]]), line = view("garden", row(H.map(([p, h, n]) => [p, { h, b: 12, label: n }])));
+  const tall = (q, f, hint) => { const t = H.find(x => x[1] === f)[2]; return choose("Посмотри на ребят и ответь.", q, [t, ...some(H.filter(x => x[2] !== t).map(x => x[2]), 2)], line, { hint }); };
+  return [who("Who is the oldest?", by(yr, mx), "The oldest — самый старший: ищи, кому больше лет."), who("Who is the youngest?", by(yr, mn), "The youngest — самый младший."), tall("Who is the tallest?", 84, "The tallest — самый высокий."), zoo("The tallest animal", ["zoo/giraffe", "zoo/lion", "zoo/monkey", "zoo/tortoise"], "The giraffe is the tallest.", "Tall — высокий."), form("The elephant is the ___ animal in the zoo.", ["biggest", "bigger", "big"], "Самый большой: the … -est, и буква g удваивается.", view("zoo", [["a_elephant", 50, 72]])), who("Who is the fastest?", by(run, mn), "Кто пробежал 100 метров быстрее всех? У него меньше секунд."), wr("fast — the fastest, slow — the ___", "slowest", view("zoo", [["zoo/tortoise", 50, 56]]), "Добавь -est."), who("Who has got the longest jump?", by(jump, mx), "Ищи самое большое число в столбике Long jump."), order("Расставь ребят: от самого высокого до самого маленького.", "From the tallest to the smallest", [...H].sort((a, b) => b[1] - a[1]).map(x => x[2]), line, { hint: "Сравни рост на картинке." }), form("Today is the ___ day of the year!", ["best", "goodest", "better"], "Good — better — the best.", view("garden", [["max_joy", 50, 82]])), zoo("The smallest animal", ["animals/mouse", "zoo/monkey", "teen/a_elephant", "zoo/hippo"], "The mouse is the smallest.", "Small — маленький."), build("Составь фразу для книги рекордов.", `${by(run, mn)} is the fastest in the school.`, tb, { hint: "Сначала имя и is, потом the fastest." }), form("It’s cold and rainy. It’s the ___ day of my holiday!", ["worst", "baddest", "best"], "Bad — worse — the worst.", view("garden", [["leo_think", 50, 80]], RAIN)), sort("Разложи слова: сравнение двоих или самый-самый.", "Older or the oldest?", { "two people": ["taller", "faster", "better"], "the number one": ["the tallest", "the fastest", "the best"] }, "hall", { hint: "-er — сравниваем двоих, -est — самый-самый." }), wr("heavy — the ___", "heaviest", view("zoo", [["zoo/hippo", 50, 60]]), "Буква y меняется на i: -iest."), form("Max is the ___ boy in our class.", ["funniest", "funnyest", "funnier"], "Funny: y меняется на i, потом -est.", view("hall", [["max_wow", 50, 82]])), zoo("The slowest animal", ["zoo/tortoise", "zoo/lion", "zoo/monkey", "zoo/giraffe"], "The tortoise is the slowest.", "Slow — медленный."), who("Who is the slowest?", by(run, mx), "Кто пробежал 100 метров медленнее всех? У него больше секунд.")]; } });
+preload(["teen/bg_zoo","teen/bg_hall","teen/bg_garden","teen/zoe_write","teen/max_joy","teen/leo_joy","teen/t_cup","teen/zoe_joy","teen/max_wave","teen/zoe_wave","teen/p_tom","teen/p_son","teen/a_elephant","teen/leo_think","teen/max_wow"]);
+</script>
+</body>
+</html>
