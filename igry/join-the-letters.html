@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join the Letters — игра «Английский алфавит» по английскому, 2 класс</title>
+<meta name="description" content="Игра по английскому для 2 класса: соедини буквы по алфавиту и узнай, кто спрятался. Большие и маленькие буквы, первая буква слова, sh, ch, th.">
+<link rel="canonical" href="https://mariagames.ru/igry/join-the-letters.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Join the Letters — игра «Английский алфавит» по английскому, 2 класс"><meta property="og:description" content="Игра по английскому для 2 класса: соедини буквы по алфавиту и узнай, кто спрятался. Большие и маленькие буквы, первая буква слова, sh, ch, th."><meta property="og:url" content="https://mariagames.ru/igry/join-the-letters.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-joinletters.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}.ph img{object-fit:contain}.small{font-size:.72em;line-height:1.35}.small span{display:block}.small i{font-style:normal;color:var(--soft);font-weight:700}
+.tipb{background:var(--honey2);border-radius:18px;padding:16px;font-weight:700;font-size:18px;text-align:center;margin-bottom:12px}.big{width:100%}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:96px}.tipb{padding:10px;font-size:15px;margin-bottom:8px}.small{font-size:.86em}}
+.scene{background:#CFE6F2 url(img/animals/meadow.webp) 50% 100%/cover}
+.dt{position:absolute;left:50%;top:50%;translate:-50% -50%;height:96cqh;aspect-ratio:1.16;background:#fffffff2;border-radius:5cqh;box-shadow:0 1.4cqh 4cqh #2d314233}.dt>div{position:absolute;left:14%;right:14%;top:10%;aspect-ratio:1}.dt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s}.dt.fin img{opacity:1}.dt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:opacity .8s}.dt.fin svg{opacity:.25}.dt path{fill:none;stroke:#5B93BD;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.dt button{position:absolute;translate:-50% -50%;width:13.5cqh;height:13.5cqh;border-radius:50%;background:#FFE9B0;border:.6cqh solid #E8B04A;font-weight:800;font-size:clamp(17px,7.4cqh,40px);line-height:1;padding:0;z-index:2;transition:opacity .6s}.dt button::after{content:"";position:absolute;inset:-5px;border-radius:50%}.dt button.on{background:#8DB58A;border-color:#6B9A68;color:#fff}.dt button.no{animation:shake .35s}.dt.fin button{opacity:0}
+.row{position:absolute;inset:0 3cqw;display:flex;align-items:center;justify-content:center;gap:2.2cqw}.row b{flex:1 1 0;max-width:24cqh;aspect-ratio:.86;display:grid;place-items:center;background:#fff;border-radius:3.4cqh;font-weight:800;font-size:clamp(34px,13cqw,110px);box-shadow:0 1cqh 2.4cqh #2d314230}.row b:nth-child(4n+1){color:#C9523F}.row b:nth-child(4n+2){color:#2F74A8}.row b:nth-child(4n+3){color:#3F8A3A}.row b:nth-child(4n){color:#7B56B5}.row b.g{border:.7cqh dashed #C9A97A;background:#FFF6DF}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Join the Letters","description":"Игра по английскому для 2 класса: соедини буквы по алфавиту и узнай, кто спрятался. Большие и маленькие буквы, первая буква слова, sh, ch, th.","url":"https://mariagames.ru/igry/join-the-letters.html","image":"https://mariagames.ru/igry/img/card-joinletters.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"2 класс","teaches":["Алфавит","большие и маленькие буквы"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Join the Letters"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/animals/meadow.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Join the Letters</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Точки с буквами"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Соедини точки по алфавиту и узнай, кто спрятался на картинке. Занимает 7–10 минут, подходит для 2 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">A–Z, sh, ch, ph, cat, dog, fish, ship, sheep</span>.</p>
+<p><b>Грамматика:</b> большие и маленькие буквы.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="abc-blocks.html">ABC Blocks</a> — алфавит, алфавит</li><li><a href="code-lock.html">The Code Lock</a> — алфавит, What’s your name?</li><li><a href="camp-passport.html">Camp Passport</a> — знакомство, How do you spell…?</li><li><a href="dragon-race.html">Dragon Race</a> — повторение, предлоги места</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["ask/d_point","animals/rabbit"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const optOk = t => () => [...$("#answers").querySelectorAll(".opt")].find(b => b.textContent === t.ans).click();
+const P = {"cat":["animals/cat",[[18,0],[16,44],[22,92],[60,100],[79,82],[86,55],[76,44],[75,0],[36,8]]],"dog":["animals/dog",[[9,15],[10,37],[26,50],[26,96],[79,93],[93,67],[65,57],[81,24],[49,0]]],"fish":["animals/fish",[[0,43],[28,85],[58,88],[76,64],[92,74],[100,24],[75,40],[48,9]]],"horse":["animals/horse",[[12,0],[8,29],[0,44],[25,51],[26,93],[78,95],[94,74],[92,45],[58,41],[38,0]]],"mouse":["animals/mouse",[[11,0],[4,18],[31,56],[27,100],[71,100],[65,56],[92,10],[33,14]]],"rabbit":["animals/rabbit",[[32,0],[18,56],[30,100],[69,100],[83,74],[65,61],[60,34],[69,0],[40,26]]],"snake":["animals/snake",[[27,0],[19,19],[36,36],[8,86],[76,100],[94,65],[58,51],[68,20],[57,0]]],"elephant":["animals/elephant",[[17,9],[0,35],[19,53],[14,79],[37,94],[80,91],[83,54],[100,22],[82,9],[52,7]]],"chick":["animals/chick",[[27,14],[18,35],[23,51],[21,67],[58,100],[82,58],[63,14],[43,0]]],"apple":["food/apple",[[18,25],[6,60],[37,100],[62,100],[86,78],[92,39],[80,17],[53,9]]],"flag":["3d/flag",[[23,8],[23,93],[27,44],[46,43],[82,44],[82,10],[62,10]]],"bed":["3d/bed",[[6,26],[6,70],[38,66],[67,66],[92,71],[81,35],[50,35]]]};
+const K = Object.keys(P), AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; preload(K.map(k => P[k][0]));
+/* соединить точки: s — номер первой буквы, low — маленькие буквы */
+const dots = (k, s, low) => { const D = P[k][1], L = D.map((_, i) => low ? AB[s + i].toLowerCase() : AB[s + i]); return { how: "Нажимай на буквы по алфавиту, и появится картинка.", q: L[0] + " → " + L[L.length - 1], full: cap(k) + "!", hint: "Вспомни алфавит: какая буква дальше?", solve: () => L.map(c => () => [...scene.querySelectorAll(".dt button")].find(b => b.textContent === c).click()),
+show() { scene.innerHTML = '<div class="dt" lang="en"><div>' + img(P[k][0]) + '<svg viewBox="0 0 100 100" aria-hidden="true"><path d=""/></svg></div></div>'; const box = scene.querySelector(".dt>div"); shuffle(D.map((d, i) => [d, i])).forEach(([[x, y], i]) => { const b = el("button", "", L[i]); b.type = "button"; b.dataset.i = i; b.style.left = x + "%"; b.style.top = y + "%"; box.append(b); }); },
+custom(z) { let n = 0; const p = scene.querySelector("path"), tip = el("div", "tipb", "Начни с буквы " + L[0] + "."); tip.lang = "ru"; $("#answers").append(tip); scene.querySelectorAll(".dt button").forEach(b => { b.onclick = () => { if (z.over || b.classList.contains("on")) return; if (+b.dataset.i !== n) { redo(b, "no"); return z.wrong(); } b.classList.add("on"); n++; $("#fb").innerHTML = ""; p.setAttribute("d", "M" + D.slice(0, n).map(d => d.join(" ")).join("L") + (n === D.length ? "Z" : "")); if (n < D.length) return Sound.play("tap"); tip.remove(); scene.querySelector(".dt").classList.add("fin"); z.right(); }; }); } }; };
+const row = l => sc('<div class="row" lang="en">' + l.map(c => c ? "<b>" + c + "</b>" : '<b class="g">?</b>').join("") + "</div>");
+const miss = (i, low) => { const f = c => low ? c.toLowerCase() : c, g = 1 + Math.floor(Math.random() * 3), l = [0, 1, 2, 3].map(k => f(AB[i + k])), a = l[g], W = [...AB].map(f).filter(c => !l.includes(c)); l[g] = ""; return choose("Какая буква потерялась?", l.map(c => c || "___").join(" "), [a, ...some(W, 2)], row(l), { cols: "", full: [0, 1, 2, 3].map(k => f(AB[i + k])).join(" "), hint: "Вспомни алфавит по порядку." }); };
+const LIKE = { B: "PDR", D: "BPQ", G: "CQO", Q: "OGP", R: "PBK", E: "FAL", H: "NKM", A: "EHV", N: "MHU", T: "FLI" };
+const small = c => tap("Найди такую же маленькую букву.", c, [c, ...LIKE[c]].map((x, i) => ({ t: x.toLowerCase(), ok: !i })), { full: c + " " + c.toLowerCase(), back: sc(""), hint: "Большая и маленькая буква называются одинаково." });
+const first = k => { const c = k[0], o = [...AB.toLowerCase()].filter(x => x !== c && !"cksz".includes(x)); return choose("С какой буквы начинается слово?", "___" + k.slice(1), [c, ...some(o, 2)], photo(P[k][0]), { cols: "", full: k, hint: "Произнеси слово вслух и послушай первый звук." }); };
+const SH = [["ship", "words/ship", "sh"], ["sheep", "words/sheep", "sh"], ["fish", "animals/fish", "sh"], ["chick", "animals/chick", "ch"], ["chair", "3d/chair", "ch"], ["elephant", "animals/elephant", "ph"], ["photo", "memo/photo", "ph"]];
+const two = ([w, p, s]) => { const i = w.indexOf(s); return choose("Две буквы — один звук. Каких букв не хватает?", w.slice(0, i) + "___" + w.slice(i + 2), [s, ...["sh", "ch", "ph"].filter(x => x !== s)], photo(p), { cols: "", full: w, hint: "sh — ш, ch — ч, ph — ф." }); };
+new Quiz({ words: ["A a", "B b", "D d", "G g", "Q q", "R r", "sh", "ch", "ph"], pic: zoo3(["animals/cat", "animals/elephant", "animals/snake"]),
+make() { const k = shuffle(K), f = shuffle(K), c = shuffle(Object.keys(LIKE)), s = shuffle(SH), r = n => Math.floor(Math.random() * n); return [dots(k[0], 0), miss(r(22)), small(c[0]), dots(k[1], 5), first(f[0]), two(s[0]), dots(k[2], 0, 1), miss(r(22), 1), small(c[1]), dots(k[3], 12), first(f[1]), two(s[1]), dots(k[4], 16, 1), miss(r(22)), two(s[2]), dots(k[5], 16)]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

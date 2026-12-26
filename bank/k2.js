@@ -10,7 +10,7 @@ Q("Разговор", "Поставь реплики по порядку: сна
 r: R("Hello!", "Sam: Hello! What’s your name?\nAnn: My name is Ann. What’s your name?\nSam: I’m Sam. How are you, Ann?\nAnn: Fine, thank you!\nSam: Goodbye, Ann!", ["___: “My name is Ann.”|Ann|Sam|Max", "___: “How are you?”|Sam|Ann|Max", "How are you, Ann?|Fine, thank you!|I’m Sam.|Goodbye!", "Yes or no? “I’m Sam.” — “Hello, Max!”|No|Yes"]),
 wr: W("Допиши слово", "Впиши пропущенное слово.", ["My ___ is Tom.|name", "How are ___?|you", "Fine, ___ you.|thank", "What’s ___ name?|your", "H _ l l o !|hello", "G _ _ d b y e !|goodbye"]) },
 
-{ t: "Алфавит и первые звуки", w: "английский алфавит и слова-примеры", g: "связь буквы и звука, sh, ch, th, ph", x: "apple bed cat dog egg fish frog horse lamp mouse rabbit snake tree box ship sheep chick this that photo elephant flag chair", games: ["abc-blocks", "word-wheel-closed-syllable"],
+{ t: "Алфавит и первые звуки", w: "английский алфавит и слова-примеры", g: "связь буквы и звука, sh, ch, th, ph", x: "apple bed cat dog egg fish frog horse lamp mouse rabbit snake tree box ship sheep chick this that photo elephant flag chair", games: ["join-the-letters", "abc-blocks", "word-wheel-closed-syllable"],
 p: [
 M("Большие и маленькие", "Найди пару: большая и маленькая буква.", ["A|a", "B|b", "D|d", "G|g", "Q|q", "R|r"]),
 C("Первая буква", "С какой буквы начинается слово?", ["{cat}|c|k|g", "{dog}|d|b|p", "{fish}|f|v|s", "{apple}|a|e|u", "{elephant}|e|a|i", "{rabbit}|r|l|p", "{snake}|s|c|z", "{horse}|h|n|f"]),
@@ -66,7 +66,7 @@ O("Собери фразу", "Поставь слова по порядку.", [
 r: R("Happy birthday!", "Daddy: Happy birthday, Max!\nMax: Thank you, Daddy!\nGrandma: How old are you today?\nMax: I’m seven!\nGrandma: Look, Max! This is your cake. Seven candles!\nMax: And where’s my present?\nDaddy: It’s under the table!", ["“Happy birthday, ___!”|Max|Daddy|Grandma", "How old is Max?|seven|eight|six", "Yes or no? “Ten candles!”|No|Yes", "Where’s the present?|Under the table|On the table|In the kitchen"]),
 wr: W("Напиши числа словами", "Напиши число или ответ.", ["3|three", "6|six", "8|eight", "{2*cake}|two", "Max is 7. How old are you, Max? I’m ___.|seven", "Ann is 9. How old are you, Ann?|I’m nine|nine|I am nine years old"]), x2: "to" },
 
-{ t: "Настроение и праздник", w: "happy, sad, party", g: "I’m… / He’s… / She’s…", x: "happy sad he she not balloon isn't", games: ["happy-or-sad"],
+{ t: "Настроение и праздник", w: "happy, sad, party", g: "I’m… / He’s… / She’s…", x: "happy sad he she not balloon isn't", games: ["whats-different", "happy-or-sad"],
 p: [
 C("Happy или sad?", "Прочитай и выбери слово.", ["It’s my birthday! I’m ___.|happy|sad", "Where’s my cat? I’m ___.|sad|happy", "Look! A cake! I’m ___.|happy|sad", "Where’s my present? It isn’t under the bed. I’m ___.|sad|happy", "This is my party! I’m ___.|happy|sad"]),
 C("am, is или are?", "Выбери слово.//I am, he / she / it is, you are.", ["I ___ happy.|am|is|are", "She ___ sad.|is|am|are", "You ___ my friend.|are|is|am", "He ___ eight today.|is|are|am", "It ___ my birthday cake.|is|am|are", "___ you happy?|Are|Is|Am"]),

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The School Maze — игра «Глагол to be и местоимения» по английскому, 5 класс</title>
+<meta name="description" content="Игра по английскому для 5 класса: пройди по школьному лабиринту к двери с верным ответом. am, is, are, личные местоимения, числа от 11 до 20.">
+<link rel="canonical" href="https://mariagames.ru/igry/school-maze.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="The School Maze — игра «Глагол to be и местоимения» по английскому, 5 класс"><meta property="og:description" content="Игра по английскому для 5 класса: пройди по школьному лабиринту к двери с верным ответом. am, is, are, личные местоимения, числа от 11 до 20."><meta property="og:url" content="https://mariagames.ru/igry/school-maze.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-schoolmaze.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}.ph img{object-fit:contain}.small{font-size:.72em;line-height:1.35}.small span{display:block}.small i{font-style:normal;color:var(--soft);font-weight:700}
+.tipb{background:var(--honey2);border-radius:18px;padding:16px;font-weight:700;font-size:18px;text-align:center;margin-bottom:12px}.big{width:100%}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:96px}.tipb{padding:10px;font-size:15px;margin-bottom:8px}.small{font-size:.86em}}
+.scene{background:#DDE8EE url(img/teen/bg_hall.webp) 50% 70%/cover}.mz{position:absolute;inset:2cqh 1cqw;display:grid;grid-template-columns:minmax(0,1fr) 25cqw;background:#fffffff2;border-radius:3cqh;padding:1.4cqh;box-shadow:0 1.4cqh 4cqh #2d314233}.fl{position:relative}.fl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.fl path{fill:none;stroke:#4E7FA5;stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke}.drs{position:relative}.drs>div{position:absolute;left:0;right:0;display:grid;place-items:center;text-align:center;background:#E8B04A;color:#3b2a06;border-radius:0 2cqh 2cqh 0;font-weight:800;font-size:clamp(13px,3.1cqw,27px);line-height:1.05;padding:0 .3em;box-shadow:inset 0 0 0 .5cqh #C98F2C}.drs .no{background:#E7E3DC;color:#8a8a8a;text-decoration:line-through;box-shadow:none}.drs .ok{background:#8DB58A;box-shadow:inset 0 0 0 .5cqh #5E8F5B}
+.me{position:absolute;width:13cqh;height:13cqh;translate:-50% -50%;border-radius:50%;object-fit:cover;border:.7cqh solid #fff;box-shadow:0 .6cqh 1.6cqh #2d314266;z-index:3;box-sizing:border-box}
+.pad4{display:grid;grid-template-columns:repeat(3,74px);grid-template-rows:62px 62px;gap:8px;justify-content:center}.pad4 button{border-radius:18px;background:#5B93BD;color:#fff;font-size:26px;font-weight:800;box-shadow:0 4px 0 #3F7299}.pad4 button:active{transform:translateY(3px);box-shadow:none}.pad4 .u{grid-column:2}.pad4 .l{grid-column:1;grid-row:2}.pad4 .d{grid-column:2;grid-row:2}.pad4 .r{grid-column:3;grid-row:2}@media(max-width:860px){.pad4{grid-template-rows:52px 52px}}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The School Maze","description":"Игра по английскому для 5 класса: пройди по школьному лабиринту к двери с верным ответом. am, is, are, личные местоимения, числа от 11 до 20.","url":"https://mariagames.ru/igry/school-maze.html","image":"https://mariagames.ru/igry/img/card-schoolmaze.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Школа","Числа","am / is / are","he, she, it, we, they"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"The School Maze"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_hall.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">The School Maze</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Лабиринт со школьными дверями"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Пройди школьный лабиринт и выбери дверь с верным ответом. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">eleven, twelve, thirteen, fifteen, eighteen, twenty</span>.</p>
+<p><b>Грамматика:</b> am / is / are, he, she, it, we, they.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="cards-numbers20.html">Numbers 11–20 cards</a> — числа</li><li><a href="anagrams-numbers20.html">Numbers 11–20 anagrams</a> — числа</li><li><a href="how-many-animals.html">How Many Animals?</a> — числа, How many…?</li><li><a href="number-bingo.html">Number Bingo</a> — числа, What number is it?</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["who/ben","teen/b_school"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const optOk = t => () => [...$("#answers").querySelectorAll(".opt")].find(b => b.textContent === t.ans).click();
+const C = 7, R = 5, DR = { u: [0, -1], d: [0, 1], l: [-1, 0], r: [1, 0] }, OP = { u: "d", d: "u", l: "r", r: "l" }, ROW = [0, 2, 4]; preload(["who/ben", "teen/bg_hall"]);
+/* лабиринт без петель: open[клетка] = доступные направления; двери — справа от рядов 0, 2, 4 */
+const make = () => { const O = Array.from({ length: C * R }, () => ({})), seen = new Set([14]), st = [14]; while (st.length) { const c = st[st.length - 1], x = c % C, y = Math.floor(c / C), o = shuffle(Object.keys(DR)).filter(k => { const u = x + DR[k][0], v = y + DR[k][1]; return u >= 0 && v >= 0 && u < C && v < R && !seen.has(u + v * C); }); if (!o.length) { st.pop(); continue; } const k = o[0], e = c + DR[k][0] + DR[k][1] * C; O[c][k] = e; O[e][OP[k]] = c; seen.add(e); st.push(e); } ROW.forEach((r, i) => { O[C - 1 + r * C].r = 100 + i; }); return O; };
+const walls = O => { let d = ""; for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) { const o = O[x + y * C]; if (o.u == null) d += "M" + x + " " + y + "h1"; if (o.l == null) d += "M" + x + " " + y + "v1"; if (y === R - 1) d += "M" + x + " " + R + "h1"; if (x === C - 1 && o.r == null) d += "M" + C + " " + y + "v1"; } return d; };
+const maze = (how, q, opts, o = {}) => { const doors = shuffle(opts); let O, me; const ok = 100 + doors.indexOf(opts[0]);
+const path = (a, b) => { const from = { [a]: null }, Q = [a]; while (Q.length) { const c = Q.shift(); if (c === b) break; if (c >= 100) continue; for (const k in O[c]) if (!(O[c][k] in from)) { from[O[c][k]] = [c, k]; Q.push(O[c][k]); } } const l = []; for (let c = b; from[c]; c = from[c][0]) l.unshift(from[c][1]); return l; };
+return { how, q, ans: opts[0], full: q.includes("___") ? q.replace("___", opts[0]) : opts[0], ...o, solve: () => Array.from({ length: 30 }, () => () => { const p = me < 100 && path(me, ok); if (p && p.length) $("#answers").querySelector(".pad4 ." + p[0]).click(); }),
+show() { O = make(); me = 14; scene.innerHTML = '<div class="mz"><div class="fl"><svg viewBox="0 0 ' + C + " " + R + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + walls(O) + '"/></svg>' + img("who/ben", "me") + '</div><div class="drs" lang="en">' + doors.map((t, i) => '<div style="top:' + ROW[i] * 100 / R + "%;height:" + 100 / R + '%">' + t + "</div>").join("") + "</div></div>"; const h = scene.querySelector(".me"); h.style.left = 50 / C + "%"; h.style.top = 250 / R + "%"; },
+custom(z) { const h = scene.querySelector(".me"), xy = c => c >= 100 ? [C + .35, ROW[c - 100] + .5] : [c % C + .5, Math.floor(c / C) + .5], pc = c => { const [x, y] = xy(c); return { left: x * 100 / C + "%", top: y * 100 / R + "%" }; };
+/* бежит до развилки или тупика */
+const run = k => { if (z.over || me >= 100 || O[me][k] == null) return; const l = [me]; let d = k; for (;;) { const nx = O[l[l.length - 1]][d]; l.push(nx); if (nx >= 100) break; const e = Object.keys(O[nx]).filter(x => x !== OP[d]); if (e.length !== 1) break; d = e[0]; } me = l[l.length - 1]; Sound.play("tap"); const last = pc(me); h.animate && h.animate(l.map(pc), { duration: 110 * l.length, easing: "linear" }); Object.assign(h.style, last); if (me < 100) return; const D2 = scene.querySelectorAll(".drs>div")[me - 100]; if (me === ok) { D2.classList.add("ok"); return z.right(); } D2.classList.add("no"); z.wrong(); me = C - 1 + ROW[me - 100] * C; const bad = C - 1 + ROW[+[...D2.parentNode.children].indexOf(D2)] * C; delete O[bad].r; setTimeout(() => { if (!z.over && me === bad) Object.assign(h.style, pc(me)); }, 450); };
+const P = el("div", "pad4"); [["u", "↑", "Вверх"], ["l", "←", "Влево"], ["d", "↓", "Вниз"], ["r", "→", "Вправо"]].forEach(([k, t, a]) => { const b = btn(k, t, () => run(k)); b.setAttribute("aria-label", a); P.append(b); }); $("#answers").append(P);
+z.key && removeEventListener("keydown", z.key); z.key = e => { const k = { ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r" }[e.key]; if (k && !z.over && !$("#game").hidden) { e.preventDefault(); run(k); } }; addEventListener("keydown", z.key); } }; };
+const H = "Веди Бена к двери с верным ответом.", BE = "I am, he / she / it is, we / you / they are.";
+const B = shuffle([["Ben ___ new to the school.", "is"], ["I ___ in Class 5.", "am"], ["We ___ in the same class.", "are"], ["The boys ___ in Room 12.", "are"], ["Linda ___ my best friend.", "is"], ["You ___ eleven.", "are"], ["It ___ a strange name.", "is"]]), be = ([q, a]) => maze(H, q, [a, ...["am", "is", "are"].filter(x => x !== a)], { hint: BE });
+const PR = shuffle([["Linda", "she", ["he", "they"]], ["Tom and Ann", "they", ["she", "we"]], ["Sue and I", "we", ["they", "she"]], ["the textbook", "it", ["he", "they"]], ["Mr Brown", "he", ["it", "she"]], ["you and Ben", "you", ["they", "he"]]]), pro = ([w, a, n]) => maze("Каким словом можно заменить? Веди Бена к этой двери.", cap(w) + " = ?", [a, ...n], { full: cap(w) + " — " + a + ".", hint: "He, she, it — один; we, you, they — много." });
+const NM = { 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty" }, NK = Object.keys(NM), room = n => maze("В какой кабинет нужно Бену? Веди его к двери.", "Room " + NM[n], [n, ...some(NK.filter(x => x !== n), 2)], { full: "Room " + n + ": " + NM[n] + ".", hint: "Прочитай число по частям: seven + teen." });
+const Q = shuffle([["Is Linda in Class 5?", "Yes, she is.", ["Yes, he is.", "Yes, it is."]], ["Are you new here?", "Yes, I am.", ["Yes, he is.", "Yes, it is."]], ["Are the boys twelve?", "No, they aren’t.", ["No, he isn’t.", "No, it isn’t."]], ["Is Mr Green a teacher?", "Yes, he is.", ["Yes, she is.", "Yes, I am."]], ["Is it your pen?", "No, it isn’t.", ["No, he isn’t.", "No, I’m not."]]]), qa = ([q, a, n]) => maze("Какой ответ подходит? Веди Бена к двери.", q, [a, ...n], { full: q + " " + a, hint: "Посмотри, о ком спрашивают." });
+const NO = shuffle([["Tom ___ in my class. He’s in Class 6.", "isn’t", ["aren’t", "’m not"]], ["They ___ teachers. They’re students.", "aren’t", ["isn’t", "’m not"]]]), no = ([q, a, n]) => maze(H, q, [a, ...n], { hint: "He isn’t, they aren’t, I’m not." });
+new Quiz({ words: ["am", "is", "are", "he", "she", "it", "we", "they", ...NK.map(k => NM[k])], pic: zoo3(["who/ben", "teen/b_school", "who/kate"]),
+make() { const r = shuffle(NK); return [room(r[0]), be(B[0]), pro(PR[0]), be(B[1]), room(r[1]), qa(Q[0]), pro(PR[1]), be(B[2]), no(NO[0]), qa(Q[1]), room(r[2]), pro(PR[2]), qa(Q[2])]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Message Fixer — игра «Заглавные буквы и приветствия» по английскому, 5 класс</title>
+<meta name="description" content="Игра по английскому для 5 класса: исправь заглавные буквы в сообщениях и подбери приветствие ко времени суток. Good morning, Good afternoon, Good evening, What class is he in?">
+<link rel="canonical" href="https://mariagames.ru/igry/message-fixer.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="The Message Fixer — игра «Заглавные буквы и приветствия» по английскому, 5 класс"><meta property="og:description" content="Игра по английскому для 5 класса: исправь заглавные буквы в сообщениях и подбери приветствие ко времени суток. Good morning, Good afternoon, Good evening, What class is he in?"><meta property="og:url" content="https://mariagames.ru/igry/message-fixer.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-msgfixer.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}.ph img{object-fit:contain}.small{font-size:.72em;line-height:1.35}.small span{display:block}.small i{font-style:normal;color:var(--soft);font-weight:700}
+.tipb{background:var(--honey2);border-radius:18px;padding:16px;font-weight:700;font-size:18px;text-align:center;margin-bottom:12px}.big{width:100%}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:96px}.tipb{padding:10px;font-size:15px;margin-bottom:8px}.small{font-size:.86em}}
+.scene{background:#CFE0EA url(img/teen/bg_garden.webp) 50% 70%/cover}.phn{position:absolute;left:50%;top:50%;translate:-50% -50%;width:92cqw;min-height:74cqh;background:#fff;border:1.8cqh solid #2D3142;border-radius:6cqh;padding:3cqh 2.4cqw;box-sizing:border-box;display:grid;align-content:center;box-shadow:0 1.6cqh 4cqh #2d314244}.msgx{display:flex;flex-wrap:wrap;gap:1.6cqh 1.7cqw;background:#E3F1DD;border-radius:3cqh;padding:3cqh 2.2cqw;font-weight:800;font-size:clamp(19px,5cqw,42px);line-height:1.15}.msgx span{white-space:nowrap;display:inline-flex;align-items:center}.msgx button{font:inherit;color:inherit;min-width:1.35em;height:1.55em;padding:0 .12em;border-radius:.3em;background:#fff;box-shadow:inset 0 0 0 2px #9CC3DE;margin-right:.05em}.msgx button.up{background:#FFE08F;box-shadow:inset 0 0 0 2px #E8B04A}.msgx .bad{animation:shake .35s;box-shadow:inset 0 0 0 3px #D8593F}.msgx .good{background:#CDEBC4;box-shadow:inset 0 0 0 2px #6BAF63}
+.dayp{position:absolute;left:50%;top:50%;translate:-50% -50%;height:94cqh;aspect-ratio:1;border-radius:5cqh;overflow:hidden;border:1.2cqh solid #fff;box-shadow:0 1.6cqh 4cqh #2d314244;box-sizing:border-box}.dayp img{width:100%;height:100%;object-fit:cover;display:block}.dayp b{position:absolute;left:50%;bottom:3cqh;translate:-50% 0;background:#2D3142;color:#FFE08F;border-radius:2cqh;padding:.1em .5em;font-size:clamp(26px,11cqh,60px);font-variant-numeric:tabular-nums}
+.sld{display:block;width:100%;height:48px;accent-color:#E8B04A;margin:4px 0 14px;touch-action:pan-y}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The Message Fixer","description":"Игра по английскому для 5 класса: исправь заглавные буквы в сообщениях и подбери приветствие ко времени суток. Good morning, Good afternoon, Good evening, What class is he in?","url":"https://mariagames.ru/igry/message-fixer.html","image":"https://mariagames.ru/igry/img/card-msgfixer.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Школа","Приветствия","заглавные буквы","What class is he in?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"The Message Fixer"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/teen/bg_garden.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">The Message Fixer</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Сообщение на экране"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Исправь заглавные буквы в сообщениях и подбери приветствие ко времени суток. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">Good morning, Good afternoon, Good evening, Good night, class, favourite subject</span>.</p>
+<p><b>Грамматика:</b> заглавные буквы, What class is he in?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="word-search.html">School Word Search</a> — школа, Stand up! Sit down!</li><li><a href="whats-your-name.html">What’s Your Name?</a> — знакомство, I’m…</li><li><a href="favourite-subject.html">What’s Your Favourite Subject?</a> — школа, What’s your favourite subject?</li><li><a href="two-schools.html">Two Schools</a> — школа, to be</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["teen/leo_phone","words2/friend"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const optOk = t => () => [...$("#answers").querySelectorAll(".opt")].find(b => b.textContent === t.ans).click();
+preload(["morning", "afternoon", "evening", "night"].map(x => "words2/" + x));
+/* сообщение без заглавных букв: нажать на буквы, которые нужно сделать большими */
+const RULE = "С большой буквы: начало предложения, I, имена, страны, дни недели, языки, Class 5.";
+const fix = s => { const W = s.split(" "), n = W.filter(w => /^[A-Z]/.test(w)).length; return { how: "Сообщение написали без больших букв. Нажми на буквы, которые нужно исправить.", q: "Capital letters", full: s, hint: RULE, solve: () => [...W.map((w, i) => () => { if (/^[A-Z]/.test(w)) scene.querySelector('.msgx [data-i="' + i + '"]').click(); }), () => $("#chk").click()],
+show() { scene.innerHTML = '<div class="phn"><div class="msgx" lang="en">' + W.map((w, i) => /[a-z]/i.test(w[0]) ? '<span><button type="button" data-i="' + i + '">' + w[0].toLowerCase() + "</button>" + w.slice(1) + "</span>" : "<span>" + w + "</span>").join("") + "</div></div>"; },
+custom(z) { const B = [...scene.querySelectorAll(".msgx button")], tip = el("div", "tipb"), say = () => { const k = B.filter(b => b.classList.contains("up")).length; tip.textContent = "Больших букв: " + k + " из " + n; }; tip.lang = "ru"; say(); B.forEach(b => { const i = +b.dataset.i; b.onclick = () => { if (z.over) return; const u = b.classList.toggle("up"); b.classList.remove("bad"); b.textContent = u ? W[i][0].toUpperCase() : W[i][0].toLowerCase(); Sound.play("tap"); say(); }; });
+const g = btn("btn honey big", "Проверить", () => { if (z.over) return; const bad = B.filter(b => b.textContent !== W[b.dataset.i][0]); if (bad.length) { bad.filter(b => b.classList.contains("up")).forEach(b => redo(b, "bad")); return z.wrong(); } B.forEach(b => { if (b.classList.contains("up")) b.classList.add("good"); b.disabled = true; }); tip.remove(); g.remove(); z.right(); }); g.id = "chk"; g.lang = "ru"; $("#answers").append(tip, g); } }; };
+/* время суток: ползунок двигает солнце и часы */
+const PART = [["Good morning!", "morning", 6, 11], ["Good afternoon!", "afternoon", 12, 17], ["Good evening!", "evening", 18, 21], ["Good night!", "night", 22, 23]], of = h => PART.find(p => h >= p[2] && h <= p[3]), day = h => '<div class="dayp">' + img("words2/" + of(h)[1]) + "<b>" + String(h).padStart(2, "0") + ":00</b></div>";
+const slide = i => { const p = PART[i]; let h; return { how: "Подвинь ползунок к времени, когда так говорят.", q: p[0], full: p[0], hint: "Morning — утро, afternoon — день, evening — вечер, night — ночь.", solve: () => [() => { const r = $("#answers .sld"); r.value = p[2] + 1; r.oninput(); }, () => $("#chk").click()], show() { h = i === 1 ? 7 : 14; scene.innerHTML = day(h); }, custom(z) { const r = el("input", "sld"); r.type = "range"; r.min = 6; r.max = 23; r.value = h; r.setAttribute("aria-label", "Время"); r.oninput = () => { if (z.over) return; const o = of(h); h = +r.value; if (of(h) !== o) { scene.innerHTML = day(h); Sound.play("tap"); } else scene.querySelector(".dayp b").textContent = String(h).padStart(2, "0") + ":00"; }; const g = btn("btn honey big", "Готово", () => { if (z.over) return; if (of(h) !== p) return z.wrong(); r.disabled = true; g.remove(); z.right(); }); g.id = "chk"; g.lang = "ru"; $("#answers").append(r, g); } }; };
+const greet = h => choose(h > 21 ? "Поздний вечер, ты идёшь спать. Что скажешь?" : "Посмотри на часы и поздоровайся.", "___", [of(h)[0], ...some(PART.filter(p => p !== of(h) && !(h > 17 && h < 22 && p[1] === "night")), 2).map(p => p[0])], sc(day(h)), { full: of(h)[0], hint: "Morning — утро, afternoon — день, evening — вечер, night — ночь." });
+const ONE = shuffle(["My name is Kate.", "Nora and I are friends.", "They are from Russia.", "The party is on Tuesday."]), TWO = shuffle(["My teacher is Mr Green. He is from London.", "It is Monday. We have got English today.", "Hello, Paul! What class are you in?", "My friend Olga is in Class 5."]), LONG = ["I am from Russia. My favourite subject is English."];
+const ask = ([q, a, n, p]) => choose("Выбери ответ.", q, [a, ...n], photo(p), { hint: "Прочитай вопрос ещё раз: о чём спрашивают?" });
+new Quiz({ words: ["Good morning!", "Good afternoon!", "Good evening!", "Good night!", "I", "Monday", "Russia", "English", "Mr Green"], pic: zoo3(["words2/morning", "words2/afternoon", "words2/night"], "sq"),
+make() { return [slide(0), fix(ONE[0]), greet(pick([13, 15, 16])), fix(ONE[1]), slide(2), ask(["What class is he in?", "He’s in Class 5.", ["He’s eleven.", "It’s on Monday."], "life/jeans"]), fix(TWO[0]), greet(pick([8, 9, 10])), slide(1), fix(TWO[1]), build("Собери вопрос о мальчике.", "What class is he in?", photo("life/jeans"), { hint: "Сначала What class." }), greet(pick([18, 19, 20])), fix(LONG[0]), slide(3), ask(["What’s your favourite subject?", "It’s English.", ["It’s Monday.", "Good evening!"], "subj/english"])]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

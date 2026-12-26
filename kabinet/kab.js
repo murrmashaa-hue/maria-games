@@ -58,7 +58,7 @@
         h("div.kTop", {}, backOk && h("a.btn.light", { href: back }, "← Вернуться к заданию"), h("button.kLink", { type: "button", onclick: () => { MG.logout(); LS.removeItem("mgKab"); loginView("Вы вышли из кабинета."); } }, "Выйти"))),
       offline && h("p.kWarn", {}, "Нет связи с сервером: показана копия из этого браузера, изменения пока не сохраняются."),
       !offline && !D.active && h("p.kWarn", {}, "Оплаченный период закончился: кабинет можно посмотреть, но изменения не сохраняются. ", h("a", { href: "podpiska.html" }, "Продлить подписку")),
-      h("div.kQuick", {}, [["besplatnye-materialy.html", "🎮", "Игры-задания", "240 игр по Spotlight 2–5"], ["konstruktor-urokov.html", "▶", "Готовые уроки", "98 уроков на экране"], ["bank-zadanij.html", "📚", "Банк заданий", "594 упражнения"], ["#igry", "🧩", "Конструктор игр", "свои игры по 8 механикам"]].map(([u, i, t, s]) =>
+      h("div.kQuick", {}, [["besplatnye-materialy.html", "🎮", "Игры-задания", "253 игры по Spotlight 2–5"], ["konstruktor-urokov.html", "▶", "Готовые уроки", "98 уроков на экране"], ["bank-zadanij.html", "📚", "Банк заданий", "594 упражнения"], ["#igry", "🧩", "Конструктор игр", "свои игры по 8 механикам"]].map(([u, i, t, s]) =>
         h("a", { href: u, onclick: u[0] === "#" ? e => { e.preventDefault(); go("igry"); } : null }, h("span.ic", { "aria-hidden": "true" }, i), h("b", {}, t), h("span", {}, s)))),
       h("div.kTabs", { role: "tablist" }, tabs.map(([id, t]) => h("button", { type: "button", role: "tab", "aria-selected": String(tab === id), onclick: () => go(id) }, t)), saving),
       h("div.kPane", { id: "kPane" })].filter(Boolean));
@@ -111,7 +111,7 @@
   /* ---------- подписка ---------- */
   function subInfo(p) {
     p.replaceChildren(h("div.kSub", {}, h("p", {}, D.active ? h("b", {}, "Доступ открыт до " + MG.date(D.until) + ".") : h("b", {}, "Доступ не открыт."), " Стоимость — ", MG.price, " ₽ за 30 дней, оплата разовая, без автосписаний."),
-      h("ul", {}, ["240 интерактивных игр-заданий по Spotlight 2–5", "98 готовых уроков: проводятся с экрана по этапам", "Конструктор своих игр — 8 механик, игры хранятся в кабинете", "Расписание и заметки в личном кабинете", "Новые игры и уроки, которые выходят на сайте"].map(t => h("li", {}, t))),
+      h("ul", {}, ["253 интерактивные игры-задания по Spotlight 2–5", "98 готовых уроков: проводятся с экрана по этапам", "Конструктор своих игр — 8 механик, игры хранятся в кабинете", "Расписание и заметки в личном кабинете", "Новые игры и уроки, которые выходят на сайте"].map(t => h("li", {}, t))),
       h("p", {}, "За 3 дня до конца срока придёт письмо со ссылкой для продления. Если продлить заранее, новые 30 дней прибавятся к оставшимся. Новинки и анонсы — в Telegram-канале ", h("a", { href: "https://t.me/englishgamesmaria", target: "_blank", rel: "noopener" }, "t.me/englishgamesmaria"), "."),
       h("a.btn", { href: "podpiska.html?email=" + encodeURIComponent(D.email || "") }, D.active ? "Продлить на 30 дней" : "Открыть доступ")));
   }

@@ -123,7 +123,7 @@ r: R("Zoo rules", "Welcome to our zoo! Please read the rules. You must be quiet:
 wr: W("Правила и сравнения", "Впиши слово или напиши фразу.", ["A whale is (big) ___ than a dolphin.|bigger", "A horse is faster ___ a hippo.|than", "You ___ feed the animals! {no}|mustn’t|must not", "You ___ put your rubbish in the bin. {yes}|must", "a giraffe / tall / a lion → сравни|A giraffe is taller than a lion", "you / be quiet {yes} → напиши правило|You must be quiet"]), x2: "near into bus use gigi ellie leo" }] },
 
 { n: "Модуль 5", en: "Where were you yesterday?", ru: "Где ты был вчера?", subs: [
-{ t: "Чувства и настроение", w: "happy, sad, bored, angry, scared, tired, hungry", g: "I’m tired. He looks sad.", x: "bored angry scared tired hungry thirsty feel", games: ["how-do-you-feel", "cards-feelings", "anagrams-feelings"],
+{ t: "Чувства и настроение", w: "happy, sad, bored, angry, scared, tired, hungry", g: "I’m tired. He looks sad.", x: "bored angry scared tired hungry thirsty feel", games: ["feelings-show", "how-do-you-feel", "cards-feelings", "anagrams-feelings"],
 p: [
 C("Что он чувствует?", "Прочитай и выбери слово.", ["There’s no food in the fridge. I’m ___.|hungry|happy|angry", "It’s eleven o’clock at night. I want to sleep. I’m ___.|tired|hungry|bored", "It’s a big snake! I’m ___!|scared|bored|tired", "My brother is playing with my new phone again! I’m ___.|angry|scared|hungry", "It’s raining. There’s no TV and no games. I’m ___.|bored|happy|scared", "It’s my birthday today! I’m ___.|happy|sad|angry"]),
 M("Чувство и совет", "Найди совет к каждой фразе.", ["I’m hungry.|Have a sandwich!", "I’m tired.|Go to bed!", "I’m bored.|Let’s play a game!", "I’m thirsty.|Have some water!", "I’m scared.|Don’t be! It’s a toy snake!"]),
