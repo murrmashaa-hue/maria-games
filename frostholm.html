@@ -23,13 +23,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=998">
+<style>
+/* сначала об игре, потом цена */
+.gHero .buy{position:static}.gHero .buy .incl{margin-bottom:0}
+.getMid{padding:0 0 72px}
+.getMid .box{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;background:var(--honey2);border-radius:var(--r);padding:26px 34px}
+.getMid img{height:120px;display:block}
+.getMid h2{font-size:26px;line-height:1.25;margin:0 0 6px}.getMid p{margin:0}
+.getEnd{padding:80px 0}
+.getEnd .box{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center;background:var(--honey2);border-radius:32px;padding:48px}
+.getEnd .tx ul{list-style:none;display:grid;gap:12px;margin:14px 0 0;font-size:17px;line-height:1.5}
+.getEnd .tx li{padding-left:28px;position:relative}
+.getEnd .tx li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--honeyInk)}
+.getEnd .tx img{height:190px;display:block;margin-top:28px}
+.getEnd .buy{position:static}.getEnd .buy h3{font-size:26px;margin:0}.getEnd .buy .btn{margin-top:18px}
+.getEnd .own{text-align:center;margin:22px 0 0}
+@media (max-width:900px){.getEnd .box{grid-template-columns:1fr;gap:28px;padding:32px 20px}.getEnd .tx img{display:none}.getEnd .buy{padding:24px 20px}
+.getMid .box{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;padding:26px 20px}}
+@media (max-width:480px){.getEnd{padding:48px 0}.getMid{padding-bottom:48px}}
+</style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html">Игры по английскому языку</a>
   <nav class="nav"><a class="free" href="konstruktor-urokov.html">Конструктор уроков</a><a class="free" href="bank-zadanij.html">Банк заданий</a><a class="free" href="besplatnye-materialy.html">Интерактивные задания</a><a class="free" href="podpiska.html">Подписка</a><a href="index.html#games">Сюжетные игры</a><a href="index.html#articles">Статьи</a><a href="index.html#custom">На заказ</a></nav>
-  <a class="btn" href="https://maria-games-bot.mariagames.workers.dev/buy?item=frostholm" rel="nofollow">Купить</a>
+  <a class="btn" href="#price">Получить</a>
 </div></header>
 
 <div class="wrap crumbs"><a href="index.html">Главная</a> → <a href="index.html#games">Игры</a> → Frostholm</div>
@@ -49,7 +68,6 @@
     <span class="hand" style="font-size:26px">новогодний урок-игра</span>
     <h1>Frostholm <span class="h1sub">игра на отработку There is / There are</span></h1>
     <div class="meta" style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip sage">≈ 40 минут</span><span class="chip honey">Christmas</span></div>
-    <div class="price" data-sale="frostholm" data-sale-timer="box">970 ₽</div>
     <ul class="incl">
       <li>Сюжетная игра: 5 мест для приключений и праздник в финале</li>
       <li>8 новогодних слов и There is / There are</li>
@@ -57,9 +75,6 @@
       <li>Игра открывается по ссылке на компьютере, планшете и телефоне</li>
       <li>Можно провести за один урок или разделить на два · <a href="novogodnij-urok-anglijskogo-2-klass.html">сценарий урока</a></li>
     </ul>
-    <a class="btn honey" href="https://maria-games-bot.mariagames.workers.dev/buy?item=frostholm" rel="nofollow">Купить <span class="arr">→</span></a>
-    <p class="how">Как это работает: нажмите «Купить» — откроется защищённая страница оплаты Робокассы. Оплатите картой или через СБП и укажите свою электронную почту: ссылка на игру, инструкция и методические рекомендации придут на неё сразу после оплаты.</p>
-    <p class="agree">Нажимая «Купить», вы принимаете условия <a href="oferta.html">публичной оферты</a> и <a href="privacy.html">политики конфиденциальности</a>.</p>
   </aside>
 </div></section>
 
@@ -102,6 +117,13 @@
     <figure class="shot reveal" data-zoom><img src="img/shots/s13.webp" alt="Праздник: колокольчик снова на ёлке" loading="lazy"><figcaption><b>13</b>Праздник: колокольчик снова на ёлке</figcaption></figure>
   </div>
 </div></section>
+
+<!-- ===== КНОПКА К ЦЕНЕ ===== -->
+<section class="getMid"><div class="wrap"><div class="box reveal">
+  <img src="img/flurry_happy.webp" alt="" loading="lazy">
+  <div><h2>Проведите такой урок со своими учениками</h2><p>Игра открывается по ссылке, методические рекомендации уже в комплекте.</p></div>
+  <a class="btn honey" href="#price">Получить игру <span class="arr">→</span></a>
+</div></div></section>
 
 <!-- ===== SEO: there is / there are ===== -->
 <section class="story"><div class="wrap">
@@ -163,16 +185,27 @@
   </div>
 </div></section>
 
-<!-- ===== CONTACT ===== -->
-<section class="contact"><div class="wrap"><div class="box reveal">
-  <img class="l" src="img/flurry_happy.webp" alt="Снеговик Флурри — герой игры Frostholm"><img class="r" src="img/bell_gold.webp" alt="" style="height:110px;bottom:20px">
-  <h2>Помогите Флурри <span class="hand">вернуть праздник</span></h2>
-  <p class="lead">Игра + инструкция и методические рекомендации — <span data-sale="frostholm">970 ₽</span></p>
-  <div class="cta">
-    <a class="btn" href="https://maria-games-bot.mariagames.workers.dev/buy?item=frostholm" rel="nofollow">Купить <span class="arr">→</span></a>
-    <a class="btn light" href="index.html#custom">Хочу свою игру</a>
+<!-- ===== ЦЕНА ===== -->
+<section class="getEnd" id="price"><div class="wrap"><div class="box">
+  <div class="tx">
+    <h2>Помогите Флурри <span class="hand">вернуть праздник</span></h2>
+    <p class="lead">Что вы получите:</p>
+    <ul>
+      <li>Личную ссылку на игру Frostholm</li>
+      <li>Инструкцию и методические рекомендации для учителя, PDF на 11 страниц</li>
+    </ul>
+    <img src="img/flurry_waving.webp" alt="Снеговик Флурри — герой игры Frostholm" loading="lazy">
   </div>
-</div></div></section>
+  <div class="buy">
+    <h3>Frostholm</h3>
+    <div class="price" data-sale="frostholm" data-sale-timer="box">970 ₽</div>
+    <a class="btn honey" href="https://maria-games-bot.mariagames.workers.dev/buy?item=frostholm" rel="nofollow">Купить <span class="arr">→</span></a>
+    <p class="how">Как это работает: нажмите «Купить» — откроется защищённая страница оплаты Робокассы. Оплатите картой или через СБП и укажите свою электронную почту: ссылка на игру, инструкция и методические рекомендации придут на неё сразу после оплаты.</p>
+    <p class="agree">Нажимая «Купить», вы принимаете условия <a href="oferta.html">публичной оферты</a> и <a href="privacy.html">политики конфиденциальности</a>.</p>
+  </div>
+</div>
+<p class="own">Нужна игра на другую тему? <a href="index.html#custom">Закажите свою</a></p>
+</div></section>
 
 <footer><div class="wrap">
   <div class="req">
