@@ -51,7 +51,7 @@
   const dragon = p => h("img", { src: "igry/img/ask/" + p + ".webp", alt: "", width: "190" });
   let run = 0;
   async function compose(input, provider) {
-    if (!input) return; const my = ++run; provider = provider || KU_PROVIDER.current(); cur = null;
+    if (!input) return; const my = ++run; provider = provider || KU_PROVIDER.current(); cur = null; more = false;
     out.setAttribute("aria-busy", "true"); out.replaceChildren(h("div.kuState", { role: "status" }, dragon("d_think"), h("b", {}, "Составляю план…"), h("p", {}, "Сверяю тему с программой и каталогом.")));
     if (innerWidth <= 900) out.scrollIntoView({ block: "start" });
     try {
@@ -134,50 +134,41 @@
         h("select", { "aria-label": "Добавить задание в этап «" + name + "»", onchange: e => { const id = e.target.value; if (!id) return; s.exercises.push({ id, why: (cur.extras.find(x => x.id === id) || {}).why || "" }); save(); render(); toast("Задание добавлено"); } }, h("option", { value: "" }, "+ Задание из каталога"), good.length > 0 && h("optgroup", { label: "Подходят к теме" }, good.map(x => opt(x.id))), h("optgroup", { label: "Остальные для этого класса" }, rest.map(x => opt(x.id)))),
         h("button.del", { type: "button", "aria-label": "Удалить этап «" + name + "»", onclick: () => { const back = snapshot(); list.splice(i, 1); save(); render(); toast("Этап удалён", back); } }, "Удалить")));
   }
-  /* готовый урок карточками: что дети будут делать на каждом этапе */
-  const KN = { hi: ["👋", "Начало"], wu: ["🔁", "Повторение"], ow: ["🔁", "Повторение"], rp: ["🔁", "Повторение"], nw: ["🆕", "Новые слова"], nt: ["📝", "Тетрадь"], ls: ["🎧", "Аудирование"], li: ["🎧", "Аудирование"], sp: ["🗣️", "Своя речь"], ck: ["✅", "Проверка"], lp: ["🎧", "Аудирование"], gr: ["📘", "Правило"], vx: ["✏️", "Слова"], gx: ["✏️", "Грамматика"], br: ["🤸", "Физкультминутка"], tk: ["💬", "Говорим"], gm: ["🎮", "Игра"], rd: ["📖", "Чтение"], wr: ["✍️", "Письмо"], rf: ["⭐", "Итог"] };
-  const DEMO = 3;
+  /* готовый урок коротко: слова, грамматика и кнопка «Начать урок»; этапы — в подробном плане ниже */
+  let more = false;
   function lessonCards(p) {
     let L; try { L = UROK_LESSON.build(p.lesson, p.durationMinutes, p.level || "mixed"); } catch (e) { return null; }
-    const by = Object.fromEntries(L.stages.map(s => [s.code, s])), acc = window.MG && MG.access(), pic = id => (window.KU_PICS || {})[id];
-    const card = (st, i) => {
-      const s = by[st.run] || {}, [ic, kind] = KN[s.kind] || ["📝", "Свой этап"], games = st.exercises.map(e => byId(e.id)).filter(Boolean), g = s.game || games[0], im = g && pic(g.id);
-      const what = s.kind === "wu" ? "Слова прошлых уроков" : s.kind === "li" ? s.story.t : s.kind === "sp" ? s.say.replace(/___\.?/, "…") : s.kind === "ck" ? s.test.map(t => t.goal).join("; ") : s.ex ? FORM[s.ex.k] + " · " + tasks(s.ex) : /^n[wt]$/.test(s.kind) ? (s.part || L.words.map((_, k) => k)).map(k => L.words[k].en).join(", ") : s.kind === "gr" ? s.cards.map(c => UROK_GRAM[c].t).join("; ") : s.kind === "hi" ? "Цели урока" : s.kind === "rf" ? "Игра: дети устно подводят итог урока" : g ? g.title : (st.text || "").split(/(?<=\.)\s/)[0].slice(0, 90);
-      return h("li.kuCard", { "data-kind": s.kind || "own" }, im ? h("img", { src: im, alt: "", loading: "lazy" }) : h("span.ic", { "aria-hidden": "true" }, ic),
-        h("div", {}, h("span.k", {}, (i + 1) + " · " + kind + " · " + st.minutes + " мин", !acc && i < DEMO ? h("span.demo", {}, "в демо") : null), h("b", { lang: g && !s.ex && s.kind === "gm" ? "en" : null }, st.title || kind), what && h("p", {}, what)));
-    };
+    const acc = window.MG && MG.access(), lex = (L.words.length ? L.words.map(w => w.en) : (KU_TOPICS.find(t => t.lesson === p.lesson) || {}).vocabulary || []).join(", ") || "повторяем слова прошлых уроков", gram = (UROK[p.lesson].gram || []).map(c => UROK_GRAM[c] && UROK_GRAM[c].t).filter(Boolean);
+    const row = (t, v) => v && h("div", {}, h("b", {}, t), h("p", {}, v));
     return h("div.kuCardsBox", {},
-      h("div.kuCardsHead", {}, h("b", {}, "Урок: " + p.stages.length + " этапов"), h("span", {}, "Задания открываются по кнопке «Начать урок» и идут по порядку.")),
-      h("ol.kuCards", {}, p.stages.map(card)),
+      row("Лексика", lex), row("Грамматика", gram.join("; ")),
       h("div.kuBar", {}, h("a.btn.honey", { href: lessonUrl(p), target: "_blank", rel: "noopener" }, acc ? "▶ Начать урок" : "▶ Начать урок 🔒"),
-        !acc && h("a.btn.light", { href: lessonUrl(p) + "&demo=1", target: "_blank", rel: "noopener" }, "Посмотреть демо"),
-        h("button.btn.light", { type: "button", onclick: lessonLink }, "Ссылка на урок"),
-        h("a.btn.light", { href: "kabinet.html#igry" }, "+ Своё упражнение")),
-      !acc && h("small", {}, "Демо бесплатно: первые " + DEMO + " этапа урока."));
+        !acc && h("a.btn.light", { href: lessonUrl(p) + "&demo=1", target: "_blank", rel: "noopener" }, "Посмотреть демо")));
   }
   function render() {
     const p = cur.plan, left = cur.extras.filter(x => !p.attachedExerciseIds.includes(x.id)).slice(0, 4), y = scrollY;
     out.replaceChildren(h("div.kuPlan.ym-hide-content", {},
       h("div.kuHead", {}, h("h2", { id: "kuTitle", tabindex: "-1" }, p.topic)),
-      h("div.kuMeta", {}, h("span.chip", {}, p.grade + " класс"), h("span.chip", {}, p.durationMinutes + " минут"), modeName(p) ? h("span.chip.honey", {}, modeName(p)) : "", h("span.chip.sage", { id: "kuTime" }, timeText())),
+      h("div.kuMeta", {}, h("span.chip", {}, p.grade + " класс"), h("span.chip", {}, p.durationMinutes + " минут"), modeName(p) ? h("span.chip.honey", {}, modeName(p)) : "", !p.lesson && h("span.chip.sage", { id: "kuTime" }, timeText())),
       p.lesson && lessonCards(p),
       h("p.kuNote.draft", {}, "План — это черновик для преподавателя. Проверьте его перед занятием."),
       !p.topicId && h("p.kuNote.warn", {}, "Этой темы нет в программе конструктора. План составлен по вашим словам и грамматике, это не тема официальной программы."),
       cur.noMatch && h("p.kuNote.warn", { id: "kuNoMatch" }, h("b", {}, P.NO_MATCH + ". "), "Ниже план без заданий: в этапах есть приёмы из статей сайта. Можно выбрать другую тему или добавить задание вручную."),
       cur.focusMissing.length > 0 && h("p.kuNote.warn", {}, "Для «" + cur.focusMissing.join("», «") + "» в каталоге задания нет. Эту часть урока проведите без него."),
-      h("div.kuBar", {}, h("button.btn", { type: "button", onclick: copy }, "Скопировать план"), h("button.btn.light", { type: "button", onclick: print }, "Распечатать"), h("button.kuLink", { type: "button", onclick: () => { const back = snapshot(); cur = null; store.del("ku.plan"); empty(); toast("План убран", back); } }, "Начать заново")),
+      p.lesson && h("div.kuMeta", {}, h("span.chip.sage", { id: "kuTime" }, timeText())),
+      h("div.kuBar", {}, p.lesson && h("button.btn.light", { type: "button", onclick: lessonLink }, "Ссылка на урок"), p.lesson && h("a.btn.light", { href: "kabinet.html#igry" }, "+ Своё упражнение"), h("button.btn", { type: "button", onclick: copy }, "Скопировать план"), h("button.btn.light", { type: "button", onclick: print }, "Распечатать"), h("button.kuLink", { type: "button", onclick: () => { const back = snapshot(); cur = null; store.del("ku.plan"); empty(); toast("План убран", back); } }, "Начать заново")),
       h("div.kuGoal", {}, h("label.t", { for: "kuObj" }, "Цель урока"), (() => { const a = area(p.objective, "Цель урока", v => p.objective = v); a.id = "kuObj"; return a; })(), h("small", {}, "Источник темы: " + (p.topicSource || "не указан"))),
       h("ol.kuStages", {}, p.stages.map(stageView)),
       h("button.btn.light", { type: "button", onclick: () => { p.stages.push({ id: "own-" + Date.now(), kind: "own", title: "Новый этап", minutes: 5, text: "", ideas: [], exercises: [] }); save(); render(); const li = out.querySelector(".kuStage:last-child input"); li.focus(); li.select(); } }, "+ Добавить этап"),
       left.length > 0 && h("div.kuExtra", {}, h("h3", {}, "Ещё подходит к теме"), h("small", {}, "В план не вошло. Добавить можно в любом этапе через список «+ Задание из каталога»."), left.map(x => { const ex = byId(x.id); return h("div.kuEx", {}, h("h4", { lang: /^[A-Z]/.test(ex.title) ? "en" : null }, ex.title), chips(ex), h("p", {}, h("b", {}, "Почему подходит: "), x.why), h("p", {}, h("b", {}, "Источник: "), ex.source), h("div.row", {}, link(ex))); }))));
-    /* у готового урока подробный план свёрнут: сначала видно сами задания */
+    /* у готового урока подробный план свёрнут: сначала слова, грамматика и кнопка */
     if (p.lesson) {
-      const box = out.querySelector(".kuPlan"), first = box.querySelector(".kuCardsBox"), d = h("details.kuMore", { open: store.get("ku.more") ? true : null, ontoggle: e => { store.set("ku.more", e.target.open); e.target.querySelectorAll("textarea").forEach(grow); } }, h("summary", {}, "Подробный план: изменить этапы, скопировать, распечатать"));
+      const box = out.querySelector(".kuPlan"), first = box.querySelector(".kuCardsBox"), d = h("details.kuMore", { open: more ? true : null, ontoggle: e => { more = e.target.open; e.target.querySelectorAll("textarea").forEach(grow); } }, h("summary", {}, "Подробный план для учителя"));
       let n = first.nextSibling; while (n) { const nx = n.nextSibling; d.append(n); n = nx; } box.append(d);
     }
     out.querySelectorAll("textarea").forEach(grow); scrollTo({ top: y, behavior: "instant" });
   }
-  const empty = () => out.replaceChildren(h("div.kuEmpty", {}, dragon("d_joy"), h("b", {}, "Здесь появится план урока"), h("p", {}, "Выберите класс и тему. План можно будет изменить, скопировать и распечатать."), h("button.kuLink", { type: "button", onclick: example }, "Посмотреть готовый пример")));
+  const empty = () => out.replaceChildren(h("div.kuEmpty", {}, dragon("d_joy"), h("b", {}, "Здесь появится ваш урок"), h("p", {}, "Выберите класс и тему: увидите слова, грамматику и кнопку «Начать урок»."), h("button.kuLink", { type: "button", onclick: example }, "Посмотреть готовый пример")));
   const snapshot = () => { const s = JSON.stringify(cur); return () => { cur = JSON.parse(s); save(); render(); }; };
   let tt; function toast(text, undo) { document.querySelectorAll(".kuToast").forEach(x => x.remove()); clearTimeout(tt); const t = h("div.kuToast", { role: "status" }, h("span", {}, text), undo && h("button", { type: "button", onclick: () => { t.remove(); undo(); } }, "Вернуть")); document.body.append(t); tt = setTimeout(() => t.remove(), undo ? 8000 : 3000); }
 
