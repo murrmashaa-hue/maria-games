@@ -1,0 +1,31 @@
+/* Яркий фон: «Интерактивные задания» и раздел «Сюжетные игры» на главной.
+   Рисунки взяты из игр. После праздников зимний фон меняется в одной строке: --story, цвет под ним — --storyC. */
+:root{--story:url(img/title.webp);--storyC:#33407A}
+
+/* ---------- каталог упражнений ---------- */
+.mats{position:relative;isolation:isolate;background:#CFE6C4;border:0;padding-bottom:120px}
+.mats::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:660px;background:url(igry/img/animals/meadow.webp) center 62%/cover;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.mats h1{max-width:760px}.mats h1,.mats h2,.mats .pInfo{text-shadow:0 0 6px #fff,0 0 14px #fff,0 0 26px #fff}
+.pTags button{background:#fff;box-shadow:0 3px 10px #2d314218}.pBox input{border-color:#fff;box-shadow:0 8px 26px #2d314226}
+.mats .cards{position:relative}.mats .card{border-color:transparent;box-shadow:0 14px 40px #2d31422b}
+.hD{position:absolute;bottom:calc(100% - 14px);width:auto;pointer-events:none;filter:drop-shadow(0 12px 14px #2d314240)}
+.hD.r{right:14px;height:290px}.hD.y{right:215px;height:190px}
+.voc,#games.gm{position:relative;padding:26px 0 110px}.voc{background:#FFE3A3}#games.gm{background:#BFE0F5;padding-top:34px}
+.voc::before,#games.gm::before{content:"";position:absolute;inset:auto 0 calc(100% - 1px);height:clamp(34px,6vw,84px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 90' preserveAspectRatio='none'%3E%3Cpath fill='%23FFE3A3' d='M0 60C200 10 380 100 640 58S1080 8 1280 52V91H0z'/%3E%3C/svg%3E") 0/100% 100% no-repeat;pointer-events:none}
+#games.gm::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 90' preserveAspectRatio='none'%3E%3Cpath fill='%23BFE0F5' d='M0 40C240 96 420 6 700 48S1120 92 1280 34V91H0z'/%3E%3C/svg%3E")}
+.gm .card,.voc details{border-color:transparent;box-shadow:0 10px 30px #2d314221}.voc details{background:#fff}
+.voc .lead,#games.gm .spLinks{color:#454a5c}
+.voc summary{list-style:none}.voc summary::-webkit-details-marker{display:none}
+.poiskOn #materials{padding-bottom:100px}.poiskOn #games.gm{padding-top:14px}
+@media(min-width:1001px){.mats .pTags{max-width:660px}}
+@media(max-width:1000px){.hD{display:none}.mats::before{height:560px}.mats{padding-bottom:84px}.voc,#games.gm{padding-bottom:76px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.gm .card{transition:transform .2s,box-shadow .2s}.gm .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px #2d314233}}
+
+/* ---------- сюжетные игры на главной ---------- */
+#games.cat{position:relative;isolation:isolate;border:0;background:var(--storyC);color:#fff;padding:120px 0}
+#games.cat::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:min(1100px,70%);background:var(--story) center top/cover;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+#games.cat::after{content:"";position:absolute;z-index:-1;inset:-1px 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 90' preserveAspectRatio='none'%3E%3Cpath fill='%23FBFBF8' d='M0 34C220 86 420 2 700 40S1100 88 1280 30V-1H0z'/%3E%3C/svg%3E") top/100% clamp(30px,5vw,64px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 90' preserveAspectRatio='none'%3E%3Cpath fill='%23FBFBF8' d='M0 40C240 96 420 6 700 48S1120 92 1280 34V91H0z'/%3E%3C/svg%3E") bottom/100% clamp(30px,5vw,64px) no-repeat,linear-gradient(#1c235480,#1c235433 40%,#1c235455)}
+#games.cat h2{text-shadow:0 3px 18px #141a44}
+#games.cat .head .lead,#games.cat figcaption,#games.cat figcaption *{color:#fff;text-shadow:0 1px 4px #141a44,0 2px 14px #141a44}
+#games.cat .card{background:#fff;color:var(--ink);box-shadow:0 8px 20px #10153a59}
+@media(max-width:640px){#games.cat{padding:78px 0 84px}}
