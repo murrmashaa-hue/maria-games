@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mind the Gap! — игра «Always, usually, often, sometimes, never» по английскому, 4 класс</title>
+<meta name="description" content="Игра по английскому для 4 класса: поставь always, usually, often, sometimes, never на верное место в предложении. I always clean my room. She is never late.">
+<link rel="canonical" href="https://mariagames.ru/igry/mind-the-gap.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Mind the Gap! — игра «Always, usually, often, sometimes, never» по английскому, 4 класс"><meta property="og:description" content="Игра по английскому для 4 класса: поставь always, usually, often, sometimes, never на верное место в предложении. I always clean my room. She is never late."><meta property="og:url" content="https://mariagames.ru/igry/mind-the-gap.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-mindgap.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}.ph img{object-fit:contain}.small{font-size:.72em;line-height:1.35}.small span{display:block}.small i{font-style:normal;color:var(--soft);font-weight:700}
+.tipb{background:var(--honey2);border-radius:18px;padding:16px;font-weight:700;font-size:18px;text-align:center;margin-bottom:12px}.big{width:100%}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:96px}.tipb{padding:10px;font-size:15px;margin-bottom:8px}.small{font-size:.86em}}
+.pn{position:absolute;inset:1cqh .8cqw;background:#fffffff2;border-radius:4cqh;box-shadow:0 1.4cqh 4cqh #2d314233;box-sizing:border-box;padding:2.4cqh 2cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.6cqh}
+.pn .pp{height:46cqh;aspect-ratio:1;object-fit:cover;border-radius:3.4cqh;box-shadow:0 .8cqh 2cqh #2d314233}.ws{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.4cqh 1.2cqw}.ws button,.ws>b{border-radius:2.2cqh;background:#CFE6F8;box-shadow:0 .7cqh 0 #9CC3DE;font-weight:800;font-size:clamp(17px,4.7cqw,38px);line-height:1.1;min-height:44px;padding:.28em .5em;color:var(--ink)}.ws button:nth-child(4n+2){background:#FFE3A8;box-shadow:0 .7cqh 0 #E0B65C}.ws button:nth-child(4n+3){background:#FFD0C6;box-shadow:0 .7cqh 0 #E59A89}.ws button:nth-child(4n){background:#E3D6FA;box-shadow:0 .7cqh 0 #B9A2E4}.ws .ok{background:#8DB58A!important;box-shadow:0 .7cqh 0 #5E8F5B!important;color:#fff}.no{animation:shake .35s}
+.bdg{display:inline-grid;place-items:center;background:#E8B04A;color:#3b2a06;font-weight:800;border-radius:18px;padding:8px 22px;font-size:32px;box-shadow:0 4px 0 #C98F2C}.mid{display:grid;justify-items:center;gap:12px}.mid .btn{width:100%}
+@media(max-width:860px){.bdg{font-size:25px;padding:5px 18px}.mid{gap:8px}}
+.scene{background:#EAD9C0 url(img/rooms/living.webp) 50% 60%/cover}.gp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.8cqh .5cqw}.gp b{font-weight:800;font-size:clamp(18px,4.7cqw,38px);line-height:1.1;background:#EAF2F8;border-radius:2cqh;padding:.3em .4em}.gp button{width:clamp(38px,8cqw,66px);height:clamp(44px,12cqh,62px);border:3px dashed #E0A93A;background:#FFF6DF;border-radius:2cqh;font-weight:800;font-size:22px;color:#B47A14;padding:0}.gp button.ok{width:auto;padding:0 .5em;border:0;background:#8DB58A;color:#fff;font-size:clamp(18px,4.7cqw,38px)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:1cqw;width:100%}.wk div{background:#EAF2F8;border-radius:2cqh;text-align:center;font-weight:800;font-size:clamp(11px,2.7cqw,21px);padding:1cqh 0;color:var(--soft)}.wk i{display:block;font-style:normal;font-size:clamp(20px,9cqh,46px);line-height:1.25;color:#3F8A3A}.wk i.x{color:#D9B9B0}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Mind the Gap!","description":"Игра по английскому для 4 класса: поставь always, usually, often, sometimes, never на верное место в предложении. I always clean my room. She is never late.","url":"https://mariagames.ru/igry/mind-the-gap.html","image":"https://mariagames.ru/igry/img/card-mindgap.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Распорядок дня","место наречия частоты","How often…?"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Mind the Gap!"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/rooms/living.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Mind the Gap!</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Фраза с промежутками между словами"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Поставь always, usually, often, sometimes, never на верное место в предложении. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">always, usually, often, sometimes, never, wash the dishes, go shopping</span>.</p>
+<p><b>Грамматика:</b> место наречия частоты, How often…?</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="how-often.html">How Often?</a> — распорядок дня, Present Simple</li><li><a href="catch-the-s.html">Catch the S!</a> — распорядок дня, he gets, she goes</li><li><a href="city-at-work.html">City at Work</a> — профессии, Present Continuous</li><li><a href="whats-the-time.html">What’s the time?</a> — распорядок дня, telling the time</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["words2/walk","words2/home"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const optOk = t => () => [...$("#answers").querySelectorAll(".opt")].find(b => b.textContent === t.ans).click();
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, later = (f, ms) => RM ? f() : setTimeout(f, ms), pane = (h, c) => { scene.innerHTML = '<div class="pn ' + (c || "") + '" lang="en">' + h + "</div>"; }, sayq = (h, q) => { $("#how").textContent = h; $("#q").innerHTML = q.replace("___", '<span class="gap">&nbsp;</span>'); };
+const main = (t, f, id) => { const b = btn("btn honey big", t, f); b.id = id || "go"; b.lang = "ru"; return b; };
+const CH = (how, L) => L.map(([q, a, n, p, hint, o]) => choose(how, q, [a, ...n], typeof p === "function" ? p : photo(p), { cols: n.length === 1 ? "two" : "", hint, ...(o || {}) }));
+const D = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], HP1 = "Always, usually, often, sometimes, never стоят перед глаголом, но после am, is, are.", RU = "Always — всегда, usually — обычно, often — часто, sometimes — иногда, never — никогда.";
+const S = shuffle([["words/clean", "She cleans her room.", 1, "often"], ["words/dishes", "He washes the dishes.", 1, "sometimes"], ["doing/basketball", "He plays sports.", 1, "always"], ["day/getup", "She gets up at seven.", 1, "usually"], ["words/shopping", "She goes shopping on Saturday.", 1, "usually"], ["doing/football", "They play football in the evening.", 1, "often"], ["words/homework", "I do my homework in the afternoon.", 1, "always"], ["act/ski", "We go to school on Sunday.", 1, "never"]]), BE = shuffle([["day/school", "She is late for school.", 2, "never"], ["words2/busy", "Mum is very busy.", 2, "often"], ["act/picnic", "They are happy.", 2, "always"]]);
+const gap = ([p, s, i, a]) => { const W = s.split(" "); return { how: "Поставь слово на место: нажми на промежуток.", q: "Where does it go?", full: [...W.slice(0, i), a, ...W.slice(i)].join(" "), hint: HP1, solve: () => [() => scene.querySelector('.gp [data-i="' + i + '"]').click()],
+show() { pane(img(p, "pp") + '<div class="gp">' + W.map((w, k) => (k ? '<button type="button" data-i="' + k + '" aria-label="Поставить сюда">+</button>' : "") + "<b>" + w + "</b>").join("") + "</div>"); },
+custom(z) { $("#answers").append(el("div", "mid", '<span class="bdg" lang="en">' + a + "</span>")); scene.querySelectorAll(".gp button").forEach(b => { b.onclick = () => { if (z.over) return; if (+b.dataset.i !== i) { redo(b, "no"); return z.wrong(); } b.textContent = a; b.className = "ok"; scene.querySelectorAll(".gp button:not(.ok)").forEach(x => x.remove()); $("#answers").innerHTML = ""; z.right(); }; }); } }; };
+const F = { always: [7, ["never", "sometimes"]], usually: [6, ["never", "sometimes"]], often: [4, ["never", "always"]], sometimes: [2, ["never", "always"]], never: [0, ["always", "often"]] };
+const week = (a, p, s) => { const on = some([0, 1, 2, 3, 4, 5, 6], F[a][0]); return choose("Посмотри на неделю: галочка — в этот день да. Выбери слово.", s, [a, ...F[a][1]], () => pane(img(p, "pp") + '<div class="wk">' + D.map((d, i) => "<div>" + d + "<i" + (on.includes(i) ? ">✓" : ' class="x">–') + "</i></div>").join("") + "</div>"), { cols: "", hint: RU }); };
+const WK = shuffle([["words/dishes", "He ___ washes the dishes."], ["doing/bike", "She ___ rides her bike."], ["words/shopping", "She ___ goes shopping."], ["doing/piano", "She ___ plays the piano."], ["doing/music", "He ___ listens to music."]]), AD = shuffle(Object.keys(F));
+const HO = CH("Выбери ответ.", [["How often do you play sports?", "Twice a week.", ["At half past two.", "In the park."], "doing/basketball"], ["What time do you get up?", "At half past seven.", ["Every day.", "Twice a week."], "day/getup"], ["How often does she clean her room?", "Once a week.", ["At quarter past six.", "Yes, she does."], "words/clean"]].map(x => [...x, "How often — как часто, what time — во сколько."]));
+const qs = [["words/shopping", "How often do you go shopping?"], ["words/dishes", "How often does he wash the dishes?"]].map(([p, s]) => build("Собери вопрос.", s, photo(p), { hint: "Сначала How often, потом do или does." }));
+new Quiz({ words: ["always", "usually", "often", "sometimes", "never", "How often…?"], pic: zoo3(["words/clean", "words/dishes", "day/getup"], "sq"),
+make() { const s = shuffle(S), b = shuffle(BE), w = shuffle(WK), a = shuffle(AD), h = shuffle(HO), q = shuffle(qs); return [week(a[0], ...w[0]), gap(s[0]), gap(s[1]), week(a[1], ...w[1]), h[0], gap(b[0]), gap(s[2]), week(a[2], ...w[2]), q[0], gap(s[3]), week(a[3], ...w[3]), gap(b[1]), h[1], gap(s[4]), week(a[4], ...w[4])]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Word Path — игра «Present Continuous» по английскому, 3 класс</title>
+<meta name="description" content="Игра по английскому для 3 класса: пройди по словам и собери фразу о том, что происходит сейчас. She is riding a bike. They are playing football.">
+<link rel="canonical" href="https://mariagames.ru/igry/word-path.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="Word Path — игра «Present Continuous» по английскому, 3 класс"><meta property="og:description" content="Игра по английскому для 3 класса: пройди по словам и собери фразу о том, что происходит сейчас. She is riding a bike. They are playing football."><meta property="og:url" content="https://mariagames.ru/igry/word-path.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-wordpath.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}.ph img{object-fit:contain}.small{font-size:.72em;line-height:1.35}.small span{display:block}.small i{font-style:normal;color:var(--soft);font-weight:700}
+.tipb{background:var(--honey2);border-radius:18px;padding:16px;font-weight:700;font-size:18px;text-align:center;margin-bottom:12px}.big{width:100%}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:96px}.tipb{padding:10px;font-size:15px;margin-bottom:8px}.small{font-size:.86em}}
+.pn{position:absolute;inset:1cqh .8cqw;background:#fffffff2;border-radius:4cqh;box-shadow:0 1.4cqh 4cqh #2d314233;box-sizing:border-box;padding:2.4cqh 2cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.6cqh}
+.pn .pp{height:46cqh;aspect-ratio:1;object-fit:cover;border-radius:3.4cqh;box-shadow:0 .8cqh 2cqh #2d314233}.ws{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.4cqh 1.2cqw}.ws button,.ws>b{border-radius:2.2cqh;background:#CFE6F8;box-shadow:0 .7cqh 0 #9CC3DE;font-weight:800;font-size:clamp(17px,4.7cqw,38px);line-height:1.1;min-height:44px;padding:.28em .5em;color:var(--ink)}.ws button:nth-child(4n+2){background:#FFE3A8;box-shadow:0 .7cqh 0 #E0B65C}.ws button:nth-child(4n+3){background:#FFD0C6;box-shadow:0 .7cqh 0 #E59A89}.ws button:nth-child(4n){background:#E3D6FA;box-shadow:0 .7cqh 0 #B9A2E4}.ws .ok{background:#8DB58A!important;box-shadow:0 .7cqh 0 #5E8F5B!important;color:#fff}.no{animation:shake .35s}
+.bdg{display:inline-grid;place-items:center;background:#E8B04A;color:#3b2a06;font-weight:800;border-radius:18px;padding:8px 22px;font-size:32px;box-shadow:0 4px 0 #C98F2C}.mid{display:grid;justify-items:center;gap:12px}.mid .btn{width:100%}
+@media(max-width:860px){.bdg{font-size:25px;padding:5px 18px}.mid{gap:8px}}
+.scene{background:#CFE3D0 url(img/doing/park.webp) 50% 60%/cover}.gr{position:absolute;inset:1.5cqh 1cqw;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:1.6cqh 1.2cqw}.gr button{position:relative;background:#fffffff5;border-radius:3cqh;font-weight:800;font-size:clamp(13.5px,3.7cqw,31px);letter-spacing:-.02em;padding:0;box-shadow:0 .8cqh 0 #C9D6DE;color:var(--ink);min-width:0}.gr .on{background:#8DB58A;color:#fff;box-shadow:0 .8cqh 0 #5E8F5B}.gr .on i{position:absolute;left:.6em;top:.4em;font-style:normal;font-size:.6em;opacity:.9}.gr .st{box-shadow:0 0 0 .8cqh #E8B04A}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Word Path","description":"Игра по английскому для 3 класса: пройди по словам и собери фразу о том, что происходит сейчас. She is riding a bike. They are playing football.","url":"https://mariagames.ru/igry/word-path.html","image":"https://mariagames.ru/igry/img/card-wordpath.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"3 класс","teaches":["Занятия","Present Continuous","am / is / are + -ing"],"timeRequired":"PT10M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"Word Path"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/doing/park.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">Word Path</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Поле со словами"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Пройди по соседним клеткам и собери фразу о картинке. Занимает 7–10 минут, подходит для 3 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">ride a bike, fly a kite, play football, paint a picture, make a sandcastle</span>.</p>
+<p><b>Грамматика:</b> Present Continuous, am / is / are + -ing.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="what-are-they-doing.html">What are they doing?</a> — занятия, Present Continuous</li><li><a href="word-train.html">The Word Train</a> — порядок слов, Present Continuous</li><li><a href="cards-actions.html">Action cards</a> — занятия</li><li><a href="anagrams-actions.html">Action anagrams</a> — занятия</li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["doing/bike","doing/kite"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const optOk = t => () => [...$("#answers").querySelectorAll(".opt")].find(b => b.textContent === t.ans).click();
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, later = (f, ms) => RM ? f() : setTimeout(f, ms), pane = (h, c) => { scene.innerHTML = '<div class="pn ' + (c || "") + '" lang="en">' + h + "</div>"; }, sayq = (h, q) => { $("#how").textContent = h; $("#q").innerHTML = q.replace("___", '<span class="gap">&nbsp;</span>'); };
+const main = (t, f, id) => { const b = btn("btn honey big", t, f); b.id = id || "go"; b.lang = "ru"; return b; };
+const CH = (how, L) => L.map(([q, a, n, p, hint, o]) => choose(how, q, [a, ...n], typeof p === "function" ? p : photo(p), { cols: n.length === 1 ? "two" : "", hint, ...(o || {}) }));
+const S = [["doing/bike", "She is riding a bike."], ["doing/football", "They are playing football."], ["doing/basketball", "He is playing basketball."], ["doing/piano", "She is playing the piano."], ["doing/kite", "He is flying a kite."], ["doing/painting", "She is painting a picture."], ["doing/eating", "He is eating pasta."], ["doing/sandcastle", "They are making a sandcastle."], ["doing/reading_g", "She is reading a book."], ["day/tv", "She is watching TV."]], V = ["riding", "playing", "flying", "painting", "eating", "making", "reading", "watching", "sleeping", "dancing", "drinking"], PR = ["He", "She", "They"], BE = ["am", "is", "are"], ST = ["go", "play", "read", "make", "watch"]; preload(S.map(s => s[0]));
+const near = i => [i % 4 ? i - 1 : -1, i % 4 < 3 ? i + 1 : -1, i > 3 ? i - 4 : -1, i < 8 ? i + 4 : -1].filter(x => x >= 0);
+const path = n => { for (;;) { const p = [Math.floor(Math.random() * 12)]; while (p.length < n) { const o = near(p[p.length - 1]).filter(x => !p.includes(x)); if (!o.length) break; p.push(pick(o)); } if (p.length === n) return p; } };
+const T = ([p, s]) => { const W = s.split(" "), P = path(W.length), D = shuffle([...PR, ...BE, ...some(V, 4), ...some(ST, 3)].filter(x => !W.includes(x))), g = Array.from({ length: 12 }, (_, i) => P.includes(i) ? W[P.indexOf(i)] : D.pop()); return { how: "Собери фразу о картинке: иди по соседним клеткам, вверх, вниз или вбок.", q: /^They/.test(s) ? "What are they doing?" : /^She/.test(s) ? "What is she doing?" : "What is he doing?", full: s, hint: "He / She — is, They — are. Потом слово с -ing.", solve: () => P.map(i => () => scene.querySelectorAll(".gr button")[i].click()),
+show() { scene.innerHTML = '<div class="gr" lang="en">' + g.map(w => '<button type="button">' + w + "</button>").join("") + "</div>"; },
+custom(z) { clue(p); let n = 0; const B = [...scene.querySelectorAll(".gr button")]; B.forEach((b, i) => { b.onclick = () => { if (z.over || b.classList.contains("on")) return; if (i !== P[n]) { redo(b, "no"); return z.wrong(); } b.classList.add("on"); b.append(el("i", "", n + 1)); $("#fb").innerHTML = ""; if (++n === P.length) z.right(); else Sound.play("tap"); }; }); } }; };
+const be = CH("Выбери слово.", [["He ___ sleeping.", "is", ["am", "are"], "doing/sleeping"], ["They ___ dancing.", "are", ["is", "am"], "doing/dancing"], ["She ___ swimming.", "is", ["are", "am"], "doing/swimming"], ["He ___ climbing a tree.", "is", ["are", "am"], "doing/tree"]].map(x => [...x, "I am, he / she is, they are."]));
+const ing = CH("Выбери слово для картинки.", [["She is ___.", "swimming", ["swim", "swims"], "doing/swimming"], ["He is ___.", "sleeping", ["sleep", "sleeps"], "doing/sleeping"], ["They are ___.", "dancing", ["dance", "dances"], "doing/dancing"]].map(x => [...x, "Говорим о том, что происходит сейчас: слово с -ing."]));
+const YN = CH("Посмотри и ответь.", [["Is he sleeping?", "Yes, he is.", ["No, he isn’t.", "Yes, he does."], "doing/sleeping"], ["Are they swimming?", "No, they aren’t.", ["Yes, they are.", "No, they don’t."], "doing/dancing"], ["Is she reading?", "No, she isn’t.", ["Yes, she is.", "No, she doesn’t."], "doing/bike"]].map(x => [...x, "На вопрос с Is или Are отвечаем с is или are."]));
+const say = [["doing/sleeping", "What is he doing?"], ["doing/dancing", "What are they doing?"], ["doing/swimming", "What is she doing?"]].map(([p, s]) => build("Собери вопрос о картинке.", s, photo(p), { hint: "Сначала What, потом is или are." }));
+new Quiz({ words: ["am / is / are", "riding", "flying", "playing", "making", "What are you doing?"], pic: zoo3(["doing/bike", "doing/dancing", "doing/kite"], "sq"),
+make() { const s = shuffle(S), b = shuffle(be), i = shuffle(ing), y = shuffle(YN), q = shuffle(say); return [b[0], T(s[0]), i[0], T(s[1]), y[0], T(s[2]), q[0], T(s[3]), b[1], T(s[4]), y[1], T(s[5]), q[1], T(s[6])]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

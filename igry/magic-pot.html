@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Magic Pot — игра «Some, any, much, many» по английскому, 5 класс</title>
+<meta name="description" content="Игра по английскому для 5 класса: прочитай рецепт и положи в котёл нужные продукты. We need some pasta and two sausages. We don’t need any garlic. How many cherries?">
+<link rel="canonical" href="https://mariagames.ru/igry/magic-pot.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="The Magic Pot — игра «Some, any, much, many» по английскому, 5 класс"><meta property="og:description" content="Игра по английскому для 5 класса: прочитай рецепт и положи в котёл нужные продукты. We need some pasta and two sausages. We don’t need any garlic. How many cherries?"><meta property="og:url" content="https://mariagames.ru/igry/magic-pot.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-magicpot.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}.ph img{object-fit:contain}.small{font-size:.72em;line-height:1.35}.small span{display:block}.small i{font-style:normal;color:var(--soft);font-weight:700}
+.tipb{background:var(--honey2);border-radius:18px;padding:16px;font-weight:700;font-size:18px;text-align:center;margin-bottom:12px}.big{width:100%}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:96px}.tipb{padding:10px;font-size:15px;margin-bottom:8px}.small{font-size:.86em}}
+.pn{position:absolute;inset:1cqh .8cqw;background:#fffffff2;border-radius:4cqh;box-shadow:0 1.4cqh 4cqh #2d314233;box-sizing:border-box;padding:2.4cqh 2cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.6cqh}
+.pn .pp{height:46cqh;aspect-ratio:1;object-fit:cover;border-radius:3.4cqh;box-shadow:0 .8cqh 2cqh #2d314233}.ws{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.4cqh 1.2cqw}.ws button,.ws>b{border-radius:2.2cqh;background:#CFE6F8;box-shadow:0 .7cqh 0 #9CC3DE;font-weight:800;font-size:clamp(17px,4.7cqw,38px);line-height:1.1;min-height:44px;padding:.28em .5em;color:var(--ink)}.ws button:nth-child(4n+2){background:#FFE3A8;box-shadow:0 .7cqh 0 #E0B65C}.ws button:nth-child(4n+3){background:#FFD0C6;box-shadow:0 .7cqh 0 #E59A89}.ws button:nth-child(4n){background:#E3D6FA;box-shadow:0 .7cqh 0 #B9A2E4}.ws .ok{background:#8DB58A!important;box-shadow:0 .7cqh 0 #5E8F5B!important;color:#fff}.no{animation:shake .35s}
+.bdg{display:inline-grid;place-items:center;background:#E8B04A;color:#3b2a06;font-weight:800;border-radius:18px;padding:8px 22px;font-size:32px;box-shadow:0 4px 0 #C98F2C}.mid{display:grid;justify-items:center;gap:12px}.mid .btn{width:100%}
+@media(max-width:860px){.bdg{font-size:25px;padding:5px 18px}.mid{gap:8px}}
+.scene{background:#EAD9C0 url(img/rooms/kitchen.webp) 50% 60%/cover}.ck{position:absolute;inset:0;display:grid;grid-template-columns:23cqw minmax(0,1fr) 23cqw;gap:1cqw}.ck .sf{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:1.6cqh}.ck .sf button{position:relative;background:#fffffff5;border-radius:3cqh;padding:0;box-shadow:0 1cqh 2cqh #2d314233;min-height:0}.ck .sf img{position:absolute;left:8%;top:4%;width:84%;height:70%;object-fit:contain}.ck .sf span{position:absolute;left:0;right:0;bottom:3%;font-weight:800;font-size:clamp(11.5px,2.8cqw,23px);line-height:1.1}.pot{position:relative}.pot::before{content:"";position:absolute;left:6%;right:6%;bottom:5cqh;height:52cqh;background:linear-gradient(90deg,#46505E,#6C7888 30%,#3B4452);border-radius:3cqh 3cqh 12cqh 12cqh}.pot::after{content:"";position:absolute;left:0;right:0;bottom:53cqh;height:9cqh;border-radius:50%;background:#55606F;box-shadow:inset 0 -1.6cqh 0 #7E8A9A}.pot .pi{position:absolute;left:12%;right:12%;bottom:12cqh;height:38cqh;display:flex;flex-wrap:wrap;gap:.6cqh;align-content:center;justify-content:center;z-index:2}.pot .pi button{width:15cqh;height:15cqh;min-width:38px;min-height:38px;border-radius:50%;background:#fff;padding:.6cqh;animation:pop .3s;overflow:hidden}.pot .pi img{width:100%;height:100%;object-fit:contain;border-radius:50%}.pot .st{position:absolute;left:0;right:0;top:4cqh;text-align:center;font-size:clamp(24px,13cqh,64px);z-index:2}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The Magic Pot","description":"Игра по английскому для 5 класса: прочитай рецепт и положи в котёл нужные продукты. We need some pasta and two sausages. We don’t need any garlic. How many cherries?","url":"https://mariagames.ru/igry/magic-pot.html","image":"https://mariagames.ru/igry/img/card-magicpot.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"5 класс","teaches":["Еда","some / any","How much / How many"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"The Magic Pot"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/rooms/kitchen.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">The Magic Pot</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Котёл и продукты"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Прочитай рецепт и положи в котёл нужные продукты. Занимает 10–15 минут, подходит для 5 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">pasta, sausages, garlic, cereal, cherries, strawberries</span>.</p>
+<p><b>Грамматика:</b> some / any, How much / How many.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="my-lunch-box.html">My Lunch Box</a> — еда, some / any</li><li><a href="two-lunch-boxes.html">Two Lunch Boxes</a> — еда, some / any</li><li><a href="party-kitchen.html">Party Kitchen</a> — еда, some / any</li><li><a href="dragon-cafe.html">Dragon Café</a> — еда, like / likes</li><li><a href="../spotlight-5-interaktivnye-zadaniya.html">Все задания к Spotlight 5 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["teen/leo_basket","words/meal"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const optOk = t => () => [...$("#answers").querySelectorAll(".opt")].find(b => b.textContent === t.ans).click();
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, later = (f, ms) => RM ? f() : setTimeout(f, ms), pane = (h, c) => { scene.innerHTML = '<div class="pn ' + (c || "") + '" lang="en">' + h + "</div>"; }, sayq = (h, q) => { $("#how").textContent = h; $("#q").innerHTML = q.replace("___", '<span class="gap">&nbsp;</span>'); };
+const main = (t, f, id) => { const b = btn("btn honey big", t, f); b.id = id || "go"; b.lang = "ru"; return b; };
+const CH = (how, L) => L.map(([q, a, n, p, hint, o]) => choose(how, q, [a, ...n], typeof p === "function" ? p : photo(p), { cols: n.length === 1 ? "two" : "", hint, ...(o || {}) }));
+const U = { pasta: "words/pasta", rice: "cafe/rice", cheese: "cafe/cheese", milk: "teen/t_milk", garlic: "words/garlic", cereal: "words/cereal" }, C = { strawberries: "words/strawberry", carrots: "food/carrot", eggs: "words2/egg", apples: "food/apple", oranges: "food/orange", bananas: "food/banana" }, P = { ...U, ...C }, NU = ["", "one", "two", "three", "four"], HT = "Some — положи, not any — не клади. Число — столько раз нажми."; preload(Object.values(P));
+const shelf = (l, off) => '<div class="sf">' + l.map(k => '<button type="button" data-k="' + k + '"' + (off ? " disabled" : "") + ">" + img(P[k]) + "<span>" + k + "</span></button>").join("") + "</div>", draw = (L, pot, off) => { scene.innerHTML = '<div class="ck" lang="en">' + shelf(L.slice(0, 3), off) + '<div class="pot"><div class="pi"></div></div>' + shelf(L.slice(3), off) + "</div>"; fill(pot); }, fill = pot => { scene.querySelector(".pi").innerHTML = pot.map(k => '<button type="button" data-p="' + k + '" aria-label="Убрать">' + img(P[k]) + "</button>").join(""); };
+const T = lv => { const u = some(Object.keys(U), 3), c = some(Object.keys(C), 3), n = 2 + Math.floor(Math.random() * 3), n2 = 2 + Math.floor(Math.random() * 2), want = { [u[0]]: 1, [c[0]]: n }; if (lv) want[c[1]] = n2; const no = u[1], L = shuffle([...u, ...c]), lines = shuffle(["We need some " + u[0] + ".", "We need " + NU[n] + " " + c[0] + ".", "We don’t need any " + no + ".", ...(lv ? ["We need " + NU[n2] + " " + c[1] + "."] : [])]); let pot;
+return { how: "Прочитай рецепт и положи продукты в котёл. Лишнее можно вынуть: нажми на него в котле.", q: '<div class="small">' + lines.map(x => "<span>" + x + "</span>").join("") + "</div>", full: "We need some " + u[0] + " and " + NU[n] + " " + c[0] + ".", hint: HT, solve: () => [() => Object.entries(want).forEach(([k, m]) => { for (let i = 0; i < m; i++) scene.querySelector('.sf [data-k="' + k + '"]').click(); }), () => $("#go").click()], show() { pot = []; draw(L, pot); },
+custom(z) { const re = () => { fill(pot); scene.querySelectorAll(".pi button").forEach((b, i) => { b.onclick = () => { if (z.over) return; pot.splice(i, 1); Sound.play("tap"); re(); }; }); }; scene.querySelectorAll(".sf button").forEach(b => { b.onclick = () => { const k = b.dataset.k; if (z.over || pot.length > 8 || (U[k] && pot.includes(k))) return; pot.push(k); Sound.play("wear"); re(); }; });
+$("#answers").append(main("Готово, варим!", () => { if (z.over) return; const cnt = k => pot.filter(x => x === k).length; if (L.some(k => cnt(k) !== (want[k] || 0))) { redo(scene.querySelector(".pi"), "no"); return z.wrong(); } $("#go").remove(); z.right(); })); } }; };
+const cook = (y) => { const u = pick(Object.keys(U)), c = pick(Object.keys(C)), n = 2 + Math.floor(Math.random() * 3), o = some(Object.keys(P).filter(k => k !== u && k !== c), 4), L = shuffle([u, c, ...o]), pot = shuffle([u, ...Array(n).fill(c)]), F = () => draw(L, pot, 1), yes = Math.random() < .5, ak = yes ? pick([u, c]) : o[0]; return y === 0 ? choose("Загляни в котёл и ответь.", "How many " + c + " are there in the pot?", [cap(NU[n]) + ".", ...some([1, 2, 3, 4].filter(x => x !== n), 2).map(x => cap(NU[x]) + ".")], F, { hint: "Посчитай в котле: " + c + "." }) : y === 1 ? choose("Загляни в котёл и ответь.", (U[ak] ? "Is" : "Are") + " there any " + ak + " in the pot?", (yes ? [1, 0] : [0, 1]).map(v => U[ak] ? v ? "Yes, there is." : "No, there isn’t." : v ? "Yes, there are." : "No, there aren’t."), F, { cols: "", hint: "Найди этот продукт в котле." }) : choose("Загляни в котёл и выбери слово.", "There is ___ " + u + " in the pot.", ["some", "any", "many"], F, { cols: "", hint: "Some — в утверждении, any — в вопросе и с not." }); };
+const Q = CH("Выбери слово.", [["How ___ garlic do we need?", "much", ["many"], "words/garlic"], ["How ___ strawberries are there?", "many", ["much"], "words/strawberry"], ["How ___ pasta do we need?", "much", ["many"], "words/pasta"], ["How ___ sausages do you want?", "many", ["much"], "words/sausage"], ["Have we got ___ grapes?", "any", ["much"], "words/grapes"], ["We haven’t got ___ cabbage.", "any", ["some"], "words/cabbage"]].map(x => [...x, "Можно посчитать — many, нельзя — much. В вопросе и с not — any."]));
+const B = [["words/strawberry", "How many strawberries do we need?"], ["words/pasta", "How much pasta do we need?"], ["words/cherry", "We don’t need any cherries."]].map(([p, s]) => build(s.endsWith("?") ? "Собери вопрос." : "Составь фразу для рецепта.", s, photo(p), { hint: "Вопрос начинается с How much или How many." }));
+new Quiz({ words: ["some", "any", "How much?", "How many?", "pasta", "garlic", "cereal", "cherry", "strawberry", "sausage"], pic: zoo3(["words/pasta", "words/sausage", "words/cherry"], "sq"),
+make() { const q = shuffle(Q), b = shuffle(B); return [T(0), q[0], cook(0), T(0), b[0], q[1], cook(2), T(1), cook(1), q[2], T(1), b[1], cook(0), q[3], T(1)]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>

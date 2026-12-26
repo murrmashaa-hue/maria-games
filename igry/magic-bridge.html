@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Magic Bridge — игра «Past Simple, окончание -ed» по английскому, 4 класс</title>
+<meta name="description" content="Игра по английскому для 4 класса: перейди реку к замку и наступай только на верные доски. The prince lived in a castle. The wolf stopped and laughed.">
+<link rel="canonical" href="https://mariagames.ru/igry/magic-bridge.html">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta property="og:title" content="The Magic Bridge — игра «Past Simple, окончание -ed» по английскому, 4 класс"><meta property="og:description" content="Игра по английскому для 4 класса: перейди реку к замку и наступай только на верные доски. The prince lived in a castle. The wolf stopped and laughed."><meta property="og:url" content="https://mariagames.ru/igry/magic-bridge.html"><meta property="og:image" content="https://mariagames.ru/igry/img/og-magicbridge.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBFBF8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="games.css?v=5"><link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="way.css?v=1">
+<style>
+.tray.txt{display:flex;flex-wrap:wrap;justify-content:center}.tray.txt .pc{min-height:50px;padding:8px 18px;font-size:20px;border-radius:15px}
+.bk{position:absolute;inset:0;background:50% 100%/cover}.at{position:absolute;translate:-50% 0;width:auto;max-width:none}.sp{position:absolute;translate:-50% 0;background:#ffffff8c!important;border:.6cqh dashed #fff!important;border-radius:3cqh;box-shadow:0 0 0 .3cqh #2d314226}.sp.full{background:none!important;border-color:transparent!important;box-shadow:none}.sp .in{position:absolute;inset:0;animation:pop .3s}.sp .in img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}.sp .in span{display:none}
+.kid{display:flex;align-items:center;gap:3cqw}.kid>img{height:30cqh;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1cqh solid #fff;box-shadow:0 1cqh 2.4cqh #2d314233}
+.clue{display:grid;place-items:center;margin:-4px 0 14px}.clue img{height:clamp(110px,24svh,230px);max-width:100%;object-fit:contain;border-radius:20px}
+.zoo{align-items:center!important}.ph img{object-fit:contain}.small{font-size:.72em;line-height:1.35}.small span{display:block}.small i{font-style:normal;color:var(--soft);font-weight:700}
+.tipb{background:var(--honey2);border-radius:18px;padding:16px;font-weight:700;font-size:18px;text-align:center;margin-bottom:12px}.big{width:100%}
+@media(max-width:860px){.clue{margin:0 0 8px}.clue img{height:96px}.tipb{padding:10px;font-size:15px;margin-bottom:8px}.small{font-size:.86em}}
+.pn{position:absolute;inset:1cqh .8cqw;background:#fffffff2;border-radius:4cqh;box-shadow:0 1.4cqh 4cqh #2d314233;box-sizing:border-box;padding:2.4cqh 2cqw;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.6cqh}
+.pn .pp{height:46cqh;aspect-ratio:1;object-fit:cover;border-radius:3.4cqh;box-shadow:0 .8cqh 2cqh #2d314233}.ws{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.4cqh 1.2cqw}.ws button,.ws>b{border-radius:2.2cqh;background:#CFE6F8;box-shadow:0 .7cqh 0 #9CC3DE;font-weight:800;font-size:clamp(17px,4.7cqw,38px);line-height:1.1;min-height:44px;padding:.28em .5em;color:var(--ink)}.ws button:nth-child(4n+2){background:#FFE3A8;box-shadow:0 .7cqh 0 #E0B65C}.ws button:nth-child(4n+3){background:#FFD0C6;box-shadow:0 .7cqh 0 #E59A89}.ws button:nth-child(4n){background:#E3D6FA;box-shadow:0 .7cqh 0 #B9A2E4}.ws .ok{background:#8DB58A!important;box-shadow:0 .7cqh 0 #5E8F5B!important;color:#fff}.no{animation:shake .35s}
+.bdg{display:inline-grid;place-items:center;background:#E8B04A;color:#3b2a06;font-weight:800;border-radius:18px;padding:8px 22px;font-size:32px;box-shadow:0 4px 0 #C98F2C}.mid{display:grid;justify-items:center;gap:12px}.mid .btn{width:100%}
+@media(max-width:860px){.bdg{font-size:25px;padding:5px 18px}.mid{gap:8px}}
+.scene{background:#CFE6F2 url(img/animals/meadow.webp) 50% 100%/cover}.br{position:absolute;inset:0;border-radius:4cqh;overflow:hidden;background:linear-gradient(90deg,#A9CF93 0 12%,#8CC4E4 12% 86.5%,#A9CF93 86.5%);box-shadow:0 1.4cqh 4cqh #2d314233}.br .cs{position:absolute;right:0;top:50%;translate:0 -50%;width:13.5%;height:42cqh;object-fit:cover;border-radius:3cqh 0 0 3cqh}.br .co{position:absolute;top:3cqh;bottom:3cqh;width:17.6%;display:grid;grid-template-rows:repeat(3,1fr);gap:3cqh}.br button{background:#D8A668;border-radius:2cqh;box-shadow:inset 0 0 0 .6cqh #B07F43,0 1cqh 1.6cqh #2d314244;font-weight:800;font-size:clamp(13px,3cqw,26px);letter-spacing:-.02em;color:#3b2a06;padding:0;min-width:0}.br .wt button{opacity:.55}.br button.ok{background:#8DB58A;box-shadow:inset 0 0 0 .6cqh #5E8F5B;color:#fff;opacity:1}.br button.dn{background:#5F9DC2;box-shadow:none;color:#ffffff88;text-decoration:line-through}.br .hr{position:absolute;width:12%;height:24cqh;object-fit:contain;translate:-50% -62%;transition:left .45s,top .45s;z-index:4;pointer-events:none;filter:drop-shadow(0 .6cqh .8cqh #2d314255)}
+</style>
+<!--TLD--><link rel="stylesheet" href="info.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The Magic Bridge","description":"Игра по английскому для 4 класса: перейди реку к замку и наступай только на верные доски. The prince lived in a castle. The wolf stopped and laughed.","url":"https://mariagames.ru/igry/magic-bridge.html","image":"https://mariagames.ru/igry/img/card-magicbridge.webp","inLanguage":["en","ru"],"learningResourceType":"Interactive exercise","educationalLevel":"4 класс","teaches":["Сказка","Past Simple","lived, stopped, danced"],"timeRequired":"PT15M","isAccessibleForFree":false,"hasPart":{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":".app"},"author":{"@type":"Person","name":"Мария Кушкай"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://mariagames.ru/"},{"@type":"ListItem","position":2,"name":"Интерактивные задания","item":"https://mariagames.ru/besplatnye-materialy.html"},{"@type":"ListItem","position":3,"name":"The Magic Bridge"}]}]}</script><!--/TLD-->
+<!--GATE--><script src="../podpiska.js?v=5" data-lock></script><!--/GATE-->
+<!--FULL--><link rel="stylesheet" href="full.css?v=1"><style>:root{--bg:url(img/animals/meadow.webp)}</style><!--/FULL-->
+</head>
+<body>
+<main class="app">
+<header class="bar"><a class="back" href="../besplatnye-materialy.html" aria-label="Все игры">←<span> Все игры</span></a><h1 lang="en">The Magic Bridge</h1><button class="snd" type="button" aria-label="Звук"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></header>
+<section id="game">
+  <div class="prog"><span id="num"></span><div class="dots" id="dots"></div></div>
+  <div class="play"><div class="scene" id="scene" role="group" aria-label="Мост из досок к замку"></div>
+    <div class="task"><p class="how" id="how"></p><div class="q" id="q" lang="en"></div><div id="answers" lang="en"></div><div class="fb" id="fb" lang="en"></div></div></div>
+</section>
+<section id="final" class="final" hidden></section>
+</main>
+<!--TINFO--><aside class="tInfo" lang="ru"><div>
+<h2>Преподавателю: что отрабатывает это задание</h2>
+<p>Перейди реку к замку: наступай только на верные доски. Занимает 10–15 минут, подходит для 4 класса. Открывается в браузере после <a href="../podpiska.html">оплаты доступа</a> (449 ₽ за 30 дней, вместе с остальными заданиями и готовыми уроками).</p>
+<p><b>Слова:</b> <span lang="en">castle, king, prince, princess, hare, tortoise, wolf</span>.</p>
+<p><b>Грамматика:</b> Past Simple, lived, stopped, danced.</p>
+<h3>Похожие задания</h3>
+<ul><li><a href="tale-detective.html">Tale Detective</a> — сказка, Past Simple</li><li><a href="hare-and-tortoise.html">The Hare and the Tortoise</a> — сказка, Past Simple: -ed</li><li><a href="cards-tale.html">Story verb cards</a> — сказка</li><li><a href="anagrams-tale.html">Story verb anagrams</a> — сказка</li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
+</div></aside><!--/TINFO-->
+<script src="common.js?v=6"></script>
+<script src="drag.js?v=1"></script>
+<script src="stage.js?v=1"></script>
+<script>window.WAY = ["animals/rabbit","words2/castle"];</script>
+<script src="way.js?v=1"></script>
+<script>
+const showQ = Quiz.prototype.show; Quiz.prototype.show = function () { showQ.call(this); const q = $("#q"), g = $(".gap", q), n = g && g.nextSibling, m = n && n.nodeType === 3 && n.data.match(/^[.,!?]+/); if (m) { const w = el("span"); w.style.whiteSpace = "nowrap"; g.before(w); w.append(g, m[0]); n.data = n.data.slice(m[0].length); } };
+const at = (p, x, b, h, c = "") => '<img class="at ' + c + '" src="img/' + p + '.webp" alt="" draggable="false" style="left:' + x + '%;bottom:' + b + 'cqh;height:' + h + 'cqh">', bk = p => '<div class="bk" style="background-image:url(img/' + p + '.webp)"></div>', sp = (n, x, b, w, h) => '<button type="button" class="sp" data-slot="' + n + '" aria-label="Место" style="left:' + x + '%;bottom:' + b + 'cqh;width:' + w + 'cqh;height:' + h + 'cqh"></button>', sc = h => () => { scene.innerHTML = h; };
+const zoo3 = (l, c) => () => '<div class="zoo">' + l.map(p => img(p, c || "")).join("") + "</div>";
+const clue = p => { const d = el("div", "clue", img(p)); $("#answers").prepend(d); return d; };
+const btn = (cls, html, f) => { const b = el("button", cls, html); b.type = "button"; b.onclick = f; return b; };
+const redo = (x, c) => { x.classList.remove(c); void x.getBoundingClientRect(); x.classList.add(c); };
+const optOk = t => () => [...$("#answers").querySelectorAll(".opt")].find(b => b.textContent === t.ans).click();
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, later = (f, ms) => RM ? f() : setTimeout(f, ms), pane = (h, c) => { scene.innerHTML = '<div class="pn ' + (c || "") + '" lang="en">' + h + "</div>"; }, sayq = (h, q) => { $("#how").textContent = h; $("#q").innerHTML = q.replace("___", '<span class="gap">&nbsp;</span>'); };
+const main = (t, f, id) => { const b = btn("btn honey big", t, f); b.id = id || "go"; b.lang = "ru"; return b; };
+const CH = (how, L) => L.map(([q, a, n, p, hint, o]) => choose(how, q, [a, ...n], typeof p === "function" ? p : photo(p), { cols: n.length === 1 ? "two" : "", hint, ...(o || {}) }));
+const V = [["live", "The king ___ in a castle.", "lived", "liveed", "livd"], ["walk", "The princess ___ to the castle.", "walked", "walkked", "walkt"], ["look", "The wolf ___ at the hare.", "looked", "lookked", "lookd"], ["stop", "The tortoise ___ at the tree.", "stopped", "stoped", "stopd"], ["dance", "The prince ___ with the princess.", "danced", "danceed", "dancd"], ["want", "The wolf ___ to eat.", "wanted", "wantted", "wantd"], ["shout", "The giant ___ at the king.", "shouted", "shoutted", "shoutd"], ["laugh", "The hare ___ at the tortoise.", "laughed", "laught", "laughd"], ["talk", "The queen ___ to the king.", "talked", "talkked", "talkt"], ["play", "The pigs ___ in the garden.", "played", "plaied", "playd"], ["jump", "The hare ___ over the river.", "jumped", "jumpped", "jumpt"]], HT = "Обычно + ed. На конце e — только d: lived. Stop — stopped.";
+let bag = []; const deal = () => { if (bag.length < 4) bag = bag.concat(shuffle(V).filter(v => !bag.includes(v))); return bag.splice(0, 4); };
+const T = () => { const L = deal(), O = L.map(v => shuffle(v.slice(2))); let n; return { how: "Перейди по мосту к замку: наступай на доску с верным словом.", q: "", full: L[3][1].replace("___", L[3][2]), hint: HT, solve: () => L.map((v, i) => () => [...scene.querySelectorAll(".co")[i].children].find(b => b.textContent === v[2]).click()),
+show() { n = 0; scene.innerHTML = '<div class="br" lang="en">' + img("words2/castle", "cs") + O.map((o, i) => '<div class="co' + (i ? " wt" : "") + '" style="left:' + (12.8 + i * 18.4) + '%">' + o.map(w => '<button type="button">' + w + "</button>").join("") + "</div>").join("") + img("animals/rabbit", "hr") + "</div>"; const h = scene.querySelector(".hr"); h.style.left = "6%"; h.style.top = "50%"; },
+custom(z) { const h = scene.querySelector(".hr"), tip = el("div", "mid"); $("#answers").append(tip); const ask = () => { sayq("Перейди по мосту к замку: наступай на доску с верным словом.", L[n][1]); tip.innerHTML = '<span class="bdg" lang="en">' + L[n][0] + " → ?</span>"; }; ask();
+[...scene.querySelectorAll(".co")].forEach((c, i) => [...c.children].forEach((b, k) => { b.onclick = () => { if (z.over || i !== n || b.disabled) return; if (b.textContent !== L[i][2]) { b.disabled = true; b.classList.add("dn"); return z.wrong(); } b.classList.add("ok"); $("#fb").innerHTML = ""; h.style.left = 12.8 + i * 18.4 + 8.8 + "%"; h.style.top = (k + .5) * 33.3 - 6 + "%"; n++; if (n === 4) { tip.remove(); later(() => { h.style.left = "93%"; h.style.top = "50%"; }, 480); return z.right(); } c.nextElementSibling.classList.remove("wt"); Sound.play("wear"); ask(); }; })); } }; };
+const F = CH("Посмотри на сказку и выбери слово.", [["The hare ___ at the tortoise.", "laughed", ["danced", "stopped"], "fable/laugh"], ["The hare and the tortoise ___.", "danced", ["shouted", "stopped"], "fable/dance"], ["The hare ___.", "jumped", ["laughed", "talked"], "fable/jump"]].map(x => [...x, "Laughed — смеялся, danced — танцевали, jumped — прыгал."]));
+const B = [["fable/laugh", "The hare laughed at the tortoise."], ["words2/prince", "The prince lived in a castle."], ["words2/princess", "The princess wanted to dance."]].map(([p, s]) => build("Составь фразу из сказки.", s, photo(p), { hint: "Сначала герой, потом слово с -ed." }));
+const P = CH("Когда это было? Выбери форму.", [["Yesterday I ___ with my friends.", "played", ["play", "plays"], "doing/football"], ["We ___ to school yesterday.", "walked", ["walk", "walks"], "words2/walk"]].map(x => [...x, "Yesterday — вчера, значит слово с -ed."]));
+new Quiz({ words: ["lived", "walked", "looked", "stopped", "danced", "wanted", "shouted", "laughed"], pic: zoo3(["words2/prince", "words2/castle", "words2/princess"], "sq"),
+make() { bag = shuffle(V); const f = shuffle(F), b = shuffle(B), p = shuffle(P); return [T(), f[0], b[0], T(), p[0], T(), f[1], b[1], T(), p[1], f[2], T(), b[2], T()]; } });
+</script>
+<!--FULLJS--><script src="full.js?v=1"></script><!--/FULLJS-->
+</body>
+</html>
