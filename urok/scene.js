@@ -128,7 +128,7 @@
     MAP, DEF, src, teen,
     quest(id) { const T = teen(id), [a, title, text, fin] = T && T.QUEST[id] || QUEST[id] || ["toys", "Поиск сокровищ", "Проходи уровни и собирай находки!", "Мы всё нашли!"]; return { title, text, fin, items: (T ? T.SETS : SETS)[a].map(x => { const [f, en] = x.split("="); return { img: src(f), en }; }) }; },
     /* реплики по списку уровней: одинаковые этапы получают разные строки */
-    lines(id, kinds) { const E = teen(id), T = E ? E.STORY[(E.QUEST[id] || ["case"])[0]] : STORY[(QUEST[id] || ["toys"])[0]], n = {}; return kinds.map(k => { const [from, len] = PART[k] || PART.vx, i = n[from] = (n[from] || 0) + 1; return i > len && !E && MORE[from] || T[from + (i - 1) % len]; }); },
+    lines(id, kinds) { const E = teen(id), T = E ? E.STORY[(E.QUEST[id] || ["case"])[0]] : STORY[(QUEST[id] || ["toys"])[0]], n = {}; return kinds.map(k => { if (k === "nt") return "Запиши новые слова в тетрадь"; const [from, len] = PART[k] || PART.vx, i = n[from] = (n[from] || 0) + 1; return i > len && !E && MORE[from] || T[from + (i - 1) % len]; }); },
     GUESTS: ["cafe/lily", "cafe/gran", "cafe/dad", "cafe/max"].map(src),
     /* фон на весь экран и герои по бокам от карточки */
     mount(id) {

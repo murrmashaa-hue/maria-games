@@ -235,45 +235,100 @@ body.uBody:not(.tch) .uT,body.uBody:not(.tch) .uTip,body.tch .uK{display:none!im
 .uTrack .go{height:36px;width:40px}.scn .sk-note .bkBody{padding-left:62px}
 @media (max-width:760px){.sk-basket .groups{grid-template-columns:repeat(2,minmax(0,1fr))}.sk-basket .group{padding:18px 8px 24px;min-width:0}.sk-basket .group>b{font-size:17px;padding:6px 10px;max-width:100%;overflow-wrap:anywhere}}
 .uSpace{margin:18px 0 0;font-size:16px;text-align:center}.uSpace .btn{margin-left:8px}
-/* без общего белого листа: герой, слова и задания стоят прямо на фоне сцены, белое — только под текстом */
-.scn{--pl:#fff;--ps:0 6px 18px rgba(45,49,66,.16)}
-.scn .uCard{background:none;box-shadow:none;border:0;padding-left:0;padding-right:0}
-.scn .uCap{width:fit-content;max-width:100%;background:var(--pl);border-radius:26px;padding:7px 20px 7px 8px;box-shadow:var(--ps)}
-.scn .uPet{filter:drop-shadow(0 8px 8px rgba(45,49,66,.3))}.scn .uBub{background:var(--pl);box-shadow:var(--ps)}.scn .uBub::before{border-right-color:var(--pl)}
-.scn .uBub.yes{background:#DDEFD6}.scn .uBub.yes::before{border-right-color:#DDEFD6}.scn .uBub.try{background:var(--honey2)}.scn .uBub.try::before{border-right-color:var(--honey2)}
-.scn .uSil{box-shadow:var(--ps)}.scn .uTip{box-shadow:var(--ps)}
-.scn .uNav{border-top:0;padding-top:0}.scn .uNav .btn,.scn .uArrows .btn{box-shadow:var(--ps)}
-.scn .uMpf button{border-color:transparent;box-shadow:var(--ps)}.scn .uMpf .now button{border-color:var(--ink)}
-.scn .uWord,.scn .uBreak{overflow:visible}.scn .uWord::before,.scn .uBreak::before{content:none}
-.scn .uFlip{border-color:transparent;box-shadow:var(--ps)}.scn .uFlip.open{border-color:var(--sage)}
-.scn .uSumW ul{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}.scn .uSumW li{width:178px}
-.scn .uWord>.uSm,.scn .uWord>p:not(.en,.q),.scn .uSm{background:var(--pl);border-radius:16px;padding:8px 18px;width:fit-content;max-width:100%;box-shadow:var(--ps)}
-.scn .uRep li{border-color:transparent;box-shadow:var(--ps)}.scn .uSay .uEar{background:var(--pl);box-shadow:var(--ps)}
-.scn .uDots{width:fit-content;margin-inline:auto;background:var(--pl);border-radius:99px;padding:7px 14px;box-shadow:var(--ps)}.scn .uArrows span{background:var(--pl);border-radius:99px;padding:8px 14px;box-shadow:var(--ps)}
+/* ===== единый вид урока: сцена, одна плашка с репликой, одна карточка слова, один главный цвет кнопки =====
+   Высоту экрана подгоняет run.js: --vh — высота окна, --uw — ширина урока (для героев по бокам). */
+.scn{--ps:0 8px 22px rgba(45,49,66,.14);--r:26px}
+#uScene::before{content:"";position:absolute;inset:0;background:rgba(255,250,240,.2);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
+#uScene .uProp{--m:calc((100vw - var(--uw,1000px))/2)}
+.scn .uCard{background:none;box-shadow:none;border:0;padding:0}
+.scn .uTop{box-shadow:var(--ps)}
+.spell i{white-space:pre}.uMpf button{height:100%}
+/* герой и реплика */
+.scn .uHead{margin:0 0 16px}.scn .uTalkie{grid-template-columns:104px 1fr 92px;gap:16px;margin:0}
+.scn .uPet{width:104px;height:108px;filter:drop-shadow(0 8px 8px rgba(45,49,66,.28))}
+.uPan{position:relative;background:#fff;border-radius:var(--r);padding:12px 24px 14px;box-shadow:var(--ps);transition:background .2s}
+.uPan::before{content:"";position:absolute;left:-13px;top:50%;margin-top:-11px;border:11px solid transparent;border-left:0;border-right:14px solid #fff;transition:border-color .2s}
+.uPan:has(.uBub.yes){background:#DDEFD6}.uPan:has(.uBub.yes)::before{border-right-color:#DDEFD6}.uPan:has(.uBub.try){background:var(--honey2)}.uPan:has(.uBub.try)::before{border-right-color:var(--honey2)}
+.scn .uPan .uBub,.scn .isEx .uPan .uBub{background:none;padding:0;min-height:40px;border-radius:0}.uPan .uBub::before{content:none}
+.uPan .uCap{gap:10px;margin-bottom:2px}.scn .uHead .uCap h2{font-size:16px;font-weight:700;color:var(--soft)}.uPan .uPh{padding:3px 11px;margin-left:-4px}
+.uHead .uBub .say{font-size:30px}.scn .uPan .uSub{font-size:16px;margin:0;color:var(--soft)}
+.scn .uHead>.uCap{width:fit-content;background:#fff;border-radius:99px;padding:8px 20px 8px 10px;box-shadow:var(--ps)}
+.scn .uSil{width:92px;height:92px;box-shadow:var(--ps)}.scn .uSil img{width:58px;height:58px}.scn .uTip{margin:0 auto 14px;box-shadow:var(--ps)}.tch.scn .uTip{display:table!important}.tch.scn .uTip[open]{display:block!important}
+/* кнопки: медовая — главная, белая — остальные */
+.scn .uNav{border:0;padding:0;margin-top:18px}.scn .uNav .btn,.scn .uArrows .btn{box-shadow:var(--ps);border-color:transparent}
+.scn .k-nw #uW1{background:var(--honey);color:#3b2a06}.scn .k-nw:not(.fin) #uNext,.scn .k-nw.fin #uW1{background:#fff;color:var(--ink)}
+/* новые слова */
+.scn .uMpf{display:flex;justify-content:center;width:fit-content;margin:0 auto 14px;gap:4px;background:#fff;border-radius:99px;padding:5px;box-shadow:var(--ps)}
+.scn .uMpf button{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:99px;padding:5px 18px 5px 5px;text-align:left}.scn .uMpf .now button{background:var(--honey2)}.scn .uMpf .now b{background:var(--honey);color:#3b2a06}
+.scn .uWord{overflow:visible;isolation:auto;background:#fff;border-radius:30px;padding:22px 28px;width:min(100%,560px);min-height:360px;margin:0 auto;gap:14px;box-shadow:var(--ps);align-content:center}.scn .uWord::before,.scn .uBreak::before{content:none}
+.scn .uWord>.q,.scn .uWord>.en,.scn .uSay>.en,.scn .uWord details.ru{background:none;box-shadow:none;padding:0}.scn .uWord>.q{font-size:24px}.scn .uWord .en{font-size:56px}
+.scn .uWord details.ru{font-size:17px}.scn .uWord details.ru[open] summary{display:none}
+.scn .uWord .pic{height:250px;overflow:visible}.scn .uWord .pic.sm{height:190px}.scn .uWord .pic img{max-height:250px;max-width:min(430px,76vw);box-shadow:none;background:none;border-radius:20px}.scn .uWord .pic.sm img{max-height:190px}
+.scn .uWord .pic .sw{width:210px;height:210px;box-shadow:none}.scn .uWord .pic.sm .sw{width:170px;height:170px}
+.scn .uSay{flex-direction:row;gap:18px;justify-content:center;flex-wrap:wrap}.scn .uSay .uEar{width:64px;height:64px;background:var(--honey2)}.scn .uRep li{border-color:transparent;background:var(--sky2);font-size:16px}.scn .uRep li.now{background:var(--honey)}.scn .uRep li.ok{background:var(--sage2)}
+.scn .uWord .en.hide{font-size:30px;line-height:.6}
+.uArt{display:block;height:100%;width:auto;aspect-ratio:1;object-fit:contain}img.uArt{aspect-ratio:auto;max-width:100%}.uArt.fl{aspect-ratio:3/2;width:min(86%,270px);height:auto;margin:auto;border-radius:12px;box-shadow:0 0 0 2px rgba(45,49,66,.14)}.uArt.face{padding:8%}
+.scn .uWord .pic,.scn .uFlip .p{grid-template-rows:100%}.uPart{position:relative;aspect-ratio:var(--a)}.scn .uPart img,.scn .uWord .uPart img{width:100%;height:100%;max-height:none!important;max-width:none!important;border-radius:0!important}.uPart i{position:absolute;transform:translate(-50%,-50%);border:5px solid #E0533D;border-radius:50%;box-shadow:0 0 0 3px #fff}.uFlip .uPart i{border-width:3px}
+.uCnt{display:flex;align-items:center;gap:10px;background:#fff;border-radius:99px;padding:10px 18px;box-shadow:var(--ps)}.scn .uArrows .uCnt .uDots{margin:0;padding:0;background:none;box-shadow:none;min-width:0;width:auto;flex-wrap:nowrap}.scn .uArrows .uCnt span{min-width:0}.scn .uArrows{margin-top:16px}
+.uSumW h3{font-size:22px}.scn .uWord.all{background:none;box-shadow:none;width:100%;padding:0}.scn .uWord.all h3{display:none}.scn .uSumW>p{font-size:17px;border-radius:99px;box-shadow:var(--ps);margin-bottom:18px}
+.scn .uSumW ul{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.scn .uSumW li{width:182px}.scn .uFlip{border-color:transparent;border-radius:24px;box-shadow:var(--ps)}.scn .uFlip.open{border-color:var(--sage);background:#fff}.scn .uFlip .p{height:130px}.scn .uFlip .p img{max-height:130px;border-radius:14px}.scn .uFlip b{font-size:19px;line-height:1.25}
+/* тетрадь в линейку */
+.uNote{display:flex;width:min(100%,560px);margin:0 auto;padding:9px;background:#7FAF8E;border-radius:18px;box-shadow:var(--ps,0 8px 22px rgba(45,49,66,.14))}.uNote.two{width:min(100%,860px)}
+.uNote ol{position:relative;flex:1;min-width:0;list-style:none;margin:0;padding:26px 0 30px;background:#fff;border-radius:11px}.uNote ol::before{content:"";position:absolute;top:0;bottom:0;left:52px;width:2px;background:#EFA9A0}
+.uNote.two ol:first-child{border-radius:11px 3px 3px 11px;box-shadow:inset -16px 0 16px -14px rgba(45,49,66,.28)}.uNote.two ol+ol{border-radius:3px 11px 11px 3px;box-shadow:inset 16px 0 16px -14px rgba(45,49,66,.28)}
+.uNote li{height:58px;border-bottom:2px solid #BBD6EA;padding:0 14px 0 68px;font:600 40px/76px Caveat,cursive;color:#2B4C9B;white-space:nowrap}
+@media (max-width:760px){.uNote.two{display:block}.uNote ol{padding:18px 0 22px}.uNote ol::before{left:34px}.uNote li{height:50px;padding-left:46px;font-size:34px;line-height:66px}.uNote.two ol:first-child{border-radius:11px 11px 0 0;padding-bottom:0;box-shadow:none}.uNote.two ol+ol{border-radius:0 0 11px 11px;padding-top:0;box-shadow:none}.uNote.two li[aria-hidden]{display:none}}
+/* зарядка */
+.scn .uBreak{background:none;overflow:visible;isolation:auto;padding:0;min-height:0}.scn .uBreak>img{max-width:none;width:auto;height:260px;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(45,49,66,.28))}.scn .uBreak:has(.pic){background:#fff;border-radius:30px;box-shadow:var(--ps);width:min(100%,560px);margin:0 auto;padding:22px 28px}.scn .uBreak:has(.pic)>*{box-shadow:none;padding:0}
+.scn .uDots{margin:0}
 /* приветствие */
-.scn .uHi>div:not(.uWho),.scn .uWho p{background:var(--pl);box-shadow:var(--ps)}.scn .uHi>div:not(.uWho){border-radius:28px;padding:20px 24px}.scn .uWho p{border-radius:99px;padding:6px 18px}.scn .uWho #uHero{filter:drop-shadow(0 10px 10px rgba(45,49,66,.3))}
-.scn .uWho button{box-shadow:var(--ps)}.scn .uHi .uSm{box-shadow:none;padding:0;background:none}
-/* упражнения */
-.scn .uEx .bkBody:not(.rd){background:none;border:0;box-shadow:none;padding-left:0!important;padding-right:0!important}
-.scn .uEx .bkProg{background:var(--pl);border-radius:99px;padding:8px 20px;box-shadow:var(--ps)}
-.scn .uEx .bkBody:not(.rd) .q{background:var(--pl);border-radius:22px;padding:12px 26px;width:fit-content;box-shadow:var(--ps)}
-.scn .uEx .pics>img,.scn .uEx .pics>.many,.scn .uEx .pics>.clk{background:var(--pl);border-radius:20px;padding:10px;box-shadow:var(--ps)}.scn .uEx .pics>.place{box-shadow:var(--ps)}
-.scn .uEx .msg{box-shadow:var(--ps)}.scn .uEx .opt,.scn .uEx .wd,.scn .uEx .tiles .tile{filter:drop-shadow(0 5px 7px rgba(45,49,66,.2))}
-.scn .uTrack>i{box-shadow:0 0 0 4px #fff,var(--ps)}.scn .uTrack .go{filter:drop-shadow(0 4px 4px rgba(45,49,66,.3))}
-.scn .sk-chalk .bkBody:not(.rd){background:linear-gradient(rgba(255,255,255,.05),transparent),#3F6B57;border:12px solid #C08A55;padding:18px 22px!important;box-shadow:var(--ps)}.scn .sk-chalk .bkBody:not(.rd) .q{background:none;box-shadow:none;width:auto}
-.scn .sk-note .bkBody:not(.rd){background:linear-gradient(90deg,transparent 44px,#F2B5A9 44px 46px,transparent 46px),repeating-linear-gradient(#fff 0 42px,#DCE8F1 42px 44px);border-radius:20px;box-shadow:var(--ps);padding:18px 22px 18px 62px!important}
-.scn .uRes{background:var(--pl);border-radius:28px;padding:24px;max-width:680px;margin:0 auto;box-shadow:var(--ps)}
-/* правило, разговор, игра, итог */
-.scn .uGram{border:0;background:var(--pl);border-radius:28px;padding:22px 26px;box-shadow:var(--ps)}.scn .uGram:first-of-type{padding:22px 26px}
-.scn .uTalk{background:var(--pl);border-radius:28px;padding:22px 26px;box-shadow:var(--ps)}
-.scn .uGame{border:6px solid #fff;border-radius:24px;box-shadow:var(--ps)}
-.scn .uFinds{background:none;padding-inline:0}.scn .uFinds h3,.scn .uFinds p{box-shadow:var(--ps)}
-.scn .uSelfT,.scn .uSum,.scn .uHome{box-shadow:var(--ps)}.scn .uSelfT{background:var(--pl);border-radius:18px;padding:8px 20px;width:fit-content}.scn .uSelf li{background:var(--pl);box-shadow:var(--ps)}.scn .uSum{background:var(--pl);border-radius:22px;padding:18px 22px}
-.scn .uHero{background:none;margin:0 0 6px;border-radius:0;height:clamp(110px,22vw,200px)}
-@media (max-width:760px){.scn .uCap{border-radius:20px;padding:6px 14px 6px 6px}.scn .uSumW li{width:calc(50% - 7px)}.scn .uEx .bkProg{border-radius:18px;padding:8px 14px}.scn .uGram,.scn .uGram:first-of-type,.scn .uTalk{padding:16px 14px;border-radius:22px}.scn .uHi>div:not(.uWho){padding:16px}.scn .sk-note .bkBody:not(.rd){padding:14px 12px 14px 54px!important}.scn .sk-chalk .bkBody:not(.rd){border-width:8px;padding:14px 10px!important}.scn .uEx .bkBody:not(.rd) .q{padding:10px 16px}}
-.scn .uWord{background:none;padding:6px 0;min-height:0}.scn .uBreak{padding:6px 0}
-.spell i{white-space:pre}
-.scn .uHead .uSub:not(:empty){background:var(--pl);border-radius:16px;padding:7px 18px;margin-top:10px;width:fit-content;max-width:100%;box-shadow:var(--ps)}.scn .uHead .uSub:has(>.uT:only-child){background:none;box-shadow:none;padding:0}.tch.scn .uHead .uSub:has(>.uT:only-child){background:var(--pl);box-shadow:var(--ps);padding:7px 18px}
-.scn .uTalk>.btn{background:var(--sky2)}
-.scn .uWord .pic{overflow:visible}.scn .uWord .pic>img,.scn .uWord .pic>.place,.scn .uBreak .pic>img{border:7px solid #fff;border-radius:22px;box-shadow:var(--ps)}
-.uMpf button{height:100%}.sk-sign .opts.short{grid-template-columns:1fr;max-width:460px}
+.scn .uHi>div:not(.uWho){background:#fff;box-shadow:var(--ps);border-radius:30px;padding:24px 30px}.scn .uWho p{background:#fff;border-radius:99px;padding:7px 20px;box-shadow:var(--ps)}.scn .uWho #uHero{filter:drop-shadow(0 10px 10px rgba(45,49,66,.3))}.scn .uWho button{border-color:#fff;box-shadow:var(--ps)}.scn .uWho button[aria-checked=true]{border-color:var(--honey)}
+.scn .uQuest{border:0}.scn .k-hi{padding:0}
+/* упражнения: задание и дорожка — одна плашка */
+.scn .uEx .bkProg{background:#fff;border-radius:22px 22px 0 0;margin:0;padding:12px 24px 0;box-shadow:var(--ps);font-size:17px}.scn .isEx .bkProg{margin:0}
+.scn .uTrack{height:50px;margin:0 0 18px;background:#fff;border-radius:0 0 22px 22px}.uTrack:before{content:"";position:absolute}.scn .uTrack>i{left:24px;right:52px;bottom:14px;height:12px}.scn .uTrack .go{left:calc(16px + var(--p,0)*(100% - 118px));bottom:17px}.scn .uTrack span{right:16px;bottom:5px;width:42px;height:42px}.scn .uTrack span img{width:27px;height:27px}
+.scn .uEx .bkBody:not(.rd){background:none;border:0;box-shadow:none;padding:0}.scn .uEx .bkBody.rd{border:0;border-radius:30px;box-shadow:var(--ps)}
+.scn .uEx .bkBody:not(.rd) .q{background:#fff;border-radius:22px;padding:12px 28px;width:fit-content;box-shadow:var(--ps)}
+.scn .uEx .pics>img,.scn .uEx .pics>.many,.scn .uEx .pics>.clk{background:#fff;border-radius:24px;padding:10px;box-shadow:var(--ps)}.scn .uEx .pics>.place{box-shadow:var(--ps)}
+.scn .uEx .listen{background:#fff;color:var(--ink);box-shadow:var(--ps);border-color:transparent}.scn .uEx .msg{box-shadow:var(--ps)}.scn .uEx .fb{min-height:52px}
+.scn .uEx .opt,.scn .uEx .wd,.scn .uEx .tiles .tile{filter:drop-shadow(0 5px 7px rgba(45,49,66,.18))}
+.scn .sk-chalk .bkBody:not(.rd){background:linear-gradient(rgba(255,255,255,.05),transparent),#3F6B57;border:12px solid #C08A55;padding:18px 22px;box-shadow:var(--ps)}.scn .sk-chalk .bkBody:not(.rd) .q{background:none;box-shadow:none;width:auto}
+.scn .sk-note .bkBody:not(.rd){background:linear-gradient(90deg,transparent 44px,#F2B5A9 44px 46px,transparent 46px),repeating-linear-gradient(#fff 0 42px,#DCE8F1 42px 44px);border-radius:24px;box-shadow:var(--ps);padding:18px 22px 18px 62px}
+.sk-sign .opts.short{grid-template-columns:1fr;max-width:460px}
+.scn .uRes{background:#fff;border-radius:30px;padding:24px 34px;width:fit-content;min-width:min(100%,460px);max-width:680px;margin:0 auto;box-shadow:var(--ps)}
+/* правило, разговор */
+.scn .uGram,.scn .uGram:first-of-type,.scn .uTalk{border:0;background:#fff;border-radius:30px;padding:22px 28px;box-shadow:var(--ps)}
+.uAsk .opt:nth-child(1){--c:#CFE7F8;--e:#6FAEDB}.uAsk .opt:nth-child(2){--c:#FFE8AD;--e:#E0A92F}.uAsk .opt:nth-child(3){--c:#FFD6CA;--e:#E8876C}.uAsk .opt:nth-child(4){--c:#E6DCFA;--e:#A88BDD}.uAsk .opt:not(.ok,.no){background:var(--c);border-color:var(--e);box-shadow:0 3px 0 var(--e)}
+.scn .uTalk{max-width:800px;margin:0 auto}.scn .uTalk>.btn{background:var(--sky2);border-color:transparent}
+/* игра и рефлексия */
+.scn .uGame{border:6px solid #fff;border-radius:28px;box-shadow:var(--ps)}
+.scn .uFinds{background:none;padding:0;margin-bottom:18px}.scn .uFinds h3,.scn .uFinds p,.scn .uFind{box-shadow:var(--ps)}.scn .uFinds.full .uFind{box-shadow:none}
+.scn .uSum,.scn .uHome,.scn .uRef .rep{background:#fff;border-radius:26px;padding:18px 24px;margin:0;box-shadow:var(--ps)}.scn .uSum ul{max-width:none}
+/* компьютер и доска: этап целиком на экране */
+@media (min-width:761px){
+  .scn .uWrap{padding:10px 20px 14px}.scn .uTop{margin-bottom:14px}
+  .scn .uCard{display:flex;flex-direction:column}.scn .uNav{margin-top:auto;padding-top:16px}
+  .scn .uCard>.uWord,.scn .uCard>.uBreak,.scn .uCard>.uSumW,.scn .uCard>.uNote,.scn .uCard>.uHi,.scn .uCard>.uTalk{margin-block:auto}.scn .uCard>.uEx{margin-block:0 auto}
+  .scn .uCard>.uWord{width:560px}.scn .uCard>.uWord.all{width:100%}
+  .scn .isEx .uHead{margin-bottom:12px}.scn .isEx .uTalkie{grid-template-columns:84px 1fr}.scn .isEx .uPet{width:84px;height:90px}
+  .scn .uEx .bkProg,.scn .uTrack{margin-left:100px}.scn .uEx .bkProg{margin-top:0}
+  .scn .k-nw .uNav{margin-top:-50px;padding:0;pointer-events:none}.scn .k-nw .uNav .btn{pointer-events:auto}.scn .k-nw .uArrows{height:50px;margin:16px 160px 0}
+  .scn .uGram{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;align-items:start}.scn .uGram h3{grid-column:1/-1}.scn .uGram:not(:has(.uSee)){grid-template-columns:1fr}.scn .uGram .uAsk{margin-top:0}.scn .uGram .uRule{grid-column:1/-1}.scn .uGram:has(.uSee) .uRule{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}.scn .uGram .uRule>h4,.scn .uGram .uRule>.why{grid-column:1/-1}.scn .uGram:has(.uSee) .uRule[hidden]{display:none!important}.scn .uGram+.uGram{margin-top:14px}
+  .scn .uSee li{padding:8px 14px}.scn .uSee .t{font-size:20px}
+  .scn :is(.k-gm,.k-gm2,.rfGame) .uHead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.scn :is(.k-gm,.k-gm2,.rfGame) .uGame{flex:1;min-height:520px;display:flex}.scn .uGame iframe{height:auto;flex:1}
+  .scn :is(.k-gm,.k-gm2) .uSm{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;margin:0;z-index:1}
+  .scn .uRef{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,440px));justify-content:center;gap:16px;align-items:start}.scn .uRef .uEnd{grid-column:1/-1;margin:0}.scn .uEnd img{display:none}
+  .scn .uGuests{height:140px;margin-top:4px}.scn .uFinds{margin-bottom:14px}.scn .uFinds h3{font-size:26px}.scn .uFinds p{margin:8px auto 12px;font-size:16px}.scn .uFind{width:88px;height:92px;border-radius:18px;padding:8px 4px}.scn .uFind.no{font-size:34px}.scn .uFind img{width:66px;height:52px}.scn .uFind b{font-size:13px}.scn .uFinds.full .uFind{width:96px;height:92px}.scn .uFinds.full .uFind img{height:62px}
+  .scn .k-gr:has(.uRule:not([hidden])) :is(.uSub,.uPan .uCap){display:none}.scn .k-gr:has(.uRule:not([hidden])) .uTalkie{grid-template-columns:70px 1fr}.scn .k-gr:has(.uRule:not([hidden])) .uSil{display:none}.scn .k-gr:has(.uRule:not([hidden])) .uPet{width:70px;height:64px}.scn .k-gr .uGram{padding:18px 26px}.scn .uSee ul{gap:7px}.scn .uGram .uRule{margin-top:12px;padding:14px 18px}
+  .scn :is(.k-gm,.k-gm2) .uSm a{font-size:14px}
+}
+.scn :is(.k-gm,.k-gm2){position:relative}
+@media (max-width:760px){
+  .scn .uTop{margin-bottom:12px}.scn .uTalkie{grid-template-columns:64px 1fr;gap:14px}.scn .uPet{width:64px;height:78px}.uPan{padding:10px 16px 12px}.uPan .uCap{gap:4px 8px}.scn .uHead .uCap h2{font-size:14px}.scn .uHead .uBub p{font-size:18px}.scn .uPan .uSub{font-size:15px}
+  .scn .uMpf button{padding:4px 10px 4px 4px;gap:6px}.scn .uMpf{gap:0;max-width:100%}.scn .uMpf b{width:26px;height:26px}.uMpf li:not(.now) span{font-size:12px}.scn .uMpf span{line-height:1.1}
+  .scn .uWord{padding:18px 14px;min-height:300px}.scn .uWord .pic{height:200px}.scn .uWord .pic img{max-height:200px}.scn .uWord .pic.sm{height:150px}.scn .uWord .pic.sm img{max-height:150px}.scn .uWord .en{font-size:44px}
+  .scn .uSumW li{width:calc(50% - 8px)}.scn .uFlip .p{height:104px}.scn .uFlip .p img{max-height:104px}.uCnt{padding:9px 12px;gap:7px}.scn .uArrows{gap:8px}.scn .uArrows .btn{padding:12px 14px;font-size:15px}
+  .scn .uHero{background:none;margin:0 0 6px;border-radius:0;height:120px}.scn .uHi>div:not(.uWho){padding:18px}
+  .scn .uEx .bkProg{padding:12px 16px 0;font-size:16px}.scn .uTrack{margin-bottom:14px}.scn .uGram,.scn .uGram:first-of-type,.scn .uTalk{padding:18px 16px;border-radius:24px}.scn .sk-note .bkBody:not(.rd){padding:14px 12px 14px 54px}.scn .sk-chalk .bkBody:not(.rd){border-width:8px;padding:14px 10px}.scn .uEx .bkBody:not(.rd) .q{padding:10px 16px}
+  .scn .uRef{display:grid;gap:14px}.scn .uGame iframe{height:max(70vh,520px)}.uSwap{order:3;flex:1 0 100%;justify-content:center;text-align:center}
+}
