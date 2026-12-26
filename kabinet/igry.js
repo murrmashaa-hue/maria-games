@@ -14,7 +14,11 @@
   let voice = null; const pick = () => { try { const v = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang)), f = v.filter(x => F.test(x.name) && !M.test(x.name)), best = a => a.find(x => /enhanced|premium|natural|neural/i.test(x.name)) || a[0];
     voice = best(f.filter(x => /en.GB/i.test(x.lang))) || best(f) || v.find(x => !M.test(x.name)) || v[0] || null; } catch (e) {} };
   if (root.speechSynthesis) { pick(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", pick); }
-  const say = t => { try { if (!isEn(t) || !root.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); if (voice) u.voice = voice; u.lang = voice ? voice.lang : "en-GB"; u.rate = .9; speechSynthesis.speak(u); } catch (e) {} };
+  /* слова и фразы, для которых на сайте есть готовая запись, — тем же голосом, что в уроках; остальное читает голос устройства */
+  const GOLOS = new Set((root.GOLOS || "").split(" ")), file = t => { let h = 2166136261; for (const c of t.toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + (/\?\s*$/.test(t) ? "?" : "")) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; h = h.toString(36); return GOLOS.has(h) ? "urok/audio/v/" + h + ".mp3" : ""; };
+  let clip = null; const hush = () => { if (clip) { clip.pause(); clip = null; } try { speechSynthesis.cancel(); } catch (e) {} };
+  const say = t => { if (!isEn(t)) return; hush(); const f = file(t); if (!f) return tts(t); const c = clip = new Audio(f); c.onerror = () => { if (clip === c) { clip = null; tts(t); } }; c.play().catch(() => {}); };
+  const tts = t => { try { if (!root.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); if (voice) u.voice = voice; u.lang = voice ? voice.lang : "en-GB"; u.rate = .9; speechSynthesis.speak(u); } catch (e) {} };
   const PRAISE = ["Well done!", "Great job!", "Super!", "Excellent!"];
 
   /* f: [поле, подпись, вид]; min/max — сколько строк */
@@ -86,7 +90,7 @@
   /* ---------- проигрыватель ---------- */
   function play(g) {
     const host = document.getElementById("kabPlay"), T = TYPES[g.type], items = ready(g);
-    const stage = h("div.pStage"), close = () => { host.hidden = true; host.replaceChildren(); document.body.classList.remove("pOpen"); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); try { speechSynthesis.cancel(); } catch (e) {} };
+    const stage = h("div.pStage"), close = () => { host.hidden = true; host.replaceChildren(); document.body.classList.remove("pOpen"); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); hush(); };
     host.replaceChildren(h("div.pTop", {}, h("span.ic", { "aria-hidden": "true" }, T.icon), h("b", {}, g.title),
       h("button.pBtn", { type: "button", "aria-label": "Во весь экран", onclick: () => document.fullscreenElement ? document.exitFullscreen() : host.requestFullscreen && host.requestFullscreen().catch(() => {}) }, "⤢"),
       h("button.pBtn", { type: "button", "aria-label": "Закрыть игру", onclick: close }, "×")), stage);

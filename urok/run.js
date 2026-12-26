@@ -254,7 +254,7 @@
       const ACT = ["Хлопни в ладоши и скажи:", "Подпрыгни и скажи:", "Шагай на месте и скажи:", "Потянись вверх и скажи:", "Присядь и скажи шёпотом:", "Покружись и скажи громко:"], W = mix(pool).slice(0, 6);
       card.innerHTML = head(s, "Встань! Повторяй слово за диктором и делай движение.") + teacher(s) + `<div class="uBreak"><img src="${pose("point")}" alt="" width="200"><button type="button" class="btn honey big" id="uGo">Начать зарядку</button></div>`;
       $("#uGo", card).onclick = () => { let k = 0; const step = () => { if (k >= W.length) { clearInterval(timer); $(".uBreak", card).innerHTML = `<p class="hand" lang="en">Great job!</p><p>Садитесь. Продолжаем урок.</p>`; return; }
-          const w = W[k++]; $(".uBreak", card).innerHTML = `<p class="act">${ACT[(k - 1) % ACT.length]}</p><div class="pic">${tok(w.pic)}</div><p class="en" lang="en">${esc(w.en)}</p><div class="uDots">${W.map((_, j) => `<i class="${j < k ? "ok" : ""}"></i>`).join("")}</div>`; say(w.en + "! " + w.en + "!"); };
+          const w = W[k++]; $(".uBreak", card).innerHTML = `<p class="act">${ACT[(k - 1) % ACT.length]}</p><div class="pic">${tok(w.pic)}</div><p class="en" lang="en">${esc(w.en)}</p><div class="uDots">${W.map((_, j) => `<i class="${j < k ? "ok" : ""}"></i>`).join("")}</div>`; say(w.en, () => wait(() => say(w.en), 350)); };
         step(); timer = setInterval(step, 5200); };
       card.append(nav());
     },
