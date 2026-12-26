@@ -66,3 +66,17 @@ body.playing .top,body.playing footer{display:none}body.playing .bk{padding:14px
 .pics.auto.strip{gap:10px;margin-bottom:12px;min-height:0}.pics.auto.strip{flex-wrap:nowrap}.pics.auto.strip>img{max-height:88px;max-width:31%;min-width:0;background:#fff;border-radius:14px;padding:4px}
 .txt .pics.auto.strip{justify-content:flex-start}
 @media (max-width:560px){.pics.auto>img{max-height:120px}.pics.auto.strip>img{max-height:70px}}
+/* цветные варианты ответов в банке; в готовых уроках (uBody) у ответов своё оформление */
+body:not(.uBody){--c1:#CFE7F8;--e1:#6FAEDB;--c2:#FFE8AD;--e2:#E0A92F;--c3:#FFD6CA;--e3:#E8876C;--c4:#E6DCFA;--e4:#A88BDD}
+body:not(.uBody) :is(.opts,.tiles,.slots) :is(.opt,.tile):not(.ok,.no,.sel){background:var(--c1);border-color:var(--e1);box-shadow:0 3px 0 var(--e1)}
+body:not(.uBody) .opts .opt:nth-child(4n+2):not(.ok,.no,.sel){background:var(--c2);border-color:var(--e2);box-shadow:0 3px 0 var(--e2)}
+body:not(.uBody) .opts .opt:nth-child(4n+3):not(.ok,.no,.sel){background:var(--c3);border-color:var(--e3);box-shadow:0 3px 0 var(--e3)}
+body:not(.uBody) .opts .opt:nth-child(4n+4):not(.ok,.no,.sel){background:var(--c4);border-color:var(--e4);box-shadow:0 3px 0 var(--e4)}
+body:not(.uBody) :is(.tiles,.slots) .tile.k1:not(.ok,.no,.sel){background:var(--c2);border-color:var(--e2);box-shadow:0 3px 0 var(--e2)}
+body:not(.uBody) :is(.tiles,.slots) .tile.k2:not(.ok,.no,.sel){background:var(--c3);border-color:var(--e3);box-shadow:0 3px 0 var(--e3)}
+body:not(.uBody) :is(.tiles,.slots) .tile.k3:not(.ok,.no,.sel){background:var(--c4);border-color:var(--e4);box-shadow:0 3px 0 var(--e4)}
+body:not(.uBody) .match .col .opt:not(.ok,.no,.sel){background:var(--c1);border-color:var(--e1);box-shadow:0 3px 0 var(--e1)}
+body:not(.uBody) .match .col+.col .opt:not(.ok,.no,.sel){background:var(--c2);border-color:var(--e2);box-shadow:0 3px 0 var(--e2)}
+body:not(.uBody) .slots.ok .tile{background:var(--sage2)!important;border-color:#7FA05F!important;box-shadow:none!important}
+body:not(.uBody) .slots.no .tile{background:#FBE3DC!important;border-color:#D98069!important;box-shadow:none!important}
+body:not(.uBody) .opts.calm .opt:not(.ok,.no,.sel),body:not(.uBody) .match.calm .col .opt:not(.ok,.no,.sel){background:#fff!important;border-color:#B9BFCC!important;box-shadow:0 3px 0 #B9BFCC!important}

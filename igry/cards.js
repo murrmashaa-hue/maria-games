@@ -12,6 +12,8 @@ function cardGame(name) {
   const set = SETS[name]; let W, n; const g = $("#game"), fin = $("#final"); let run = 0;
   if (name === "furniture") document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${ROOM_DEFS}</svg>`);
   /* в большой теме каждый раз новые 8 слов */
+  /* тема «Цвета»: карточки одного цвета, чтобы не путать */
+  const HUES = set.words.filter(w => /\b(red|blue|green|yellow|black|white|pink|brown)\b/i.test(w)).length > 2;
   const draw = () => { W = shuffle(set.words).slice(0, set.max || 8); n = W.length; };
   /* длинное слово уменьшается, чтобы поместиться в карточку */
   const longest = Math.max(...set.words.flatMap(w => w.split(" ")).map(x => x.length)), fit = w => `<span class="fw" style="--l:${Math.max(...w.split(" ").map(x => x.length))}">${w}</span>`;
@@ -40,8 +42,8 @@ function cardGame(name) {
       if (k === n) { tray.remove(); $("#nb").innerHTML = '<button class="btn honey" type="button" id="next">Теперь найди пары →</button>'; $("#next").onclick = () => { Sound.play("tap"); memory(); }; $("#next").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
     };
     shuffle(W).forEach((w, i) => { const p = el("button", "pic-c", `${set.art(w)}<span class="slot" lang="en"></span>`); p.type = "button"; p.dataset.w = w; p.setAttribute("aria-label", `Картинка ${i + 1}`); p.onclick = () => { Sound.play("tap"); pic = pic === w ? null : w; test(); }; pics.append(p); });
-    shuffle(W).forEach(w => {
-      const c = el("button", "w", fit(w)); c.type = "button"; c.dataset.w = w;
+    shuffle(W).forEach((w, i) => {
+      const c = el("button", "w k" + (HUES ? "x" : i % 4), fit(w)); c.type = "button"; c.dataset.w = w;
       c.onclick = () => { if (dragged) { dragged = false; return; } Sound.play("tap"); word = word === w ? null : w; test(); };
       c.onpointerdown = e => {
         if (e.button > 0 || c.disabled) return; dragged = false; c.setPointerCapture(e.pointerId); const x0 = e.clientX, y0 = e.clientY; let f = null;
@@ -90,7 +92,7 @@ function cardGame(name) {
       later(() => {
         deal(t, true); later(() => grid.querySelectorAll(".mmc").forEach(c => c.classList.remove("shut")), 60);
         $("#tip").textContent = `Какой ${T ? "карточки" : "картинки"} не хватает? Выбери слово.`;
-        ask.innerHTML = '<p class="q">What’s missing?</p>'; const o = el("div", "opts mmo"); ask.append(o);
+        ask.innerHTML = '<p class="q">What’s missing?</p>'; const o = el("div", "opts mmo" + (HUES ? " calm" : "")); ask.append(o);
         shuffle([t, ...shuffle(W.filter(w => w !== t)).slice(0, 3)]).forEach(w => {
           const x = el("button", "opt", w); x.type = "button"; o.append(x);
           x.onclick = () => {

@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#FBFBF8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="games.css?v=4">
+<link rel="stylesheet" href="games.css?v=5">
 <style>
 .scene{aspect-ratio:1200/800;container-type:size;background:url(img/ask/town.webp) 50% 60%/cover}
 .door{position:absolute;left:56%;bottom:5cqh;height:80cqh;translate:-50% 0;filter:drop-shadow(0 1.6cqh 2cqh #2d314255)}.door.knock{animation:knock .5s}
@@ -48,7 +48,7 @@
 <h3>Похожие задания</h3>
 <ul><li><a href="letters-to-santa.html">Letters to Santa</a> — christmas, to be</li><li><a href="camp-passport.html">Camp Passport</a> — знакомство, How do you spell…?</li><li><a href="new-school.html">New School</a> — школьные предметы, to be</li><li><a href="pop-the-balloons.html">Pop the Balloons!</a> — повторение, irregular plurals</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
-<script src="common.js?v=5"></script>
+<script src="common.js?v=6"></script>
 
 <script>
 PRAISE.splice(PRAISE.indexOf("Yes!"), 1); // в игре есть ответы Yes / No, похвала «Yes!» сбивает
@@ -95,7 +95,7 @@ const door = (w, [pic, good, bad], yes, build) => {
       if (build) {
         const words = [BE[w], w, ...(/^(in|at) /.test(x) ? [x.split(" ")[0], x.split(" ").slice(1).join(" ") + "?"] : [x + "?"])];
         const slots = el("div", "slots"), tiles = el("div", "tiles"); let mix; do mix = shuffle(words); while (mix.join() === words.join());
-        mix.forEach(v => { const b = el("button", "tile", v); b.type = "button"; b.onclick = () => {
+        mix.forEach((v, i) => { const b = el("button", "tile k" + i % 4, v); b.type = "button"; b.onclick = () => {
           if (slots.classList.contains("no") || slots.classList.contains("ok")) return; Sound.play("tap"); (b.parentNode === tiles ? slots : tiles).append(b);
           if (slots.children.length < words.length) return; const now = [...slots.children].map(y => y.textContent);
           if (now.join() === words.join()) { slots.classList.add("ok"); setTimeout(open, 450); }

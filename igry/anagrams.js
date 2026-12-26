@@ -21,8 +21,8 @@ function anagrams(name) {
       };
       const me = quiz.t, place = (b, c) => { if (lock || !c) return; clear(); const old = c.firstChild, from = b.parentNode; if (c.classList.contains("good")) return; if (old && old !== b) (from === lets ? lets : from).append(old); c.append(b); Sound.play("tap"); $("#fb").innerHTML = ""; check(); };
       const home = b => { if (lock || b.parentNode === lets) return; lets.append(b); Sound.play("tap"); };
-      mix(w).forEach(ch => {
-        const b = el("button", "let", ch); b.type = "button"; const tap = () => b.parentNode === lets ? place(b, free()) : home(b);
+      mix(w).forEach((ch, i) => {
+        const b = el("button", "let k" + i % 4, ch); b.type = "button"; const tap = () => b.parentNode === lets ? place(b, free()) : home(b);
         b.onclick = e => { if (e.detail === 0) tap(); };
         b.onpointerdown = e => {
           if (e.button > 0 || lock || b.disabled) return; b.setPointerCapture(e.pointerId); const x0 = e.clientX, y0 = e.clientY; let f = null;

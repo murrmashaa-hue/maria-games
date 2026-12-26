@@ -63,7 +63,7 @@ class Quiz {
     if (innerWidth <= 860) scrollTo({ top: 0, behavior: "instant" });
   }
   options(box, t) {
-    const wrap = el("div", "opts " + (t.cols || ""));
+    const wrap = el("div", "opts " + (t.cols || "") + (t.opts.filter(o => /\b(red|blue|green|yellow|black|white|pink|brown|orange|purple|gr[ea]y)\b/i.test(o)).length > 1 ? " calm" : ""));
     (t.keep ? t.opts : shuffle(t.opts)).forEach(o => {
       const b = el("button", "opt"); b.type = "button"; b.textContent = o;
       b.onclick = () => {
@@ -83,8 +83,8 @@ class Quiz {
       else { /* слова, которые уже стоят верно с начала фразы, остаются на месте */
         slots.classList.add("no"); this.wrong(); setTimeout(() => { slots.classList.remove("no"); const w = [...slots.children], k = w.findIndex((x, i) => x.textContent !== t.build[i]); w.slice(k).forEach(x => tiles.append(x)); }, 900); }
     };
-    mix.forEach(w => {
-      const b = el("button", "tile"); b.type = "button"; b.textContent = w;
+    mix.forEach((w, i) => {
+      const b = el("button", "tile k" + i % 4); b.type = "button"; b.textContent = w;
       b.onclick = () => { if (this.over || slots.classList.contains("no")) return; Sound.play("tap"); (b.parentNode === tiles ? slots : tiles).append(b); check(); };
       tiles.append(b);
     });

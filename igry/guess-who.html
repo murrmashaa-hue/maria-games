@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#FBFBF8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="games.css?v=4">
+<link rel="stylesheet" href="games.css?v=5">
 <style>
 .scene{aspect-ratio:4/3.02;container-type:size;background:linear-gradient(160deg,#DCE9F2,#E4EBDD)}
 .kids{position:absolute;inset:1.6cqw;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:1.4cqw}
@@ -48,13 +48,13 @@
 <h3>Похожие задания</h3>
 <ul><li><a href="find-the-suspect.html">Find the Suspect</a> — внешность, have got</li><li><a href="cards-looks.html">Appearance cards</a> — внешность</li><li><a href="anagrams-looks.html">Appearance anagrams</a> — внешность</li><li><a href="who-is-who.html">Who Is Who?</a> — внешность, притяжательный падеж ’s</li><li><a href="../spotlight-2-interaktivnye-zadaniya.html">Все задания к Spotlight 2 по модулям</a></li><li><a href="../spotlight-3-interaktivnye-zadaniya.html">Все задания к Spotlight 3 по модулям</a></li><li><a href="../spotlight-4-interaktivnye-zadaniya.html">Все задания к Spotlight 4 по модулям</a></li><li><a href="../besplatnye-materialy.html">Каталог интерактивных заданий</a></li><li><a href="../konstruktor-urokov.html">Составить план урока в конструкторе</a></li></ul>
 </div></aside><!--/TINFO-->
-<script src="common.js?v=5"></script>
+<script src="common.js?v=6"></script>
 
 <script>
 /* собрать фразу; среди слов есть лишние */
 function sentence(quiz, words, extra, done) {
   const slots = el("div", "slots"), tiles = el("div", "tiles");
-  shuffle([...words, ...extra]).forEach(w => { const b = el("button", "tile", w); b.type = "button"; b.onclick = () => {
+  shuffle([...words, ...extra]).forEach((w, i) => { const b = el("button", "tile k" + i % 4, w); b.type = "button"; b.onclick = () => {
     if (quiz.over || slots.classList.contains("no")) return; Sound.play("tap"); (b.parentNode === tiles ? slots : tiles).append(b);
     if (slots.children.length < words.length) return; const now = [...slots.children].map(x => x.textContent);
     if (now.join() === words.join()) { slots.classList.add("ok"); slots.querySelectorAll("button").forEach(x => { x.disabled = true; }); tiles.innerHTML = ""; done && done(); quiz.right(); }

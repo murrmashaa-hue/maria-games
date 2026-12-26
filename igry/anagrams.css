@@ -12,6 +12,7 @@
 .cell{border:2.5px dashed #B9D0E0;background:#F6FAFD;display:grid;place-items:center}
 .cell.over{border-color:var(--honey);background:var(--honey2)}
 .let{font-weight:800;font-size:calc(var(--w)*.56);line-height:1;background:var(--honey2);border:2px solid #EBD39B;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 #E3C47F;cursor:grab;padding:0 0 .08em}
+.let.k0{--c:var(--c1);--e:var(--e1)}.let.k1{--c:var(--c2);--e:var(--e2)}.let.k2{--c:var(--c3);--e:var(--e3)}.let.k3{--c:var(--c4);--e:var(--e4)}.let{background:var(--c);border-color:var(--e);box-shadow:0 3px 0 var(--e)}
 .cell .let{width:100%;height:100%;animation:pop .18s}
 .cell.good{border-style:solid;border-color:#8DB58A;background:var(--okbg)}.cell.good .let{background:#fff;border-color:transparent;box-shadow:none;color:#2c5f39;cursor:default}
 .cell.bad .let{animation:shake .35s;background:var(--nobg);border-color:#E3A765}
