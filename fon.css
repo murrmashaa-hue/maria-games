@@ -107,7 +107,7 @@ body.playing .bkProg span,body.playing .bkTtl span{color:#454a5c}
 /* ---------- страницы сюжетных игр: фон — место из самой игры (--g) ---------- */
 .ig::before{content:"";position:fixed;z-index:-1;inset:0;height:100vh;height:100lvh;background:var(--g) center/cover}
 .ig-frost{--g:url(img/title.webp);background:#33407A}.ig-xmas{--g:url(img/village_street.webp);background:#3a3350}
-.ig-monster{--g:url(img/monster/bg_bedroom.webp);background:#7a4a3a}.ig-23{--g:url(img/trial/bg_start.webp);background:#DCEDD4}
+.ig-monster{--g:url(img/monster/bg_bedroom.webp);background:#7a4a3a}.ig-food{--g:url(img/food/bg_market.webp);background:#cfe3c0}.ig-23{--g:url(img/trial/bg_start.webp);background:#DCEDD4}
 .ig-4{--g:url(img/cup/bg_hall.webp);background:#e6d3b4}.ig-5{--g:url(img/map/bg_london.webp);background:#dfe0cf}.ig-grandma{--g:url(img/grandma/bg_living.webp);background:#e9d3b0}
 .ig .crumbs{width:fit-content;max-width:calc(100% - 32px);margin:18px auto 0 max(16px,calc(50% - 556px));background:#ffffffeb;color:#454a5c;border-radius:99px;padding:7px 18px}
 .ig section{background:none!important;border:0;padding:0 0 56px!important}.ig .gHero{padding-top:22px!important}
