@@ -48,7 +48,11 @@ header .btn{min-height:46px;font-size:16px;padding:8px 22px;box-shadow:none}
 .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}.pics button{border:0;border-radius:24px;padding:16px;background:var(--c);box-shadow:0 5px 0 var(--d);display:grid;justify-items:center;gap:8px;font-weight:800;font-size:19px}.pics button:hover{filter:brightness(1.03)}.pics button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--d)}.pics img{height:150px;width:100%;object-fit:contain}
 .pics .no{opacity:.4}.pics .yes{outline:4px solid #6E9A5B;outline-offset:2px}
 .play{display:inline-flex;align-items:center;gap:9px;border:2px solid var(--ink);background:#fff;border-radius:99px;min-height:46px;padding:6px 20px;font-weight:800;font-size:17px;margin-top:14px}.play svg{width:20px}
-.build{display:grid;grid-template-columns:180px 1fr;gap:26px;align-items:center;margin-top:18px}.build>img{width:180px}
+.toy{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px;max-width:none;padding:22px 30px 22px 22px}.rt{align-self:center;min-height:510px;padding-block:8px}
+.stg{position:relative;border-radius:24px;overflow:hidden;background:url(img/m_room.webp) center 60%/cover;height:510px}.milo{position:absolute;left:50%;bottom:2%;height:min(430px,84%);aspect-ratio:3/4;translate:-50% 0;transform-origin:50% 100%}.milo img{position:absolute;inset:0;width:100%;height:100%}.milo img[hidden],.play[hidden]{display:none}.milo .f{inset:auto;left:18.667%;top:4%;width:62.667%;height:39.2%;opacity:0}.milo.joy .f{opacity:1}.milo.joy{animation:hop .8s}.milo .new{animation:wear .42s cubic-bezier(.3,1.5,.5,1)}@keyframes wear{0%{transform:translateY(-9%) scale(1.06);opacity:0}}@keyframes hop{30%{transform:translateY(-6%)}55%{transform:scale(1.03,.96)}75%{transform:translateY(-3%)}}
+.sayM{position:absolute;left:14px;top:14px;max-width:calc(100% - 28px);background:#fff;border-radius:20px 20px 20px 5px;padding:9px 16px;font-size:20px;font-weight:800;line-height:1.3;box-shadow:0 8px 20px #2d314229}
+.pics.four{grid-template-columns:repeat(2,1fr);gap:14px}.pics.four img{height:92px;max-width:140px}.pics button:disabled{cursor:default}.pics .got{outline:4px solid #6E9A5B;outline-offset:2px}
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.pal button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #B9C2CC;background:var(--c)}.pal button:disabled{opacity:.3;cursor:default}.pal [aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
 .line{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;border-bottom:3px dashed #B9C2CC;padding-bottom:8px;align-items:center;font-weight:800;font-size:28px}
 .wd{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.wd button{border:0;border-radius:16px;min-height:54px;padding:8px 24px;font-weight:800;font-size:22px;background:var(--c);box-shadow:0 5px 0 var(--d)}.wd button:disabled{opacity:.25;cursor:default}.sh{animation:sh .35s}@keyframes sh{25%{translate:-6px}75%{translate:6px}}
 .next{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;font-weight:800;font-size:20px}.next[hidden]{display:none}
@@ -93,8 +97,9 @@ dialog .msg{background:var(--sky);border-radius:18px 18px 18px 4px;padding:14px 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 @media(max-width:1000px){header nav{display:none}.tp{grid-template-columns:repeat(2,1fr)}.ls{grid-template-columns:repeat(2,1fr)}.hero .w,.res .g,.me .g,.trial .g{gap:36px}.k2{grid-template-columns:1fr}.kb.b .fs{height:340px}.res li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:1000px) and (min-width:701px){.toy{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px}}
 @media(max-width:700px){body{font-size:17px}.w{width:calc(100% - 36px)}.hero .w,.res .g,.me .g,.trial .g,.card{grid-template-columns:minmax(0,1fr)}.hero .w{padding:32px 0 44px}.hero .btn{width:100%}.hero .lnk{margin:auto}.ph p{left:12px;bottom:14px}.ph>img{aspect-ratio:1/1.08}
-.toy{padding:16px 16px 22px;border-radius:26px}.st{gap:6px;margin-bottom:18px}.st li{font-size:15px}.pics{gap:9px}.pics button{padding:10px 6px;font-size:17px;border-radius:18px}.pics img{height:88px}.build{grid-template-columns:1fr;gap:12px}.build>img{width:120px;margin:auto}.line{font-size:24px;min-height:52px}.bub{font-size:23px}
+.toy{padding:16px 16px 22px;border-radius:26px}.st{gap:6px;margin-bottom:18px}.st li{font-size:15px}.pics{gap:9px}.pics button{padding:10px 6px;font-size:17px;border-radius:18px}.pics img{height:88px}.toy{grid-template-columns:minmax(0,1fr);gap:16px;padding:12px 12px 22px}.rt{min-height:0}.stg{height:270px}.milo{height:236px;left:64%}.sayM{font-size:17px;max-width:46%;padding:8px 13px}.pics.four{gap:11px}.pics.four img{height:64px;max-width:100px}.pics.say4{grid-template-columns:repeat(4,1fr);gap:8px}.pics.say4 button{padding:8px 2px;font-size:15px;gap:4px}.pics.say4 img{height:46px}.pal{gap:9px;justify-content:center}.line{font-size:24px;min-height:52px}.bub{font-size:23px}
 .ls{grid-template-columns:1fr;gap:30px}.tp{gap:12px}.tp h3{font-size:17px;padding:12px 14px 0}.tp p{font-size:15px;padding:4px 14px 0}.tp q{margin-inline:12px;font-size:14.5px;padding:6px 11px}.tp .i,.tp .i.f img{height:104px}.tp .i img{height:84px}.sw{display:flex}.sw button{flex:1;padding:6px 8px}
 .kb{padding:26px 20px 0;border-radius:28px}.fs{gap:9px;height:226px}.fs img{border-radius:12px 12px 0 0}.kb.b .fs{height:330px}.card{gap:28px;border-radius:28px}.card .btn{width:100%}.end .her img{height:120px}.end .her img:nth-child(2){height:150px}header .btn{padding:8px 16px;font-size:15px}.logo{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -118,8 +123,8 @@ dialog .msg{background:var(--sky);border-radius:18px 18px 18px 4px;padding:14px 
 
 <section class="try" id="proba"><div class="w">
   <h2>Попробуйте вместе с ребёнком</h2>
-  <p class="lead">Одно слово за минуту проходит весь путь: сначала ребёнок его узнаёт, потом собирает фразу, а потом говорит о себе.</p>
-  <div class="toy" id="toy"><ol class="st"><li class="on">Слово</li><li>Фраза</li><li>Речь</li></ol><div id="step" aria-live="polite"></div></div>
+  <p class="lead">Оденьте монстрика Мило. Сначала ребёнок узнаёт слова, потом собирает фразу, а потом говорит о себе.</p>
+  <div class="toy" id="toy"><div class="stg"><div class="milo" id="milo"></div><p class="sayM" id="sayM" lang="en"></p></div><div class="rt"><ol class="st"><li class="on">Слово</li><li>Фраза</li><li>Речь</li></ol><div id="step" aria-live="polite"></div></div></div>
 </div></section>
 
 <section class="res"><div class="w g">
@@ -231,27 +236,46 @@ const NICK = "kuskay_m", MAX = "https://max.ru/u/f9LHodD0cOIU0mLu9EPkVnGtmPoC1pA
   const tabs = $$("[role=tab]"), pick = t => { tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; }); kl = +t.id[1]; };
   tabs.forEach((t, i) => { t.onclick = () => pick(t); t.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const n = tabs[1 - i]; pick(n); n.focus(); } }; });
 
-  /* задание: слово → фраза → речь */
-  const box = $("#step"), C = ["--c:#BFE0F8;--d:#7DB4DC", "--c:#FFE08A;--d:#DDB23F", "--c:#FFC8BC;--d:#E08E7C", "--c:#D9CBF7;--d:#A690DB"]; let au;
+  /* задание «Одень Мило»: слово → фраза → речь */
+  const box = $("#step"), C = ["--c:#BFE0F8;--d:#7DB4DC", "--c:#FFE08A;--d:#DDB23F", "--c:#FFC8BC;--d:#E08E7C", "--c:#D9CBF7;--d:#A690DB"], W1 = "--c:#fff;--d:#C3CAD2;outline:2px solid #C3CAD2;outline-offset:-2px"; let au;
   const say = n => { if (au) au.pause(); au = new Audio(`audio/${n}.mp3`); au.play().catch(() => {}); };
+  const pic = n => `img/${n}.webp`;
   const ear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
   const mark = n => $$(".st li").forEach((l, i) => l.className = i < n ? "ok" : i === n ? "on" : "");
   const no = b => { b.classList.remove("sh"); void b.offsetWidth; b.classList.add("sh"); };
+  const NAME = { tshirt: "T-shirt", jeans: "jeans", shoes: "shoes", hat: "hat", shorts: "shorts", skirt: "skirt" }, RU = { tshirt: "футболка", jeans: "джинсы", shoes: "ботинки", hat: "шляпа" };
+  const SLOT = { jeans: "legs", shorts: "legs", skirt: "legs", shoes: "feet", tshirt: "top", hat: "hat" }, milo = $("#milo"), talk = t => { $("#sayM").textContent = t; };
+  milo.innerHTML = `<img src="${pic("m_body")}" alt="Монстрик Мило">` + ["legs", "feet", "top", "hat"].map(x => `<img data-s="${x}" alt="" hidden>`).join("") + `<img class="f" src="${pic("m_happy")}" alt="">`;
+  let jt; const wear = (id, c) => { const g = milo.querySelector(`[data-s=${SLOT[id]}]`); g.src = pic(`m_${id}_${c}`); g.hidden = false; g.classList.remove("new"); milo.classList.remove("joy"); void milo.offsetWidth; g.classList.add("new"); milo.classList.add("joy"); clearTimeout(jt); jt = setTimeout(() => milo.classList.remove("joy"), 1500); };
+  const strip = () => milo.querySelectorAll("[data-s]").forEach(g => { g.hidden = true; g.removeAttribute("src"); });
+  const go = f => { const n = box.querySelector(".next"); n.hidden = false; n.querySelector("button").onclick = f; };
   function one() {
-    mark(0); box.innerHTML = `<p class="ask">Послушай слово и найди картинку<small>Нажмите «Послушать»</small></p><button class="play" type="button">${ear}Послушать</button><div class="pics">${[["bird", "птица"], ["frog", "лягушка"], ["fish", "рыба"]].map(([w, r], i) => `<button type="button" data-w="${w}" style="${C[i]}" aria-label="${r}"><img src="img/t_animals_${w}.webp" alt=""></button>`).join("")}</div><div class="next" hidden><span lang="en">Great! It’s a frog.</span><button class="btn" type="button">Собрать фразу</button></div>`;
-    box.querySelector(".play").onclick = () => say("frog");
-    const bs = [...box.querySelectorAll(".pics button")]; bs.forEach(b => b.onclick = () => { if (b.dataset.w !== "frog") { b.classList.add("no"); no(b); return; } b.classList.add("yes"); say("frog"); bs.forEach(x => x.disabled = true); const n = box.querySelector(".next"); n.hidden = false; n.querySelector("button").onclick = two; });
+    const Q = ["tshirt", "jeans", "shoes"], CL = { tshirt: "yellow", jeans: "blue", shoes: "red" }; let i = 0; mark(0); strip(); talk("Hello! I’m Milo!");
+    box.innerHTML = `<p class="ask">Послушай слово и одень Мило<small id="cnt"></small></p><button class="play" type="button">${ear}Послушать</button><div class="pics four">${[["hat", "blue"], ["tshirt", "yellow"], ["shoes", "red"], ["jeans", "blue"]].map(([w, c], k) => `<button type="button" data-w="${w}" style="${C[k]}" aria-label="${RU[w]}"><img src="${pic(`mi_${w}_${c}`)}" alt=""></button>`).join("")}</div><div class="next" hidden><button class="btn" type="button">Собрать фразу</button></div>`;
+    const bs = [...box.querySelectorAll(".pics button")], ask = () => { box.querySelector("#cnt").textContent = `Нажмите «Послушать». Вещь ${i + 1} из 3`; }; ask();
+    box.querySelector(".play").onclick = () => say("m_" + Q[i]);
+    bs.forEach(b => b.onclick = () => {
+      const w = b.dataset.w; if (w !== Q[i]) return no(b);
+      b.classList.add("got"); b.disabled = true; wear(w, CL[w]); talk(["Great!", "Cool!", "Wow!"][i]);
+      if (++i < 3) { ask(); const n = i; setTimeout(() => { if (i === n && b.isConnected) say("m_" + Q[i]); }, 1100); return; }
+      bs.forEach(x => x.disabled = true); box.querySelector(".play").hidden = true; box.querySelector("#cnt").textContent = "Осталась шляпа!"; go(two);
+    });
   }
   function two() {
-    const W = ["A", "frog", "can", "jump"]; let i = 0; mark(1);
-    box.innerHTML = `<p class="ask">Собери фразу: что умеет лягушка?<small>Нажимай на слова по порядку</small></p><div class="build"><img src="img/t_animals_frog.webp" alt="Лягушка"><div><div class="line" lang="en"></div><div class="wd" lang="en">${["can", "frog", "jump", "A"].map((w, k) => `<button type="button" style="${C[k]}">${w}</button>`).join("")}</div></div></div><div class="next" hidden><span lang="en">Well done!</span><button class="btn" type="button">Сказать о себе</button></div>`;
-    const ln = box.querySelector(".line"); box.querySelectorAll(".wd button").forEach(b => b.onclick = () => { if (b.textContent !== W[i]) return no(b); b.disabled = true; ln.append(Object.assign(document.createElement("span"), { textContent: W[i] + (i === 3 ? "." : "") })); if (++i === 4) { say("phrase"); const n = box.querySelector(".next"); n.hidden = false; n.querySelector("button").onclick = three; } });
+    const W = ["I’m", "wearing", "a", "blue", "hat"]; let i = 0; mark(1); talk("…");
+    box.innerHTML = `<p class="ask">Собери фразу, и Мило наденет шляпу<small>Нажимай на слова по порядку</small></p><img src="${pic("mi_hat_blue")}" alt="Синяя шляпа" style="height:96px;margin:16px 0 4px"><div class="line" lang="en"></div><div class="wd" lang="en">${["hat", "a", "I’m", "blue", "wearing"].map(w => `<button type="button" style="${W1}">${w}</button>`).join("")}</div><div class="next" hidden><button class="btn" type="button">Сказать о себе</button></div>`;
+    const ln = box.querySelector(".line"); box.querySelectorAll(".wd button").forEach(b => b.onclick = () => { if (b.textContent !== W[i]) return no(b); b.disabled = true; ln.append(Object.assign(document.createElement("span"), { textContent: W[i] + (i === 4 ? "." : "") })); if (++i === 5) { say("m_hat_blue"); wear("hat", "blue"); talk("I’m wearing a blue hat!"); go(three); } });
     box.querySelector(".wd button").focus({ preventScroll: true });
   }
   function three() {
-    mark(2); box.innerHTML = `<p class="ask">А что умеешь ты?<small>Выбери картинку и скажи фразу вслух</small></p><div class="pics" lang="en">${[["jump", "words_jump"], ["swim", "doing_swimming"], ["sing", "memo_concert"]].map(([w, p], i) => `<button type="button" data-w="${w}" style="${C[i]}"><img src="img/t_${p}.webp" alt="">${w}</button>`).join("")}</div><p class="bub" lang="en" hidden></p><div class="next" hidden><button class="btn" type="button" id="d1">Записаться на пробный урок</button><button class="play" type="button" id="d2" style="margin:0">Ещё раз</button></div>`;
-    const bs = [...box.querySelectorAll(".pics button")]; bs.forEach(b => b.onclick = () => { bs.forEach(x => x.classList.toggle("yes", x === b)); say(b.dataset.w); const p = box.querySelector(".bub"); p.textContent = `I can ${b.dataset.w}!`; p.hidden = false; mark(3); box.querySelector(".next").hidden = false; });
-    box.querySelector("#d1").onclick = () => { fill(); dlg.showModal(); }; box.querySelector("#d2").onclick = one; bs[0].focus({ preventScroll: true });
+    let id = "", c = ""; mark(2); talk("And you?");
+    const P = [["red", "красный", "#E23A3E"], ["yellow", "жёлтый", "#FACD34"], ["green", "зелёный", "#54B05A"], ["blue", "синий", "#3476DE"], ["pink", "розовый", "#FA86B8"], ["brown", "коричневый", "#8F5B37"], ["white", "белый", "#fff"], ["black", "чёрный", "#363844"]];
+    box.innerHTML = `<p class="ask">А что сейчас на тебе?<small>Выбери вещь и цвет, а потом скажи фразу вслух</small></p><div class="pics four say4" lang="en">${[["tshirt", "yellow"], ["jeans", "blue"], ["shorts", "green"], ["skirt", "pink"]].map(([w, k], i) => `<button type="button" data-w="${w}" style="${C[i]}" aria-pressed="false"><img src="${pic(`mi_${w}_${k}`)}" alt="">${NAME[w]}</button>`).join("")}</div><div class="pal">${P.map(([n, r, h]) => `<button type="button" data-c="${n}" style="--c:${h}" aria-label="${r}" aria-pressed="false" disabled></button>`).join("")}</div><p class="bub" lang="en" hidden></p><div class="next" hidden><button class="btn" type="button">Записаться на пробный урок</button><button class="play" type="button" style="margin:0">Ещё раз</button></div>`;
+    const bs = [...box.querySelectorAll(".pics button")], cs = [...box.querySelectorAll(".pal button")];
+    const show = () => { bs.forEach(x => { const on = x.dataset.w === id; x.classList.toggle("yes", on); x.setAttribute("aria-pressed", on); }); cs.forEach(x => { x.disabled = !id; x.setAttribute("aria-pressed", x.dataset.c === c); }); if (!id || !c) return;
+      const p = box.querySelector(".bub"); p.textContent = `I’m wearing ${/^(jeans|shorts)$/.test(id) ? "" : "a "}${c} ${NAME[id]}.`; p.hidden = false; say(`m_${id}_${c}`); wear(id, c); talk("Me too!"); mark(3); go(() => { fill(); dlg.showModal(); }); box.querySelector(".next .play").onclick = one; };
+    bs.forEach(b => b.onclick = () => { id = b.dataset.w; show(); }); cs.forEach(b => b.onclick = () => { c = b.dataset.c; show(); });
+    bs[0].focus({ preventScroll: true });
   }
   one();
 }
