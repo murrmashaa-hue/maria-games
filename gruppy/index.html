@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="yandex-verification" content="5e7c6e76172e6b8d">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="English Space">
+<meta property="og:site_name" content="Монти. Английский вслух">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Английский в играх для 2 и 3 класса: набор в группы">
 <meta property="og:description" content="Школьная программа Spotlight онлайн. Начните с бесплатного пробного урока.">
@@ -36,7 +36,7 @@ section{padding:clamp(60px,8vw,104px) 0}
 .lnk{font-weight:800;text-underline-offset:5px;text-decoration-thickness:2px;padding:12px 4px}
 
 header{position:sticky;top:0;z-index:20;background:#fbfbf8f2;border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:26px;min-height:68px}.logo{font-weight:800;font-size:22px;text-decoration:none;margin-right:auto;white-space:nowrap}
+header .w{display:flex;align-items:center;gap:26px;min-height:68px}.logo{font-weight:800;font-size:23px;line-height:1;text-decoration:none;margin-right:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}.logo img{width:48px;height:48px}.logo small{display:block;font-size:14px;font-weight:700;margin-top:4px;color:var(--soft)}
 header nav{display:flex;gap:24px;font-size:16px;font-weight:700}header nav a{text-decoration:none;padding:10px 0}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
 header .btn{min-height:46px;font-size:16px;padding:8px 22px;box-shadow:none}
 
@@ -113,7 +113,7 @@ dialog .msg{background:var(--sky);border-radius:18px 18px 18px 4px;padding:14px 
 </style>
 </head>
 <body>
-<header><div class="w"><a class="logo" href="#top">English <span class="hand">Space</span></a>
+<header><div class="w"><a class="logo" href="#top"><img src="img/logo.webp" alt="" width="48" height="48"><span>Монти<small>Английский вслух</small></span></a>
 <nav aria-label="Разделы"><a href="#programma">Программа</a><a href="#urok">Урок</a><a href="#kabinet">Личный кабинет</a><a href="#cena">Цена</a></nav>
 <button class="btn" type="button" data-go>Записаться</button></div></header>
 
@@ -125,12 +125,12 @@ dialog .msg{background:var(--sky);border-radius:18px 18px 18px 4px;padding:14px 
     <p class="lead">Онлайн-занятия для детей 2 и 3 класса по учебнику Spotlight. Ребёнок не просто учит слова и правила: он получает прочную базу и начинает говорить на английском вслух.</p>
     <div class="cta"><button class="btn" type="button" data-go>Записаться на бесплатный пробный урок</button><a class="lnk" href="#proba">Попробовать задание</a></div>
   </div>
-  <div class="ph"><img src="img/maria.webp" width="1000" height="1333" alt="Мария Кушкай, преподаватель, рядом герои уроков: дракончики и монстрик Мило" fetchpriority="high"><p><b>Мария Кушкай</b>лингвист, преподаватель и&nbsp;методист</p></div>
+  <div class="ph"><img src="img/maria.webp" width="1000" height="1333" alt="Мария Кушкай, преподаватель, рядом герои уроков: дракончики и монстрик Монти" fetchpriority="high"><p><b>Мария Кушкай</b>лингвист, преподаватель и&nbsp;методист</p></div>
 </div></section>
 
 <section class="try" id="proba"><div class="w">
   <h2>Попробуйте вместе с ребёнком</h2>
-  <p class="lead">Оденьте монстрика Мило. Сначала ребёнок узнаёт слова, потом собирает фразу, а потом говорит о себе.</p>
+  <p class="lead">Оденьте монстрика Монти. Сначала ребёнок узнаёт слова, потом собирает фразу, а потом говорит о себе.</p>
   <div class="toy" id="toy"><div class="stg"><div class="milo" id="milo"></div><p class="sayM" id="sayM" lang="en"></p></div><div class="rt"><ol class="st"><li class="on">Слово</li><li>Фраза</li><li>Речь</li></ol><div id="step" aria-live="polite"></div></div></div>
 </div></section>
 
@@ -243,7 +243,7 @@ const NICK = "kuskay_m", MAX = "https://max.ru/u/f9LHodD0cOIU0mLu9EPkVnGtmPoC1pA
   const tabs = $$("[role=tab]"), pick = t => { tabs.forEach(x => { const on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; }); kl = +t.id[1]; };
   tabs.forEach((t, i) => { t.onclick = () => pick(t); t.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const n = tabs[1 - i]; pick(n); n.focus(); } }; });
 
-  /* задание «Одень Мило»: слово → фраза → речь */
+  /* задание «Одень Монти»: слово → фраза → речь */
   const box = $("#step"), C = ["--c:#BFE0F8;--d:#7DB4DC", "--c:#FFE08A;--d:#DDB23F", "--c:#FFC8BC;--d:#E08E7C", "--c:#D9CBF7;--d:#A690DB"], W1 = "--c:#fff;--d:#C3CAD2;outline:2px solid #C3CAD2;outline-offset:-2px"; let au;
   const say = n => { if (au) au.pause(); au = new Audio(`audio/${n}.mp3?2`); au.play().catch(() => {}); };
   const pic = n => `img/${n}.webp`;
@@ -252,13 +252,13 @@ const NICK = "kuskay_m", MAX = "https://max.ru/u/f9LHodD0cOIU0mLu9EPkVnGtmPoC1pA
   const no = b => { b.classList.remove("sh"); void b.offsetWidth; b.classList.add("sh"); };
   const NAME = { tshirt: "T-shirt", jeans: "jeans", shoes: "shoes", hat: "hat", shorts: "shorts", skirt: "skirt" }, RU = { tshirt: "футболка", jeans: "джинсы", shoes: "ботинки", hat: "шляпа" };
   const SLOT = { jeans: "legs", shorts: "legs", skirt: "legs", shoes: "feet", tshirt: "top", hat: "hat" }, milo = $("#milo"), talk = t => { $("#sayM").textContent = t; };
-  milo.innerHTML = `<img src="${pic("m_body")}" alt="Монстрик Мило">` + ["legs", "feet", "top", "hat"].map(x => `<img data-s="${x}" alt="" hidden>`).join("") + `<img class="f" src="${pic("m_happy")}" alt="">`;
+  milo.innerHTML = `<img src="${pic("m_body")}" alt="Монстрик Монти">` + ["legs", "feet", "top", "hat"].map(x => `<img data-s="${x}" alt="" hidden>`).join("") + `<img class="f" src="${pic("m_happy")}" alt="">`;
   let jt; const wear = (id, c) => { const g = milo.querySelector(`[data-s=${SLOT[id]}]`); g.src = pic(`m_${id}_${c}`); g.hidden = false; g.classList.remove("new"); milo.classList.remove("joy"); void milo.offsetWidth; g.classList.add("new"); milo.classList.add("joy"); clearTimeout(jt); jt = setTimeout(() => milo.classList.remove("joy"), 1500); };
   const strip = () => milo.querySelectorAll("[data-s]").forEach(g => { g.hidden = true; g.removeAttribute("src"); });
   const go = f => { const n = box.querySelector(".next"); n.hidden = false; n.querySelector("button").onclick = f; };
   function one() {
-    const Q = ["tshirt", "jeans", "shoes"], CL = { tshirt: "yellow", jeans: "blue", shoes: "red" }; let i = 0; mark(0); strip(); talk("Hello! I’m Milo!");
-    box.innerHTML = `<p class="ask">Послушай Мило и одень его<small id="cnt"></small></p><button class="play" type="button">${ear}Послушать</button><div class="pics four">${[["hat", "blue"], ["tshirt", "yellow"], ["shoes", "red"], ["jeans", "blue"]].map(([w, c], k) => `<button type="button" data-w="${w}" style="${C[k]}" aria-label="${RU[w]}"><img src="${pic(`mi_${w}_${c}`)}" alt=""></button>`).join("")}</div><div class="next" hidden><button class="btn" type="button">Собрать фразу</button></div>`;
+    const Q = ["tshirt", "jeans", "shoes"], CL = { tshirt: "yellow", jeans: "blue", shoes: "red" }; let i = 0; mark(0); strip(); talk("Hello! I’m Monty!");
+    box.innerHTML = `<p class="ask">Послушай Монти и одень его<small id="cnt"></small></p><button class="play" type="button">${ear}Послушать</button><div class="pics four">${[["hat", "blue"], ["tshirt", "yellow"], ["shoes", "red"], ["jeans", "blue"]].map(([w, c], k) => `<button type="button" data-w="${w}" style="${C[k]}" aria-label="${RU[w]}"><img src="${pic(`mi_${w}_${c}`)}" alt=""></button>`).join("")}</div><div class="next" hidden><button class="btn" type="button">Собрать фразу</button></div>`;
     const bs = [...box.querySelectorAll(".pics button")], ask = () => { box.querySelector("#cnt").textContent = `Нажмите «Послушать». Вещь ${i + 1} из 3`; }; ask();
     box.querySelector(".play").onclick = () => say("m_" + Q[i]);
     bs.forEach(b => b.onclick = () => {
@@ -270,7 +270,7 @@ const NICK = "kuskay_m", MAX = "https://max.ru/u/f9LHodD0cOIU0mLu9EPkVnGtmPoC1pA
   }
   function two() {
     const W = ["I’m", "wearing", "a", "blue", "hat"]; let i = 0; mark(1); talk("…");
-    box.innerHTML = `<p class="ask">Собери фразу, и Мило наденет шляпу<small>Нажимай на слова по порядку</small></p><img src="${pic("mi_hat_blue")}" alt="Синяя шляпа" style="height:96px;margin:16px 0 4px"><div class="line" lang="en"></div><div class="wd" lang="en">${["hat", "a", "I’m", "blue", "wearing"].map(w => `<button type="button" style="${W1}">${w}</button>`).join("")}</div><div class="next" hidden><button class="btn" type="button">Сказать о себе</button></div>`;
+    box.innerHTML = `<p class="ask">Собери фразу, и Монти наденет шляпу<small>Нажимай на слова по порядку</small></p><img src="${pic("mi_hat_blue")}" alt="Синяя шляпа" style="height:96px;margin:16px 0 4px"><div class="line" lang="en"></div><div class="wd" lang="en">${["hat", "a", "I’m", "blue", "wearing"].map(w => `<button type="button" style="${W1}">${w}</button>`).join("")}</div><div class="next" hidden><button class="btn" type="button">Сказать о себе</button></div>`;
     const ln = box.querySelector(".line"); box.querySelectorAll(".wd button").forEach(b => b.onclick = () => { if (b.textContent !== W[i]) return no(b); b.disabled = true; ln.append(Object.assign(document.createElement("span"), { textContent: W[i] + (i === 4 ? "." : "") })); if (++i === 5) { say("m_hat_blue"); wear("hat", "blue"); talk("I’m wearing a blue hat!"); go(three); } });
     box.querySelector(".wd button").focus({ preventScroll: true });
   }
