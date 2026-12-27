@@ -245,7 +245,7 @@ const NICK = "kuskay_m", MAX = "https://max.ru/u/f9LHodD0cOIU0mLu9EPkVnGtmPoC1pA
 
   /* задание «Одень Мило»: слово → фраза → речь */
   const box = $("#step"), C = ["--c:#BFE0F8;--d:#7DB4DC", "--c:#FFE08A;--d:#DDB23F", "--c:#FFC8BC;--d:#E08E7C", "--c:#D9CBF7;--d:#A690DB"], W1 = "--c:#fff;--d:#C3CAD2;outline:2px solid #C3CAD2;outline-offset:-2px"; let au;
-  const say = n => { if (au) au.pause(); au = new Audio(`audio/${n}.mp3`); au.play().catch(() => {}); };
+  const say = n => { if (au) au.pause(); au = new Audio(`audio/${n}.mp3?2`); au.play().catch(() => {}); };
   const pic = n => `img/${n}.webp`;
   const ear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
   const mark = n => $$(".st li").forEach((l, i) => l.className = i < n ? "ok" : i === n ? "on" : "");
@@ -258,7 +258,7 @@ const NICK = "kuskay_m", MAX = "https://max.ru/u/f9LHodD0cOIU0mLu9EPkVnGtmPoC1pA
   const go = f => { const n = box.querySelector(".next"); n.hidden = false; n.querySelector("button").onclick = f; };
   function one() {
     const Q = ["tshirt", "jeans", "shoes"], CL = { tshirt: "yellow", jeans: "blue", shoes: "red" }; let i = 0; mark(0); strip(); talk("Hello! I’m Milo!");
-    box.innerHTML = `<p class="ask">Послушай слово и одень Мило<small id="cnt"></small></p><button class="play" type="button">${ear}Послушать</button><div class="pics four">${[["hat", "blue"], ["tshirt", "yellow"], ["shoes", "red"], ["jeans", "blue"]].map(([w, c], k) => `<button type="button" data-w="${w}" style="${C[k]}" aria-label="${RU[w]}"><img src="${pic(`mi_${w}_${c}`)}" alt=""></button>`).join("")}</div><div class="next" hidden><button class="btn" type="button">Собрать фразу</button></div>`;
+    box.innerHTML = `<p class="ask">Послушай Мило и одень его<small id="cnt"></small></p><button class="play" type="button">${ear}Послушать</button><div class="pics four">${[["hat", "blue"], ["tshirt", "yellow"], ["shoes", "red"], ["jeans", "blue"]].map(([w, c], k) => `<button type="button" data-w="${w}" style="${C[k]}" aria-label="${RU[w]}"><img src="${pic(`mi_${w}_${c}`)}" alt=""></button>`).join("")}</div><div class="next" hidden><button class="btn" type="button">Собрать фразу</button></div>`;
     const bs = [...box.querySelectorAll(".pics button")], ask = () => { box.querySelector("#cnt").textContent = `Нажмите «Послушать». Вещь ${i + 1} из 3`; }; ask();
     box.querySelector(".play").onclick = () => say("m_" + Q[i]);
     bs.forEach(b => b.onclick = () => {
